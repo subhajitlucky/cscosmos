@@ -45,6 +45,7 @@ export const engineRoutes: EngineRoute[] = [
   { domain: 'security', topicSlug: 'authviz', engineDir: 'authviz', crossListedDomains: ['fullstack'] },
   { domain: 'fullstack', topicSlug: 'sqlcosmos', engineDir: 'sqlcosmos' },
   { domain: 'fullstack', topicSlug: 'mongocosmos', engineDir: 'mongocosmos' },
+  { domain: 'fullstack', topicSlug: 'redisviz', engineDir: 'redisviz' },
   { domain: 'advanced', topicSlug: 'synccosmos', engineDir: 'synccosmos' },
   { domain: 'devops', topicSlug: 'dockercosmos', engineDir: 'dockercosmos', crossListedDomains: ['fullstack'] },
   { domain: 'advanced', topicSlug: 'mqviz', engineDir: 'mqviz' },

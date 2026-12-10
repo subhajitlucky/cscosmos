@@ -82,7 +82,7 @@ export const topics: Topic[] = [
     createTopic("API Design (REST, GraphQL)", "fullstack" , { status: 'active', slug: 'apiviz', curriculumTags: ['core', 'backend'] }),
     createTopic("SQL Visualizer (Queries, Indexes)", "fullstack", { status: 'active', slug: 'sqlcosmos', curriculumTags: ['core', 'backend'] }),
     createTopic("MongoDB Visualizer (Documents, Aggregation)", "fullstack", { status: 'active', slug: 'mongocosmos', curriculumTags: ['core', 'backend'] }),
-    createTopic("Redis Visualizer (Caching, Data Structures)", "fullstack", { slug: 'redisviz', curriculumTags: ['core', 'backend'] }),
+    createTopic("Redis Visualizer (Caching, Data Structures)", "fullstack", { status: 'active', slug: 'redisviz', curriculumTags: ['core', 'backend'] }),
     createTopic("ORM & Database Migrations (Prisma, Drizzle)", "fullstack", { slug: 'orm-migrations', curriculumTags: ['core', 'backend'] }),
     createTopic("Background Jobs & Scheduling (Queues, Cron)", "fullstack", { slug: 'background-jobs', curriculumTags: ['core', 'backend'] }),
     createTopic("Real-Time Web (WebSockets, SSE, Presence)", "fullstack", { slug: 'real-time-web', curriculumTags: ['core', 'backend'] }),
