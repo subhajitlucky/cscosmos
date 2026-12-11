@@ -302,7 +302,7 @@ export const topics: Topic[] = [
     // Core Computer Science
     createTopic("IT Fundamentals (Computer Organization, Boolean Algebra, MS Office)", "corecs", { status: 'active', slug: 'fundamentals-of-it' }),
     createTopic("How Programs Execute (CPU, Memory, I/O)", "corecs", { status: 'active', slug: 'program-cosmos' }),
-    createTopic("Digital Logic (Gates, Adders, Flip-Flops)", "corecs", { slug: 'digital-logic' }),
+    createTopic("Digital Logic (Gates, Adders, Flip-Flops)", "corecs", { status: 'active', slug: 'digital-logic' }),
     createTopic("Computer Architecture (CPU, Caches, RISC-V)", "corecs", { slug: 'computer-architecture' }),
     createTopic("Operating Systems (Processes, Memory, Files)", "corecs", { status: 'active', slug: 'operating-systems' }),
     createTopic("Memory Allocators & Heap Management (Malloc, Bins, Fragmentation)", "corecs", { slug: 'memory-allocators' }),
