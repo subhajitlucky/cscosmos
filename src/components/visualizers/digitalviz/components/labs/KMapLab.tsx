@@ -141,7 +141,7 @@ export function KMapLab() {
                           type="button"
                           onClick={() => cycleCell(minterm)}
                           aria-label={`minterm ${minterm}, value ${val}`}
-                          className="h-12 w-12 sm:h-14 sm:w-14 rounded-lg border-2 font-mono text-base font-bold transition-all"
+                          className="h-12 w-12 sm:h-14 sm:w-14 rounded-lg border-2 font-mono text-base font-bold transition-all duration-200 hover:scale-105 active:scale-95"
                           style={
                             val === 1
                               ? {

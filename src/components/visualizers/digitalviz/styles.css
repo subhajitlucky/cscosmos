@@ -61,3 +61,85 @@
 .digitalviz-root .digitalviz-link:hover {
   text-decoration: underline;
 }
+
+/* Display type for hero/headlines (loaded per-segment via next/font). */
+.digitalviz-root h1 {
+  font-family: var(--dl-font-display), 'Chakra Petch', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Blueprint hero backdrop. */
+.dl-hero-grid {
+  background-image:
+    linear-gradient(var(--dl-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dl-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
+}
+
+/* Staggered entrance (delay via inline animationDelay). */
+@keyframes dlFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dl-rise {
+  opacity: 0;
+  animation: dlFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Flowing wire dashes (SVG gate diagrams). */
+@keyframes dlDashFlow {
+  to { stroke-dashoffset: -24; }
+}
+.dl-wire-live {
+  stroke-dasharray: 6 6;
+  animation: dlDashFlow 0.9s linear infinite;
+}
+
+/* Lamp / state-change pop. */
+@keyframes dlPop {
+  0% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.dl-pop {
+  animation: dlPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Card hover lift (chapter/lab cards carry .dl-lift). */
+.dl-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.dl-lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--dl-primary) !important;
+  box-shadow: 0 12px 32px -12px rgba(180, 83, 9, 0.35);
+}
+
+/* Shell header accent line. */
+.dl-shell-header {
+  position: relative;
+}
+.dl-shell-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dl-primary) 30%, var(--dl-primary) 70%, transparent);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digitalviz-root *,
+  .digitalviz-root *::before,
+  .digitalviz-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .dl-rise {
+    opacity: 1;
+  }
+}

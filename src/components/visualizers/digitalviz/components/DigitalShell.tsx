@@ -33,7 +33,7 @@ export function DigitalShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="digitalviz-root flex min-h-screen flex-col">
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur"
+        className="dl-shell-header sticky top-0 z-40 border-b backdrop-blur"
         style={{
           borderColor: 'var(--dl-border)',
           backgroundColor: 'color-mix(in srgb, var(--dl-bg) 88%, transparent)',
