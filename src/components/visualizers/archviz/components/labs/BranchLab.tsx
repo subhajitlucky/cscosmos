@@ -140,7 +140,7 @@ export function BranchLab() {
                   {[0, 1, 2, 3].map((lvl) => (
                     <span
                       key={lvl}
-                      className={`h-4 w-2.5 rounded-sm ${lvl <= counter ? (counter >= 2 ? 'bg-violet-500' : 'bg-violet-500/40') : 'bg-muted'}`}
+                      className={`h-4 w-2.5 rounded-sm transition-all duration-300 ${lvl <= counter ? (counter >= 2 ? 'bg-violet-500' : 'bg-violet-500/40') : 'bg-muted'}`}
                     />
                   ))}
                 </div>

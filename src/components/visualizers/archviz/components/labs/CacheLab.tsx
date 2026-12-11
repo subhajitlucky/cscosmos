@@ -186,8 +186,8 @@ export function CacheLab() {
             const isCurrentSet = current?.setIndex === setIdx;
             return (
               <div
-                key={setIdx}
-                className={`rounded-lg border p-2 transition-all ${isCurrentSet ? 'ring-2 ring-violet-400' : ''}`}
+                key={`${setIdx}-${isCurrentSet ? shown : 'idle'}`}
+                className={`rounded-lg border p-2 transition-all ${isCurrentSet ? 'arch-pop ring-2 ring-violet-400' : ''}`}
                 style={{
                   borderColor: isCurrentSet ? 'var(--arch-primary)' : 'var(--arch-border)',
                   backgroundColor: 'var(--arch-surface-2)',

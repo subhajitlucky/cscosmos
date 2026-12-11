@@ -60,7 +60,7 @@ export function CoherenceLab() {
         <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--arch-muted)' }}>
           Core {core} · L1
         </div>
-        <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border-2 font-mono text-3xl font-black transition-all ${STATE_STYLE[mesi]}`}>
+        <div key={mesi} className={`arch-pop mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border-2 font-mono text-3xl font-black transition-all ${STATE_STYLE[mesi]}`}>
           {mesi}
         </div>
         <div className="text-xs font-bold" style={{ color: 'var(--arch-text)' }}>{meta.label}</div>

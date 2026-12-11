@@ -237,7 +237,8 @@ export function RiscvLab() {
           {segments.map((seg, i) => (
             <span key={i} className="flex flex-col items-center gap-1">
               <span
-                className="px-1.5 py-1 rounded border font-bold text-white"
+                title={seg.label}
+                className="px-1.5 py-1 rounded border font-bold text-white transition-transform duration-200 hover:-translate-y-0.5"
                 style={{ backgroundColor: seg.color }}
               >
                 {seg.text}

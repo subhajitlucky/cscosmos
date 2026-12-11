@@ -33,7 +33,7 @@ export function ArchShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="archviz-root flex min-h-screen flex-col">
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur"
+        className="arch-shell-header sticky top-0 z-40 border-b backdrop-blur"
         style={{
           borderColor: 'var(--arch-border)',
           backgroundColor: 'color-mix(in srgb, var(--arch-bg) 88%, transparent)',

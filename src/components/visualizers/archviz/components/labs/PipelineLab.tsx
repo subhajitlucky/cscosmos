@@ -126,7 +126,7 @@ export function PipelineLab() {
                   return (
                     <td key={cy} className="p-1">
                       <span
-                        className={`flex h-7 items-center justify-center rounded-md text-[10px] font-black text-white transition-all ${isNow ? 'scale-110 ring-2 ring-violet-400' : ''}`}
+                        className={`flex h-7 items-center justify-center rounded-md text-[10px] font-black text-white transition-all ${isNow ? 'arch-pulse scale-110 ring-2 ring-violet-400' : ''}`}
                         style={{ backgroundColor: STAGE_COLORS[st] }}
                       >
                         {st}
