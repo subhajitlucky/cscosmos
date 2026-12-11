@@ -51,6 +51,30 @@ const moduleRedirects = [
 
 canonicalRedirects.push(...moduleRedirects);
 
+// CoreCS catalog restructure (2026-12-11): coming-soon slugs were shortened and
+// four thin topics merged into neighbours. Keep every old URL working.
+const corecsLegacyRedirects = [
+  // Renames (same topic, shorter slug)
+  ['memory-allocators-and-virtual-memory-malloc-paging', 'memory-allocators'],
+  ['theory-of-computation-automata-languages-complexity', 'theory-of-computation'],
+  ['quantum-computing-internals-qubits-gates-circuits', 'quantum-computing'],
+  ['computational-biology-and-bioinformatics-crispr-alphaifold', 'computational-biology'],
+  ['gpu-architecture-and-parallelism-cuda-simd-shaders', 'gpu-architecture'],
+  ['formal-methods-and-tla-the-math-of-correctness', 'formal-methods'],
+  ['compilers-and-runtime-internals-ast-bytecode', 'compilers-runtimes'],
+  ['computer-architecture-cpu-caches', 'computer-architecture'],
+  // Merges (topic absorbed into another)
+  ['linkers-loaders-and-executables-elf-pe', 'compilers-runtimes'],
+  ['java-and-jvm-internals-garbage-collection-bytecode', 'compilers-runtimes'],
+  ['risc-v-and-custom-silicon-open-hardware', 'computer-architecture'],
+  ['dna-storage-and-molecular-computing', 'computational-biology'],
+].flatMap(([oldSlug, newSlug]) => [
+  { source: `/corecs/${oldSlug}`, destination: `/corecs/${newSlug}`, permanent: true },
+  { source: `/corecs/${oldSlug}/:path*`, destination: `/corecs/${newSlug}/:path*`, permanent: true },
+]);
+
+canonicalRedirects.push(...corecsLegacyRedirects);
+
 // Topics that used to be listed under fullstack now live in another domain.
 // Keep old /fullstack/<slug> links working, but send them to the canonical URL.
 // Cross-listed topics are excluded because those are intentionally served from
