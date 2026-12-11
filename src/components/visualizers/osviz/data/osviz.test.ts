@@ -44,15 +44,13 @@ describe('osviz curriculum data', () => {
   });
 
   it('has valid practice drills covering every lesson', () => {
-    expect(osProblems).toHaveLength(39);
+    expect(osProblems).toHaveLength(117);
     expect(new Set(osProblems.map((problem) => problem.id)).size).toBe(osProblems.length);
     expect(new Set(osProblems.map((problem) => problem.number)).size).toBe(osProblems.length);
 
     for (const chapter of osChapters) {
-      expect(
-        osProblems.some((problem) => problem.chapterId === chapter.id),
-        `missing drill for ${chapter.id}`,
-      ).toBe(true);
+      const drills = osProblems.filter((problem) => problem.chapterId === chapter.id);
+      expect(drills.length, `missing drills for ${chapter.id}`).toBeGreaterThanOrEqual(3);
     }
 
     for (const problem of osProblems) {
