@@ -6,7 +6,7 @@ test.describe('IT Fundamentals smoke', () => {
 
     await expect(page.getByRole('heading', { name: 'IT Fundamentals', exact: true })).toBeVisible();
     await expect(page.getByText(/Computer blocks, memory and storage/i)).toBeVisible();
-    await expect(page.getByText(/7 topics · 56 min/i)).toBeVisible();
+    await expect(page.getByText(/7 topics · 87 min/i)).toBeVisible();
     await expect(page.getByRole('link', { name: /Start studying|Continue studying/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /Practise module/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Study notes' })).toBeVisible();

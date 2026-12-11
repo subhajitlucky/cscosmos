@@ -16,7 +16,7 @@ export const itChapters: ITChapter[] = [
     number: 1,
     title: 'Computer Organization & Block Diagram',
     subtitle: 'Computer Organization and the Digital Computer',
-    estimatedMinutes: 8,
+    estimatedMinutes: 10,
     summary:
       'Functional units of a digital computer, the system bus, the instruction cycle, input/output and storage, and the micro, mini and mainframe classification.',
     concepts: [
@@ -34,7 +34,7 @@ export const itChapters: ITChapter[] = [
     number: 2,
     title: 'Memory, Storage & Peripherals',
     subtitle: 'Memory and Storage Devices',
-    estimatedMinutes: 8,
+    estimatedMinutes: 12,
     summary:
       'The memory hierarchy, RAM and ROM families, cache and virtual memory, and the magnetic, optical and solid-state secondary storage used in exams.',
     concepts: [
@@ -51,7 +51,7 @@ export const itChapters: ITChapter[] = [
     number: 3,
     title: 'Number Systems & Data Representation',
     subtitle: 'Representation of Data',
-    estimatedMinutes: 8,
+    estimatedMinutes: 11,
     summary:
       'Binary, octal, hexadecimal and BCD conversions, ASCII and EBCDIC codes, signed numbers, and arithmetic in non-decimal bases.',
     concepts: [
@@ -69,7 +69,7 @@ export const itChapters: ITChapter[] = [
     number: 4,
     title: 'Boolean Algebra & Logic Circuits',
     subtitle: 'Boolean Algebra and Logic Circuits',
-    estimatedMinutes: 8,
+    estimatedMinutes: 13,
     summary:
       'Boolean laws and DeMorgan’s theorems, simplification, truth tables for the basic and derived gates, and the flip-flops, registers and accumulators built from them.',
     concepts: [
@@ -87,7 +87,7 @@ export const itChapters: ITChapter[] = [
     number: 5,
     title: '8086/8088 & Microprocessor Families',
     subtitle: '8086/8088 Microprocessor Architecture',
-    estimatedMinutes: 8,
+    estimatedMinutes: 15,
     summary:
       'The 8086/8088 programming model, bus interface and execution units, registers and flags, physical addressing, and the 80286, 80386 and Pentium generations.',
     concepts: [
@@ -104,7 +104,7 @@ export const itChapters: ITChapter[] = [
     number: 6,
     title: 'Computer Software',
     subtitle: 'Software, Languages and Translators',
-    estimatedMinutes: 8,
+    estimatedMinutes: 9,
     summary:
       'System and application software, utility programs, programming languages, translators, algorithms, flowcharts and software licensing.',
     concepts: [
@@ -121,7 +121,7 @@ export const itChapters: ITChapter[] = [
     number: 7,
     title: 'MS Office',
     subtitle: 'Word, Excel, PowerPoint and Office Workflows',
-    estimatedMinutes: 8,
+    estimatedMinutes: 17,
     summary:
       'Word processing, spreadsheets, presentations, mail merge, formulas, charts, shortcuts and the everyday document workflows tested in IT fundamentals.',
     concepts: [

@@ -64,7 +64,7 @@ export function Home() {
             </Link>
           </div>
           <p className="text-[12px]" style={{ color: 'var(--it-muted)' }}>
-            Each topic is an 8-minute read with worked examples.
+            Each topic is a short read with worked examples.
           </p>
         </div>
       </section>

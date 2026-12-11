@@ -21,7 +21,8 @@ describe('IT Fundamentals curriculum', () => {
     ]);
     expect(itChapters.map((chapter) => chapter.number)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     for (const chapter of itChapters) {
-      expect(chapter.estimatedMinutes).toBe(8);
+      expect(chapter.estimatedMinutes).toBeGreaterThanOrEqual(5);
+      expect(chapter.estimatedMinutes).toBeLessThanOrEqual(20);
       expect(chapter.title.length).toBeGreaterThan(5);
       expect(chapter.summary.length).toBeGreaterThan(40);
     }
