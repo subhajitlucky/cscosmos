@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ProgressProvider } from '@/components/visualizers/programviz/context/ProgressContext';
 import { Layout } from '@/components/visualizers/programviz/components/Layout';
 import { Home } from '@/components/visualizers/programviz/pages/Home';
@@ -30,14 +30,7 @@ const SUB_ROUTE_META: Record<string, { title: string; description: string }> = {
         title: 'Interactive Simulation Lab',
         description: 'Experiment with an 8-bit CPU simulator, RAM address matrix, binary encoder, and hardware syscall tracer.',
     },
-    'playground': {
-        title: 'Interactive Simulation Lab',
-        description: 'Experiment with an 8-bit CPU simulator, RAM address matrix, binary encoder, and hardware syscall tracer.',
-    },
-    'simulation': {
-        title: 'Interactive Simulation Lab',
-        description: 'Experiment with an 8-bit CPU simulator, RAM address matrix, binary encoder, and hardware syscall tracer.',
-    },
+
     'problems': {
         title: 'Practice Problems (100 Questions)',
         description: 'Master computer execution with 100 interactive questions across CPU architecture, memory, processes, and runtimes.',
@@ -89,7 +82,6 @@ export function generateStaticParams() {
         { slug: [] },
         { slug: ['concepts'] },
         { slug: ['lab'] },
-        { slug: ['playground'] },
         { slug: ['problems'] },
         ...steps.map((step) => ({
             slug: [step.path.replace(`${TOPIC_BASE_PATH}/`, '')],
@@ -139,9 +131,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
 
 function buildJsonLd(subRoute: string) {
     const meta = SUB_ROUTE_META[subRoute];
-    const isStep = Boolean(meta) && !['concepts', 'lab', 'playground', 'simulation', 'problems'].includes(subRoute);
-    const stepNumber = isStep ? Object.keys(SUB_ROUTE_META).indexOf(subRoute) - 4 : undefined;
     const canonicalPath = subRoute ? `${TOPIC_BASE_PATH}/${subRoute}` : TOPIC_BASE_PATH;
+    const stepIndex = steps.findIndex((s) => s.path === canonicalPath);
+    const isStep = stepIndex >= 0;
+    const stepNumber = isStep ? stepIndex + 1 : undefined;
 
     return {
         '@context': 'https://schema.org',
@@ -173,11 +166,17 @@ export default async function ProgramCosmosPage({ params }: { params: Promise<{ 
     const { slug } = await params;
     const subRoute = slug && slug.length > 0 ? slug[0] : '';
 
+    // Legacy aliases for the lab: redirect instead of serving duplicate content
+    // under competing canonicals.
+    if (subRoute === 'playground' || subRoute === 'simulation') {
+        permanentRedirect(`${TOPIC_BASE_PATH}/lab`);
+    }
+
     let content = <Home />;
 
     if (subRoute === 'concepts') {
         content = <Concepts />;
-    } else if (subRoute === 'lab' || subRoute === 'playground' || subRoute === 'simulation') {
+    } else if (subRoute === 'lab') {
         content = <Lab />;
     } else if (subRoute === 'problems') {
         content = <Problems />;

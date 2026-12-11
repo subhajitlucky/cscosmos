@@ -30,8 +30,6 @@ export const Layout: React.FC<LayoutProps> = ({ children, isHome: isHomeProp }) 
     isHome ||
     pathname?.endsWith('/concepts') ||
     pathname?.endsWith('/lab') ||
-    pathname?.endsWith('/playground') ||
-    pathname?.endsWith('/simulation') ||
     pathname?.endsWith('/problems');
 
   return (
