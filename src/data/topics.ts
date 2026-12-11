@@ -305,7 +305,7 @@ export const topics: Topic[] = [
     createTopic("Digital Logic (Gates, Adders, Flip-Flops)", "corecs", { status: 'active', slug: 'digital-logic' }),
     createTopic("Computer Architecture (CPU, Caches, RISC-V)", "corecs", { status: 'active', slug: 'computer-architecture' }),
     createTopic("Operating Systems (Processes, Memory, Files)", "corecs", { status: 'active', slug: 'operating-systems' }),
-    createTopic("Memory Allocators & Heap Management (Malloc, Bins, Fragmentation)", "corecs", { slug: 'memory-allocators' }),
+    createTopic("Memory Allocators & Heap Management (Malloc, Bins, Fragmentation)", "corecs", { status: 'active', slug: 'memory-allocators' }),
     createTopic("C Programming (Fundamentals, Pointers, Files)", "corecs", { status: 'active', slug: 'c-programming' }),
     createTopic("Compilers & Runtimes (AST, Codegen, Linkers, JVM)", "corecs", { slug: 'compilers-runtimes' }),
     createTopic("Computer Networks Internals (TCP/IP)", "corecs", { status: 'active', slug: 'computer-networks-internals-tcpip' }),

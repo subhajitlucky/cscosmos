@@ -23,6 +23,7 @@ export const engineRoutes: EngineRoute[] = [
   { domain: 'corecs', topicSlug: 'dbms', engineDir: 'dbmsviz' },
   { domain: 'corecs', topicSlug: 'digital-logic', engineDir: 'digitalviz' },
   { domain: 'corecs', topicSlug: 'computer-architecture', engineDir: 'archviz' },
+  { domain: 'corecs', topicSlug: 'memory-allocators', engineDir: 'memviz' },
   { domain: 'corecs', topicSlug: 'fundamentals-of-it', engineDir: 'fundamentalsviz' },
   { domain: 'fullstack', topicSlug: 'webprotocols', engineDir: 'webprotocolsviz' },
   { domain: 'security', topicSlug: 'websecurity', engineDir: 'websecureviz', crossListedDomains: ['fullstack'] },

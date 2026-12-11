@@ -1,0 +1,138 @@
+.memviz-root {
+  --mem-bg: #f2f7f3;
+  --mem-surface: #fcfffd;
+  --mem-surface-2: #e4f0e8;
+  --mem-text: #0c1f16;
+  --mem-muted: #55705f;
+  --mem-border: #cfe3d5;
+  --mem-border-strong: #a8c8b3;
+  --mem-primary: #047857;
+  --mem-primary-hover: #065f46;
+  --mem-primary-soft: #d1fae5;
+  --mem-accent: #b45309;
+  --mem-accent-soft: #fdead3;
+  --mem-code-bg: #04150d;
+  --mem-code-text: #d2f2df;
+  --mem-ok: #15803d;
+  --mem-ok-soft: #dcfce7;
+  --mem-danger: #b42318;
+  --mem-danger-soft: #fbe9e7;
+  --mem-grid: rgba(4, 120, 87, 0.08);
+  min-height: 100vh;
+  background-color: var(--mem-bg);
+  color: var(--mem-text);
+}
+
+.dark .memviz-root {
+  --mem-bg: #07130d;
+  --mem-surface: #0c1f16;
+  --mem-surface-2: #122b20;
+  --mem-text: #dcf5e6;
+  --mem-muted: #8fae9c;
+  --mem-border: #1e3a2b;
+  --mem-border-strong: #2f5941;
+  --mem-primary: #34d399;
+  --mem-primary-hover: #6ee7b7;
+  --mem-primary-soft: #064e3b;
+  --mem-accent: #fbbf24;
+  --mem-accent-soft: #2b1d05;
+  --mem-code-bg: #030b06;
+  --mem-code-text: #d2f2df;
+  --mem-ok: #4ade80;
+  --mem-ok-soft: #052e16;
+  --mem-danger: #f87171;
+  --mem-danger-soft: #450a0a;
+  --mem-grid: rgba(52, 211, 153, 0.08);
+}
+
+.memviz-root .memviz-code {
+  background-color: var(--mem-code-bg);
+  border-radius: 0.75rem;
+  border: 1px solid var(--mem-border);
+  color: var(--mem-code-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  overflow-x: auto;
+}
+
+.memviz-root .memviz-link {
+  color: var(--mem-primary);
+}
+.memviz-root .memviz-link:hover {
+  text-decoration: underline;
+}
+
+.memviz-root h1 {
+  font-family: var(--mem-font-display), 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.mem-hero-grid {
+  background-image:
+    linear-gradient(var(--mem-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mem-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
+}
+
+@keyframes memFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mem-rise {
+  opacity: 0;
+  animation: memFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes memDashFlow {
+  to { stroke-dashoffset: -24; }
+}
+.mem-wire-live {
+  stroke-dasharray: 6 6;
+  animation: memDashFlow 0.9s linear infinite;
+}
+
+@keyframes memPop {
+  0% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+.mem-pop {
+  animation: memPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mem-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.mem-lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--mem-primary) !important;
+  box-shadow: 0 12px 32px -12px rgba(4, 120, 87, 0.4);
+}
+
+.mem-shell-header {
+  position: relative;
+}
+.mem-shell-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mem-primary) 30%, var(--mem-primary) 70%, transparent);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memviz-root *,
+  .memviz-root *::before,
+  .memviz-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .mem-rise {
+    opacity: 1;
+  }
+}
