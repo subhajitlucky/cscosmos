@@ -1,0 +1,63 @@
+.archviz-root {
+  --arch-bg: #f5f5fa;
+  --arch-surface: #ffffff;
+  --arch-surface-2: #eceaf6;
+  --arch-text: #17122b;
+  --arch-muted: #655f7d;
+  --arch-border: #ddd8ee;
+  --arch-border-strong: #b9b0d9;
+  --arch-primary: #6d28d9;
+  --arch-primary-hover: #5b21b6;
+  --arch-primary-soft: #ede9fe;
+  --arch-accent: #0e7490;
+  --arch-accent-soft: #e0f2fe;
+  --arch-code-bg: #12091f;
+  --arch-code-text: #e4dcfb;
+  --arch-ok: #15803d;
+  --arch-ok-soft: #dcfce7;
+  --arch-danger: #b42318;
+  --arch-danger-soft: #fbe9e7;
+  --arch-grid: rgba(109, 40, 217, 0.08);
+  min-height: 100vh;
+  background-color: var(--arch-bg);
+  color: var(--arch-text);
+}
+
+.dark .archviz-root {
+  --arch-bg: #0d0a1a;
+  --arch-surface: #171228;
+  --arch-surface-2: #221a40;
+  --arch-text: #ece8fa;
+  --arch-muted: #a79cc7;
+  --arch-border: #332a57;
+  --arch-border-strong: #4c3d84;
+  --arch-primary: #a78bfa;
+  --arch-primary-hover: #c4b5fd;
+  --arch-primary-soft: #2e1065;
+  --arch-accent: #7dd3fc;
+  --arch-accent-soft: #082f49;
+  --arch-code-bg: #08050f;
+  --arch-code-text: #e4dcfb;
+  --arch-ok: #4ade80;
+  --arch-ok-soft: #052e16;
+  --arch-danger: #f87171;
+  --arch-danger-soft: #450a0a;
+  --arch-grid: rgba(167, 139, 250, 0.08);
+}
+
+.archviz-root .archviz-code {
+  background-color: var(--arch-code-bg);
+  border-radius: 0.75rem;
+  border: 1px solid var(--arch-border);
+  color: var(--arch-code-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  overflow-x: auto;
+}
+
+.archviz-root .archviz-link {
+  color: var(--arch-primary);
+}
+.archviz-root .archviz-link:hover {
+  text-decoration: underline;
+}
