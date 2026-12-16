@@ -1,8 +1,46 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPool, isDatabaseConfigured } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth-server";
+import { getAllModules } from "@/lib/module-registry";
+import { topics } from "@/data/topics";
+import { checkRateLimit, isSameOriginRequest, type RateLimitResult } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
+
+const LEARNING_RATE_LIMIT = 60;
+const LEARNING_RATE_WINDOW_SECONDS = 10 * 60;
+
+export function getKnownLearningSlugs(): Set<string> {
+  const known = new Set<string>();
+  for (const topic of topics) {
+    known.add(topic.slug);
+  }
+  for (const mod of getAllModules()) {
+    known.add(mod.topicSlug);
+    for (const subtopic of mod.subtopics) {
+      known.add(subtopic.slug);
+    }
+  }
+  return known;
+}
+
+/**
+ * Keep only registry-backed topic/subtopic slugs, preserving order and
+ * removing duplicates. Unknown or forged identifiers are dropped.
+ */
+export function sanitizeLearningSlugs(
+  values: readonly string[],
+  known: ReadonlySet<string> = getKnownLearningSlugs()
+): string[] {
+  const seen = new Set<string>();
+  const sanitized: string[] = [];
+  for (const value of values) {
+    if (!known.has(value) || seen.has(value)) continue;
+    seen.add(value);
+    sanitized.push(value);
+  }
+  return sanitized;
+}
 
 export function validStringArray(value: unknown, max: number): value is string[] {
   return (
@@ -83,9 +121,41 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Accounts are not configured." }, { status: 503 });
   }
 
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Cross-origin requests are not allowed." },
+      { status: 403 }
+    );
+  }
+
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ ok: false, error: "Sign in first." }, { status: 401 });
+  }
+
+  let rateLimit: RateLimitResult;
+  try {
+    rateLimit = await checkRateLimit(
+      `learning:user:${user.id}`,
+      LEARNING_RATE_LIMIT,
+      LEARNING_RATE_WINDOW_SECONDS
+    );
+  } catch (error) {
+    console.error("[learning] rate limit check failed:", error);
+    return NextResponse.json(
+      { ok: false, error: "Could not save learning state. Try again later." },
+      { status: 503 }
+    );
+  }
+
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many learning updates. Try again shortly." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateLimit.retryAfterSeconds) },
+      }
+    );
   }
 
   let body: unknown;
@@ -111,23 +181,35 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Invalid learning state." }, { status: 400 });
   }
 
-  await getPool().query(
-    `INSERT INTO cscosmos_learning (user_id, bookmarks, completed, visited, notes, updated_at)
-     VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, NOW())
-     ON CONFLICT (user_id) DO UPDATE SET
-       bookmarks = EXCLUDED.bookmarks,
-       completed = EXCLUDED.completed,
-       visited = EXCLUDED.visited,
-       notes = EXCLUDED.notes,
-       updated_at = NOW()`,
-    [
-      user.id,
-      payload.bookmarks,
-      payload.completed,
-      JSON.stringify(payload.visited),
-      JSON.stringify(payload.notes),
-    ]
-  );
+  const knownSlugs = getKnownLearningSlugs();
+  const bookmarks = sanitizeLearningSlugs(payload.bookmarks, knownSlugs);
+  const completed = sanitizeLearningSlugs(payload.completed, knownSlugs);
+
+  try {
+    await getPool().query(
+      `INSERT INTO cscosmos_learning (user_id, bookmarks, completed, visited, notes, updated_at)
+       VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, NOW())
+       ON CONFLICT (user_id) DO UPDATE SET
+         bookmarks = EXCLUDED.bookmarks,
+         completed = EXCLUDED.completed,
+         visited = EXCLUDED.visited,
+         notes = EXCLUDED.notes,
+         updated_at = NOW()`,
+      [
+        user.id,
+        bookmarks,
+        completed,
+        JSON.stringify(payload.visited),
+        JSON.stringify(payload.notes),
+      ]
+    );
+  } catch (error) {
+    console.error("[learning] save failed:", error);
+    return NextResponse.json(
+      { ok: false, error: "Could not save learning state. Try again later." },
+      { status: 503 }
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }

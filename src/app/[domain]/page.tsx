@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { domains, domainPath, type DomainKey } from "@/data/domains";
@@ -78,6 +79,35 @@ export function generateStaticParams() {
     return domains.map((d) => ({
         domain: d.domainKey,
     }));
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ domain: string }>;
+}): Promise<Metadata> {
+    const { domain: domainKey } = await params;
+    const domain = domains.find((d) => d.domainKey === domainKey);
+    if (!domain) {
+        notFound();
+    }
+
+    const canonical = domainPath(domain.domainKey);
+    const title = `${domain.name} | CSCosmos`;
+
+    return {
+        title,
+        description: domain.description,
+        alternates: { canonical },
+        openGraph: {
+            title,
+            description: domain.description,
+            url: canonical,
+            siteName: "CSCosmos",
+            type: "website",
+        },
+        twitter: { card: "summary" },
+    };
 }
 
 export default async function DomainPage({ params }: { params: Promise<{ domain: string }> }) {

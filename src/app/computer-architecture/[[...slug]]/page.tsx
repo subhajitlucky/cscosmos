@@ -1,10 +1,43 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import EngineMount from './EngineMount';
 import { archChapters, getArchChapter } from '@/components/visualizers/archviz/data/curriculum';
 import { archProblems, getArchProblem } from '@/components/visualizers/archviz/data/problems';
 
 const CANONICAL_BASE = '/corecs/computer-architecture';
+
+function validateSlug(slug?: string[]): { first: string; second: string } {
+  const segments = slug ?? [];
+  if (segments.length > 2) notFound();
+
+  const first = segments[0] ?? '';
+  const second = segments[1] ?? '';
+
+  if (first === '') {
+    if (segments.length > 0) notFound();
+    return { first, second };
+  }
+
+  if (first === 'learn') {
+    if (second && !getArchChapter(second)) notFound();
+    return { first, second };
+  }
+
+  if (first === 'lab') {
+    if (second) notFound();
+    return { first, second };
+  }
+
+  if (first === 'problems') {
+    if (second && !getArchProblem(second)) notFound();
+    return { first, second };
+  }
+
+  notFound();
+}
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return [
@@ -23,8 +56,7 @@ export async function generateMetadata({
   params: Promise<{ slug?: string[] }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const first = slug?.[0] || '';
-  const second = slug?.[1] || '';
+  const { first, second } = validateSlug(slug);
 
   let title = 'Computer Architecture (CPU, Caches, RISC-V) - CSCosmos';
   let description =
@@ -80,5 +112,6 @@ export default async function ComputerArchitecturePage({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug } = await params;
+  validateSlug(slug);
   return <EngineMount slug={slug || []} />;
 }

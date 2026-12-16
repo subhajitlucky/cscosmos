@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getEngineMetadata } from '@/lib/topic-metadata';
 import { allConceptsFlat } from '@/components/visualizers/nextjscosmos/lib/concepts-data';
 import EngineMount from './EngineMount';
 
@@ -13,6 +15,14 @@ export function generateStaticParams() {
   ];
 
   return routes;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  return getEngineMetadata('nextjscosmos', params);
 }
 
 export default async function NextJSCosmosPage({ params }: { params: Promise<{ slug?: string[] }> }) {

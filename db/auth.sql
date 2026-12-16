@@ -63,3 +63,52 @@ CREATE TABLE IF NOT EXISTS cscosmos_comments (
 
 CREATE INDEX IF NOT EXISTS cscosmos_comments_topic_idx
   ON cscosmos_comments (topic_slug, created_at);
+
+CREATE TABLE IF NOT EXISTS cscosmos_rate_limits (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL,
+  reset_at TIMESTAMPTZ NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS cscosmos_rate_limits_reset_at_idx
+  ON cscosmos_rate_limits (reset_at);
+
+-- The app only talks to Postgres through its server-side role. Enable RLS so
+-- browser-facing roles (e.g. Supabase anon/authenticated) have no access even
+-- if default schema grants exist, and explicitly revoke their privileges when
+-- those roles are present. Plain Postgres without those roles is unaffected.
+ALTER TABLE cscosmos_users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_login_tokens ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_learning ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_certificates ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_comments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_rate_limits ENABLE ROW LEVEL SECURITY;
+
+DO $$
+DECLARE
+  role_name TEXT;
+  seq_name TEXT;
+BEGIN
+  FOR role_name IN
+    SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')
+  LOOP
+    EXECUTE format(
+      'REVOKE ALL PRIVILEGES ON TABLE cscosmos_users, cscosmos_login_tokens, cscosmos_sessions, cscosmos_learning, cscosmos_certificates, cscosmos_comments, cscosmos_rate_limits FROM %I',
+      role_name
+    );
+    FOR seq_name IN
+      SELECT s FROM unnest(ARRAY[
+        'cscosmos_users_id_seq',
+        'cscosmos_login_tokens_id_seq',
+        'cscosmos_sessions_id_seq'
+      ]) AS s
+    LOOP
+      IF to_regclass(seq_name) IS NOT NULL THEN
+        EXECUTE format('REVOKE ALL PRIVILEGES ON SEQUENCE %I FROM %I', seq_name, role_name);
+      END IF;
+    END LOOP;
+  END LOOP;
+END
+$$;

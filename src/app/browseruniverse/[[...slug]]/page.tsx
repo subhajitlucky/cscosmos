@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import AppShell from '@/components/visualizers/browseruniverse/components/layout/AppShell';
@@ -20,6 +22,14 @@ export function generateStaticParams() {
     { slug: ['sandbox'] },
     { slug: ['about'] },
   ];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  return getEngineMetadata('browseruniverse', params);
 }
 
 export default async function BrowserUniverseAppPage({

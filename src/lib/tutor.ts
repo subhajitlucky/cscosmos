@@ -27,14 +27,49 @@ export function parseTutorSettings(raw: string): TutorSettings {
 }
 
 export function getTutorSnapshot(): string {
+  if (typeof window === "undefined") return "";
+
   try {
-    return window.localStorage.getItem(TUTOR_KEY) ?? "";
+    const current = window.sessionStorage.getItem(TUTOR_KEY);
+    if (current !== null) {
+      // Remove any stale persistent copy from older builds.
+      try {
+        window.localStorage.removeItem(TUTOR_KEY);
+      } catch {
+        // Legacy cleanup is best-effort.
+      }
+      return current;
+    }
+  } catch {
+    // sessionStorage can be unavailable; fall through to legacy migration.
+  }
+
+  try {
+    const legacy = window.localStorage.getItem(TUTOR_KEY);
+    if (legacy === null) return "";
+
+    let migrated = false;
+    try {
+      window.sessionStorage.setItem(TUTOR_KEY, legacy);
+      migrated = true;
+    } catch {
+      // If sessionStorage cannot be written, keep the legacy entry intact.
+    }
+    if (migrated) {
+      try {
+        window.localStorage.removeItem(TUTOR_KEY);
+      } catch {
+        // Legacy cleanup is best-effort.
+      }
+    }
+    return legacy;
   } catch {
     return "";
   }
 }
 
 export function subscribeTutor(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
   window.addEventListener("storage", callback);
   window.addEventListener(TUTOR_EVENT, callback);
   return () => {
@@ -44,8 +79,14 @@ export function subscribeTutor(callback: () => void): () => void {
 }
 
 export function saveTutorSettings(settings: TutorSettings): void {
+  if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(TUTOR_KEY, JSON.stringify(settings));
+    window.sessionStorage.setItem(TUTOR_KEY, JSON.stringify(settings));
+    try {
+      window.localStorage.removeItem(TUTOR_KEY);
+    } catch {
+      // Legacy cleanup is best-effort.
+    }
     window.dispatchEvent(new Event(TUTOR_EVENT));
   } catch {
     // Storage can be unavailable; the current session still works.

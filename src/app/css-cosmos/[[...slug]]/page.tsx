@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import RootLayout from '@/components/visualizers/cssviz/components/layout/RootLayout';
@@ -23,6 +25,14 @@ export function generateStaticParams() {
         ...topicParams,
         ...directTopicParams,
     ];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  return getEngineMetadata('css-cosmos', params);
 }
 
 export default async function CssCosmosPage({ params }: { params: Promise<{ slug?: string[] }> }) {

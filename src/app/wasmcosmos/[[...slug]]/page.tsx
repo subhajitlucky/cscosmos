@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import '@/components/visualizers/wasmcosmos/styles.css';
@@ -25,6 +27,14 @@ export function generateStaticParams() {
   });
 
   return params;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  return getEngineMetadata('wasmcosmos', params);
 }
 
 export default async function WasmCosmosPage({

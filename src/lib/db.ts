@@ -18,7 +18,7 @@ export function getPool(): Pool {
       ssl:
         process.env.DATABASE_SSL === "disable"
           ? false
-          : { rejectUnauthorized: false },
+          : { rejectUnauthorized: true },
     });
   }
 

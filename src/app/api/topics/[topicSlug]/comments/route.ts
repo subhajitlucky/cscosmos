@@ -2,6 +2,7 @@ import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getPool, isDatabaseConfigured } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth-server";
+import { isSameOriginRequest } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +52,13 @@ export async function POST(
 ) {
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ ok: false, error: "Comments are not configured." }, { status: 503 });
+  }
+
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Cross-origin requests are not allowed." },
+      { status: 403 }
+    );
   }
 
   const user = await getSessionUser();

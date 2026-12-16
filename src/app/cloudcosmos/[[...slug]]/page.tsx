@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import EngineMount from './EngineMount';
 import { concepts } from '@/components/visualizers/cloudcosmos/data/concepts';
@@ -29,6 +31,14 @@ export function generateStaticParams() {
   });
 
   return params;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  return getEngineMetadata('cloudcosmos', params);
 }
 
 export default async function CloudcosmosPage({

@@ -11,6 +11,20 @@ import Footer from '@/components/visualizers/webprotocolsviz/components/Footer';
 import { topics } from '@/components/visualizers/webprotocolsviz/data/topics';
 import { TOPIC_BASE_PATH } from '@/components/visualizers/webprotocolsviz/data/topic';
 import { siteConfig } from '@/config/site';
+import { engineRoutes } from '@/data/engine-routes';
+import { topics as catalogTopics } from '@/data/topics';
+
+const WEBPROTOCOLS_ROUTE = engineRoutes.find((route) => route.engineDir === 'webprotocolsviz');
+const CANONICAL_BASE = WEBPROTOCOLS_ROUTE
+    ? `/${WEBPROTOCOLS_ROUTE.domain}/${WEBPROTOCOLS_ROUTE.topicSlug}`
+    : TOPIC_BASE_PATH;
+const WEBPROTOCOLS_TOPIC = catalogTopics.find(
+    (topic) => topic.slug === (WEBPROTOCOLS_ROUTE?.topicSlug ?? 'webprotocols'),
+);
+const TOPIC_NAME = WEBPROTOCOLS_TOPIC?.name ?? 'HTTP & Web Protocols (Headers, Caching)';
+const TOPIC_DESCRIPTION =
+    WEBPROTOCOLS_TOPIC?.shortDescription ??
+    'Interactive visualizers for HTTP, DNS, TCP/IP, caching, cookies, and HTTP/3.';
 
 export function generateStaticParams() {
     return [
@@ -27,7 +41,8 @@ export function generateStaticParams() {
     ];
 }
 
-function pageMetadata(title: string, description: string, canonicalPath: string): Metadata {
+function pageMetadata(title: string, description: string, suffix: string): Metadata {
+    const canonicalPath = `${CANONICAL_BASE}${suffix}`;
     return {
         title,
         description,
@@ -49,49 +64,53 @@ export async function generateMetadata({
     params: Promise<{ slug?: string[] }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const first = slug && slug.length > 0 ? slug[0] : '';
-    const second = slug && slug.length > 1 ? slug[1] : '';
+    const segments = slug ?? [];
+    const first = segments[0] ?? '';
+    const second = segments[1] ?? '';
 
-    if (first === 'topics') {
-        const topic = topics.find((t) => t.id === second);
-        return topic
-            ? pageMetadata(
-                  `${topic.name} | HTTP & Web Protocols - CSCosmos`,
-                  topic.content.definition,
-                  `${TOPIC_BASE_PATH}/topics/${topic.id}`,
-              )
-            : { title: 'Topic Not Found - CSCosmos' };
+    if (segments.length === 0) {
+        return pageMetadata(
+            `${TOPIC_NAME} - CSCosmos`,
+            `${TOPIC_DESCRIPTION} Interactive visualizers for HTTP, DNS, TCP/IP, caching, cookies and HTTP/3.`,
+            '',
+        );
     }
 
-    if (first === 'playground') {
+    if (first === 'topics') {
+        const topic = segments.length === 2 && second ? topics.find((t) => t.id === second) : null;
+        if (!topic) notFound();
+        return pageMetadata(
+            `${topic.name} | HTTP & Web Protocols - CSCosmos`,
+            topic.content.definition,
+            `/topics/${topic.id}`,
+        );
+    }
+
+    if (first === 'playground' && segments.length === 1) {
         return pageMetadata(
             'HTTP Protocol Playground - CSCosmos',
             'Compose a real HTTP request — method, status, headers, cookies, latency and caching — and inspect the response, headers and traffic log.',
-            `${TOPIC_BASE_PATH}/playground`,
+            '/playground',
         );
     }
 
-    if (first === 'problems') {
+    if (first === 'problems' && segments.length === 1) {
         return pageMetadata(
             'HTTP & Web Protocols Practice Arena (100 Problems) - CSCosmos',
             'Master HTTP methods, status codes, headers, caching, CORS, TLS 1.3, HTTP/2/3, and WebSockets with 100 interactive questions and detailed explanations.',
-            `${TOPIC_BASE_PATH}/problems`,
+            '/problems',
         );
     }
 
-    if (first === 'path') {
+    if (first === 'path' && segments.length === 1) {
         return pageMetadata(
             'HTTP Curriculum Path - CSCosmos',
             `All ${topics.length} modules of the HTTP and web protocols curriculum.`,
-            `${TOPIC_BASE_PATH}/path`,
+            '/path',
         );
     }
 
-    return pageMetadata(
-        'HTTP & Web Protocols - CSCosmos',
-        'Interactive visualizers for HTTP, DNS, TCP/IP, caching, cookies and HTTP/3.',
-        TOPIC_BASE_PATH,
-    );
+    notFound();
 }
 
 
@@ -168,26 +187,29 @@ function buildJsonLd(first: string, second: string) {
 
 export default async function WebProtocolsPage({ params }: { params: Promise<{ slug?: string[] }> }) {
     const { slug } = await params;
-    const firstSegment = slug && slug.length > 0 ? slug[0] : '';
-    const secondSegment = slug && slug.length > 1 ? slug[1] : '';
+    const segments = slug ?? [];
+    const firstSegment = segments[0] ?? '';
+    const secondSegment = segments[1] ?? '';
     const jsonLd = buildJsonLd(firstSegment, secondSegment);
 
     let content = <Home />;
 
-    if (firstSegment === 'path') {
+    if (segments.length === 0) {
+        content = <Home />;
+    } else if (firstSegment === 'path' && segments.length === 1) {
         content = <LearningPath />;
-    } else if (firstSegment === 'playground') {
+    } else if (firstSegment === 'playground' && segments.length === 1) {
         content = <Playground />;
-    } else if (firstSegment === 'problems') {
+    } else if (firstSegment === 'problems' && segments.length === 1) {
         content = <Problems />;
     } else if (firstSegment === 'topics') {
         // Validate here so an unknown lesson 404s instead of rendering a shell
         // that only redirects once client JavaScript has loaded.
-        if (!secondSegment || !topics.some((t) => t.id === secondSegment)) {
+        if (segments.length !== 2 || !secondSegment || !topics.some((t) => t.id === secondSegment)) {
             notFound();
         }
         content = <TopicLesson topicId={secondSegment} />;
-    } else if (firstSegment !== '') {
+    } else {
         notFound();
     }
 
@@ -198,7 +220,7 @@ export default async function WebProtocolsPage({ params }: { params: Promise<{ s
                 {jsonLd && (
                     <script
                         type="application/ld+json"
-                        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
                     />
                 )}
                 {content}

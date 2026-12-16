@@ -232,8 +232,8 @@ export function TutorClient({ initialTopic }: { initialTopic?: string }) {
           </p>
           <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
             Works with any endpoint that accepts{" "}
-            <code className="font-mono">/chat/completions</code>. The key is stored in this
-            browser and sent directly to your provider.
+            <code className="font-mono">/chat/completions</code>. The key is kept for this
+            browser session only and sent directly to your provider.
           </p>
         </div>
       </aside>

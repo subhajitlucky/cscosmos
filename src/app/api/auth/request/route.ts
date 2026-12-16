@@ -1,11 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPool, isDatabaseConfigured } from "@/lib/db";
 import { requestMagicLink } from "@/lib/auth-server";
+import {
+  checkRateLimit,
+  getClientIp,
+  isSameOriginRequest,
+  type RateLimitResult,
+} from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
+const IP_LIMIT = 10;
+const IP_WINDOW_SECONDS = 10 * 60;
+const GLOBAL_LIMIT = 300;
+const GLOBAL_WINDOW_SECONDS = 60 * 60;
+const EMAIL_LIMIT = 3;
+
 function validEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function tooManyRequests(result: RateLimitResult): NextResponse {
+  return NextResponse.json(
+    { ok: false, error: "Too many requests. Wait a few minutes and try again." },
+    {
+      status: 429,
+      headers: { "Retry-After": String(Math.max(1, result.retryAfterSeconds)) },
+    }
+  );
 }
 
 export async function POST(request: NextRequest) {
@@ -20,6 +42,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { ok: false, error: "Sign-in email is not configured yet." },
       { status: 503 }
+    );
+  }
+
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Cross-origin requests are not allowed." },
+      { status: 403 }
     );
   }
 
@@ -38,17 +67,34 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Enter a valid email address." }, { status: 400 });
   }
 
-  const recent = await getPool().query<{ count: string }>(
-    `SELECT COUNT(*)::text AS count
-     FROM cscosmos_login_tokens
-     WHERE email = $1 AND created_at > NOW() - INTERVAL '10 minutes'`,
-    [email]
-  );
+  try {
+    const ip = getClientIp(request);
+    const [ipResult, globalResult] = await Promise.all([
+      checkRateLimit(`auth:request:ip:${ip}`, IP_LIMIT, IP_WINDOW_SECONDS),
+      checkRateLimit("auth:request:global", GLOBAL_LIMIT, GLOBAL_WINDOW_SECONDS),
+    ]);
 
-  if (Number(recent.rows[0]?.count ?? 0) >= 3) {
+    if (!ipResult.allowed) return tooManyRequests(ipResult);
+    if (!globalResult.allowed) return tooManyRequests(globalResult);
+
+    const recent = await getPool().query<{ count: string }>(
+      `SELECT COUNT(*)::text AS count
+       FROM cscosmos_login_tokens
+       WHERE email = $1 AND created_at > NOW() - INTERVAL '10 minutes'`,
+      [email]
+    );
+
+    if (Number(recent.rows[0]?.count ?? 0) >= EMAIL_LIMIT) {
+      return NextResponse.json(
+        { ok: false, error: "Too many requests. Wait a few minutes and try again." },
+        { status: 429 }
+      );
+    }
+  } catch (error) {
+    console.error("[auth/request] rate limit check failed:", error);
     return NextResponse.json(
-      { ok: false, error: "Too many requests. Wait a few minutes and try again." },
-      { status: 429 }
+      { ok: false, error: "Sign-in is temporarily unavailable. Try again later." },
+      { status: 503 }
     );
   }
 

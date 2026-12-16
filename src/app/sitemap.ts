@@ -8,8 +8,8 @@ const BASE_URL = "https://cscosmos.vercel.app";
 
 /**
  * Generated sitemap: core pages + all 8 domain hubs + every active topic url
- * + interview prep pages. Replaces the hand-maintained public/sitemap.xml,
- * which had drifted down to 11 URLs while the catalog grew past 55 live topics.
+ * + interview prep pages. Private/utility routes (/progress, /bookmarks,
+ * /review) are intentionally excluded from the public sitemap.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
     const now = new Date();
@@ -31,11 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         entry("/interview", "weekly", 0.9),
         entry("/about", "monthly", 0.7),
         entry("/support", "monthly", 0.4),
-        entry("/progress", "weekly", 0.4),
-        entry("/bookmarks", "weekly", 0.3),
         entry("/developers", "monthly", 0.4),
         entry("/roadmap", "monthly", 0.5),
-        entry("/review", "weekly", 0.4),
         entry("/exercises", "weekly", 0.5),
         entry("/leaderboard", "daily", 0.4),
         entry("/mock-interview", "weekly", 0.5),

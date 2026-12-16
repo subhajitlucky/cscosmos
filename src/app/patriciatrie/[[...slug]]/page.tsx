@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
 import EngineMount from './EngineMount';
 import { topicData } from '@/components/visualizers/patriciatrie/utils/topicContent';
@@ -27,6 +29,14 @@ export function generateStaticParams() {
   });
 
   return params;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  return getEngineMetadata('patriciatrie', params);
 }
 
 export default async function PatriciatriePage({

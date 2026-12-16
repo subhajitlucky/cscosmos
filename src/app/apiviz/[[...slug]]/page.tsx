@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Layout } from '@/components/visualizers/apiviz/components/Layout';
@@ -22,6 +24,14 @@ export function generateStaticParams() {
   });
 
   return params;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  return getEngineMetadata('apiviz', params);
 }
 
 export default async function ApiVizPage({

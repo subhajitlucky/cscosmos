@@ -31,6 +31,14 @@ dist-ssr
 # Local scratch scripts
 scratch/
 
+# Environment files (keep the documented example)
+.env
+.env.*
+!.env.example
+
+# Local secrets
+.secrets/
+
 # Playwright
 test-results/
 playwright-report/

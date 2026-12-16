@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { getModule } from "@/lib/module-registry";
 import {
+  sanitizeLearningSlugs,
   validNotes,
   validStringArray,
   validVisited,
@@ -13,6 +15,31 @@ describe("learning payload validation", () => {
     expect(validStringArray([""], 5)).toBe(false);
     expect(validStringArray([123], 5)).toBe(false);
     expect(validStringArray(["a", "b", "c"], 2)).toBe(false);
+  });
+
+  it("sanitizes slugs to unique known topic and module identifiers", () => {
+    const network = getModule("computer-networks-internals-tcpip");
+    const networkSubtopic = network?.subtopics[0]?.slug;
+    expect(networkSubtopic).toBeTruthy();
+
+    expect(
+      sanitizeLearningSlugs([
+        "reactcosmos",
+        "reactcosmos",
+        "unknown-topic-slug",
+        networkSubtopic as string,
+        "ai-engineering-foundations",
+        "jsviz",
+        networkSubtopic as string,
+      ])
+    ).toEqual(["reactcosmos", networkSubtopic, "ai-engineering-foundations", "jsviz"]);
+  });
+
+  it("drops all forged or empty identifiers and dedupes repeated known slugs", () => {
+    const forged = Array.from({ length: 20 }, (_, index) => `forged-${index % 4}`);
+    expect(sanitizeLearningSlugs(forged)).toEqual([]);
+    expect(sanitizeLearningSlugs([])).toEqual([]);
+    expect(sanitizeLearningSlugs(["jsviz", "jsviz", "jsviz"])).toEqual(["jsviz"]);
   });
 
   it("validates notes with key and value bounds", () => {

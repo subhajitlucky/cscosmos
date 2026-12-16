@@ -1,6 +1,6 @@
 {
   "projectName": "CSCosmos",
-  "description": "A free, static-first computer science learning platform with 245 curated topics, 72 live interactive engines, animated interview walkthroughs, and a local-first learning layer with optional account sync.",
+  "description": "A free, static-first computer science learning platform with 258 curated topics, 57 live interactive engines, animated interview walkthroughs, and a local-first learning layer with optional account sync.",
   "status": "Live platform",
   "url": "https://cscosmos.vercel.app",
   "repository": "https://github.com/subhajitlucky/cscosmos",
@@ -17,22 +17,22 @@
   },
   "content": {
     "domains": 8,
-    "topics": 245,
-    "liveTopics": 72,
-    "absorbedEngines": 70,
-    "curriculumModules": 2,
+    "topics": 258,
+    "liveTopics": 57,
+    "absorbedEngines": 54,
+    "curriculumModules": 3,
     "interviewQuestions": 25,
-    "prerenderedPages": "2500+"
+    "prerenderedPages": "4,900+"
   },
   "domains": [
-    { "key": "fullstack", "name": "Full Stack Development", "activeTopics": 32 },
+    { "key": "fullstack", "name": "Full Stack Development", "activeTopics": 19 },
     { "key": "dsa", "name": "Data Structures & Algorithms", "activeTopics": 2 },
     { "key": "web3", "name": "Web3 & Blockchain", "activeTopics": 8 },
-    { "key": "security", "name": "Cybersecurity & Ethical Hacking", "activeTopics": 8 },
-    { "key": "ai", "name": "Artificial Intelligence", "activeTopics": 3 },
-    { "key": "corecs", "name": "Core Computer Science", "activeTopics": 15 },
-    { "key": "devops", "name": "DevOps, Cloud & Engineering", "activeTopics": 4 },
-    { "key": "advanced", "name": "Advanced Engineering & Systems", "activeTopics": 0 }
+    { "key": "security", "name": "Cybersecurity & Ethical Hacking", "activeTopics": 2 },
+    { "key": "ai", "name": "Artificial Intelligence", "activeTopics": 4 },
+    { "key": "corecs", "name": "Core Computer Science", "activeTopics": 9 },
+    { "key": "devops", "name": "DevOps, Cloud & Engineering", "activeTopics": 5 },
+    { "key": "advanced", "name": "Advanced Engineering & Systems", "activeTopics": 8 }
   ],
   "routing": {
     "canonicalTopicUrl": "/[domain]/[topicSlug]",

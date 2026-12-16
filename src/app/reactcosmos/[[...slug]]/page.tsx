@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/visualizers/reactcosmos/components/layout/Navbar';
@@ -92,6 +94,14 @@ export function generateStaticParams() {
     { slug: ['about'] },
     ...topicParams,
   ];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  return getEngineMetadata('reactcosmos', params);
 }
 
 export default async function ReactCosmosPage({ params }: { params: Promise<{ slug?: string[] }> }) {

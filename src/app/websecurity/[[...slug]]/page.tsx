@@ -12,6 +12,28 @@ import Footer from '@/components/visualizers/websecureviz/components/Footer';
 import { securityTopics } from '@/components/visualizers/websecureviz/data/topics';
 import { TOPIC_BASE_PATH } from '@/components/visualizers/websecureviz/data/topic';
 import { siteConfig } from '@/config/site';
+import { engineRoutes } from '@/data/engine-routes';
+import { topics as catalogTopics } from '@/data/topics';
+
+const WEBSECURITY_ROUTE = engineRoutes.find((route) => route.engineDir === 'websecureviz');
+const CANONICAL_BASE = WEBSECURITY_ROUTE
+  ? `/${WEBSECURITY_ROUTE.domain}/${WEBSECURITY_ROUTE.topicSlug}`
+  : TOPIC_BASE_PATH;
+const WEBSECURITY_TOPIC = catalogTopics.find(
+  (topic) => topic.slug === (WEBSECURITY_ROUTE?.topicSlug ?? 'websecurity'),
+);
+const TOPIC_NAME = WEBSECURITY_TOPIC?.name ?? 'Web Security (XSS, CSRF, CSP, CORS)';
+const TOPIC_DESCRIPTION =
+  WEBSECURITY_TOPIC?.shortDescription ??
+  'Interactive visualization and deep-dive learning module for browser security.';
+
+const LEGACY_TOPIC_ROUTES = new Map<string, string>([
+  ['browser-security', 'same-origin-policy'],
+  ['cors', 'cors-architecture'],
+  ['xss', 'xss-cross-site-scripting'],
+  ['csrf', 'csrf-and-samesite'],
+  ['csp', 'content-security-policy'],
+]);
 
 export function generateStaticParams() {
   return [
@@ -33,8 +55,8 @@ export function generateStaticParams() {
   ];
 }
 
-function pageMetadata(title: string, description: string, canonicalPath: string): Metadata {
-  const canonicalUrl = `${siteConfig.url}${canonicalPath}`;
+function pageMetadata(title: string, description: string, suffix: string): Metadata {
+  const canonicalUrl = `${CANONICAL_BASE}${suffix}`;
   return {
     title,
     description,
@@ -56,57 +78,88 @@ export async function generateMetadata({
   params: Promise<{ slug?: string[] }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const first = slug && slug.length > 0 ? slug[0] : '';
-  const second = slug && slug.length > 1 ? slug[1] : '';
+  const segments = slug ?? [];
+  const first = segments[0] ?? '';
+  const second = segments[1] ?? '';
 
-  if (first === 'concepts') {
+  if (segments.length === 0) {
+    return pageMetadata(
+      `${TOPIC_NAME} - CSCosmos`,
+      `${TOPIC_DESCRIPTION} Explore Same-Origin Policy, CORS, XSS, CSRF, CSP, and browser isolation.`,
+      ''
+    );
+  }
+
+  if (first === 'concepts' && segments.length === 1) {
     return pageMetadata(
       'Web Security Concepts & Mental Models - CSCosmos',
       `All ${securityTopics.length} core architectural modules of modern browser security and defense.`,
-      `${TOPIC_BASE_PATH}/concepts`
+      '/concepts'
     );
   }
 
   if (first === 'topics') {
-    const topic = securityTopics.find((t) => t.id === second);
-    return topic
-      ? pageMetadata(
-          `${topic.name} | Web Security - CSCosmos`,
-          topic.content.definition,
-          `${TOPIC_BASE_PATH}/topics/${topic.id}`
-        )
-      : { title: 'Security Topic Not Found - CSCosmos' };
+    const topic = segments.length === 2 && second ? securityTopics.find((t) => t.id === second) : null;
+    if (!topic) notFound();
+    return pageMetadata(
+      `${topic.name} | Web Security - CSCosmos`,
+      topic.content.definition,
+      `/topics/${topic.id}`
+    );
   }
 
-  if (first === 'lab' || first === 'simulations') {
+  if (first === 'lab' && segments.length === 1) {
     return pageMetadata(
       'Web Security Interactive Lab - CSCosmos',
       'Test live CSP policy rules, CORS preflights, XSS sanitizers, and SameSite cookie configurations in a safe sandbox.',
-      `${TOPIC_BASE_PATH}/lab`
+      '/lab'
     );
   }
 
-  if (first === 'problems' || first === 'exercises') {
+  if (first === 'simulations' && segments.length === 1) {
+    return pageMetadata(
+      'Web Security Attack Simulations Lab - CSCosmos',
+      'Simulate SOP violations, CORS preflights, XSS injection, CSRF attacks, and CSP enforcement in a safe sandbox.',
+      '/simulations'
+    );
+  }
+
+  if (first === 'problems' && segments.length === 1) {
     return pageMetadata(
       'Web Security Practice Arena (52 Problems) - CSCosmos',
       'Master Same-Origin Policy, CORS, XSS, CSRF, CSP Level 3, and browser isolation with 52 interactive questions and detailed explanations.',
-      `${TOPIC_BASE_PATH}/problems`
+      '/problems'
     );
   }
 
-  if (first === 'about') {
+  if (first === 'exercises' && segments.length === 1) {
+    return pageMetadata(
+      'Web Security Practice Exercises (52 Problems) - CSCosmos',
+      'Practice Same-Origin Policy, CORS, XSS, CSRF, CSP, and browser isolation with 52 interactive exercises and detailed explanations.',
+      '/exercises'
+    );
+  }
+
+  if (first === 'about' && segments.length === 1) {
     return pageMetadata(
       'About Web Security Engine - CSCosmos',
       'Visual learning engine for web browser security models, attack surfaces, and defense-in-depth mitigations.',
-      `${TOPIC_BASE_PATH}/about`
+      '/about'
     );
   }
 
-  return pageMetadata(
-    'Web Security (XSS, CSRF, CSP, CORS) - CSCosmos',
-    'Interactive visualization and deep-dive learning module for Same-Origin Policy, CORS preflights, XSS prevention, CSRF mitigations, and CSP Level 3.',
-    TOPIC_BASE_PATH
-  );
+  const legacyTopicId = segments.length === 1 ? LEGACY_TOPIC_ROUTES.get(first) : undefined;
+  if (legacyTopicId) {
+    const topic = securityTopics.find((t) => t.id === legacyTopicId);
+    if (!topic) notFound();
+    return pageMetadata(
+      `${topic.name} | Web Security Guide - CSCosmos`,
+      topic.content.definition,
+      `/${first}`
+    );
+  }
+
+  notFound();
 }
 
 function buildJsonLd(first: string, second: string) {
@@ -186,36 +239,32 @@ export default async function WebSecurityPage({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug } = await params;
-  const firstSegment = slug && slug.length > 0 ? slug[0] : '';
-  const secondSegment = slug && slug.length > 1 ? slug[1] : '';
+  const segments = slug ?? [];
+  const firstSegment = segments[0] ?? '';
+  const secondSegment = segments[1] ?? '';
+  const legacyTopicId = LEGACY_TOPIC_ROUTES.get(firstSegment);
   const jsonLd = buildJsonLd(firstSegment, secondSegment);
 
   let content = <Home />;
 
-  if (firstSegment === 'concepts') {
+  if (segments.length === 0) {
+    content = <Home />;
+  } else if (firstSegment === 'concepts' && segments.length === 1) {
     content = <Concepts />;
-  } else if (firstSegment === 'lab' || firstSegment === 'simulations') {
+  } else if ((firstSegment === 'lab' || firstSegment === 'simulations') && segments.length === 1) {
     content = <Lab />;
-  } else if (firstSegment === 'problems' || firstSegment === 'exercises') {
+  } else if ((firstSegment === 'problems' || firstSegment === 'exercises') && segments.length === 1) {
     content = <Problems />;
-  } else if (firstSegment === 'about') {
+  } else if (firstSegment === 'about' && segments.length === 1) {
     content = <About />;
   } else if (firstSegment === 'topics') {
-    if (!secondSegment || !securityTopics.some((t) => t.id === secondSegment)) {
+    if (segments.length !== 2 || !secondSegment || !securityTopics.some((t) => t.id === secondSegment)) {
       notFound();
     }
     content = <TopicLesson topicId={secondSegment} />;
-  } else if (firstSegment === 'browser-security') {
-    content = <TopicLesson topicId="same-origin-policy" />;
-  } else if (firstSegment === 'cors') {
-    content = <TopicLesson topicId="cors-architecture" />;
-  } else if (firstSegment === 'xss') {
-    content = <TopicLesson topicId="xss-cross-site-scripting" />;
-  } else if (firstSegment === 'csrf') {
-    content = <TopicLesson topicId="csrf-and-samesite" />;
-  } else if (firstSegment === 'csp') {
-    content = <TopicLesson topicId="content-security-policy" />;
-  } else if (firstSegment !== '') {
+  } else if (segments.length === 1 && legacyTopicId) {
+    content = <TopicLesson topicId={legacyTopicId} />;
+  } else {
     notFound();
   }
 
@@ -226,7 +275,7 @@ export default async function WebSecurityPage({
         {jsonLd && (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
           />
         )}
         {content}

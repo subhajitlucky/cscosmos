@@ -25,6 +25,7 @@ import { siteConfig } from '@/config/site';
 export const metadata: Metadata = {
   title: 'CSCosmos - Computer Science Learning Hub',
   description: siteConfig.description,
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'CSCosmos - Computer Science Learning Hub',
     description: siteConfig.description,
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     type: 'website',
   },
+  twitter: { card: 'summary' },
 };
 
 interface FlagshipEngine {
