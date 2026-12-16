@@ -1,8 +1,12 @@
 import Link from "next/link"
-import { Code2, Github, Heart } from "lucide-react"
+import { ArrowUpRight, Github, Heart } from "lucide-react"
+import { Logo } from "./Logo"
 import { siteConfig } from "../config/site"
 
-const COLUMNS = [
+const COLUMNS: {
+    title: string
+    links: { href: string; label: string; external?: boolean }[]
+}[] = [
     {
         title: "Learn",
         links: [
@@ -35,72 +39,113 @@ const COLUMNS = [
             { href: "/about", label: "About" },
             { href: "/developers", label: "API" },
             { href: "/support", label: "Support" },
+            { href: siteConfig.links.github, label: "GitHub", external: true },
         ],
     },
 ]
 
 export function Footer() {
     return (
-        <footer className="border-t border-border/60 bg-background">
-            <div className="page-container py-12">
-                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] lg:gap-8">
-                    <div className="max-w-sm space-y-3">
-                        <div className="flex items-center gap-2">
-                            <Code2 className="h-5 w-5 text-primary" aria-hidden="true" />
-                            <span className="text-base font-semibold">{siteConfig.name}</span>
-                        </div>
+        <footer className="site-footer relative mt-auto border-t border-border/70">
+            <div
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent"
+                aria-hidden="true"
+            />
+            <div className="page-container py-14 sm:py-16">
+                <div className="grid gap-12 lg:grid-cols-[1.15fr_2fr] lg:gap-16">
+                    <div className="max-w-sm space-y-5">
+                        <Link
+                            href="/"
+                            className="inline-flex rounded-xl focus-ring"
+                        >
+                            <Logo markClassName="h-8 w-8" />
+                        </Link>
                         <p className="text-sm leading-relaxed text-muted-foreground">
                             {siteConfig.description}
                         </p>
-                        <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                            Free & open source
-                        </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-800 dark:text-emerald-300">
+                                <span
+                                    className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                                    aria-hidden="true"
+                                />
+                                Free &amp; open source
+                            </span>
+                            <span className="inline-flex items-center rounded-full border border-border/70 bg-secondary/40 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                                MIT licensed
+                            </span>
+                        </div>
                     </div>
 
-                    {COLUMNS.map((column) => (
-                        <div key={column.title}>
-                            <h2 className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                                {column.title}
-                            </h2>
-                            <ul className="mt-3 space-y-2.5">
-                                {column.links.map((link) => (
-                                    <li key={link.href}>
-                                        <Link
-                                            href={link.href}
-                                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                                        >
-                                            {link.label}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+                        {COLUMNS.map((column) => (
+                            <div key={column.title}>
+                                <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                                    {column.title}
+                                </h2>
+                                <ul className="mt-4 space-y-1.5">
+                                    {column.links.map((link) =>
+                                        link.external ? (
+                                            <li key={link.href}>
+                                                <a
+                                                    href={link.href}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="inline-flex min-h-[32px] items-center gap-1 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-ring"
+                                                >
+                                                    {link.label}
+                                                    <ArrowUpRight
+                                                        className="h-3 w-3 opacity-70"
+                                                        aria-hidden="true"
+                                                    />
+                                                </a>
+                                            </li>
+                                        ) : (
+                                            <li key={link.href}>
+                                                <Link
+                                                    href={link.href}
+                                                    className="inline-flex min-h-[32px] items-center rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-ring"
+                                                >
+                                                    {link.label}
+                                                </Link>
+                                            </li>
+                                        )
+                                    )}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
-                <div className="mt-10 flex flex-col gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-14 flex flex-col gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
                     <p className="flex items-center gap-1.5">
                         Built with
-                        <Heart className="h-3 w-3 fill-red-500 text-red-500" aria-hidden="true" />
+                        <Heart
+                            className="h-3 w-3 fill-red-500 text-red-500"
+                            aria-hidden="true"
+                        />
                         <span className="sr-only">love</span>
                         for curious CS explorers.
                     </p>
-                    <div className="flex flex-wrap items-center gap-4">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                         <a
                             href={siteConfig.links.github}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                            className="inline-flex items-center gap-1.5 rounded-md text-muted-foreground transition-colors hover:text-foreground focus-ring"
                         >
                             <Github className="h-3.5 w-3.5" aria-hidden="true" />
                             GitHub
+                            <ArrowUpRight
+                                className="h-3 w-3 opacity-70"
+                                aria-hidden="true"
+                            />
                         </a>
                         <a
                             href={`${siteConfig.links.github}/blob/main/LICENSE`}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-muted-foreground transition-colors hover:text-foreground"
+                            className="rounded-md text-muted-foreground transition-colors hover:text-foreground focus-ring"
                         >
                             MIT License
                         </a>

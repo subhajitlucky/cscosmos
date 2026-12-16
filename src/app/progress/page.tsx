@@ -44,27 +44,31 @@ export default async function ProgressPage() {
   }
 
   return (
-    <div className="py-12">
-      <div className="page-container space-y-8">
+    <div className="py-10 md:py-12">
+      <div className="page-container space-y-6 md:space-y-8">
         <header className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.18em] text-primary/70">My Learning</p>
-            <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">Progress</h1>
-            <p className="max-w-2xl text-muted-foreground">
-              Completed topics, domain coverage, and streaks. Local-first by default; sign in
+          <div className="min-w-0 max-w-2xl space-y-3">
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-primary/70">
+              My Learning
+            </p>
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+              Progress
+            </h1>
+            <p className="text-muted-foreground">
+              Completed topics, domain mastery, and streaks. Local-first by default; sign in
               to sync across devices.
             </p>
           </div>
           {user && (
-            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/60 px-4 py-3">
-              <p className="text-sm text-muted-foreground">
+            <div className="flex max-w-full flex-wrap items-center gap-3 rounded-xl border border-border bg-card/60 px-4 py-3">
+              <p className="min-w-0 break-words text-sm text-muted-foreground">
                 Signed in as{" "}
                 <span className="font-medium text-foreground">{user.email}</span>
               </p>
               <form action="/api/auth/logout" method="post">
                 <button
                   type="submit"
-                  className="inline-flex h-9 items-center rounded-lg border border-border px-3.5 text-xs font-semibold text-foreground hover:bg-secondary/40"
+                  className="inline-flex h-9 items-center rounded-lg border border-border px-3.5 text-xs font-semibold text-foreground hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   Sign out
                 </button>
@@ -91,7 +95,7 @@ export default async function ProgressPage() {
             </div>
             <Link
               href="/login"
-              className="inline-flex h-10 items-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background hover:opacity-90"
+              className="inline-flex h-10 items-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Sign in
             </Link>
@@ -107,10 +111,10 @@ export default async function ProgressPage() {
               Progress breakdown
             </h2>
             <p className="text-sm text-muted-foreground">
-              Completion by domain, streaks, and recent activity.
+              Visual summary of your local learning state.
             </p>
           </div>
-          <ProgressDashboard />
+          <ProgressDashboard loggedIn={Boolean(user)} />
         </section>
 
         {user && (

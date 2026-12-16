@@ -71,6 +71,40 @@ const SUGGESTED_QUERIES = [
   'SQL',
   'XSS',
   'OAuth',
+  'Binary search',
+  'Event loop',
+];
+
+const QUICK_CATEGORIES: {
+  key: Exclude<SearchScope, 'all'>;
+  label: string;
+  description: string;
+  icon: LucideIcon;
+}[] = [
+  {
+    key: 'topics',
+    label: 'Topics',
+    description: 'Curriculum modules & engines',
+    icon: Compass,
+  },
+  {
+    key: 'lessons',
+    label: 'Lessons & concepts',
+    description: 'Step-by-step explanations',
+    icon: BookOpen,
+  },
+  {
+    key: 'problems',
+    label: 'Problems',
+    description: 'Practice drills & exercises',
+    icon: ListChecks,
+  },
+  {
+    key: 'interview',
+    label: 'Interview',
+    description: 'Questions by role & topic',
+    icon: MessageSquare,
+  },
 ];
 
 type LoadState = 'idle' | 'loading' | 'ready' | 'error';
@@ -87,9 +121,15 @@ function isEmbedEnvironment(): boolean {
   return document.documentElement.dataset.embed === 'true';
 }
 
-export function openGlobalSearch(): void {
+export function openGlobalSearch(queryOrEvent?: unknown): void {
   if (typeof window === 'undefined' || isEmbedEnvironment()) return;
-  window.dispatchEvent(new Event(GLOBAL_SEARCH_OPEN_EVENT));
+  const initialQuery =
+    typeof queryOrEvent === 'string' ? queryOrEvent.trim() : '';
+  window.dispatchEvent(
+    new CustomEvent<string | undefined>(GLOBAL_SEARCH_OPEN_EVENT, {
+      detail: initialQuery || undefined,
+    }),
+  );
 }
 
 function readRecentSearches(): string[] {
@@ -266,9 +306,13 @@ export function GlobalSearch() {
     setOpen(false);
   }, [pathname]);
 
-  const openSearch = useCallback(() => {
+  const openSearch = useCallback((initialQuery?: string) => {
     if (isEmbedPath || isEmbedEnvironment()) return;
     if (open) {
+      if (typeof initialQuery === 'string' && initialQuery.length > 0) {
+        setQuery(initialQuery);
+        setActiveIndex(0);
+      }
       inputRef.current?.focus();
       inputRef.current?.select();
       return;
@@ -278,7 +322,7 @@ export function GlobalSearch() {
       typeof document !== 'undefined' ? document.activeElement : null;
     returnFocusRef.current =
       activeElement instanceof HTMLElement ? activeElement : null;
-    setQuery('');
+    setQuery(typeof initialQuery === 'string' ? initialQuery : '');
     setActiveIndex(0);
     setSearchScope('all');
     setOpen(true);
@@ -326,7 +370,13 @@ export function GlobalSearch() {
         openSearch();
       }
     };
-    const handleOpenEvent = () => openSearch();
+    const handleOpenEvent = (event: Event) => {
+      const initialQuery =
+        event instanceof CustomEvent && typeof event.detail === 'string'
+          ? event.detail
+          : undefined;
+      openSearch(initialQuery);
+    };
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener(GLOBAL_SEARCH_OPEN_EVENT, handleOpenEvent);
     return () => {
@@ -380,6 +430,19 @@ export function GlobalSearch() {
     () => filterSearchItemsByScope(items, searchScope),
     [items, searchScope],
   );
+  const scopeCounts = useMemo(() => {
+    const counts: Record<SearchScope, number> = {
+      all: items.length,
+      topics: 0,
+      lessons: 0,
+      problems: 0,
+      interview: 0,
+    };
+    for (const category of QUICK_CATEGORIES) {
+      counts[category.key] = filterSearchItemsByScope(items, category.key).length;
+    }
+    return counts;
+  }, [items]);
   const results = useMemo(
     () =>
       loadState === 'ready'
@@ -595,10 +658,11 @@ export function GlobalSearch() {
           )}
 
           {loadState === 'ready' && query.trim().length === 0 && (
-            <div className="space-y-4 px-3 py-5">
+            <div className="space-y-5 px-3 py-5">
               <p className="text-sm text-muted-foreground">
-                Search across topics, lessons, problems, and interview
-                questions.
+                {searchScope === 'all'
+                  ? 'Search across topics, lessons, problems, and interview questions.'
+                  : `Searching in ${activeScopeLabel}. Start typing to see matching results.`}
               </p>
 
               {recentSearches.length > 0 && (
@@ -622,6 +686,7 @@ export function GlobalSearch() {
                       <button
                         key={recent}
                         type="button"
+                        aria-label={`Search again for ${recent}`}
                         onClick={() => {
                           setQuery(recent);
                           setActiveIndex(0);
@@ -638,6 +703,59 @@ export function GlobalSearch() {
 
               <div className="space-y-2">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Browse by category
+                </p>
+                <div className="grid gap-1.5 sm:grid-cols-2">
+                  {QUICK_CATEGORIES.map((category) => {
+                    const Icon = category.icon;
+                    const isSelected = searchScope === category.key;
+                    const count = scopeCounts[category.key];
+                    return (
+                      <button
+                        key={category.key}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => {
+                          setSearchScope(category.key);
+                          setActiveIndex(0);
+                          inputRef.current?.focus();
+                        }}
+                        className={cn(
+                          'flex items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                          isSelected
+                            ? 'border-foreground/40 bg-secondary'
+                            : 'border-border bg-background hover:bg-secondary/50',
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border',
+                            isSelected
+                              ? 'border-border bg-background text-foreground'
+                              : 'border-border/70 bg-secondary/40 text-muted-foreground',
+                          )}
+                        >
+                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-xs font-medium text-foreground">
+                            {category.label}
+                          </span>
+                          <span className="block truncate text-[10px] text-muted-foreground">
+                            {category.description}
+                          </span>
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                          {count.toLocaleString('en-US')}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                   Try searching for
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -645,6 +763,7 @@ export function GlobalSearch() {
                     <button
                       key={suggestion}
                       type="button"
+                      aria-label={`Search for ${suggestion}`}
                       onClick={() => {
                         setQuery(suggestion);
                         setActiveIndex(0);

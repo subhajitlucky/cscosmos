@@ -112,17 +112,25 @@ export function ProgressOverview({ loggedIn }: { loggedIn: boolean }) {
   return (
     <section
       aria-labelledby="progress-overview-heading"
-      className="glass-card rounded-2xl border border-border p-6 md:p-8"
+      className="glass-card relative overflow-hidden rounded-2xl border border-border p-5 sm:p-6 md:p-8"
     >
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-stretch">
-        <div className="flex flex-col justify-between gap-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-primary/5 blur-3xl"
+      />
+      <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-stretch">
+        <div className="flex min-w-0 flex-col justify-between gap-6">
           <div>
             <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
               Overview
             </p>
             <h2
               id="progress-overview-heading"
-              className="mt-1 text-2xl font-black tracking-tight text-foreground"
+              className="mt-1 text-2xl font-black tracking-tight text-foreground md:text-3xl"
             >
               {heading}
             </h2>
@@ -149,8 +157,8 @@ export function ProgressOverview({ loggedIn }: { loggedIn: boolean }) {
           </dl>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-background/50 p-5">
-          <div>
+        <div className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-border bg-background/50 p-4 sm:p-5">
+          <div className="min-w-0">
             <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
               Next recommended
             </p>
@@ -160,10 +168,10 @@ export function ProgressOverview({ loggedIn }: { loggedIn: boolean }) {
               </p>
             ) : nextTopic ? (
               <>
-                <h3 className="mt-2 text-xl font-bold text-foreground">
+                <h3 className="mt-2 text-xl font-bold tracking-tight text-foreground">
                   {nextTopic.name}
                 </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {nextTopic.shortDescription}
                 </p>
                 <p className="mt-2 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
@@ -172,10 +180,10 @@ export function ProgressOverview({ loggedIn }: { loggedIn: boolean }) {
               </>
             ) : (
               <>
-                <h3 className="mt-2 text-xl font-bold text-foreground">
+                <h3 className="mt-2 text-xl font-bold tracking-tight text-foreground">
                   All active topics complete
                 </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   You have cleared all {activeTopics.length} active topics. Browse the catalog
                   for new material.
                 </p>
@@ -237,7 +245,9 @@ function HeroStat({
         {icon}
         {label}
       </dt>
-      <dd className="mt-1.5 text-xl font-black leading-tight text-foreground">{value}</dd>
+      <dd className="mt-1.5 text-xl font-black leading-tight text-foreground tabular-nums">
+        {value}
+      </dd>
       <dd className="mt-0.5 text-[11px] text-muted-foreground">{note}</dd>
     </div>
   );

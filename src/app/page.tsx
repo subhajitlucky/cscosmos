@@ -18,9 +18,16 @@ import { domains } from '@/data/domains';
 import { topics } from '@/data/topics';
 import { DomainCard } from '@/components/DomainCard';
 import { HomeSearchDeck } from '@/components/HomeSearchDeck';
+import { HeroPreview } from '@/components/home/HeroPreview';
+import { HeroSearch } from '@/components/home/HeroSearch';
+import { TrustStrip } from '@/components/home/TrustStrip';
 import { ContinueLearning } from '@/components/learning/ContinueLearning';
 import { DailyChallenge } from '@/components/learning/DailyChallenge';
 import { siteConfig } from '@/config/site';
+
+// Snapshot of the static /api/search-index payload (verified against the
+// built index at 1,898 entries). Keep in sync when curriculum content changes.
+const INDEXED_SEARCH_ITEMS = 1898;
 
 export const metadata: Metadata = {
   title: 'CSCosmos - Computer Science Learning Hub',
@@ -132,55 +139,76 @@ const FLAGSHIP_ENGINES: FlagshipEngine[] = [
 export default function HomePage() {
   const totalTopics = topics.length;
   const liveTopics = topics.filter((t) => t.status === 'active').length;
+  const indexedItems = INDEXED_SEARCH_ITEMS;
 
   return (
     <div className="space-y-24 pb-24">
       {/* 1. Hero Section: Architectural Statement */}
-      <section className="page-container pt-10 md:pt-16">
-        <div className="space-y-8 max-w-4xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-secondary/50 px-4 py-1.5 text-xs font-mono text-muted-foreground shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
-            <span className="font-semibold text-foreground">{totalTopics} CURRICULUM MODULES</span>
-            <span className="opacity-40" aria-hidden="true">&bull;</span>
-            <span className="text-emerald-800 dark:text-emerald-300 font-semibold">{liveTopics} LIVE ENGINES</span>
-          </div>
+      <section className="page-container relative overflow-hidden pt-10 md:pt-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 xl:gap-16">
+          <div className="min-w-0 space-y-7">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-border/80 bg-secondary/50 px-4 py-1.5 text-xs font-mono text-muted-foreground shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
+              <span className="font-semibold text-foreground">{totalTopics} CURRICULUM MODULES</span>
+              <span className="opacity-40" aria-hidden="true">&bull;</span>
+              <span className="text-emerald-800 dark:text-emerald-300 font-semibold">{liveTopics} LIVE ENGINES</span>
+            </div>
 
-          <div className="space-y-5">
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-foreground leading-[1.02] font-display text-balance">
-              Explore the Universe of <br className="hidden sm:inline" />
-              <span className="text-muted-foreground">Computer Science.</span>
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-normal leading-relaxed max-w-3xl font-sans">
-              Deconstructing the digital universe. Visual, interactive deep-dives into the core of computing — designed for engineers who refuse to just use tools and choose to master them.
-            </p>
-
-            <div className="border-l-2 border-foreground/70 pl-4 py-1.5">
-              <p className="font-mono text-sm sm:text-base text-foreground font-medium italic tracking-wide">
-                &ldquo;{siteConfig.slogan}&rdquo;
+            <div className="space-y-5">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black tracking-tight text-foreground leading-[1.03] font-display text-balance">
+                Explore the Universe of <br className="hidden sm:inline" />
+                <span className="text-muted-foreground">Computer Science.</span>
+              </h1>
+              <p className="text-base sm:text-lg md:text-xl text-muted-foreground font-normal leading-relaxed max-w-xl font-sans">
+                Deconstructing the digital universe. Visual, interactive deep-dives into the core of computing — designed for engineers who refuse to just use tools and choose to master them.
               </p>
+
+              <div className="border-l-2 border-foreground/70 pl-4 py-1.5">
+                <p className="font-mono text-sm sm:text-base text-foreground font-medium italic tracking-wide">
+                  &ldquo;{siteConfig.slogan}&rdquo;
+                </p>
+              </div>
+            </div>
+
+            <HeroSearch totalTopics={totalTopics} indexedItems={indexedItems} />
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                href="/topics"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-foreground px-7 text-sm font-semibold text-background transition-colors hover:bg-foreground/90 active:scale-95 shadow-sm"
+              >
+                Explore {totalTopics} Topics <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/interview"
+                className="inline-flex h-12 items-center justify-center rounded-xl border border-border/80 bg-secondary/30 px-6 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/70 hover:border-foreground/30 active:scale-95"
+              >
+                Interview Prep
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex h-12 items-center justify-center rounded-xl border border-transparent px-4 text-sm font-mono text-muted-foreground transition-colors hover:text-foreground focus-ring"
+              >
+                About CSCosmos &rarr;
+              </Link>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Link
-              href="/topics"
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-foreground px-7 text-sm font-semibold text-background transition-colors hover:bg-foreground/90 active:scale-95 shadow-sm"
-            >
-              Explore {totalTopics} Topics <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/interview"
-              className="inline-flex h-12 items-center justify-center rounded-xl border border-border/80 bg-secondary/30 px-6 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/70 hover:border-foreground/30 active:scale-95"
-            >
-              Interview Prep
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex h-12 items-center justify-center rounded-xl border border-transparent px-4 text-sm font-mono text-muted-foreground transition-colors hover:text-foreground focus-ring"
-            >
-              About CSCosmos &rarr;
-            </Link>
+          <div className="min-w-0">
+            <HeroPreview
+              totalTopics={totalTopics}
+              liveTopics={liveTopics}
+              indexedItems={indexedItems}
+            />
           </div>
+        </div>
+
+        <div className="relative mt-12 md:mt-14">
+          <TrustStrip
+            totalTopics={totalTopics}
+            liveTopics={liveTopics}
+            indexedItems={indexedItems}
+          />
         </div>
       </section>
 

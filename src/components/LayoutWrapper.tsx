@@ -6,6 +6,7 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { GlobalSearch } from './GlobalSearch';
 import { EngineWayfinder } from './EngineWayfinder';
+import { cn } from '../lib/utils';
 
 // Sub-sites that manage their own autonomous navigation and footer
 // (with built-in CSCosmos back button, breadcrumbs, and sub-routes)
@@ -83,7 +84,13 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
       {!isSelfContained && <Navbar />}
       {!isEmbed && <GlobalSearch />}
       {showEngineWayfinder && <EngineWayfinder />}
-      <main id="main" className="flex-1">{children}</main>
+      <main
+        id="main"
+        data-engine-wayfinder={showEngineWayfinder ? 'true' : undefined}
+        className={cn('flex-1', !isSelfContained && 'site-main')}
+      >
+        {children}
+      </main>
       {!isSelfContained && <Footer />}
     </>
   );

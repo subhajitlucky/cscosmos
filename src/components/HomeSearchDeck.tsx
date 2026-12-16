@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { Command, Search } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { topics, type Topic } from '@/data/topics';
 import type { DomainKey } from '@/data/domains';
 import { TopicCard } from '@/components/TopicCard';
@@ -76,40 +76,27 @@ export function HomeSearchDeck({ totalTopics, children }: HomeSearchDeckProps) {
   return (
     <>
       <section className="page-container">
-        <div className="rounded-2xl border border-border/80 bg-card p-6 md:p-8 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1">
+        <div className="rounded-2xl border border-border/80 bg-card p-6 md:p-8 space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                Curriculum Discovery
+              </span>
               <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-                <Command className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                Quick Search &amp; Filter Matrix
+                <Layers className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                Browse by Discipline
               </h2>
-              <p className="text-xs font-mono text-muted-foreground">
-                Press <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 text-[10px] text-foreground font-semibold">/</kbd> or click search to open global search across topics, lessons, problems &amp; interview questions. Filter by discipline below.
+              <p className="text-xs font-mono text-muted-foreground max-w-3xl">
+                Filter all {totalTopics} curriculum modules by core discipline. Use the search bar above or press{' '}
+                <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 text-[10px] text-foreground font-semibold">/</kbd>{' '}
+                to search topics, lessons, problems &amp; interview questions.
               </p>
             </div>
 
-            <div className="text-xs font-mono text-muted-foreground">
+            <div className="text-xs font-mono text-muted-foreground whitespace-nowrap">
               Showing <strong className="text-foreground">{filteredTopics.length}</strong> of {totalTopics} modules
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={openGlobalSearch}
-            aria-haspopup="dialog"
-            aria-keyshortcuts="Control+K Meta+K"
-            className="group relative flex h-[3.25rem] w-full items-center gap-3 rounded-xl border border-border/80 bg-secondary/20 px-4 pr-20 text-left text-sm font-sans text-muted-foreground transition-colors hover:border-foreground/30 hover:bg-secondary/40 focus-ring focus:border-foreground/40 focus:bg-background"
-          >
-            <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span className="truncate">
-              Search topics, lessons, problems, interview questions (e.g. &apos;CPU&apos;, &apos;EVM&apos;, &apos;Docker&apos;)…
-            </span>
-            <span className="absolute right-3.5 top-1/2 flex -translate-y-1/2 items-center gap-1.5 pointer-events-none">
-              <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-border bg-secondary/80 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                /
-              </kbd>
-            </span>
-          </button>
 
           <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border/40" role="group" aria-label="Filter by discipline">
             {DOMAIN_FILTER_OPTIONS.map((opt) => {

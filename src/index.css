@@ -5,31 +5,34 @@
 @layer base {
   :root {
     color-scheme: light;
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    /* Light mode uses a softly cool, elevated surface scale: off-white shell,
+       pure white cards, and darker muted text so contrast stays AA+ on every
+       tinted surface. Dark mode tokens below are intentionally unchanged. */
+    --background: 240 20% 98.5%;
+    --foreground: 240 12% 7%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 240 12% 7%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    --popover-foreground: 240 12% 7%;
+    --primary: 240 12% 9%;
+    --primary-foreground: 0 0% 99%;
     /* A complete colour, not a triple, because it is only ever consumed directly as a shadow /
        glow colour: `shadow-[0_0_15px_var(--primary-dim)]`. That is how ptopblockchain asks for
        its neon glow; while the variable was undefined the whole box-shadow declaration was
        invalid, so the glow never painted. Defined globally (not per-engine) because the
        utility is written in the shared theme namespace. */
-    --primary-dim: hsl(240 5.9% 10% / 0.45);
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --primary-dim: hsl(240 12% 9% / 0.4);
+    --secondary: 240 14% 95.5%;
+    --secondary-foreground: 240 12% 9%;
+    --muted: 240 14% 95.5%;
+    --muted-foreground: 240 6% 38%;
+    --accent: 240 14% 94.5%;
+    --accent-foreground: 240 12% 9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    --border: 240 12% 88%;
+    --input: 240 12% 86%;
+    --ring: 240 10% 22%;
     --radius: 0.75rem;
 
     /* CSSViz Light Theme Variables */
@@ -334,19 +337,32 @@
   * {
     @apply border-border;
   }
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
   h1, h2, h3, h4 {
     font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+  }
+  h1, h2 {
+    text-wrap: balance;
   }
   ::selection {
-    background-color: rgba(16, 185, 129, 0.22);
+    background-color: hsl(160 84% 39% / 0.22);
+    color: hsl(var(--foreground));
   }
   .dark ::selection {
-    background-color: rgba(16, 185, 129, 0.32);
+    background-color: hsl(160 84% 45% / 0.34);
+    color: hsl(var(--foreground));
   }
 
   /* Code blocks & preformatted code selection: high contrast VS Code dark selection blue with white text */
@@ -384,11 +400,23 @@
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
+
+  /* Consistent fallback focus ring for every interactive element. Kept at
+     :where() specificity so component utilities (`focus-visible:outline-none`,
+     `.focus-ring`, engine scoped styles) can still opt out or refine it. */
+  :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
   .page-container {
     @apply container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
   .glass-card {
@@ -834,4 +862,139 @@
     min-width: 2.5rem;
     justify-content: center;
   }
+}
+
+/* ---- Thin, low-contrast document scrollbar ---- */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border: 3px solid hsl(var(--background));
+  border-radius: 9999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.55);
+}
+
+/* ---- Site shell surfaces (main pages only, never engine roots) ---- */
+.site-main {
+  background-color: hsl(var(--background));
+}
+
+html:not([data-embed="true"]) .site-main {
+  background-image:
+    radial-gradient(ellipse 72% 42% at 50% -8%, hsl(var(--primary) / 0.045), transparent 65%),
+    radial-gradient(ellipse 38% 30% at 100% 0%, hsl(160 84% 39% / 0.05), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+.dark .site-main {
+  background-color: hsl(var(--background));
+}
+
+html:not([data-embed="true"]) .dark .site-main {
+  background-image:
+    radial-gradient(ellipse 72% 42% at 50% -8%, hsl(var(--foreground) / 0.045), transparent 65%),
+    radial-gradient(ellipse 38% 30% at 100% 0%, hsl(160 84% 45% / 0.045), transparent 70%);
+}
+
+.site-footer {
+  background-color: hsl(var(--background));
+  background-image: linear-gradient(180deg, hsl(var(--card) / 0.65), hsl(var(--background)) 82%);
+}
+
+/* ---- Shared chrome control alignment (GlobalSearchTrigger / ThemeToggle) ---- */
+.site-search-trigger > button {
+  height: 2.5rem;
+  min-width: 2.5rem;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border-color: hsl(var(--border) / 0.8);
+  background-color: hsl(var(--secondary) / 0.35);
+  padding-inline: 0.75rem;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.site-search-trigger > button:hover {
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--secondary) / 0.75);
+}
+
+.site-theme-toggle > button {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-color: hsl(var(--border) / 0.7);
+  background-color: hsl(var(--secondary) / 0.3);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.site-theme-toggle > button:hover {
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--secondary) / 0.7);
+}
+
+@media (max-width: 639px) {
+  .site-search-trigger > button {
+    height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  .site-theme-toggle > button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* ---- Global engine wayfinder ---- */
+:root {
+  /* 44px wayfinder bar (h-11) + 1px bottom border. */
+  --engine-wayfinder-height: 2.8125rem;
+}
+
+/* Self-contained engine pages get a sticky global wayfinder above their own
+   chrome. Offset engine top-0 chrome so it pins directly below the wayfinder
+   instead of being hidden behind it. Scoped to engine routes only and disabled
+   in embed mode so ordinary pages and engine themes are untouched. */
+html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .fixed.top-0,
+html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .sticky.top-0 {
+  top: var(--engine-wayfinder-height) !important;
+}
+
+html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .sticky.top-2 {
+  top: calc(var(--engine-wayfinder-height) + 0.5rem) !important;
+}
+
+html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .sticky.top-16 {
+  top: calc(var(--engine-wayfinder-height) + 4rem) !important;
+}
+
+html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .sticky.top-20 {
+  top: calc(var(--engine-wayfinder-height) + 5rem) !important;
+}
+
+html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .sticky.top-24 {
+  top: calc(var(--engine-wayfinder-height) + 6rem) !important;
+}
+
+html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .fixed.top-4.right-4 {
+  top: calc(var(--engine-wayfinder-height) + 1rem) !important;
+}
+
+/* Engines with their own inner scroll container already begin below the
+   wayfinder; keep their sticky header anchored to that container. */
+html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .overflow-y-auto > header.sticky.top-0 {
+  top: 0 !important;
 }
