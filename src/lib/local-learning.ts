@@ -6,6 +6,9 @@ export interface LearningState {
 
 export const LEARNING_STORAGE_KEY = "cscosmos:learning:v1";
 export const LEARNING_EVENT = "cscosmos:learning-updated";
+export const NOTES_STORAGE_KEY = "cscosmos:notes:v1";
+export const NOTES_EVENT = "cscosmos:notes-updated";
+export const SYNC_VERSION_STORAGE_KEY = "cscosmos:learning:sync-version";
 
 const EMPTY_STATE: LearningState = {
   bookmarks: [],
@@ -45,6 +48,59 @@ export function writeLearningState(state: LearningState): void {
     window.dispatchEvent(new Event(LEARNING_EVENT));
   } catch {
     // Storage can be unavailable (private mode/quota); the UI stays usable.
+  }
+}
+
+export function readNotes(): Record<string, string> {
+  if (!canUseStorage()) return {};
+
+  try {
+    const raw = window.localStorage.getItem(NOTES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const notes: Record<string, string> = {};
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof value === "string") notes[key] = value;
+    }
+    return notes;
+  } catch {
+    return {};
+  }
+}
+
+export function writeNotes(notes: Record<string, string>): void {
+  if (!canUseStorage()) return;
+
+  try {
+    window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+    window.dispatchEvent(new Event(NOTES_EVENT));
+  } catch {
+    // Storage can be unavailable (private mode/quota); notes stay usable.
+  }
+}
+
+export function readSyncVersion(): number | null {
+  if (!canUseStorage()) return null;
+
+  try {
+    const raw = window.localStorage.getItem(SYNC_VERSION_STORAGE_KEY);
+    if (raw === null || raw.trim() === "") return null;
+    const parsed = Number(raw);
+    return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSyncVersion(version: number): void {
+  if (!canUseStorage()) return;
+  if (!Number.isSafeInteger(version) || version < 0) return;
+
+  try {
+    window.localStorage.setItem(SYNC_VERSION_STORAGE_KEY, String(version));
+  } catch {
+    // Storage can be unavailable; sync still works for this session.
   }
 }
 

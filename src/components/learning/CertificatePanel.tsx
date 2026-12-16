@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Award, ExternalLink } from "lucide-react";
+import { Award, ExternalLink, ShieldCheck } from "lucide-react";
 
 export default function CertificatePanel({
   completed,
@@ -66,17 +66,35 @@ export default function CertificatePanel({
       {certificates.length > 0 && (
         <div className="mt-3 divide-y divide-border/60 border-t border-border pt-2">
           {certificates.map((certificate) => (
-            <Link
+            <div
               key={certificate.id}
-              href={`/certificate/${certificate.id}`}
-              className="flex items-center justify-between gap-2 py-2 text-xs text-foreground hover:text-primary"
+              className="flex items-center justify-between gap-3 py-2 text-xs text-foreground"
             >
-              <span className="truncate">{certificate.title}</span>
-              <span className="flex shrink-0 items-center gap-1 text-muted-foreground">
-                View
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              <Link
+                href={`/certificate/${certificate.id}`}
+                className="min-w-0 flex-1 truncate hover:text-primary"
+              >
+                {certificate.title}
+              </Link>
+              <span className="flex shrink-0 items-center gap-3 text-muted-foreground">
+                <Link
+                  href={`/verify/certificate/${certificate.id}`}
+                  className="inline-flex items-center gap-1 hover:text-primary"
+                  aria-label={`Verify ${certificate.title}`}
+                >
+                  Verify
+                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={`/certificate/${certificate.id}`}
+                  className="inline-flex items-center gap-1 hover:text-primary"
+                  aria-label={`View ${certificate.title}`}
+                >
+                  View
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </Link>
               </span>
-            </Link>
+            </div>
           ))}
         </div>
       )}

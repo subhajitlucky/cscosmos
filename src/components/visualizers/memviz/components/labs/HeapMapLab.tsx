@@ -1,17 +1,18 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import dynamic from 'next/dynamic';
+import type { HeapMapChartPoint } from './HeapMapChart';
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { HeapSim, type HeapSnapshot } from '../../lib/heapSim';
+
+const HeapMapChart = dynamic<{ series: HeapMapChartPoint[] }>(
+  () => import('./HeapMapChart'),
+  {
+    ssr: false,
+    loading: () => <div className="h-full w-full" aria-hidden="true" />,
+  },
+);
 
 interface Op {
   kind: 'alloc' | 'free';
@@ -229,19 +230,7 @@ export function HeapMapLab() {
           Fragmentation over operations
         </div>
         <div className="h-44">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={series} margin={{ top: 5, right: 12, bottom: 0, left: -12 }}>
-              <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-              <XAxis dataKey="op" tick={{ fontSize: 10 }} label={{ value: 'operation', position: 'insideBottomRight', offset: -2, fontSize: 10 }} />
-              <YAxis tick={{ fontSize: 10 }} />
-              <Tooltip
-                formatter={(v: unknown, name: unknown) => [`${String(v)}${name === 'externalFrag' ? '%' : 'u'}`, name === 'externalFrag' ? 'external frag' : 'internal waste']}
-                contentStyle={{ fontSize: 11, borderRadius: 8 }}
-              />
-              <Area type="monotone" dataKey="externalFrag" stroke="#059669" fill="#059669" fillOpacity={0.18} strokeWidth={2} name="externalFrag" />
-              <Area type="monotone" dataKey="internalWaste" stroke="#d97706" fill="#d97706" fillOpacity={0.12} strokeWidth={2} name="internalWaste" />
-            </AreaChart>
-          </ResponsiveContainer>
+          <HeapMapChart series={series} />
         </div>
         <p className="text-[11px] mt-2" style={{ color: 'var(--mem-muted)' }}>
           External fragmentation climbs as freed holes scatter — free memory exists, but usable runs shrink. Step back to op 7–8 to watch it spike.

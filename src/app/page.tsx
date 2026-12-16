@@ -142,7 +142,7 @@ export default function HomePage() {
             <Sparkles className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
             <span className="font-semibold text-foreground">{totalTopics} CURRICULUM MODULES</span>
             <span className="opacity-40" aria-hidden="true">&bull;</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{liveTopics} LIVE ENGINES</span>
+            <span className="text-emerald-800 dark:text-emerald-300 font-semibold">{liveTopics} LIVE ENGINES</span>
           </div>
 
           <div className="space-y-5">
@@ -234,7 +234,7 @@ export default function HomePage() {
                           <span className="font-mono text-[10px] text-muted-foreground tracking-wider uppercase">
                             {engine.domain}
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono text-emerald-800 dark:text-emerald-300 font-semibold">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true" />
                             LIVE
                           </span>

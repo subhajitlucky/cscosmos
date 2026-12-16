@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { getModule } from "@/lib/module-registry";
 import {
+  canApplyBaseVersion,
+  isValidSyncVersion,
+  parseSyncBaseVersion,
   sanitizeLearningSlugs,
   validNotes,
   validStringArray,
@@ -70,5 +73,45 @@ describe("learning payload validation", () => {
       tooManyKeys[`key-${i}`] = 1000;
     }
     expect(validVisited(tooManyKeys, 500)).toBe(false);
+  });
+
+  it("validates optional sync versions as non-negative safe integers", () => {
+    expect(isValidSyncVersion(0)).toBe(true);
+    expect(isValidSyncVersion(7)).toBe(true);
+    expect(isValidSyncVersion(-1)).toBe(false);
+    expect(isValidSyncVersion(1.5)).toBe(false);
+    expect(isValidSyncVersion(Number.NaN)).toBe(false);
+    expect(isValidSyncVersion(Infinity)).toBe(false);
+    expect(isValidSyncVersion("3")).toBe(false);
+    expect(isValidSyncVersion(null)).toBe(false);
+    expect(isValidSyncVersion(undefined)).toBe(false);
+  });
+
+  it("parses baseVersion/version aliases and rejects malformed values", () => {
+    expect(parseSyncBaseVersion({})).toEqual({ ok: true, baseVersion: null });
+    expect(parseSyncBaseVersion({ baseVersion: undefined, version: null })).toEqual({
+      ok: true,
+      baseVersion: null,
+    });
+    expect(parseSyncBaseVersion({ baseVersion: 0 })).toEqual({ ok: true, baseVersion: 0 });
+    expect(parseSyncBaseVersion({ version: 4 })).toEqual({ ok: true, baseVersion: 4 });
+    expect(parseSyncBaseVersion({ baseVersion: 5, version: 4 })).toEqual({
+      ok: true,
+      baseVersion: 5,
+    });
+    expect(parseSyncBaseVersion({ baseVersion: -1 })).toEqual({ ok: false });
+    expect(parseSyncBaseVersion({ baseVersion: 2.5 })).toEqual({ ok: false });
+    expect(parseSyncBaseVersion({ version: "2" })).toEqual({ ok: false });
+    expect(parseSyncBaseVersion({ baseVersion: 1, version: -1 })).toEqual({ ok: false });
+  });
+
+  it("evaluates version conflicts against the current row version", () => {
+    expect(canApplyBaseVersion(null, 0)).toBe(true);
+    expect(canApplyBaseVersion(null, 9)).toBe(true);
+    expect(canApplyBaseVersion(0, 0)).toBe(true);
+    expect(canApplyBaseVersion(3, 3)).toBe(true);
+    expect(canApplyBaseVersion(0, 1)).toBe(false);
+    expect(canApplyBaseVersion(2, 3)).toBe(false);
+    expect(canApplyBaseVersion(5, 0)).toBe(false);
   });
 });

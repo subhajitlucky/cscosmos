@@ -119,7 +119,7 @@ export function OriginTupleComparator() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-red-500 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-red-700 dark:text-red-400 uppercase tracking-wider">
             <Globe className="h-4 w-4" />
             <span>Interactive 2026 Origin Tuple Comparator</span>
           </div>

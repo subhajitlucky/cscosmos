@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Zap
 } from 'lucide-react';
-import Editor from '@monaco-editor/react';
+import Editor from '@/components/LazyMonacoEditor';
 import { useTheme } from '@/context/useTheme';
 import { runInSandbox } from './sandboxRunner';
 

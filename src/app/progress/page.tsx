@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProgressDashboard } from "@/components/learning/ProgressDashboard";
 import { SyncLearning } from "@/components/learning/SyncLearning";
+import { DataPortability } from "@/components/learning/DataPortability";
 import LeaderboardOptIn from "@/components/learning/LeaderboardOptIn";
 import CertificatePanel from "@/components/learning/CertificatePanel";
 import { getSessionUser } from "@/lib/auth-server";
@@ -84,6 +85,8 @@ export default async function ProgressPage() {
         </div>
 
         <SyncLearning loggedIn={Boolean(user)} />
+
+        <DataPortability />
 
         {user && <LeaderboardOptIn initialOptIn={leaderboardOptIn} />}
 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import Editor from "@monaco-editor/react";
+import Editor from "@/components/LazyMonacoEditor";
 import { problems, type Problem } from "../data/problems";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Editor from '@monaco-editor/react';
+import Editor from '@/components/LazyMonacoEditor';
 import { cn } from '../utils/cn';
 
 type MonacoEditorPanelProps = {

@@ -14,7 +14,6 @@ interface TopicCardProps {
 
 export function TopicCard({ topic, onClick, alsoInDomain }: TopicCardProps) {
     const isLive = topic.status === 'active';
-    const cardAriaLabel = `${topic.name}${isLive ? " (Live)" : " (Coming soon)"}`;
     const targetUrl = topic.canonicalPath;
 
     const CardContent = (
@@ -22,7 +21,6 @@ export function TopicCard({ topic, onClick, alsoInDomain }: TopicCardProps) {
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/20 hover:shadow-md min-h-[180px]"
             role={onClick ? "button" : "article"}
             tabIndex={onClick ? 0 : -1}
-            aria-label={cardAriaLabel}
             onKeyDown={(e) => {
                 if (!onClick) return;
                 if (e.key === "Enter" || e.key === " ") {
@@ -49,7 +47,7 @@ export function TopicCard({ topic, onClick, alsoInDomain }: TopicCardProps) {
                     </h4>
                 </div>
                 {isLive ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-mono font-medium text-emerald-500 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-mono font-medium text-emerald-800 dark:text-emerald-300">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
                         LIVE
                     </span>
@@ -89,7 +87,7 @@ export function TopicCard({ topic, onClick, alsoInDomain }: TopicCardProps) {
     }
 
     return (
-        <Link href={targetUrl} className="block focus-ring rounded-2xl h-full" aria-label={cardAriaLabel}>
+        <Link href={targetUrl} className="block focus-ring rounded-2xl h-full">
             {CardContent}
         </Link>
     )

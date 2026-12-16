@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { engineRoutes } from '@/data/engine-routes';
 import { topics, type Topic } from '@/data/topics';
+import { buildOgImageDescriptor } from '@/lib/og';
 
 const SITE_NAME = 'CSCosmos';
 
@@ -67,10 +68,33 @@ export function buildTopicMetadata(
   const topic = resolveEngineTopic(identifier);
 
   if (!topic) {
+    const fallbackTitle = 'CSCosmos - Computer Science Learning Hub';
+    const fallbackDescription =
+      'Curated hub of interactive computer science visualizers and learning modules.';
+    const fallbackImage = buildOgImageDescriptor(
+      {
+        title: fallbackTitle,
+        subtitle: fallbackDescription,
+        kind: 'page',
+      },
+      fallbackTitle,
+    );
     return {
-      title: `CSCosmos - Computer Science Learning Hub`,
-      description:
-        'Curated hub of interactive computer science visualizers and learning modules.',
+      title: fallbackTitle,
+      description: fallbackDescription,
+      openGraph: {
+        title: fallbackTitle,
+        description: fallbackDescription,
+        siteName: SITE_NAME,
+        type: 'website',
+        images: [fallbackImage],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: fallbackTitle,
+        description: fallbackDescription,
+        images: [fallbackImage],
+      },
     };
   }
 
@@ -90,6 +114,16 @@ export function buildTopicMetadata(
     ? `${baseDescription} Explore ${subpathLabel} for ${topic.name}.`
     : baseDescription;
 
+  const ogTitle = subpathLabel ? `${topic.name} — ${subpathLabel}` : topic.name;
+  const ogImage = buildOgImageDescriptor(
+    {
+      title: ogTitle,
+      subtitle: description,
+      kind: subpathLabel ? 'lesson' : 'topic',
+    },
+    title,
+  );
+
   return {
     title,
     description,
@@ -100,8 +134,14 @@ export function buildTopicMetadata(
       url: canonical,
       siteName: SITE_NAME,
       type: 'website',
+      images: [ogImage],
     },
-    twitter: { card: 'summary' },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
+    },
   };
 }
 

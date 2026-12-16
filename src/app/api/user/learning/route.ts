@@ -79,6 +79,65 @@ export function validVisited(value: unknown, max = 500): value is Record<string,
   );
 }
 
+export function isValidSyncVersion(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+}
+
+export type ParsedSyncBaseVersion =
+  | { ok: true; baseVersion: number | null }
+  | { ok: false };
+
+/**
+ * Resolve the optional optimistic-concurrency version from a sync payload.
+ * Accepts either `baseVersion` or the legacy alias `version`. Invalid values
+ * (negative, fractional, non-numeric) are rejected so clients cannot bypass
+ * conflict detection with a malformed version.
+ */
+export function parseSyncBaseVersion(payload: {
+  baseVersion?: unknown;
+  version?: unknown;
+}): ParsedSyncBaseVersion {
+  for (const candidate of [payload.baseVersion, payload.version]) {
+    if (candidate === undefined || candidate === null) continue;
+    if (!isValidSyncVersion(candidate)) return { ok: false };
+  }
+  const raw = payload.baseVersion ?? payload.version;
+  return { ok: true, baseVersion: typeof raw === "number" ? raw : null };
+}
+
+/** True when the supplied base version may be applied to the current version. */
+export function canApplyBaseVersion(
+  baseVersion: number | null,
+  currentVersion: number
+): boolean {
+  return baseVersion === null || baseVersion === currentVersion;
+}
+
+function normalizeVersion(value: unknown): number {
+  const parsed = typeof value === "number" ? value : Number(value);
+  return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : 0;
+}
+
+function toIsoTimestamp(value: Date | string | null | undefined): string | null {
+  if (!value) return null;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+type LearningRow = {
+  bookmarks: string[];
+  completed: string[];
+  visited: Record<string, number>;
+  notes: Record<string, string>;
+  version: number;
+  updated_at: Date | string;
+};
+
+type SavedVersionRow = {
+  version: number;
+  updated_at: Date | string;
+};
+
 export async function GET() {
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ ok: false, error: "Accounts are not configured." }, { status: 503 });
@@ -89,19 +148,23 @@ export async function GET() {
     return NextResponse.json({ ok: false, error: "Sign in first." }, { status: 401 });
   }
 
-  const result = await getPool().query<{
-    bookmarks: string[];
-    completed: string[];
-    visited: Record<string, number>;
-    notes: Record<string, string>;
-  }>(
-    `SELECT bookmarks, completed, visited, notes
-     FROM cscosmos_learning
-     WHERE user_id = $1`,
-    [user.id]
-  );
+  let row: LearningRow | undefined;
+  try {
+    const result = await getPool().query<LearningRow>(
+      `SELECT bookmarks, completed, visited, notes, version, updated_at
+       FROM cscosmos_learning
+       WHERE user_id = $1`,
+      [user.id]
+    );
+    row = result.rows[0];
+  } catch (error) {
+    console.error("[learning] load failed:", error);
+    return NextResponse.json(
+      { ok: false, error: "Could not load learning state. Try again later." },
+      { status: 503 }
+    );
+  }
 
-  const row = result.rows[0];
   return NextResponse.json(
     {
       ok: true,
@@ -111,6 +174,8 @@ export async function GET() {
         visited: row?.visited ?? {},
         notes: row?.notes ?? {},
       },
+      version: row ? normalizeVersion(row.version) : 0,
+      updatedAt: toIsoTimestamp(row?.updated_at),
     },
     { headers: { "Cache-Control": "no-store" } }
   );
@@ -165,12 +230,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
   }
 
-  const payload = body as {
-    bookmarks?: unknown;
-    completed?: unknown;
-    visited?: unknown;
-    notes?: unknown;
-  };
+  const payload =
+    body && typeof body === "object" && !Array.isArray(body)
+      ? (body as {
+          bookmarks?: unknown;
+          completed?: unknown;
+          visited?: unknown;
+          notes?: unknown;
+          version?: unknown;
+          baseVersion?: unknown;
+        })
+      : {};
 
   if (
     !validStringArray(payload.bookmarks, 500) ||
@@ -181,27 +251,109 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Invalid learning state." }, { status: 400 });
   }
 
+  const parsedVersion = parseSyncBaseVersion(payload);
+  if (!parsedVersion.ok) {
+    return NextResponse.json({ ok: false, error: "Invalid sync version." }, { status: 400 });
+  }
+  const baseVersion = parsedVersion.baseVersion;
+
   const knownSlugs = getKnownLearningSlugs();
   const bookmarks = sanitizeLearningSlugs(payload.bookmarks, knownSlugs);
   const completed = sanitizeLearningSlugs(payload.completed, knownSlugs);
+  const visitedJson = JSON.stringify(payload.visited);
+  const notesJson = JSON.stringify(payload.notes);
 
   try {
-    await getPool().query(
-      `INSERT INTO cscosmos_learning (user_id, bookmarks, completed, visited, notes, updated_at)
-       VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, NOW())
-       ON CONFLICT (user_id) DO UPDATE SET
-         bookmarks = EXCLUDED.bookmarks,
-         completed = EXCLUDED.completed,
-         visited = EXCLUDED.visited,
-         notes = EXCLUDED.notes,
-         updated_at = NOW()`,
-      [
-        user.id,
-        bookmarks,
-        completed,
-        JSON.stringify(payload.visited),
-        JSON.stringify(payload.notes),
-      ]
+    const pool = getPool();
+    let saved: SavedVersionRow | undefined;
+
+    if (baseVersion !== null) {
+      const updated = await pool.query<SavedVersionRow>(
+        `UPDATE cscosmos_learning
+         SET bookmarks = $2,
+             completed = $3,
+             visited = $4::jsonb,
+             notes = $5::jsonb,
+             version = version + 1,
+             updated_at = NOW()
+         WHERE user_id = $1 AND version = $6
+         RETURNING version, updated_at`,
+        [user.id, bookmarks, completed, visitedJson, notesJson, baseVersion]
+      );
+      saved = updated.rows[0];
+
+      if (!saved && canApplyBaseVersion(baseVersion, 0)) {
+        // baseVersion 0 with no existing row: create the first version atomically.
+        const inserted = await pool.query<SavedVersionRow>(
+          `INSERT INTO cscosmos_learning
+             (user_id, bookmarks, completed, visited, notes, version, updated_at)
+           VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, 1, NOW())
+           ON CONFLICT (user_id) DO NOTHING
+           RETURNING version, updated_at`,
+          [user.id, bookmarks, completed, visitedJson, notesJson]
+        );
+        saved = inserted.rows[0];
+      }
+
+      if (!saved) {
+        const current = await pool.query<LearningRow>(
+          `SELECT bookmarks, completed, visited, notes, version, updated_at
+           FROM cscosmos_learning
+           WHERE user_id = $1`,
+          [user.id]
+        );
+        const row = current.rows[0];
+        return NextResponse.json(
+          {
+            ok: false,
+            conflict: true,
+            error: "Learning state changed on another device. Choose which version to keep.",
+            learning: {
+              bookmarks: row?.bookmarks ?? [],
+              completed: row?.completed ?? [],
+              visited: row?.visited ?? {},
+              notes: row?.notes ?? {},
+            },
+            version: row ? normalizeVersion(row.version) : 0,
+            updatedAt: toIsoTimestamp(row?.updated_at),
+          },
+          { status: 409, headers: { "Cache-Control": "no-store" } }
+        );
+      }
+    } else {
+      // Clients without a baseVersion (older clients or an explicit force push)
+      // overwrite the server state and still advance the version counter.
+      const result = await pool.query<SavedVersionRow>(
+        `INSERT INTO cscosmos_learning
+           (user_id, bookmarks, completed, visited, notes, version, updated_at)
+         VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, 1, NOW())
+         ON CONFLICT (user_id) DO UPDATE SET
+           bookmarks = EXCLUDED.bookmarks,
+           completed = EXCLUDED.completed,
+           visited = EXCLUDED.visited,
+           notes = EXCLUDED.notes,
+           version = cscosmos_learning.version + 1,
+           updated_at = NOW()
+         RETURNING version, updated_at`,
+        [user.id, bookmarks, completed, visitedJson, notesJson]
+      );
+      saved = result.rows[0];
+    }
+
+    if (!saved) {
+      return NextResponse.json(
+        { ok: false, error: "Could not save learning state. Try again later." },
+        { status: 503 }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        ok: true,
+        version: normalizeVersion(saved.version),
+        updatedAt: toIsoTimestamp(saved.updated_at),
+      },
+      { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
     console.error("[learning] save failed:", error);
@@ -210,6 +362,4 @@ export async function POST(request: NextRequest) {
       { status: 503 }
     );
   }
-
-  return NextResponse.json({ ok: true });
 }

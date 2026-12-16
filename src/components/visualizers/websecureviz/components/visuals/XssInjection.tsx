@@ -27,9 +27,9 @@ export function XssInjection() {
           {/* Attacker */}
           <div className="flex flex-col items-center z-10">
              <div className="bg-red-950 p-3 rounded-full mb-2">
-                 <User className="h-8 w-8 text-red-500" />
+                 <User className="h-8 w-8 text-red-700 dark:text-red-400" />
              </div>
-             <span className="text-xs font-bold text-red-500">Attacker</span>
+             <span className="text-xs font-bold text-red-700 dark:text-red-400">Attacker</span>
           </div>
 
           {/* Victim */}
@@ -123,7 +123,7 @@ export function XssInjection() {
                 className="bg-white text-black p-4 rounded shadow-xl border-2 border-red-500 min-w-[200px] text-center"
              >
                 <div className="font-bold border-b pb-2 mb-2 flex items-center justify-center gap-2">
-                    <AlertTriangle className="h-4 w-4 text-red-500" />
+                    <AlertTriangle className="h-4 w-4 text-red-700 dark:text-red-400" />
                     Alert
                 </div>
                 Hacked! Cookie Stolen!

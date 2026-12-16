@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { ThemeToggle } from "./ThemeToggle"
+import { GlobalSearchTrigger } from "./GlobalSearch"
 import { Code2, Github, Menu, X } from "lucide-react"
 import { cn } from "../lib/utils"
 import { siteConfig } from "../config/site"
@@ -46,6 +47,7 @@ export function Navbar() {
                 </div>
 
                 <div className="flex items-center gap-2">
+                    <GlobalSearchTrigger onOpen={() => setOpen(false)} />
                     <a
                         href={siteConfig.links.github}
                         target="_blank"

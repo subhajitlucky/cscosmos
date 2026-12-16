@@ -17,7 +17,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import Editor from '@monaco-editor/react';
+import Editor from '@/components/LazyMonacoEditor';
 import { cssProblems, type CssProblem } from '../data/problems';
 import { cn } from '../utils/cn';
 

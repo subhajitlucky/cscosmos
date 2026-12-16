@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /progress
+Disallow: /bookmarks
+Disallow: /review
+Disallow: /certificate
+Disallow: /embed/
+Disallow: /learn/
+Disallow: /tutor
+Disallow: /exercises
+Disallow: /leaderboard
+Disallow: /mock-interview
 
 Sitemap: https://cscosmos.vercel.app/sitemap.xml

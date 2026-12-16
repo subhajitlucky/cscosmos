@@ -6,6 +6,7 @@ import { getModule, getAllModules } from '@/lib/module-registry';
 import { topics } from '@/data/topics';
 import { engineRoutes } from '@/data/engine-routes';
 import type { DomainKey } from '@/data/domains';
+import { buildOgImageDescriptor } from '@/lib/og';
 import { TopicInDevelopment } from '@/components/TopicInDevelopment';
 import { TopicActionBar } from '@/components/learning/TopicActionBar';
 import { TopicNotes } from '@/components/learning/TopicNotes';
@@ -48,6 +49,34 @@ export function generateStaticParams() {
   return params;
 }
 
+function topicPageMetadata(
+  title: string,
+  description: string,
+  kind: string,
+): Metadata {
+  const ogImage = buildOgImageDescriptor(
+    { title, subtitle: description, kind },
+    title,
+  );
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      siteName: 'CSCosmos',
+      type: 'website',
+      images: [ogImage],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
+    },
+  };
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -63,37 +92,42 @@ export async function generateMetadata({
     if (view === 'learn') {
       if (subtopicSlug) {
         const subtopic = topicModule.subtopics.find((item) => item.slug === subtopicSlug);
-        return {
-          title: `${subtopic ? subtopic.title : subtopicSlug} | ${topicModule.title} - CSCosmos`,
-          description: `In-depth interactive deep dive for ${subtopic?.title || subtopicSlug} in ${topicModule.title}.`,
-        };
+        return topicPageMetadata(
+          `${subtopic ? subtopic.title : subtopicSlug} | ${topicModule.title} - CSCosmos`,
+          `In-depth interactive deep dive for ${subtopic?.title || subtopicSlug} in ${topicModule.title}.`,
+          'lesson',
+        );
       }
       if (topicModule.LearnPage) {
-        return {
-          title: `Curriculum & Topics Index | ${topicModule.title} - CSCosmos`,
-          description: `Complete syllabus, topic directory, and interactive visualizers for ${topicModule.title}.`,
-        };
+        return topicPageMetadata(
+          `Curriculum & Topics Index | ${topicModule.title} - CSCosmos`,
+          `Complete syllabus, topic directory, and interactive visualizers for ${topicModule.title}.`,
+          'module',
+        );
       }
     }
 
     if (view === 'lab') {
-      return {
-        title: `Interactive Lab Studio | ${topicModule.title} - CSCosmos`,
-        description: `Hands-on simulation workbench and interactive execution studio for ${topicModule.title}.`,
-      };
+      return topicPageMetadata(
+        `Interactive Lab Studio | ${topicModule.title} - CSCosmos`,
+        `Hands-on simulation workbench and interactive execution studio for ${topicModule.title}.`,
+        'lab',
+      );
     }
 
     if (view === 'problems') {
-      return {
-        title: `Certification Arena | ${topicModule.title} - CSCosmos`,
-        description: `Knowledge checks and certification scenario challenges for ${topicModule.title}.`,
-      };
+      return topicPageMetadata(
+        `Certification Arena | ${topicModule.title} - CSCosmos`,
+        `Knowledge checks and certification scenario challenges for ${topicModule.title}.`,
+        'problems',
+      );
     }
 
-    return {
-      title: `${topicModule.title} - CSCosmos`,
-      description: `Complete curriculum and interactive visualizers for ${topicModule.title}.`,
-    };
+    return topicPageMetadata(
+      `${topicModule.title} - CSCosmos`,
+      `Complete curriculum and interactive visualizers for ${topicModule.title}.`,
+      'module',
+    );
   }
 
   const catalogTopic = topics.find(
@@ -103,10 +137,11 @@ export async function generateMetadata({
   );
 
   if (catalogTopic) {
-    return {
-      title: `${catalogTopic.name} - CSCosmos`,
-      description: `${catalogTopic.shortDescription} Interactive visualizer workbench and comprehensive curriculum coming soon on CSCosmos.`,
-    };
+    return topicPageMetadata(
+      `${catalogTopic.name} - CSCosmos`,
+      `${catalogTopic.shortDescription} Interactive visualizer workbench and comprehensive curriculum coming soon on CSCosmos.`,
+      'topic',
+    );
   }
 
   return { title: 'Topic Not Found - CSCosmos' };

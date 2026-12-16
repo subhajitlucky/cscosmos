@@ -95,7 +95,7 @@ export default function Navbar() {
             className="flex items-center gap-2 text-lg font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span className="rounded-lg border border-border bg-foreground text-background p-1.5 shadow-xs">
-              <ShieldAlert className="w-5 h-5 text-red-500" />
+              <ShieldAlert className="w-5 h-5 text-red-700 dark:text-red-400" />
             </span>
             <span className="text-foreground">WebSecurity</span>
           </Link>

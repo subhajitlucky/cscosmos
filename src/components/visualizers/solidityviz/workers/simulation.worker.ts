@@ -4,6 +4,7 @@
  */
 
 import { SimpleEVM, hexToBytes } from '../sim/SimpleEVM';
+import { fetchVerifiedSolcSource } from '../lib/solc-loader';
 
 // Declare globals that will be populated by the loaded script
 declare const Module: any;
@@ -40,12 +41,7 @@ async function loadSolc(): Promise<any> {
         (async () => {
             try {
                 console.log('[Worker] Starting Solc load...');
-                const version = 'v0.8.26+commit.8a97fa7a';
-                const url = `https://binaries.soliditylang.org/bin/soljson-${version}.js`;
-
-                const response = await fetch(url);
-                if (!response.ok) throw new Error(`Failed to fetch compiler: ${response.statusText}`);
-                const scriptContent = await response.text();
+                const scriptContent = await fetchVerifiedSolcSource();
 
                 const globalEval = eval;
                 globalEval(scriptContent);

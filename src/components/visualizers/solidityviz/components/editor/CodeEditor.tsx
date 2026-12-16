@@ -1,4 +1,4 @@
-import Editor, { type OnMount } from "@monaco-editor/react"
+import Editor, { type OnMount } from "@/components/LazyMonacoEditor"
 import { useTheme } from "../../lib/theme"
 
 type CodeEditorProps = {

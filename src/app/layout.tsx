@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { LayoutWrapper } from '@/components/LayoutWrapper';
 import { EmbedFlag } from '@/components/EmbedFlag';
 import { siteConfig } from '@/config/site';
+import '@/fonts.css';
 import '@/index.css';
 
 export const metadata: Metadata = {

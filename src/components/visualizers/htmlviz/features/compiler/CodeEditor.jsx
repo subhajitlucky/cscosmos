@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import Editor from '@monaco-editor/react';
+import Editor from '@/components/LazyMonacoEditor';
 
 export default function CodeEditor({ code, onChange, language = 'html' }) {
     const handleEditorChange = (value) => {

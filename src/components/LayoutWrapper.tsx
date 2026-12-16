@@ -4,6 +4,7 @@ import React from 'react';
 import { usePathname } from 'next/navigation';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { GlobalSearch } from './GlobalSearch';
 
 // Sub-sites that manage their own autonomous navigation and footer
 // (with built-in CSCosmos back button, breadcrumbs, and sub-routes)
@@ -66,6 +67,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const isSelfContained = segments.some((seg) =>
     SELF_CONTAINED_SUBSITE_ROUTES.has(`/${seg}`)
   );
+  const isEmbed =
+    pathname === '/embed' || (pathname?.startsWith('/embed/') ?? false);
 
   return (
     <>
@@ -76,6 +79,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       {!isSelfContained && <Navbar />}
+      {!isSelfContained && !isEmbed && <GlobalSearch />}
       <main id="main" className="flex-1">{children}</main>
       {!isSelfContained && <Footer />}
     </>

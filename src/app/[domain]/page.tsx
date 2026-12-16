@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { domains, domainPath, type DomainKey } from "@/data/domains";
 import { topics, type Topic } from "@/data/topics";
+import { buildOgImageDescriptor } from "@/lib/og";
 import { TopicCard } from "@/components/TopicCard";
 
 const FULLSTACK_SECTIONS = [
@@ -94,6 +95,14 @@ export async function generateMetadata({
 
     const canonical = domainPath(domain.domainKey);
     const title = `${domain.name} | CSCosmos`;
+    const ogImage = buildOgImageDescriptor(
+        {
+            title: domain.name,
+            subtitle: domain.description,
+            kind: "domain",
+        },
+        title,
+    );
 
     return {
         title,
@@ -105,8 +114,14 @@ export async function generateMetadata({
             url: canonical,
             siteName: "CSCosmos",
             type: "website",
+            images: [ogImage],
         },
-        twitter: { card: "summary" },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description: domain.description,
+            images: [ogImage],
+        },
     };
 }
 

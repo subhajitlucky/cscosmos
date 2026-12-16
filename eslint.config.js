@@ -4,7 +4,7 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['.next/**', 'dist/**', 'out/**', 'node_modules/**', 'scratch/**', 'next-env.d.ts'],
+    ignores: ['.next/**', 'dist/**', 'out/**', 'node_modules/**', 'scratch/**', 'next-env.d.ts', 'public/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

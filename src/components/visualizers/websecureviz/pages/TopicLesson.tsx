@@ -88,7 +88,7 @@ export default function TopicLesson({ topicId }: TopicLessonProps) {
       <header className="space-y-4 border-b border-border/80 pb-6">
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-red-500 bg-red-500/10 border border-red-500/20 px-2.5 py-0.5 rounded-full">
+            <span className="font-bold text-red-700 dark:text-red-400 bg-red-500/10 border border-red-500/20 px-2.5 py-0.5 rounded-full">
               Module {currentIndex + 1} of {securityTopics.length}
             </span>
             <span className="font-medium text-muted-foreground bg-muted px-2.5 py-0.5 rounded-full">
@@ -114,7 +114,7 @@ export default function TopicLesson({ topicId }: TopicLessonProps) {
       {/* Core Definition Card */}
       <section className="rounded-xl border border-border bg-card p-6 sm:p-7 space-y-3">
         <div className="flex items-center gap-2 text-foreground font-bold text-sm uppercase tracking-wider">
-          <BookOpen className="h-4 w-4 text-red-500" />
+          <BookOpen className="h-4 w-4 text-red-700 dark:text-red-400" />
           <span>Core Concept & Mental Model</span>
         </div>
         <p className="text-foreground/90 text-sm sm:text-base leading-relaxed">

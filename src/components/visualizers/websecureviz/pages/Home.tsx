@@ -50,7 +50,7 @@ export default function Home() {
             href={`${TOPIC_BASE_PATH}/lab`}
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-7 py-3.5 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
           >
-            <FlaskConical className="h-4 w-4 text-red-500" />
+            <FlaskConical className="h-4 w-4 text-red-700 dark:text-red-400" />
             <span>Security Lab</span>
           </Link>
 
@@ -83,15 +83,15 @@ export default function Home() {
 
           <div className="space-y-3 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
             <div className="flex items-center gap-3 border-t border-border pt-3">
-              <span className="font-bold text-red-500">01</span>
+              <span className="font-bold text-red-700 dark:text-red-400">01</span>
               <span>Origin Isolation &amp; Cross-Origin Handshakes</span>
             </div>
             <div className="flex items-center gap-3 border-t border-border pt-3">
-              <span className="font-bold text-red-500">02</span>
+              <span className="font-bold text-red-700 dark:text-red-400">02</span>
               <span>DOM Parser Sinks &amp; Output Sanitization</span>
             </div>
             <div className="flex items-center gap-3 border-t border-border pt-3">
-              <span className="font-bold text-red-500">03</span>
+              <span className="font-bold text-red-700 dark:text-red-400">03</span>
               <span>Ambient Authority &amp; Defense-in-Depth Headers</span>
             </div>
           </div>
@@ -99,21 +99,21 @@ export default function Home() {
 
         {/* Security Transaction Monitor */}
         <div className="overflow-hidden rounded-xl border border-border bg-zinc-950 font-mono text-xs text-zinc-200">
-          <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3 text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3 text-[10px] uppercase tracking-[0.16em] text-zinc-300">
             <span>Security Header Audit</span>
             <span className="text-emerald-400">ENFORCED</span>
           </div>
           <div className="divide-y divide-zinc-800/80">
             {SECURITY_INSPECTION.map((row) => (
               <div key={row.label} className="flex items-center gap-4 px-4 py-2.5">
-                <span className="w-16 shrink-0 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                <span className="w-16 shrink-0 text-[10px] font-bold uppercase tracking-widest text-zinc-300">
                   {row.label}
                 </span>
                 <span className={row.tone}>{row.value}</span>
               </div>
             ))}
           </div>
-          <div className="border-t border-zinc-800 px-4 py-2.5 text-[10px] text-zinc-500">
+          <div className="border-t border-zinc-800 px-4 py-2.5 text-[10px] text-zinc-300">
             Configure and test live policies in the Security Lab.
           </div>
         </div>

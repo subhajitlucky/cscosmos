@@ -1,18 +1,17 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ReferenceDot,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import dynamic from 'next/dynamic';
+import type { ThresholdChartPoint, ThresholdChartProps } from './ThresholdChart';
 import { Lock, Unlock } from 'lucide-react';
+
+const ThresholdChart = dynamic<ThresholdChartProps>(
+  () => import('./ThresholdChart'),
+  {
+    ssr: false,
+    loading: () => <div className="h-full w-full" aria-hidden="true" />,
+  },
+);
 
 const THRESHOLD = 128 * 1024;
 
@@ -26,7 +25,7 @@ function effectiveLatency(bytes: number): number {
   return bytes >= THRESHOLD ? mmapLatency(bytes) : heapLatency(bytes);
 }
 
-const CHART_DATA = Array.from({ length: 25 }, (_, i) => {
+const CHART_DATA: ThresholdChartPoint[] = Array.from({ length: 25 }, (_, i) => {
   const bytes = Math.round(1024 * 2 ** (i / 2)); // 1 KB → 4 MB, half-octave steps
   return {
     bytes,
@@ -110,33 +109,12 @@ export function ThresholdLab() {
         </div>
 
         <div className="h-56">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={CHART_DATA} margin={{ top: 8, right: 12, bottom: 0, left: -8 }}>
-              <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-              <XAxis
-                dataKey="bytes"
-                type="number"
-                scale="log"
-                domain={[1024, 4194304]}
-                tickFormatter={(v: number) => formatBytes(v)}
-                tick={{ fontSize: 10 }}
-              />
-              <YAxis tick={{ fontSize: 10 }} unit=" ns" width={52} />
-              <Tooltip
-                formatter={(v: unknown, name: unknown) => [`~${String(v)} ns`, name === 'heap' ? 'heap bins (model)' : name === 'mmap' ? 'mmap (model)' : 'effective (routed)']}
-                labelFormatter={(_, payload) => {
-                  const p = (payload ?? [])[0]?.payload as { bytes?: number } | undefined;
-                  return p?.bytes ? formatBytes(p.bytes) : '';
-                }}
-                contentStyle={{ fontSize: 11, borderRadius: 8 }}
-              />
-              <ReferenceLine x={THRESHOLD} stroke="#e11d48" strokeDasharray="5 4" label={{ value: '128 KB threshold', position: 'insideTopRight', fontSize: 10, fill: '#e11d48' }} />
-              <Area type="monotone" dataKey="heap" stroke="#059669" fill="#059669" fillOpacity={0.08} strokeWidth={2} name="heap" />
-              <Area type="monotone" dataKey="mmap" stroke="#0284c7" fill="#0284c7" fillOpacity={0.08} strokeWidth={2} name="mmap" />
-              <Area type="stepAfter" dataKey="effective" stroke="#111827" strokeWidth={2.5} fillOpacity={0} name="effective" />
-              <ReferenceDot x={sizeBytes} y={latency} r={6} fill="#059669" stroke="#fff" strokeWidth={2} />
-            </AreaChart>
-          </ResponsiveContainer>
+          <ThresholdChart
+            data={CHART_DATA}
+            threshold={THRESHOLD}
+            sizeBytes={sizeBytes}
+            latency={latency}
+          />
         </div>
         <p className="text-[11px]" style={{ color: 'var(--mem-muted)' }}>
           Model curves (representative, not benchmarks): heap service grows slowly with size; mmap jumps by the

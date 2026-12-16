@@ -14,7 +14,7 @@ export default function Footer() {
             href={TOPIC_BASE_PATH}
             className="flex items-center gap-2 text-xl font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600/10 text-red-500 border border-red-500/20">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600/10 text-red-700 dark:text-red-400 border border-red-500/20">
               <ShieldCheck size={20} />
             </span>
             <span className="text-foreground">Web Security</span>

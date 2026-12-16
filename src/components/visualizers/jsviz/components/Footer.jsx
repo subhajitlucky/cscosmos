@@ -17,7 +17,7 @@ const Footer = () => {
             </span>
             <Link 
               href="/topics" 
-              className="text-xs font-mono flex items-center gap-1 opacity-70 hover:opacity-100 hover:text-brand-lime transition-all"
+              className="text-xs font-mono flex items-center gap-1 hover:text-brand-lime transition-all"
               style={{ color: 'var(--text-muted)' }}
             >
               <ArrowLeft size={12} /> ← CSCosmos Catalog
@@ -29,13 +29,13 @@ const Footer = () => {
         </div>
 
         <div className="flex space-x-6 opacity-70">
-          <a href="#" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
+          <a href="#" aria-label="GitHub" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
             <Github size={20} />
           </a>
-          <a href="#" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
+          <a href="#" aria-label="Twitter" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
             <Twitter size={20} />
           </a>
-          <a href="#" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
+          <a href="#" aria-label="LinkedIn" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
             <Linkedin size={20} />
           </a>
         </div>

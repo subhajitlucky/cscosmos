@@ -1,44 +1,148 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AlertTriangle, ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
 import {
-  LEARNING_EVENT,
-  LEARNING_STORAGE_KEY,
   readLearningState,
+  readNotes,
+  readSyncVersion,
   writeLearningState,
+  writeNotes,
+  writeSyncVersion,
   type LearningState,
 } from "@/lib/local-learning";
 
-const NOTES_KEY = "cscosmos:notes:v1";
+type ServerLearning = LearningState & { notes?: Record<string, string> };
 
-function readNotes(): Record<string, string> {
+interface ConflictState {
+  learning: ServerLearning;
+  version: number;
+  updatedAt: string | null;
+}
+
+async function readJson(response: Response): Promise<Record<string, unknown>> {
   try {
-    const raw = window.localStorage.getItem(NOTES_KEY);
-    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    const payload: unknown = await response.json();
+    return payload && typeof payload === "object" && !Array.isArray(payload)
+      ? (payload as Record<string, unknown>)
+      : {};
   } catch {
     return {};
   }
 }
 
+function normalizeLearning(value: unknown): ServerLearning {
+  const learning =
+    value && typeof value === "object" && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : {};
+  return {
+    bookmarks: Array.isArray(learning.bookmarks)
+      ? learning.bookmarks.filter((item): item is string => typeof item === "string")
+      : [],
+    completed: Array.isArray(learning.completed)
+      ? learning.completed.filter((item): item is string => typeof item === "string")
+      : [],
+    visited:
+      learning.visited && typeof learning.visited === "object" && !Array.isArray(learning.visited)
+        ? (learning.visited as Record<string, number>)
+        : {},
+    notes:
+      learning.notes && typeof learning.notes === "object" && !Array.isArray(learning.notes)
+        ? (learning.notes as Record<string, string>)
+        : {},
+  };
+}
+
+function isValidVersion(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+}
+
+function formatUpdatedAt(value: string | null): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleString();
+}
+
 export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [knownVersion, setKnownVersion] = useState<number | null>(null);
+  const [knownUpdatedAt, setKnownUpdatedAt] = useState<string | null>(null);
+  const [conflict, setConflict] = useState<ConflictState | null>(null);
 
-  const push = async () => {
+  useEffect(() => {
+    setKnownVersion(readSyncVersion());
+  }, []);
+
+  const applyServerState = (
+    learning: ServerLearning,
+    version?: unknown,
+    updatedAt?: unknown
+  ) => {
+    writeLearningState({
+      bookmarks: learning.bookmarks,
+      completed: learning.completed,
+      visited: learning.visited,
+    });
+    writeNotes(learning.notes ?? {});
+    if (isValidVersion(version)) {
+      writeSyncVersion(version);
+      setKnownVersion(version);
+    }
+    setKnownUpdatedAt(typeof updatedAt === "string" ? updatedAt : null);
+  };
+
+  const push = async (force = false) => {
     setStatus("loading");
     setMessage("");
+    setConflict(null);
     try {
+      const localState = readLearningState();
+      const baseVersion = force ? null : readSyncVersion();
       const response = await fetch("/api/user/learning", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...readLearningState(), notes: readNotes() }),
+        body: JSON.stringify({
+          ...localState,
+          notes: readNotes(),
+          ...(baseVersion !== null ? { baseVersion } : {}),
+        }),
       });
-      const payload = await response.json();
-      if (!response.ok || !payload.ok) throw new Error(payload.error || "Sync failed.");
+      const payload = await readJson(response);
+
+      if (response.status === 409 && payload.conflict) {
+        setConflict({
+          learning: normalizeLearning(payload.learning),
+          version: isValidVersion(payload.version) ? payload.version : 0,
+          updatedAt: typeof payload.updatedAt === "string" ? payload.updatedAt : null,
+        });
+        setStatus("idle");
+        setMessage(
+          typeof payload.error === "string"
+            ? payload.error
+            : "Your account changed on another device. Choose which version to keep."
+        );
+        return;
+      }
+
+      if (!response.ok || !payload.ok) {
+        throw new Error(typeof payload.error === "string" ? payload.error : "Sync failed.");
+      }
+
+      if (isValidVersion(payload.version)) {
+        writeSyncVersion(payload.version);
+        setKnownVersion(payload.version);
+      }
+      setKnownUpdatedAt(typeof payload.updatedAt === "string" ? payload.updatedAt : null);
       setStatus("success");
-      setMessage("Progress, bookmarks, and notes pushed to your account.");
+      setMessage(
+        force
+          ? "Kept this device's state and saved it to your account."
+          : "Progress, bookmarks, and notes pushed to your account."
+      );
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "Sync failed.");
@@ -48,26 +152,33 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
   const pull = async () => {
     setStatus("loading");
     setMessage("");
+    setConflict(null);
     try {
       const response = await fetch("/api/user/learning", { cache: "no-store" });
-      const payload = await response.json();
-      if (!response.ok || !payload.ok) throw new Error(payload.error || "Sync failed.");
+      const payload = await readJson(response);
+      if (!response.ok || !payload.ok) {
+        throw new Error(typeof payload.error === "string" ? payload.error : "Sync failed.");
+      }
 
-      const learning = payload.learning as LearningState;
-      writeLearningState({
-        bookmarks: learning.bookmarks ?? [],
-        completed: learning.completed ?? [],
-        visited: learning.visited ?? {},
-      });
-      window.localStorage.setItem(NOTES_KEY, JSON.stringify(payload.learning?.notes ?? {}));
-      window.dispatchEvent(new Event("cscosmos:notes-updated"));
-      window.dispatchEvent(new Event(LEARNING_EVENT));
+      applyServerState(normalizeLearning(payload.learning), payload.version, payload.updatedAt);
       setStatus("success");
       setMessage("Pulled your account state to this device.");
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "Sync failed.");
     }
+  };
+
+  const useServerVersion = () => {
+    if (!conflict) return;
+    applyServerState(conflict.learning, conflict.version, conflict.updatedAt);
+    setConflict(null);
+    setStatus("success");
+    setMessage("Applied the account version to this device.");
+  };
+
+  const keepLocalVersion = () => {
+    void push(true);
   };
 
   if (!loggedIn) {
@@ -93,6 +204,9 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
     );
   }
 
+  const updatedLabel = formatUpdatedAt(knownUpdatedAt);
+  const conflictUpdatedLabel = conflict ? formatUpdatedAt(conflict.updatedAt) : null;
+
   return (
     <div className="rounded-xl border border-border bg-card/60 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -103,30 +217,86 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
           <p className="mt-1 text-sm text-muted-foreground">
             Keep this device and your account in step.
           </p>
+          {knownVersion !== null && (
+            <p className="mt-1 text-[11px] font-mono text-muted-foreground">
+              Last synced version: v{knownVersion}
+              {updatedLabel ? ` · ${updatedLabel}` : ""}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={push}
+            onClick={() => void push()}
             disabled={status === "loading"}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-secondary/40"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-secondary/40 disabled:opacity-50"
           >
             <ArrowUpFromLine className="h-3.5 w-3.5" aria-hidden="true" />
             Push local
           </button>
           <button
             type="button"
-            onClick={pull}
+            onClick={() => void pull()}
             disabled={status === "loading"}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-secondary/40"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-secondary/40 disabled:opacity-50"
           >
             <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
             Pull account
           </button>
         </div>
       </div>
+
+      {conflict && (
+        <div
+          role="alert"
+          className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3"
+        >
+          <div className="flex items-start gap-2">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-foreground">Sync conflict</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Your account is at version v{conflict.version}
+                {conflictUpdatedLabel ? ` (${conflictUpdatedLabel})` : ""}, which differs from
+                the version this device last synced. Choose which copy to keep:
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={useServerVersion}
+                  disabled={status === "loading"}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-[11px] font-semibold text-foreground hover:bg-secondary/40 disabled:opacity-50"
+                >
+                  <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
+                  Use server version (Pull)
+                </button>
+                <button
+                  type="button"
+                  onClick={keepLocalVersion}
+                  disabled={status === "loading"}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-[11px] font-semibold text-foreground hover:bg-secondary/40 disabled:opacity-50"
+                >
+                  <ArrowUpFromLine className="h-3.5 w-3.5" aria-hidden="true" />
+                  Keep local (force push)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {message && (
-        <p className={`mt-2 text-xs ${status === "success" ? "text-emerald-500" : "text-red-500"}`}>
+        <p
+          role="status"
+          aria-live="polite"
+          className={`mt-2 text-xs ${
+            conflict
+              ? "text-amber-500"
+              : status === "success"
+                ? "text-emerald-500"
+                : "text-red-500"
+          }`}
+        >
           {message}
         </p>
       )}

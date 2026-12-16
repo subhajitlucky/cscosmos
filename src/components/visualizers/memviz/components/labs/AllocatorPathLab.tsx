@@ -1,18 +1,18 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import dynamic from 'next/dynamic';
+import type { AllocatorPathChartDatum } from './AllocatorPathChart';
 import { ArrowDown } from 'lucide-react';
 import { routeForSize, type AllocPath } from '../../lib/heapSim';
+
+const AllocatorPathChart = dynamic<{ data: AllocatorPathChartDatum[] }>(
+  () => import('./AllocatorPathChart'),
+  {
+    ssr: false,
+    loading: () => <div className="h-full w-full" aria-hidden="true" />,
+  },
+);
 
 const PATHS: { id: AllocPath; label: string; latencyNs: number; blurb: string }[] = [
   { id: 'tcache', label: 'tcache', latencyNs: 17, blurb: 'Per-thread exact-size pop. No lock, no search.' },
@@ -122,26 +122,7 @@ export function AllocatorPathLab() {
             Typical serving latency by path (representative, ns — log feel, linear scale)
           </div>
           <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 5, right: 12, bottom: 0, left: -8 }}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-                <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-                <YAxis tick={{ fontSize: 10 }} />
-                <Tooltip
-                  formatter={(v: unknown) => [`~${String(v)} ns`, 'typical latency']}
-                  contentStyle={{ fontSize: 11, borderRadius: 8 }}
-                />
-                <Bar dataKey="ns" radius={[6, 6, 0, 0]}>
-                  {chartData.map((d) => (
-                    <Cell
-                      key={d.name}
-                      fill={d.active ? '#059669' : '#94a3b8'}
-                      fillOpacity={d.active ? 1 : 0.45}
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+            <AllocatorPathChart data={chartData} />
           </div>
           <p className="text-[11px] mt-2" style={{ color: 'var(--mem-muted)' }}>
             The mmap bar is ~50–90× the tcache bar — that cliff is why the adaptive threshold exists:

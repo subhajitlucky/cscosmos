@@ -1,0 +1,79 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const THEMES = ['light', 'dark'] as const;
+
+const ROUTES = [
+  { name: 'home', path: '/' },
+  { name: 'topics', path: '/topics' },
+  { name: 'corecs-hub', path: '/corecs' },
+  { name: 'memory-allocators', path: '/corecs/memory-allocators' },
+  { name: 'jsviz', path: '/fullstack/jsviz' },
+  { name: 'websecurity', path: '/security/websecurity' },
+] as const;
+
+test.describe('accessibility (axe-core)', () => {
+  for (const route of ROUTES) {
+    for (const theme of THEMES) {
+      test(`${route.name} (${route.path}) has no serious or critical violations in ${theme} theme`, async ({
+        page,
+      }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.addInitScript((selectedTheme) => {
+          try {
+            window.localStorage.setItem('cscosmos-ui-theme', selectedTheme);
+          } catch {
+            // localStorage may be unavailable; the app falls back to its default theme.
+          }
+        }, theme);
+
+        await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+        await page.waitForLoadState('load');
+        await expect(page.locator('html')).toHaveClass(new RegExp(`\\b${theme}\\b`));
+
+        // Keep finite entrance animations at their end state without waiting on
+        // invisible transitions; axe should scan the settled page.
+        await page.addStyleTag({
+          content: `
+            *, *::before, *::after {
+              animation-duration: 0.001ms !important;
+              animation-delay: 0ms !important;
+              animation-iteration-count: 1 !important;
+              transition-duration: 0.001ms !important;
+              transition-delay: 0ms !important;
+              scroll-behavior: auto !important;
+            }
+          `,
+        });
+        // Let the browser recalculate styles and finish the shortened
+        // entrance animations before axe samples computed colors/opacity.
+        await page.waitForTimeout(300);
+
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze();
+
+        const seriousOrCritical = results.violations
+          .filter((violation) => violation.impact === 'serious' || violation.impact === 'critical')
+          .map((violation) => ({
+            id: violation.id,
+            impact: violation.impact,
+            help: violation.help,
+            nodes: violation.nodes.slice(0, 5).map((node) => ({
+              target: node.target.join(' '),
+              summary: node.failureSummary,
+            })),
+          }));
+
+        expect(
+          seriousOrCritical,
+          `${route.path} (${theme}) has serious/critical axe violations:\n${JSON.stringify(
+            seriousOrCritical,
+            null,
+            2,
+          )}`,
+        ).toEqual([]);
+      });
+    }
+  }
+});

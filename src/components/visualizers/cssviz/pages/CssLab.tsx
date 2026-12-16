@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import Editor from '@monaco-editor/react';
+import Editor from '@/components/LazyMonacoEditor';
 import {
   FlaskConical,
   RotateCcw,

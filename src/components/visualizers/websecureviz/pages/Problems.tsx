@@ -163,7 +163,7 @@ export default function Problems() {
       <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-500">
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-400">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Security Certification Practice</span>
             </div>
@@ -260,7 +260,7 @@ export default function Problems() {
               className={cn(
                 'rounded-md px-2.5 py-1 transition-colors',
                 selectedDifficulty === diff
-                  ? 'bg-red-500/15 text-red-500 font-semibold border border-red-500/30'
+                  ? 'bg-red-500/15 text-red-700 dark:text-red-400 font-semibold border border-red-500/30'
                   : 'hover:text-foreground'
               )}
             >
@@ -283,7 +283,7 @@ export default function Problems() {
               setSelectedDifficulty('all');
               setSearchQuery('');
             }}
-            className="mt-3 text-sm text-red-500 hover:underline font-medium"
+            className="mt-3 text-sm text-red-700 dark:text-red-400 hover:underline font-medium"
           >
             Clear all filters
           </button>
@@ -344,7 +344,7 @@ export default function Problems() {
                 {/* Meta header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-red-500 bg-red-500/10 border border-red-500/20 px-2.5 py-1 rounded-md">
+                    <span className="text-xs font-bold text-red-700 dark:text-red-400 bg-red-500/10 border border-red-500/20 px-2.5 py-1 rounded-md">
                       Question #{currentProblem.id}
                     </span>
                     <span className="text-xs font-medium text-muted-foreground bg-muted px-2.5 py-1 rounded-md">

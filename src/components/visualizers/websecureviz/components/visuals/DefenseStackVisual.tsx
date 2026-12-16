@@ -136,7 +136,7 @@ export function DefenseStackVisual() {
     <div className="bg-card border border-border rounded-xl p-6 sm:p-8 flex flex-col gap-6 w-full max-w-4xl mx-auto shadow-xs">
       <div className="flex items-center justify-between border-b border-border/60 pb-3">
         <div className="flex items-center gap-2">
-          <Layers className="h-5 w-5 text-red-500" />
+          <Layers className="h-5 w-5 text-red-700 dark:text-red-400" />
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
             Defense-in-Depth Layered Switchboard
           </span>

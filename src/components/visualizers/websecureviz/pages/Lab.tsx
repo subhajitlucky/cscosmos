@@ -22,6 +22,41 @@ import { CookieSecurity } from '../components/visuals/CookieSecurity';
 import { ClickjackingVisual } from '../components/visuals/ClickjackingVisual';
 
 type LabTab = 'csp' | 'cors' | 'xss' | 'cookies' | 'clickjacking';
+type XssDefenseMode = 'raw' | 'naive' | 'escape' | 'purify';
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+/**
+ * Genuine allowlist sanitizer: every tag except attribute-free <b>/<i> is
+ * escaped as text, so event handlers and javascript: URLs can never survive
+ * as executable markup. The result is safe to render inside the sandboxed
+ * preview iframe (and still requires no scripts or same-origin access there).
+ */
+function sanitizeWithAllowlist(value: string): string {
+  let result = '';
+  let lastIndex = 0;
+  const tagPattern = /<\/?[^>]*>/g;
+  let match: RegExpExecArray | null;
+  while ((match = tagPattern.exec(value)) !== null) {
+    result += escapeHtml(value.slice(lastIndex, match.index));
+    const tag = match[0];
+    if (/^<(b|i)>$/i.test(tag) || /^<\/(b|i)>$/i.test(tag)) {
+      result += tag.toLowerCase();
+    } else {
+      result += escapeHtml(tag);
+    }
+    lastIndex = match.index + tag.length;
+  }
+  result += escapeHtml(value.slice(lastIndex));
+  return result;
+}
 
 export default function Lab() {
   const [activeTab, setActiveTab] = useState<LabTab>('csp');
@@ -46,7 +81,7 @@ export default function Lab() {
   const [xssPayload, setXssPayload] = useState<string>(
     '<img src="invalid" onerror="alert(\'Stealing session cookies: \' + document.cookie)" />'
   );
-  const [xssDefenseMode, setXssDefenseMode] = useState<'raw' | 'naive' | 'escape' | 'purify'>('raw');
+  const [xssDefenseMode, setXssDefenseMode] = useState<XssDefenseMode>('raw');
 
   // Evaluate CSP against test assets
   const evaluateCspAsset = (
@@ -142,29 +177,25 @@ export default function Lab() {
         output: xssPayload,
         escaped: false,
         dangerous: true,
-        summary: 'Vulnerable: Raw string passed to innerHTML without sanitization. Script payload will execute!',
+        summary:
+          'Vulnerable: Raw string passed to innerHTML without sanitization. In a real app this payload could execute in the page origin and read cookies or storage. The preview below is inert: it renders in a sandboxed iframe without scripts or same-origin access.',
       };
     }
     if (xssDefenseMode === 'naive') {
       // Strips only exact <script> tags
       const sanitized = xssPayload.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
-      const stillHasPayload = sanitized.includes('onerror=') || sanitized.includes('onload=') || sanitized.includes('javascript:');
+      const stillHasPayload = /on\w+\s*=|javascript:/i.test(sanitized);
       return {
         output: sanitized,
         escaped: false,
         dangerous: stillHasPayload,
         summary: stillHasPayload
-          ? 'Bypassed! Naive script stripping failed: event handlers (<img onerror=...>) still executed!'
-          : 'Script tag stripped, but naive regexes fail against complex nested vectors.',
+          ? 'Bypassed! Naive script stripping failed: event handlers or javascript: URLs survive the regex. They would execute in a vulnerable app; the sandboxed preview below keeps them inert.'
+          : 'Script tag stripped, but naive regexes fail against complex nested vectors and unquoted attribute tricks.',
       };
     }
     if (xssDefenseMode === 'escape') {
-      const escaped = xssPayload
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+      const escaped = escapeHtml(xssPayload);
       return {
         output: escaped,
         escaped: true,
@@ -172,16 +203,14 @@ export default function Lab() {
         summary: 'Safe Context Encoding: HTML metacharacters converted to harmless text entities. Browser parses as text only.',
       };
     }
-    // purify simulation: retains safe tags (<b>, <i>), removes dangerous attributes (onerror, onload, javascript:)
-    const purified = xssPayload
-      .replace(/on\w+="[^"]*"/gi, '')
-      .replace(/on\w+='[^']*'/gi, '')
-      .replace(/href="javascript:[^"]*"/gi, 'href="#"');
+    // Allowlist sanitizer: keeps only attribute-free <b>/<i> tags and escapes everything else.
+    const purified = sanitizeWithAllowlist(xssPayload);
     return {
       output: purified,
       escaped: false,
       dangerous: false,
-      summary: 'DOMPurify Semantic Sanitization: Preserved valid HTML tags while actively stripping executable JavaScript event handlers and protocols.',
+      summary:
+        'Allowlist Sanitization: Keeps only attribute-free <b> and <i> formatting tags and escapes all other markup, removing scripts, event handlers, and javascript: URLs. The preview renders inertly in a scripting-disabled sandbox.',
     };
   };
 
@@ -198,7 +227,7 @@ export default function Lab() {
       <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-500">
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-400">
               <FlaskConical className="h-3.5 w-3.5" />
               <span>Multi-Tool Security Sandbox</span>
             </div>
@@ -490,13 +519,13 @@ export default function Lab() {
                   <div className="flex gap-2 pt-1">
                     <button
                       onClick={() => setCorsServerAao('https://app.frontend.com')}
-                      className="text-[10px] text-red-500 hover:underline"
+                      className="text-[10px] text-red-700 dark:text-red-400 hover:underline"
                     >
                       Set matching origin
                     </button>
                     <button
                       onClick={() => setCorsServerAao('*')}
-                      className="text-[10px] text-red-500 hover:underline"
+                      className="text-[10px] text-red-700 dark:text-red-400 hover:underline"
                     >
                       Set wildcard (*)
                     </button>
@@ -561,7 +590,7 @@ export default function Lab() {
           <div className="rounded-xl border border-border bg-card p-6 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
               <span>XSS Payload Injector & Defense Analyzer</span>
-              <span className="text-xs text-red-500">Safe In-Memory Sandbox</span>
+              <span className="text-xs text-red-700 dark:text-red-400">Isolated Sandboxed Preview</span>
             </h3>
 
             {/* Payload Presets */}
@@ -600,11 +629,11 @@ export default function Lab() {
                   { id: 'raw', label: '1. Raw Unescaped (Vulnerable)' },
                   { id: 'naive', label: '2. Naive Script Strip' },
                   { id: 'escape', label: '3. Context Entity Escape' },
-                  { id: 'purify', label: '4. DOMPurify Sanitizer' },
+                  { id: 'purify', label: '4. Tag Allowlist Sanitizer' },
                 ].map((mode) => (
                   <button
                     key={mode.id}
-                    onClick={() => setXssDefenseMode(mode.id as 'raw' | 'naive' | 'escape' | 'purify')}
+                    onClick={() => setXssDefenseMode(mode.id as XssDefenseMode)}
                     className={cn(
                       'p-2.5 rounded-lg text-xs font-semibold border transition-all text-left',
                       xssDefenseMode === mode.id
@@ -628,18 +657,27 @@ export default function Lab() {
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-xs font-bold text-muted-foreground uppercase">Browser Rendered Result:</span>
-                <div className="rounded-lg border border-border bg-background p-3 text-xs min-h-[60px] flex items-center">
-                  {xssResult.escaped ? (
-                    <span className="font-mono">{xssResult.output}</span>
-                  ) : (
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: xssDefenseMode === 'raw' ? '[Script Execution Blocked in Sandbox]' : xssResult.output,
-                      }}
+                <span className="text-xs font-bold text-muted-foreground uppercase">Browser Rendered Result (Sandboxed):</span>
+                {xssResult.escaped ? (
+                  <div className="rounded-lg border border-border bg-background p-3 text-xs min-h-[60px] flex items-center">
+                    <span className="font-mono break-all">{xssResult.output}</span>
+                  </div>
+                ) : (
+                  <div className="overflow-hidden rounded-lg border border-border bg-white min-h-[60px]">
+                    <iframe
+                      sandbox=""
+                      srcDoc={xssResult.output}
+                      title="Sandboxed XSS payload preview"
+                      referrerPolicy="no-referrer"
+                      className="h-32 w-full border-0 bg-white"
                     />
-                  )}
-                </div>
+                  </div>
+                )}
+                {!xssResult.escaped && (
+                  <p className="text-[11px] text-muted-foreground">
+                    Rendered in a sandboxed iframe with scripts and same-origin access disabled, so payloads stay inert.
+                  </p>
+                )}
               </div>
             </div>
 

@@ -12,7 +12,10 @@ export const dynamic = "force-dynamic";
 
 const IP_LIMIT = 10;
 const IP_WINDOW_SECONDS = 10 * 60;
-const GLOBAL_LIMIT = 300;
+// Per-IP (10/10 min) and per-email (3/10 min) limits are the primary abuse
+// controls. The global counter is only a high-volume circuit breaker so a
+// single attacker cannot deny legitimate sign-ins by exhausting a small cap.
+const GLOBAL_LIMIT = 3000;
 const GLOBAL_WINDOW_SECONDS = 60 * 60;
 const EMAIL_LIMIT = 3;
 

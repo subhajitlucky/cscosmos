@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { isIP } from "node:net";
 import { getPool } from "@/lib/db";
 
@@ -146,6 +147,27 @@ function normalizeIp(raw: string | null): string | null {
   return isIP(value) === 0 ? null : value.toLowerCase();
 }
 
+/**
+ * Deterministic fallback identity derived from request headers. Used only when
+ * no IP header is available so header-forwarding deployments do not collapse
+ * every client into a single shared "unknown" rate-limit bucket.
+ */
+export function getClientFingerprint(request: Request): string {
+  const headerNames = [
+    "user-agent",
+    "accept-language",
+    "accept-encoding",
+    "sec-ch-ua",
+    "sec-ch-ua-mobile",
+    "sec-ch-ua-platform",
+  ];
+  const values = headerNames.map((name) => request.headers.get(name)?.trim() ?? "");
+  if (values.every((value) => value.length === 0)) return "";
+
+  const digest = createHash("sha256").update(values.join("\n")).digest("hex").slice(0, 24);
+  return `fp:${digest}`;
+}
+
 export function getClientIp(request: Request): string {
   const realIp = normalizeIp(request.headers.get("x-real-ip"));
   if (realIp) return realIp.slice(0, 100);
@@ -158,6 +180,9 @@ export function getClientIp(request: Request): string {
       if (candidate) return candidate.slice(0, 100);
     }
   }
+
+  const fingerprint = getClientFingerprint(request);
+  if (fingerprint) return fingerprint;
 
   return "unknown";
 }

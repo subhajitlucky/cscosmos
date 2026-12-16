@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
-import Editor from '@monaco-editor/react';
+import Editor from '@/components/LazyMonacoEditor';
 import { Play, Trash2, Terminal, Code } from 'lucide-react';
 import { useTheme } from '@/context/useTheme';
 

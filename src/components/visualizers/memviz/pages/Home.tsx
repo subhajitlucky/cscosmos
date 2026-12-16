@@ -100,7 +100,7 @@ export function Home() {
           <div className="mem-rise flex flex-wrap items-center gap-3" style={{ animationDelay: '240ms' }}>
             <Link
               href={`${basePath}/learn/${nextLesson.id}`}
-              className="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-bold text-white dark:text-emerald-950 shadow-lg transition-all hover:-translate-y-0.5 hover:opacity-90"
               style={{ backgroundColor: 'var(--mem-primary)', boxShadow: '0 10px 28px -10px var(--mem-primary)' }}
             >
               <BookOpen className="h-4 w-4" />

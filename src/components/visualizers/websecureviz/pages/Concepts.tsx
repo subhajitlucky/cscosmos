@@ -30,13 +30,13 @@ export default function Concepts() {
               className="group p-5 flex items-center justify-between gap-4 hover:bg-muted/50 transition-colors"
             >
               <div className="flex items-start sm:items-center gap-4">
-                <span className="font-mono text-xs font-bold text-red-500 bg-red-500/10 px-2.5 py-1 rounded shrink-0">
+                <span className="font-mono text-xs font-bold text-red-700 dark:text-red-400 bg-red-500/10 px-2.5 py-1 rounded shrink-0">
                   {numberStr}
                 </span>
 
                 <div className="space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-bold text-foreground group-hover:text-red-500 transition-colors">
+                    <h2 className="text-base font-bold text-foreground group-hover:text-red-700 dark:text-red-400 transition-colors">
                       {topic.name}
                     </h2>
                     <span className="text-[11px] font-mono text-muted-foreground">

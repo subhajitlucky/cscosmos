@@ -100,7 +100,7 @@ export function CspBuilder() {
 
             <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
-                    <Label htmlFor="inline" className="text-base font-medium text-red-500">unsafe-inline</Label>
+                    <Label htmlFor="inline" className="text-base font-medium text-red-700 dark:text-red-400">unsafe-inline</Label>
                     <p className="text-xs text-muted-foreground">Allow inline &lt;script&gt; tags (Dangerous!)</p>
                 </div>
                 <SimpleSwitch id="inline" checked={allowInline} onCheckedChange={setAllowInline} />

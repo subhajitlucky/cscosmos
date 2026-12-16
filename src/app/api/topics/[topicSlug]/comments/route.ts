@@ -1,14 +1,32 @@
-import { randomUUID } from "crypto";
+import { createHash, randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getPool, isDatabaseConfigured } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth-server";
-import { isSameOriginRequest } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIp, isSameOriginRequest } from "@/lib/rate-limit";
+import { getKnownLearningSlugs } from "@/app/api/user/learning/route";
 
 export const dynamic = "force-dynamic";
 
-function maskEmail(email: string): string {
-  const [name, domain] = email.split("@");
-  return `${name.slice(0, 2)}***@${domain}`;
+const COMMENTS_GET_LIMIT = 60;
+const COMMENTS_GET_WINDOW_SECONDS = 60;
+const MAX_TOPIC_SLUG_LENGTH = 160;
+
+let knownTopicSlugs: ReadonlySet<string> | null = null;
+
+/** Stable, non-identifying public author label derived from the user id. */
+export function anonymizeMember(userId: string): string {
+  const digest = createHash("sha256").update(userId).digest("hex").slice(0, 4).toUpperCase();
+  return `Member-${digest}`;
+}
+
+/** Validate a topic slug against the registry and bound its length. */
+export function isValidTopicSlug(slug: unknown): slug is string {
+  if (typeof slug !== "string") return false;
+  if (slug.length === 0 || slug.length > MAX_TOPIC_SLUG_LENGTH) return false;
+  if (!knownTopicSlugs) {
+    knownTopicSlugs = getKnownLearningSlugs();
+  }
+  return knownTopicSlugs.has(slug);
 }
 
 export async function GET(
@@ -20,30 +38,65 @@ export async function GET(
   }
 
   const { topicSlug } = await params;
-  const result = await getPool().query<{
-    id: string;
-    body: string;
-    email: string;
-    created_at: string;
-  }>(
-    `SELECT c.id, c.body, u.email, c.created_at
-     FROM cscosmos_comments c
-     JOIN cscosmos_users u ON u.id = c.user_id
-     WHERE c.topic_slug = $1 AND c.hidden = FALSE
-     ORDER BY c.created_at DESC
-     LIMIT 50`,
-    [topicSlug]
-  );
+  if (!isValidTopicSlug(topicSlug)) {
+    return NextResponse.json({ ok: false, error: "Unknown topic." }, { status: 400 });
+  }
 
-  return NextResponse.json({
-    ok: true,
-    comments: result.rows.map((row) => ({
-      id: row.id,
-      body: row.body,
-      author: maskEmail(row.email),
-      createdAt: row.created_at,
-    })),
-  });
+  try {
+    const ip = getClientIp(request);
+    const rateLimit = await checkRateLimit(
+      `comments:get:ip:${ip}`,
+      COMMENTS_GET_LIMIT,
+      COMMENTS_GET_WINDOW_SECONDS
+    );
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        { ok: false, error: "Too many requests. Wait a minute and try again." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(Math.max(1, rateLimit.retryAfterSeconds)) },
+        }
+      );
+    }
+  } catch (error) {
+    console.error("[comments] rate limit check failed:", error);
+    return NextResponse.json(
+      { ok: false, error: "Comments are temporarily unavailable." },
+      { status: 503 }
+    );
+  }
+
+  try {
+    const result = await getPool().query<{
+      id: string;
+      body: string;
+      user_id: string;
+      created_at: string;
+    }>(
+      `SELECT c.id, c.body, c.user_id, c.created_at
+       FROM cscosmos_comments c
+       WHERE c.topic_slug = $1 AND c.hidden = FALSE
+       ORDER BY c.created_at DESC
+       LIMIT 50`,
+      [topicSlug]
+    );
+
+    return NextResponse.json({
+      ok: true,
+      comments: result.rows.map((row) => ({
+        id: row.id,
+        body: row.body,
+        author: anonymizeMember(row.user_id),
+        createdAt: row.created_at,
+      })),
+    });
+  } catch (error) {
+    console.error("[comments] load failed:", error);
+    return NextResponse.json(
+      { ok: false, error: "Comments are temporarily unavailable." },
+      { status: 503 }
+    );
+  }
 }
 
 export async function POST(
@@ -67,6 +120,10 @@ export async function POST(
   }
 
   const { topicSlug } = await params;
+  if (!isValidTopicSlug(topicSlug)) {
+    return NextResponse.json({ ok: false, error: "Unknown topic." }, { status: 400 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
