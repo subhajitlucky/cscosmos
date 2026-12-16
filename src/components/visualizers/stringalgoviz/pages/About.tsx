@@ -6,7 +6,7 @@ export const About: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto px-6 py-24 lg:py-32">
       {/* Header - Typography First */}
-      <motion.header 
+      <motion.header
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="mb-32"
@@ -18,7 +18,7 @@ export const About: React.FC = () => {
           Engineering intuition for <span className="text-slate-400 dark:text-slate-500 italic font-medium font-serif">string algorithms.</span>
         </h1>
         <p className="text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
-          StringCosmos is a minimalist simulation environment designed to expose the underlying 
+          StringCosmos is a minimalist simulation environment designed to expose the underlying
           mechanics of text processing through precise visual movement.
         </p>
       </motion.header>
@@ -28,14 +28,14 @@ export const About: React.FC = () => {
         <div>
           <h2 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 mb-8">Pedagogical Mission</h2>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg font-medium">
-            We prioritize movement over static definitions. By visualizing incremental shifts and 
+            We prioritize movement over static definitions. By visualizing incremental shifts and
             bit-level transformations, we bridge the gap between abstract theory and low-level memory.
           </p>
         </div>
         <div>
           <h2 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 mb-8">Technical Accuracy</h2>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg font-medium">
-            Every simulation is a frame-by-frame execution of the actual algorithm in your browser. 
+            Every simulation is a frame-by-frame execution of the actual algorithm in your browser.
             We reflect the true complexity—from UTF-8 byte boundaries to multi-pattern automata.
           </p>
         </div>
@@ -59,14 +59,16 @@ export const About: React.FC = () => {
             Safety & Performance
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xl">
-            StringCosmos is a visual learning environment. Production-grade tools (like GNU Grep) 
-            utilize hardware acceleration and SIMD optimizations that exceed standard browser performance. 
+            StringCosmos is a visual learning environment. Production-grade tools (like GNU Grep)
+            utilize hardware acceleration and SIMD optimizations that exceed standard browser performance.
             All simulations run locally in your browser memory.
           </p>
         </div>
         <div className="flex flex-col items-start lg:items-end justify-start">
-          <a 
-            href="#" 
+          <a
+            href="https://github.com/subhajitlucky/cscosmos"
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 px-5 py-2 bg-slate-900 dark:bg-slate-800 text-white rounded-xl font-bold text-xs transition-all hover:bg-black dark:hover:bg-slate-700 shadow-sm"
           >
             <Github size={16} />

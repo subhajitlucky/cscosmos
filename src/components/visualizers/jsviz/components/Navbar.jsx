@@ -29,18 +29,19 @@ const Navbar = () => {
   ];
 
   return (
-    <nav 
+    <nav
       className="fixed top-0 left-0 right-0 z-50 border-b h-16 transition-colors duration-300 backdrop-blur-md"
       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
     >
       <div className="max-w-7xl mx-auto px-4 h-full flex justify-between items-center">
         {/* Logo & CSCosmos Catalog link */}
         <div className="flex items-center space-x-4">
-          <Link 
-            href="/topics" 
-            className="text-xs font-semibold flex items-center gap-1.5 border px-3 py-1.5 rounded-md transition-all opacity-80 hover:opacity-100"
+          <Link
+            href="/topics"
+            className="mobile-touch text-xs font-semibold flex items-center gap-1.5 border px-3 py-1.5 rounded-md transition-all opacity-80 hover:opacity-100"
             style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-main)' }}
             title="Return to CSCosmos Catalog"
+            aria-label="Return to CSCosmos Catalog"
           >
             <ArrowLeft size={14} />
             <span>CSCosmos</span>
@@ -49,7 +50,7 @@ const Navbar = () => {
             <div className="bg-brand-lime text-black p-1 rounded-sm shadow-sm">
               <Terminal size={20} strokeWidth={3} />
             </div>
-            <span 
+            <span
               className="text-xl font-bold tracking-tighter group-hover:text-brand-lime transition-colors"
               style={{ color: 'var(--text-main)' }}
             >
@@ -82,7 +83,7 @@ const Navbar = () => {
         <div className="flex items-center space-x-4">
           <button
             onClick={toggleTheme}
-            className="p-2 transition-colors border rounded-sm hover:border-brand-lime"
+            className="mobile-touch-square p-2 transition-colors border rounded-sm hover:border-brand-lime"
             style={{ borderColor: 'var(--border-main)', color: 'var(--text-main)', backgroundColor: 'var(--bg-main)' }}
             aria-label="Toggle Theme"
           >
@@ -91,8 +92,11 @@ const Navbar = () => {
           <div className="md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2"
+              className="mobile-touch-square inline-flex items-center justify-center p-2"
               style={{ color: 'var(--text-main)' }}
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="jsviz-mobile-nav"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -102,17 +106,18 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div 
-          className="md:hidden absolute top-16 left-0 right-0 border-b shadow-xl"
+        <div
+          id="jsviz-mobile-nav"
+          className="md:hidden absolute top-16 left-0 right-0 border-b shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
         >
-          <div className="flex flex-col p-4 space-y-4">
+          <div className="flex flex-col p-4 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.path}
                 onClick={() => setIsMenuOpen(false)}
-                className={`text-lg font-bold tracking-widest ${isActive(link.path) ? 'text-brand-lime' : ''}`}
+                className={`mobile-touch flex items-center rounded-md px-2 py-2 text-lg font-bold tracking-widest ${isActive(link.path) ? 'text-brand-lime' : ''}`}
                 style={{ color: isActive(link.path) ? undefined : 'var(--text-muted)' }}
               >
                 {link.name}

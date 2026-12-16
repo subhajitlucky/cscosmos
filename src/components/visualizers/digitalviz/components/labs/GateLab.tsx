@@ -254,7 +254,7 @@ export function GateLab() {
 
           {preset === 'majority' && (
             <div className="space-y-3">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <Lamp on={[pa, pb, pc].filter(Boolean).length >= 2} label="Maj" />
                 <p className="text-sm" style={{ color: 'var(--dl-muted)' }}>
                   Output is 1 when at least two of A, B, C are 1 — the carry function of a full adder,

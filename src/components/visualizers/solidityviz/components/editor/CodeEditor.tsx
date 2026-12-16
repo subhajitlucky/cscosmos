@@ -22,7 +22,7 @@ export function CodeEditor({ value, onChange }: CodeEditorProps) {
     }
 
     return (
-        <div className="h-full w-full rounded-md overflow-hidden border border-border">
+        <div className="h-full w-full min-h-[280px] min-w-0 rounded-md overflow-hidden border border-border lg:min-h-0">
             <Editor
                 height="100%"
                 defaultLanguage="solidity"
@@ -35,6 +35,7 @@ export function CodeEditor({ value, onChange }: CodeEditorProps) {
                     fontSize: 14,
                     padding: { top: 16 },
                     scrollBeyondLastLine: false,
+                    automaticLayout: true,
                     fontFamily: "JetBrains Mono, monospace",
                 }}
                 onMount={handleEditorDidMount}

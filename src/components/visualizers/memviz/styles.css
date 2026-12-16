@@ -136,3 +136,23 @@
     opacity: 1;
   }
 }
+
+/* Touch-friendly controls on phones/tablets without changing desktop sizing. */
+@media (max-width: 767px) {
+  .memviz-root button,
+  .memviz-root select {
+    min-height: 2.5rem;
+    touch-action: manipulation;
+  }
+
+  .memviz-root button[aria-label] {
+    min-width: 2.5rem;
+  }
+
+  .memviz-root input[type='range'],
+  .memviz-root input[type='text'],
+  .memviz-root input[type='search'],
+  .memviz-root input:not([type]) {
+    min-height: 2.5rem;
+  }
+}

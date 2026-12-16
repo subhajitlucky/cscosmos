@@ -1,9 +1,9 @@
 import { Link, useLocation } from '@/components/visualizers/shared/RouterShim';
 import { cn } from "@/lib/utils";
-import { 
-  Cloud, 
-  Sun, 
-  Moon, 
+import {
+  Cloud,
+  Sun,
+  Moon,
   Github,
   LayoutDashboard,
   Library,
@@ -37,7 +37,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300 flex flex-col">
       {/* Background Decor */}
       <div className="fixed inset-0 blueprint-grid pointer-events-none z-0" />
-      
+
       {/* Navbar */}
       <header className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300 border-b",
@@ -53,7 +53,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 CloudCosmos
               </span>
             </Link>
-            
+
             <div className="hidden md:flex items-center gap-1">
               {navigation.map((item) => (
                 <Link
@@ -61,8 +61,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   to={item.href}
                   className={cn(
                     "px-4 py-1.5 text-sm font-medium rounded-full transition-all",
-                    location.pathname === item.href 
-                      ? "text-primary bg-primary/5" 
+                    location.pathname === item.href
+                      ? "text-primary bg-primary/5"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -80,13 +80,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
             >
               {resolvedTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            
+
             <a href="https://github.com" target="_blank" rel="noreferrer" className="hidden sm:block text-muted-foreground hover:text-foreground">
               <Github className="h-5 w-5" />
             </a>
 
-            <button 
-              className="md:hidden p-2 rounded-lg hover:bg-accent" 
+            <button
+              className="md:hidden p-2 rounded-lg hover:bg-accent"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -98,7 +98,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -142,11 +142,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                  The premium visual-first educational platform for mastering modern cloud architecture.
                </p>
             </div>
-            
+
             <div className="flex gap-10 text-sm font-semibold">
                <Link to="/concepts" className="text-muted-foreground hover:text-primary transition-colors">Library</Link>
                <Link to="/lab" className="text-muted-foreground hover:text-primary transition-colors">Cloud Lab</Link>
-               <a href="#" className="text-muted-foreground hover:text-primary transition-colors">Documentation</a>
+               <a href="https://github.com/subhajitlucky/cscosmos#readme" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">Documentation</a>
+              <a href="/topics" className="text-muted-foreground hover:text-primary transition-colors">CSCosmos Topics</a>
             </div>
           </div>
           <div className="mt-12 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-[13px] text-muted-foreground">

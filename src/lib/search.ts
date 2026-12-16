@@ -21,6 +21,71 @@ export interface SearchItem {
   keywords?: string[];
 }
 
+export const MAX_RECENT_SEARCHES = 6;
+
+export type SearchScope =
+  | 'all'
+  | 'topics'
+  | 'lessons'
+  | 'problems'
+  | 'interview';
+
+const SEARCH_SCOPE_KINDS: Record<
+  Exclude<SearchScope, 'all'>,
+  readonly SearchItemKind[]
+> = {
+  topics: ['topic', 'module'],
+  lessons: ['lesson', 'concept'],
+  problems: ['problem'],
+  interview: ['interview'],
+};
+
+/** Narrow the search index to the quick-filter scope before ranking. */
+export function filterSearchItemsByScope(
+  items: SearchItem[],
+  scope: SearchScope,
+): SearchItem[] {
+  if (scope === 'all') return items;
+  const allowedKinds = new Set<SearchItemKind>(SEARCH_SCOPE_KINDS[scope]);
+  return items.filter((item) => allowedKinds.has(item.kind));
+}
+
+/** Validate and clean persisted recent searches: max 6, deduped, non-empty. */
+export function normalizeRecentSearches(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+
+  const seen = new Set<string>();
+  const normalized: string[] = [];
+  for (const entry of value) {
+    if (typeof entry !== 'string') continue;
+    const query = compactWhitespace(entry);
+    if (!query) continue;
+    const key = query.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    normalized.push(query);
+    if (normalized.length >= MAX_RECENT_SEARCHES) break;
+  }
+  return normalized;
+}
+
+/** Add a query to the front of the recent-search list, capped and deduped. */
+export function addRecentSearch(
+  recent: readonly string[],
+  query: string,
+): string[] {
+  const existing = normalizeRecentSearches(recent);
+  const normalizedQuery =
+    typeof query === 'string' ? compactWhitespace(query) : '';
+  if (!normalizedQuery) return existing;
+
+  const key = normalizedQuery.toLowerCase();
+  return [
+    normalizedQuery,
+    ...existing.filter((entry) => entry.toLowerCase() !== key),
+  ].slice(0, MAX_RECENT_SEARCHES);
+}
+
 /** Private/utility routes that must never surface in public search results. */
 const EXCLUDED_URL_PREFIXES = [
   '/api',

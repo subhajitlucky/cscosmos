@@ -1129,7 +1129,7 @@ export default function CssLab() {
 
   return (
     <PageTransition>
-      <div className="max-w-7xl mx-auto space-y-4 py-2">
+      <div className="max-w-7xl mx-auto min-w-0 space-y-4 py-2 mobile-touch-scope">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="space-y-1">
@@ -1145,7 +1145,7 @@ export default function CssLab() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => loadPreset(currentPreset)}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shadow-xs"
@@ -1179,7 +1179,7 @@ export default function CssLab() {
           <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
             Interactive Presets:
           </span>
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="mobile-scroll-x flex min-w-0 items-center gap-2 overflow-x-auto pb-1">
             {PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -1201,8 +1201,8 @@ export default function CssLab() {
         {/* QUICK TINKER RANGE BARS & BUTTONS CONTROLS */}
         {/* ======================================================== */}
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+            <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">
               <Sliders className="w-4 h-4 text-amber-500" />
               <span>Live Property Tinker Bar:</span>
               <span className="text-primary font-semibold">{currentPreset.name}</span>
@@ -1406,7 +1406,7 @@ export default function CssLab() {
           {/* PRESET 3: BOX MODEL CONTROLS */}
           {activePreset === 'box-model' && (
             <div className="space-y-3">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <div className="flex-1">
                   <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
                     box-sizing Mode
@@ -1863,12 +1863,12 @@ export default function CssLab() {
         </div>
 
         {/* Workspace: Left Editor, Right Live Preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           {/* Left Column (6 cols): Editor */}
-          <div className="lg:col-span-6 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#1e1e1e] overflow-hidden shadow-sm flex flex-col">
+          <div className="lg:col-span-6 min-w-0 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#1e1e1e] overflow-hidden shadow-sm flex flex-col">
             {/* Editor Toolbar with Tabs */}
-            <div className="h-10 bg-slate-100 dark:bg-[#18181b] border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between px-3 text-xs font-mono">
-              <div className="flex items-center gap-1">
+            <div className="min-h-10 bg-slate-100 dark:bg-[#18181b] border-b border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 px-3 py-1 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-1">
                 <button
                   onClick={() => setActiveTab('css')}
                   className={cn(
@@ -1896,11 +1896,11 @@ export default function CssLab() {
                 </button>
               </div>
 
-              <span className="text-[11px] text-slate-500 dark:text-zinc-500">Live Hot-Reload</span>
+              <span className="hidden text-[11px] text-slate-500 dark:text-zinc-500 sm:inline">Live Hot-Reload</span>
             </div>
 
             {/* Monaco Editor */}
-            <div className="h-[480px] sm:h-[540px]">
+            <div className="h-[400px] min-w-0 sm:h-[540px]">
               {activeTab === 'css' ? (
                 <Editor
                   height="100%"
@@ -1940,10 +1940,10 @@ export default function CssLab() {
           </div>
 
           {/* Right Column (6 cols): Preview Frame with Viewport Switcher */}
-          <div className="lg:col-span-6 space-y-2 flex flex-col">
+          <div className="lg:col-span-6 min-w-0 space-y-2 flex flex-col">
             {/* Viewport Control Bar */}
-            <div className="h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between px-3 text-xs shadow-xs">
-              <div className="flex items-center gap-2">
+            <div className="min-h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs shadow-xs">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px] uppercase tracking-wider">
                   Viewport:
                 </span>
@@ -1998,16 +1998,17 @@ export default function CssLab() {
                   onClick={() => setPreviewBg(previewBg === 'light' ? 'dark' : 'light')}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors text-xs font-mono"
                   title="Toggle preview background"
+                  aria-label={previewBg === 'light' ? 'Switch preview to dark stage' : 'Switch preview to light stage'}
                 >
                   {previewBg === 'light' ? (
                     <>
                       <Moon className="h-3 w-3" />
-                      <span>Dark Stage</span>
+                      <span className="hidden sm:inline">Dark Stage</span>
                     </>
                   ) : (
                     <>
                       <Sun className="h-3 w-3" />
-                      <span>Light Stage</span>
+                      <span className="hidden sm:inline">Light Stage</span>
                     </>
                   )}
                 </button>
@@ -2015,10 +2016,10 @@ export default function CssLab() {
             </div>
 
             {/* Preview Frame */}
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 p-2 sm:p-4 overflow-x-auto min-h-[500px] flex justify-center">
+            <div className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 p-2 sm:p-4 mobile-scroll-x overflow-x-auto min-h-[500px]">
               <div
                 style={{ width: viewportWidth }}
-                className="h-[480px] sm:h-[500px] bg-white rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all duration-300"
+                className="mx-auto h-[480px] sm:h-[500px] bg-white rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all duration-300"
               >
                 <iframe
                   title="CSS Tinker Sandbox"

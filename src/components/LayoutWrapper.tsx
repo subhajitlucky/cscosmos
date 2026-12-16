@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { GlobalSearch } from './GlobalSearch';
+import { EngineWayfinder } from './EngineWayfinder';
 
 // Sub-sites that manage their own autonomous navigation and footer
 // (with built-in CSCosmos back button, breadcrumbs, and sub-routes)
@@ -69,6 +70,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   );
   const isEmbed =
     pathname === '/embed' || (pathname?.startsWith('/embed/') ?? false);
+  const showEngineWayfinder = isSelfContained && !isEmbed;
 
   return (
     <>
@@ -79,7 +81,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       {!isSelfContained && <Navbar />}
-      {!isSelfContained && !isEmbed && <GlobalSearch />}
+      {!isEmbed && <GlobalSearch />}
+      {showEngineWayfinder && <EngineWayfinder />}
       <main id="main" className="flex-1">{children}</main>
       {!isSelfContained && <Footer />}
     </>

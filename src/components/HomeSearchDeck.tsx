@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { Command, Search } from 'lucide-react';
 import { topics, type Topic } from '@/data/topics';
 import type { DomainKey } from '@/data/domains';
 import { TopicCard } from '@/components/TopicCard';
+import { openGlobalSearch } from '@/components/GlobalSearch';
 
 const DOMAIN_FILTER_OPTIONS: { label: string; key: 'all' | DomainKey }[] = [
   { label: 'All Disciplines', key: 'all' },
@@ -26,9 +27,7 @@ interface HomeSearchDeckProps {
 
 export function HomeSearchDeck({ totalTopics, children }: HomeSearchDeckProps) {
   const router = useRouter();
-  const [searchQuery, setSearchQuery] = useState('');
   const [selectedDomain, setSelectedDomain] = useState<'all' | DomainKey>('all');
-  const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Single-character shortcuts are only active when focus is on the page body
   // (WCAG 2.1.4): they never fire while a control or input has focus.
@@ -42,18 +41,14 @@ export function HomeSearchDeck({ totalTopics, children }: HomeSearchDeckProps) {
         active instanceof HTMLTextAreaElement ||
         (active instanceof HTMLElement && active.isContentEditable);
 
-      if (e.key === 'Escape' && isTyping) {
-        searchInputRef.current?.blur();
-        setSearchQuery('');
-        return;
-      }
+      if (isTyping) return;
 
       const isBodyFocused = !active || active === document.body;
       if (!isBodyFocused) return;
 
       if (e.key === '/') {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        openGlobalSearch();
       } else if (e.key === 't' || e.key === 'T') {
         router.push('/topics');
       }
@@ -65,33 +60,18 @@ export function HomeSearchDeck({ totalTopics, children }: HomeSearchDeckProps) {
 
   const filteredTopics = useMemo(() => {
     return topics.filter((topic: Topic) => {
-      const matchesDomain =
+      return (
         selectedDomain === 'all' ||
         topic.domain === selectedDomain ||
-        topic.crossListedDomains?.includes(selectedDomain);
-
-      if (!searchQuery.trim()) {
-        return matchesDomain;
-      }
-
-      const q = searchQuery.toLowerCase();
-      const matchesQuery =
-        topic.name.toLowerCase().includes(q) ||
-        topic.slug.toLowerCase().includes(q) ||
-        topic.shortDescription.toLowerCase().includes(q) ||
-        topic.domain.toLowerCase().includes(q);
-
-      return matchesDomain && matchesQuery;
+        topic.crossListedDomains?.includes(selectedDomain)
+      );
     });
-  }, [searchQuery, selectedDomain]);
+  }, [selectedDomain]);
 
-  const isFiltering = searchQuery.trim().length > 0 || selectedDomain !== 'all';
-
-  const emptyMessage = searchQuery.trim()
-    ? `NO TOPICS MATCHING \u201C${searchQuery}\u201D${
-        selectedDomain !== 'all' ? ` IN DOMAIN \u201C${selectedDomain.toUpperCase()}\u201D` : ''
-      }.`
-    : `NO MODULES IN DOMAIN \u201C${selectedDomain.toUpperCase()}\u201D YET.`;
+  const isFiltering = selectedDomain !== 'all';
+  const activeDomainLabel =
+    DOMAIN_FILTER_OPTIONS.find((option) => option.key === selectedDomain)?.label ??
+    selectedDomain;
 
   return (
     <>
@@ -104,7 +84,7 @@ export function HomeSearchDeck({ totalTopics, children }: HomeSearchDeckProps) {
                 Quick Search &amp; Filter Matrix
               </h2>
               <p className="text-xs font-mono text-muted-foreground">
-                Press <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 text-[10px] text-foreground font-semibold">/</kbd> anywhere to focus. Real-time filtering across {totalTopics} curriculum topics.
+                Press <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 text-[10px] text-foreground font-semibold">/</kbd> or click search to open global search across topics, lessons, problems &amp; interview questions. Filter by discipline below.
               </p>
             </div>
 
@@ -113,35 +93,23 @@ export function HomeSearchDeck({ totalTopics, children }: HomeSearchDeckProps) {
             </div>
           </div>
 
-          <div className="relative w-full">
-            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none" aria-hidden="true" />
-            <input
-              ref={searchInputRef}
-              type="search"
-              name="q"
-              aria-label="Search curriculum topics"
-              autoComplete="off"
-              spellCheck={false}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search topics, algorithms, protocols (e.g. 'CPU', 'EVM', 'Docker')…"
-              className="flex h-[3.25rem] w-full rounded-xl border border-border/80 bg-secondary/20 px-11 pr-24 py-3 text-sm font-sans text-foreground placeholder:text-muted-foreground transition-colors focus-ring focus:border-foreground/40 focus:bg-background"
-            />
-            <div className="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="rounded border border-border bg-secondary/80 px-2 py-0.5 text-[11px] font-mono text-muted-foreground hover:text-foreground focus-ring"
-                >
-                  Clear [Esc]
-                </button>
-              )}
-              <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-border bg-secondary/80 px-2 py-0.5 font-mono text-[10px] text-muted-foreground pointer-events-none">
+          <button
+            type="button"
+            onClick={openGlobalSearch}
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Control+K Meta+K"
+            className="group relative flex h-[3.25rem] w-full items-center gap-3 rounded-xl border border-border/80 bg-secondary/20 px-4 pr-20 text-left text-sm font-sans text-muted-foreground transition-colors hover:border-foreground/30 hover:bg-secondary/40 focus-ring focus:border-foreground/40 focus:bg-background"
+          >
+            <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span className="truncate">
+              Search topics, lessons, problems, interview questions (e.g. &apos;CPU&apos;, &apos;EVM&apos;, &apos;Docker&apos;)…
+            </span>
+            <span className="absolute right-3.5 top-1/2 flex -translate-y-1/2 items-center gap-1.5 pointer-events-none">
+              <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-border bg-secondary/80 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
                 /
               </kbd>
-            </div>
-          </div>
+            </span>
+          </button>
 
           <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border/40" role="group" aria-label="Filter by discipline">
             {DOMAIN_FILTER_OPTIONS.map((opt) => {
@@ -187,15 +155,12 @@ export function HomeSearchDeck({ totalTopics, children }: HomeSearchDeckProps) {
                 Matching Modules
               </h2>
               <p className="text-xs font-mono text-muted-foreground">
-                {filteredTopics.length} topics found for criteria
+                {filteredTopics.length} topics found in {activeDomainLabel}
               </p>
             </div>
             <button
               type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedDomain('all');
-              }}
+              onClick={() => setSelectedDomain('all')}
               className="text-xs font-mono text-muted-foreground hover:text-foreground underline underline-offset-4 focus-ring"
             >
               Reset Filters
@@ -210,16 +175,15 @@ export function HomeSearchDeck({ totalTopics, children }: HomeSearchDeckProps) {
             </div>
           ) : (
             <div className="rounded-2xl border border-dashed border-border/80 p-12 text-center space-y-4">
-              <p className="text-sm font-mono text-muted-foreground">{emptyMessage}</p>
+              <p className="text-sm font-mono text-muted-foreground">
+                NO MODULES IN DOMAIN &ldquo;{selectedDomain.toUpperCase()}&rdquo; YET.
+              </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedDomain('all');
-                }}
+                onClick={() => setSelectedDomain('all')}
                 className="inline-flex items-center gap-2 rounded-lg border border-border bg-secondary/40 px-4 py-2 text-xs font-mono text-foreground hover:bg-secondary focus-ring"
               >
-                Clear Search Filter
+                Clear Filter
               </button>
             </div>
           )}

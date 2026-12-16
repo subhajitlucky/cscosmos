@@ -201,3 +201,218 @@ export function parseImport(input: string): ImportResult {
     ...(typeof parsed.exportedAt === "string" ? { exportedAt: parsed.exportedAt } : {}),
   };
 }
+
+export interface ImportSummary {
+  bookmarks: number;
+  completed: number;
+  visited: number;
+  notes: number;
+  exportedAt?: string;
+}
+
+/** Counts for an import preview, independent of DOM/browser APIs. */
+export function summarizeImport(
+  data: ImportedLearning,
+  exportedAt?: string
+): ImportSummary {
+  return {
+    bookmarks: data.bookmarks.length,
+    completed: data.completed.length,
+    visited: Object.keys(data.visited).length,
+    notes: Object.keys(data.notes).length,
+    ...(exportedAt ? { exportedAt } : {}),
+  };
+}
+
+export interface MergeSummary {
+  bookmarksAdded: number;
+  completedAdded: number;
+  visitedAdded: number;
+  visitedUpdated: number;
+  notesAdded: number;
+  notesOverwritten: number;
+}
+
+export interface MergeResult {
+  data: ImportedLearning;
+  summary: MergeSummary;
+}
+
+function hasOwn(record: object, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(record, key);
+}
+
+function unionSlugs(
+  base: readonly string[],
+  incoming: readonly string[]
+): { values: string[]; added: number } {
+  const seen = new Set<string>();
+  const values: string[] = [];
+  for (const slug of base) {
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+    values.push(slug);
+  }
+  let added = 0;
+  for (const slug of incoming) {
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+    values.push(slug);
+    added += 1;
+  }
+  return { values, added };
+}
+
+/**
+ * Merge a validated import into the local state used for "Merge with local":
+ * - bookmarks/completed are unioned (local order first)
+ * - visited keeps the larger timestamp per slug
+ * - imported notes fill missing keys and overwrite matching local keys
+ */
+export function mergeImportedLearning(
+  local: ImportedLearning,
+  imported: ImportedLearning
+): MergeResult {
+  const bookmarks = unionSlugs(local.bookmarks, imported.bookmarks);
+  const completed = unionSlugs(local.completed, imported.completed);
+
+  const visited: Record<string, number> = {};
+  for (const [key, timestamp] of Object.entries(local.visited)) {
+    if (!isSafeRecordKey(key)) continue;
+    visited[key] = timestamp;
+  }
+  let visitedAdded = 0;
+  let visitedUpdated = 0;
+  for (const [key, timestamp] of Object.entries(imported.visited)) {
+    if (!isSafeRecordKey(key)) continue;
+    if (!hasOwn(visited, key)) {
+      visited[key] = timestamp;
+      visitedAdded += 1;
+    } else if (timestamp > visited[key]) {
+      visited[key] = timestamp;
+      visitedUpdated += 1;
+    }
+  }
+
+  const notes: Record<string, string> = {};
+  for (const [key, value] of Object.entries(local.notes)) {
+    if (!isSafeRecordKey(key)) continue;
+    notes[key] = value;
+  }
+  let notesAdded = 0;
+  let notesOverwritten = 0;
+  for (const [key, value] of Object.entries(imported.notes)) {
+    if (!isSafeRecordKey(key)) continue;
+    if (hasOwn(notes, key)) {
+      notesOverwritten += 1;
+    } else {
+      notesAdded += 1;
+    }
+    notes[key] = value;
+  }
+
+  return {
+    data: {
+      bookmarks: bookmarks.values,
+      completed: completed.values,
+      visited,
+      notes,
+    },
+    summary: {
+      bookmarksAdded: bookmarks.added,
+      completedAdded: completed.added,
+      visitedAdded,
+      visitedUpdated,
+      notesAdded,
+      notesOverwritten,
+    },
+  };
+}
+
+export interface SyncStatusInput {
+  version: number | null;
+  lastSyncedAt: string | null;
+}
+
+/**
+ * Human-readable relative time without locale/timezone dependencies.
+ * Returns null when the value is missing or not parseable.
+ */
+export function formatRelativeTime(
+  value: string | number | null | undefined,
+  now: number = Date.now()
+): string | null {
+  if (value === null || value === undefined) return null;
+  const timestamp = typeof value === "number" ? value : Date.parse(value);
+  if (!Number.isFinite(timestamp)) return null;
+
+  const diff = Math.max(0, now - timestamp);
+  if (diff < 60_000) return "just now";
+  const minutes = Math.floor(diff / 60_000);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.floor(hours / 24)}d ago`;
+}
+
+export function formatSyncStatus(
+  meta: SyncStatusInput,
+  now: number = Date.now()
+): string {
+  const relative = formatRelativeTime(meta.lastSyncedAt, now);
+  if (meta.version === null && relative === null) return "Not synced yet";
+  const versionSuffix =
+    meta.version !== null ? ` · version ${meta.version}` : "";
+  if (relative) return `Synced ${relative}${versionSuffix}`;
+  return `Synced previously${versionSuffix}`;
+}
+
+export interface SyncDiffInput extends LearningState {
+  notes?: Record<string, string>;
+}
+
+export interface SyncDiffEntry {
+  key: "completed" | "bookmarks" | "visited" | "notes";
+  label: string;
+  local: number;
+  server: number;
+  changed: boolean;
+}
+
+/** Compare local and account copy sizes for the conflict resolution panel. */
+export function summarizeSyncDiff(
+  local: SyncDiffInput,
+  server: SyncDiffInput
+): SyncDiffEntry[] {
+  const rows: Array<Omit<SyncDiffEntry, "changed">> = [
+    {
+      key: "completed",
+      label: "Completed",
+      local: local.completed.length,
+      server: server.completed.length,
+    },
+    {
+      key: "bookmarks",
+      label: "Bookmarks",
+      local: local.bookmarks.length,
+      server: server.bookmarks.length,
+    },
+    {
+      key: "visited",
+      label: "Visited",
+      local: Object.keys(local.visited).length,
+      server: Object.keys(server.visited).length,
+    },
+    {
+      key: "notes",
+      label: "Notes",
+      local: Object.keys(local.notes ?? {}).length,
+      server: Object.keys(server.notes ?? {}).length,
+    },
+  ];
+  return rows.map((row) => ({ ...row, changed: row.local !== row.server }));
+}
+
+export function formatSyncDiffRow(entry: SyncDiffEntry): string {
+  return `${entry.label.toLowerCase()} ${entry.local} → ${entry.server}`;
+}

@@ -16,6 +16,8 @@ const DEFAULT_BASE_URL = 'https://cscosmos.vercel.app';
 const EXCLUDED_EXACT = new Set([
   '/_not-found',
   '/_global-error',
+  '/404',
+  '/500',
   '/login',
   '/progress',
   '/bookmarks',
@@ -92,6 +94,7 @@ export function htmlFileToRoutePath(appDir, filePath) {
 
   const rawSegments = withoutExtension.split('/').filter((segment) => segment.length > 0);
   if (rawSegments.length === 0) return '/';
+  if (rawSegments[0] === '_next') return null;
 
   const encodedSegments = [];
   for (const rawSegment of rawSegments) {
@@ -319,9 +322,39 @@ export function renderSitemapXml(entries, lastmod = '') {
   return lines.join('\n');
 }
 
+async function findBuildAppDir(projectRoot) {
+  const candidates = [
+    path.join(projectRoot, '.next', 'server', 'app'),
+    path.join(projectRoot, '.vercel', 'output', 'static'),
+    path.join(projectRoot, '.vercel', 'output', 'static', 'app'),
+    path.join(projectRoot, '.vercel', 'output', 'server', 'app'),
+  ];
+
+  for (const candidate of candidates) {
+    try {
+      const info = await stat(candidate);
+      if (!info.isDirectory()) continue;
+      const files = await collectHtmlFiles(candidate);
+      if (files.length > 0) return candidate;
+    } catch {
+      // Try the next candidate build layout.
+    }
+  }
+
+  return null;
+}
+
+async function countExistingSitemap(outputPath) {
+  try {
+    const existing = await readFile(outputPath, 'utf8');
+    return (existing.match(/<loc>/g) ?? []).length;
+  } catch {
+    return 0;
+  }
+}
+
 export async function generateSitemap(options = {}) {
   const projectRoot = options.projectRoot ?? process.cwd();
-  const appDir = options.appDir ?? path.join(projectRoot, '.next', 'server', 'app');
   const outputPath =
     options.outputPath ?? path.join(projectRoot, 'public', 'sitemap.xml');
   const baseUrl =
@@ -330,21 +363,34 @@ export async function generateSitemap(options = {}) {
     process.env.NEXT_PUBLIC_SITE_URL ??
     DEFAULT_BASE_URL;
 
-  let appStat;
-  try {
-    appStat = await stat(appDir);
-  } catch {
-    appStat = null;
-  }
-  if (!appStat?.isDirectory()) {
+  // Vercel's build pipeline can move/trim prerendered HTML out of
+  // `.next/server/app` into its Build Output API directory before npm's
+  // postbuild hook runs. Search known layouts and fall back to preserving the
+  // committed sitemap rather than failing an otherwise successful deployment.
+  const appDir =
+    options.appDir ?? (await findBuildAppDir(projectRoot));
+
+  if (!appDir) {
+    const existingCount = await countExistingSitemap(outputPath);
+    if (existingCount > 0) {
+      return {
+        count: existingCount,
+        outputPath,
+        keptExisting: true,
+      };
+    }
     throw new Error(
-      `No prerendered app directory found at ${path.relative(projectRoot, appDir)}. Run a production build before generating the sitemap.`,
+      'No prerendered app directory with HTML was found (.next/server/app or .vercel/output/static). Run a production build before generating the sitemap.',
     );
   }
 
   const redirects = options.redirects ?? (await loadRedirects(projectRoot));
   const entries = await buildSitemapEntries({ appDir, baseUrl, redirects });
   if (entries.length === 0) {
+    const existingCount = await countExistingSitemap(outputPath);
+    if (existingCount > 0) {
+      return { count: existingCount, outputPath, keptExisting: true };
+    }
     throw new Error('Refusing to write an empty sitemap.xml');
   }
 
@@ -367,10 +413,16 @@ export async function generateSitemap(options = {}) {
 }
 
 async function main() {
-  const { count, outputPath } = await generateSitemap();
-  console.log(
-    `Generated sitemap.xml with ${count} URLs at ${path.relative(process.cwd(), outputPath)}`,
-  );
+  const { count, outputPath, keptExisting } = await generateSitemap();
+  if (keptExisting) {
+    console.warn(
+      `No prerendered HTML directory available; kept existing sitemap.xml with ${count} URLs at ${path.relative(process.cwd(), outputPath)}`,
+    );
+  } else {
+    console.log(
+      `Generated sitemap.xml with ${count} URLs at ${path.relative(process.cwd(), outputPath)}`,
+    );
+  }
 }
 
 const isMain =

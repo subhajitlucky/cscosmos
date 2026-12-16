@@ -43,9 +43,10 @@ export function ArchShell({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-3">
             <Link
               href="/topics"
-              className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold"
+              className="mobile-touch-square inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold"
               style={{ borderColor: 'var(--arch-border)', color: 'var(--arch-muted)' }}
               title="Back to CSCosmos catalog"
+              aria-label="Back to CSCosmos catalog"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">CSCosmos</span>
@@ -82,12 +83,14 @@ export function ArchShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.segment || 'home'}
                   href={`${basePath}${item.segment}`}
-                  className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition-colors"
+                  className="mobile-touch-square inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition-colors"
                   style={{
                     borderColor: active ? 'var(--arch-primary)' : 'var(--arch-border)',
                     color: active ? 'var(--arch-primary)' : 'var(--arch-muted)',
                     backgroundColor: active ? 'var(--arch-primary-soft)' : 'transparent',
                   }}
+                  aria-label={item.label}
+                  title={item.label}
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{item.label}</span>

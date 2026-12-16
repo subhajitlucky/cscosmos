@@ -6,12 +6,19 @@ import { AlertTriangle, ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
 import {
   readLearningState,
   readNotes,
+  readSyncAt,
   readSyncVersion,
   writeLearningState,
   writeNotes,
+  writeSyncAt,
   writeSyncVersion,
   type LearningState,
 } from "@/lib/local-learning";
+import {
+  formatSyncDiffRow,
+  formatSyncStatus,
+  summarizeSyncDiff,
+} from "@/lib/learning-export";
 
 type ServerLearning = LearningState & { notes?: Record<string, string> };
 
@@ -19,6 +26,7 @@ interface ConflictState {
   learning: ServerLearning;
   version: number;
   updatedAt: string | null;
+  local: LearningState & { notes: Record<string, string> };
 }
 
 async function readJson(response: Response): Promise<Record<string, unknown>> {
@@ -66,16 +74,37 @@ function formatUpdatedAt(value: string | null): string | null {
   return date.toLocaleString();
 }
 
+function normalizeSyncedAt(value: unknown): string {
+  if (typeof value === "string") {
+    const parsed = Date.parse(value);
+    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
+  }
+  return new Date().toISOString();
+}
+
 export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
   const [knownVersion, setKnownVersion] = useState<number | null>(null);
-  const [knownUpdatedAt, setKnownUpdatedAt] = useState<string | null>(null);
+  const [knownSyncedAt, setKnownSyncedAt] = useState<string | null>(null);
+  const [syncedStatusReady, setSyncedStatusReady] = useState(false);
   const [conflict, setConflict] = useState<ConflictState | null>(null);
 
   useEffect(() => {
     setKnownVersion(readSyncVersion());
+    setKnownSyncedAt(readSyncAt());
+    setSyncedStatusReady(true);
   }, []);
+
+  const persistSyncMeta = (version?: unknown, updatedAt?: unknown) => {
+    if (isValidVersion(version)) {
+      writeSyncVersion(version);
+      setKnownVersion(version);
+    }
+    const syncedAt = normalizeSyncedAt(updatedAt);
+    writeSyncAt(syncedAt);
+    setKnownSyncedAt(syncedAt);
+  };
 
   const applyServerState = (
     learning: ServerLearning,
@@ -88,11 +117,7 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
       visited: learning.visited,
     });
     writeNotes(learning.notes ?? {});
-    if (isValidVersion(version)) {
-      writeSyncVersion(version);
-      setKnownVersion(version);
-    }
-    setKnownUpdatedAt(typeof updatedAt === "string" ? updatedAt : null);
+    persistSyncMeta(version, updatedAt);
   };
 
   const push = async (force = false) => {
@@ -101,13 +126,14 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
     setConflict(null);
     try {
       const localState = readLearningState();
+      const localNotes = readNotes();
       const baseVersion = force ? null : readSyncVersion();
       const response = await fetch("/api/user/learning", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...localState,
-          notes: readNotes(),
+          notes: localNotes,
           ...(baseVersion !== null ? { baseVersion } : {}),
         }),
       });
@@ -118,6 +144,7 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
           learning: normalizeLearning(payload.learning),
           version: isValidVersion(payload.version) ? payload.version : 0,
           updatedAt: typeof payload.updatedAt === "string" ? payload.updatedAt : null,
+          local: { ...localState, notes: localNotes },
         });
         setStatus("idle");
         setMessage(
@@ -132,11 +159,7 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
         throw new Error(typeof payload.error === "string" ? payload.error : "Sync failed.");
       }
 
-      if (isValidVersion(payload.version)) {
-        writeSyncVersion(payload.version);
-        setKnownVersion(payload.version);
-      }
-      setKnownUpdatedAt(typeof payload.updatedAt === "string" ? payload.updatedAt : null);
+      persistSyncMeta(payload.version, payload.updatedAt);
       setStatus("success");
       setMessage(
         force
@@ -190,7 +213,8 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
               Account sync
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Sign in to sync progress, bookmarks, and notes.
+              Sign in to sync progress, bookmarks, and notes across devices and keep an account
+              backup.
             </p>
           </div>
           <Link
@@ -204,8 +228,16 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
     );
   }
 
-  const updatedLabel = formatUpdatedAt(knownUpdatedAt);
+  const syncStatusLabel = syncedStatusReady
+    ? formatSyncStatus({ version: knownVersion, lastSyncedAt: knownSyncedAt })
+    : "Checking sync status…";
   const conflictUpdatedLabel = conflict ? formatUpdatedAt(conflict.updatedAt) : null;
+  const conflictDiff = conflict
+    ? summarizeSyncDiff(
+        { ...conflict.local, notes: conflict.local.notes },
+        { ...conflict.learning, notes: conflict.learning.notes ?? {} }
+      )
+    : [];
 
   return (
     <div className="rounded-xl border border-border bg-card/60 p-4">
@@ -217,12 +249,9 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
           <p className="mt-1 text-sm text-muted-foreground">
             Keep this device and your account in step.
           </p>
-          {knownVersion !== null && (
-            <p className="mt-1 text-[11px] font-mono text-muted-foreground">
-              Last synced version: v{knownVersion}
-              {updatedLabel ? ` · ${updatedLabel}` : ""}
-            </p>
-          )}
+          <p className="mt-1 text-[11px] font-mono text-muted-foreground">
+            {syncStatusLabel}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
@@ -260,6 +289,21 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
                 {conflictUpdatedLabel ? ` (${conflictUpdatedLabel})` : ""}, which differs from
                 the version this device last synced. Choose which copy to keep:
               </p>
+              <div className="mt-2 rounded-lg border border-border bg-background/60 p-2.5">
+                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
+                  Local → account counts
+                </p>
+                <ul className="mt-1.5 grid gap-1 text-[11px] font-mono sm:grid-cols-2">
+                  {conflictDiff.map((entry) => (
+                    <li
+                      key={entry.key}
+                      className={entry.changed ? "text-foreground" : "text-muted-foreground"}
+                    >
+                      {formatSyncDiffRow(entry)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button
                   type="button"

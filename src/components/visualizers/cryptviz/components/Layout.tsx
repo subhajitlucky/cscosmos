@@ -38,11 +38,11 @@ export const Layout: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-brand-500 selection:text-white transition-colors duration-300">
       <ScrollToTop />
-      
+
       {/* Premium Navbar */}
       <header className="sticky top-0 z-[100] w-full border-b border-slate-200/50 dark:border-white/10 bg-white/70 dark:bg-slate-950/80 backdrop-blur-2xl transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          
+
           <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center space-x-3 group outline-none relative z-[110]">
             <div className="p-2.5 bg-brand-600/10 dark:bg-brand-400/20 rounded-xl group-hover:bg-brand-600/20 dark:group-hover:bg-brand-400/30 transition-all duration-500 group-hover:rotate-[-5deg] dark:shadow-glow-brand">
               <Shield className="w-6 h-6 text-brand-600 dark:text-brand-400" />
@@ -68,7 +68,7 @@ export const Layout: React.FC = () => {
                     )}
                   >
                     {isActive && (
-                        <motion.div 
+                        <motion.div
                             layoutId="navPill"
                             className="absolute inset-0 bg-white dark:bg-slate-800 rounded-xl shadow-sm -z-10"
                             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
@@ -92,7 +92,7 @@ export const Layout: React.FC = () => {
               </a>
               <div className="hidden sm:block w-px h-6 bg-slate-200 dark:bg-slate-800" />
               <ThemeToggle />
-              
+
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -154,8 +154,8 @@ export const Layout: React.FC = () => {
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={clsx(
                         'flex items-center justify-between px-6 py-4 rounded-2xl text-sm font-black uppercase tracking-widest transition-all',
-                        isActive 
-                          ? 'bg-brand-600/10 text-brand-600 dark:bg-brand-400/10 dark:text-brand-400' 
+                        isActive
+                          ? 'bg-brand-600/10 text-brand-600 dark:bg-brand-400/10 dark:text-brand-400'
                           : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-white/5'
                       )}
                     >
@@ -164,7 +164,7 @@ export const Layout: React.FC = () => {
                     </Link>
                   );
                 })}
-                
+
                 <div className="pt-8 mt-8 border-t border-slate-100 dark:border-white/5">
                   <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 px-4">Community</div>
                   <a
@@ -178,7 +178,7 @@ export const Layout: React.FC = () => {
                   </a>
                 </div>
               </div>
-              
+
               <div className="p-8 mt-auto">
                   <div className="p-6 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
                       <div className="flex items-center gap-3 text-[10px] text-rose-500 font-black uppercase tracking-tighter">
@@ -201,12 +201,12 @@ export const Layout: React.FC = () => {
       {/* Premium Architectural Footer */}
       <footer className="border-t border-slate-200 dark:border-white/5 bg-white dark:bg-slate-950 transition-colors duration-300 relative overflow-hidden">
         {/* Subtle Background Pattern */}
-        <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.08] pointer-events-none" 
+        <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.08] pointer-events-none"
              style={{ backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
-        
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 mb-12 md:mb-20">
-            
+
             {/* Branding Column */}
             <div className="md:col-span-5 space-y-6 md:space-y-8">
               <Link to="/" className="flex items-center space-x-3 group">
@@ -221,11 +221,11 @@ export const Layout: React.FC = () => {
                 The definitive visual guide to the mathematical primitives of the secure web. Built for pioneers of digital trust.
               </p>
               <div className="flex gap-4">
-                  <a href="https://github.com/subhajitlucky/cryptviz" target="_blank" rel="noopener noreferrer" className="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all group">
-                      <Github className="w-5 h-5 text-slate-400 group-hover:text-brand-500" />
+                  <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" aria-label="CSCosmos on GitHub" className="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all group">
+                      <Github className="w-5 h-5 text-slate-400 group-hover:text-brand-500" aria-hidden="true" />
                   </a>
-                  <a href="#" className="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all group">
-                      <ExternalLink className="w-5 h-5 text-slate-400 group-hover:text-brand-500" />
+                  <a href="https://github.com/subhajitlucky/cscosmos#readme" target="_blank" rel="noopener noreferrer" aria-label="CSCosmos documentation" className="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all group">
+                      <ExternalLink className="w-5 h-5 text-slate-400 group-hover:text-brand-500" aria-hidden="true" />
                   </a>
               </div>
             </div>
@@ -271,14 +271,11 @@ export const Layout: React.FC = () => {
             <p>
               &copy; 2026 CRYPTVIZ ENGINE. ALL MATHEMATICAL RIGHTS RESERVED.
             </p>
-            
+
             <div className="flex items-center gap-8">
-                <div className="flex gap-6 md:gap-8">
-                    <a href="#" className="hover:text-brand-500 transition-colors">Privacy Protocol</a>
-                    <a href="#" className="hover:text-brand-500 transition-colors">Terms of Service</a>
-                </div>
-                
-                <button 
+                <a href="/topics" className="hover:text-brand-500 transition-colors">← CSCosmos Topics</a>
+
+                <button
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   className="md:hidden p-3 bg-slate-100 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-brand-500 transition-all active:scale-90"
                   aria-label="Back to top"

@@ -77,17 +77,17 @@ export function Playground() {
   return (
     <div className="container mx-auto px-4 py-6 space-y-6 max-w-7xl">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-2">TypeScript Playground</h1>
-          <p className="text-muted-foreground">
+      <div className="flex flex-wrap items-start justify-between gap-3 sm:items-center">
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2">TypeScript Playground</h1>
+          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
             Write, compile, and experiment with TypeScript code in real-time
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline">
+              <Button variant="outline" className="mobile-touch">
                 Examples <ChevronDown className="ml-2 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -105,11 +105,11 @@ export function Playground() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button variant="outline" onClick={handleReset}>
+          <Button variant="outline" onClick={handleReset} className="mobile-touch">
             <RotateCcw className="mr-2 h-4 w-4" />
             Reset
           </Button>
-          <Button onClick={handleRun} disabled={isCompiling}>
+          <Button onClick={handleRun} disabled={isCompiling} className="mobile-touch">
             <Play className="mr-2 h-4 w-4" />
             {isCompiling ? "Running..." : "Run"}
           </Button>
@@ -119,12 +119,12 @@ export function Playground() {
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Editor Panel */}
-        <Card className="flex flex-col">
+        <Card className="flex min-w-0 flex-col overflow-hidden">
           <CardHeader className="pb-3">
             <CardTitle className="text-lg">Editor</CardTitle>
           </CardHeader>
-          <CardContent className="flex-1 p-0">
-            <div className="h-[600px] border-t">
+          <CardContent className="flex-1 p-0 min-w-0">
+            <div className="h-[420px] min-w-0 border-t sm:h-[600px]">
               <Editor
                 height="100%"
                 defaultLanguage="typescript"
@@ -149,11 +149,11 @@ export function Playground() {
         </Card>
 
         {/* Output Panel */}
-        <div className="space-y-6">
+        <div className="space-y-6 min-w-0">
           {/* Compilation Status */}
-          <Card>
+          <Card className="min-w-0">
             <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <CardTitle className="text-lg">Status</CardTitle>
                 {compilationResult && (
                   <div className="flex items-center gap-2">
@@ -228,13 +228,13 @@ export function Playground() {
           </Card>
 
           {/* Output */}
-          <Card>
+          <Card className="min-w-0">
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Output</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="bg-muted rounded-md p-4 min-h-[200px] max-h-[300px] overflow-auto">
-                <pre className="text-sm font-mono whitespace-pre-wrap">
+                <pre className="text-sm font-mono whitespace-pre-wrap break-words">
                   {compilationResult?.output || "No output yet. Click 'Run' to execute your code."}
                 </pre>
               </div>
@@ -242,7 +242,7 @@ export function Playground() {
           </Card>
 
           {/* Info Card */}
-          <Card>
+          <Card className="min-w-0">
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Tips</CardTitle>
             </CardHeader>

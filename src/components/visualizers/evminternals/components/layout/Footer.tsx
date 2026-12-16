@@ -20,11 +20,11 @@ const Footer: React.FC = () => {
               A high-fidelity visual simulator for Ethereum Virtual Machine internals. Master the stack, memory, and storage through interactive execution.
             </p>
             <div className="flex items-center gap-3">
-              <a href="#" className="p-1.5 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-400 hover:text-evm-accent-text hover:border-evm-accent transition-all">
-                <Github size={14} />
+              <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" aria-label="CSCosmos on GitHub" className="p-1.5 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-400 hover:text-evm-accent-text hover:border-evm-accent transition-all">
+                <Github size={14} aria-hidden="true" />
               </a>
-              <a href="#" className="p-1.5 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-400 hover:text-blue-500 hover:border-blue-500 transition-all">
-                <Twitter size={14} />
+              <a href="https://twitter.com/subhajitlucky" target="_blank" rel="noopener noreferrer" aria-label="CSCosmos on X (Twitter)" className="p-1.5 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-400 hover:text-blue-500 hover:border-blue-500 transition-all">
+                <Twitter size={14} aria-hidden="true" />
               </a>
             </div>
           </div>

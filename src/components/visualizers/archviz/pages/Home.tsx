@@ -161,7 +161,7 @@ export function Home() {
       </section>
 
       <section className="space-y-4 border-t pt-8" style={{ borderColor: 'var(--arch-border)' }}>
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-black tracking-tight" style={{ color: 'var(--arch-text)' }}>The microarchitecture spine</h2>
           <Link href={`${basePath}/learn`} className="archviz-link inline-flex items-center gap-1 text-xs font-bold">
             All lessons <ArrowRight className="h-3.5 w-3.5" />
@@ -174,7 +174,7 @@ export function Home() {
               <Link
                 key={chapter.id}
                 href={`${basePath}/learn/${chapter.id}`}
-                className="arch-lift arch-rise group flex items-start gap-3 rounded-xl border p-4"
+                className="arch-lift arch-rise group flex min-w-0 items-start gap-3 rounded-xl border p-4"
                 style={{ borderColor: 'var(--arch-border)', backgroundColor: 'var(--arch-surface)', animationDelay: `${Math.min(i, 7) * 60}ms` }}
               >
                 <span

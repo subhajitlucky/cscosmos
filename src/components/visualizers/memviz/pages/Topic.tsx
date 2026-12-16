@@ -82,7 +82,7 @@ export function Topic({ chapterId }: { chapterId: string }) {
         >
           <ArrowLeft className="h-3.5 w-3.5" /> All lessons
         </Link>
-        <div className="flex items-center gap-3 text-xs">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
           {previous && (
             <Link href={`${basePath}/learn/${previous.id}`} className="inline-flex items-center gap-1 font-semibold" style={{ color: 'var(--mem-muted)' }}>
               <ChevronLeft className="h-3.5 w-3.5" /> Lesson {previous.number}

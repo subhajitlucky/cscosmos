@@ -53,7 +53,7 @@ export function PipelineLab() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         {Object.entries(PIPELINE_PRESETS).map(([id, p]) => (
           <button
@@ -83,7 +83,7 @@ export function PipelineLab() {
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border p-4" style={{ borderColor: 'var(--arch-border)', backgroundColor: 'var(--arch-surface)' }}>
+      <div className="mobile-scroll-x overflow-x-auto rounded-xl border p-4" style={{ borderColor: 'var(--arch-border)', backgroundColor: 'var(--arch-surface)' }}>
         <table className="border-collapse font-mono text-[11px]">
           <thead>
             <tr>

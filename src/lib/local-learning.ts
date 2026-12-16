@@ -9,6 +9,8 @@ export const LEARNING_EVENT = "cscosmos:learning-updated";
 export const NOTES_STORAGE_KEY = "cscosmos:notes:v1";
 export const NOTES_EVENT = "cscosmos:notes-updated";
 export const SYNC_VERSION_STORAGE_KEY = "cscosmos:learning:sync-version";
+export const SYNC_AT_STORAGE_KEY = "cscosmos:learning:sync-at";
+export const SYNC_EVENT = "cscosmos:learning-sync-updated";
 
 const EMPTY_STATE: LearningState = {
   bookmarks: [],
@@ -101,6 +103,31 @@ export function writeSyncVersion(version: number): void {
     window.localStorage.setItem(SYNC_VERSION_STORAGE_KEY, String(version));
   } catch {
     // Storage can be unavailable; sync still works for this session.
+  }
+}
+
+export function readSyncAt(): string | null {
+  if (!canUseStorage()) return null;
+
+  try {
+    const raw = window.localStorage.getItem(SYNC_AT_STORAGE_KEY);
+    if (raw === null || raw.trim() === "") return null;
+    return Number.isFinite(Date.parse(raw)) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSyncAt(value: string): void {
+  if (!canUseStorage()) return;
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed)) return;
+
+  try {
+    window.localStorage.setItem(SYNC_AT_STORAGE_KEY, new Date(parsed).toISOString());
+    window.dispatchEvent(new Event(SYNC_EVENT));
+  } catch {
+    // Storage can be unavailable; sync status still works for this session.
   }
 }
 

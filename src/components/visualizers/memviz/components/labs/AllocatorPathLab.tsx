@@ -50,9 +50,9 @@ export function AllocatorPathLab() {
   const activeIndex = PATHS.findIndex((p) => p.id === activePath);
 
   return (
-    <div className="space-y-5">
-      <div className="max-w-md space-y-2">
-        <div className="flex items-baseline justify-between">
+    <div className="min-w-0 space-y-5">
+      <div className="w-full max-w-md min-w-0 space-y-2">
+        <div className="flex items-baseline justify-between gap-2">
           <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mem-muted)' }}>
             Request size
           </span>
@@ -66,18 +66,18 @@ export function AllocatorPathLab() {
           max={SIZE_STEPS.length - 1}
           value={stepIdx}
           onChange={(e) => setStepIdx(Number(e.target.value))}
-          className="w-full accent-emerald-600"
+          className="mobile-touch w-full min-w-0 accent-emerald-600"
           aria-label="Request size"
         />
-        <div className="flex justify-between font-mono text-[9px]" style={{ color: 'var(--mem-muted)' }}>
+        <div className="flex flex-wrap justify-between gap-x-2 font-mono text-[9px]" style={{ color: 'var(--mem-muted)' }}>
           <span>8 B</span>
           <span>128 KB default mmap threshold</span>
           <span>1 MB</span>
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
-        <div className="rounded-xl border p-4 space-y-1.5" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[300px_1fr]">
+        <div className="min-w-0 rounded-xl border p-4 space-y-1.5" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
           <div className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--mem-muted)' }}>
             Routing ladder (first hit wins)
           </div>
@@ -117,11 +117,11 @@ export function AllocatorPathLab() {
           </p>
         </div>
 
-        <div className="rounded-xl border p-4" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
+        <div className="min-w-0 rounded-xl border p-4" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
           <div className="text-xs font-bold mb-2" style={{ color: 'var(--mem-text)' }}>
             Typical serving latency by path (representative, ns — log feel, linear scale)
           </div>
-          <div className="h-64">
+          <div className="h-64 w-full min-w-0">
             <AllocatorPathChart data={chartData} />
           </div>
           <p className="text-[11px] mt-2" style={{ color: 'var(--mem-muted)' }}>

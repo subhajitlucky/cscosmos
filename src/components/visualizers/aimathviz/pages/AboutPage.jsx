@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from '@/components/visualizers/shared/RouterShim';
-import { 
-  Target, Heart, AlertCircle, Code, 
+import {
+  Target, Heart, AlertCircle, Code,
   ExternalLink, Github, Lightbulb, BookOpen
 } from 'lucide-react';
 import useSEO from '../hooks/useSEO';
@@ -12,12 +12,12 @@ const sections = [
     title: 'Our Mission',
     color: 'blue',
     content: `
-      Math for Machine Learning was created to make mathematical foundations of ML 
-      accessible through visual intuition. We believe that seeing is understanding — 
-      when you can visualize how a matrix transforms space, or how probability 
+      Math for Machine Learning was created to make mathematical foundations of ML
+      accessible through visual intuition. We believe that seeing is understanding —
+      when you can visualize how a matrix transforms space, or how probability
       distributions behave, the abstract becomes concrete.
-      
-      Our goal is to help you build genuine geometric and probabilistic intuition 
+
+      Our goal is to help you build genuine geometric and probabilistic intuition
       that transfers to real ML understanding, not just memorize formulas you'll forget.
     `,
   },
@@ -26,13 +26,13 @@ const sections = [
     title: 'Why This Exists',
     color: 'rose',
     content: `
-      Too many ML practitioners struggle because they skipped or rushed through 
-      the math foundations. They can use libraries, but don't understand what's 
-      happening inside. This creates a ceiling on what they can debug, improve, 
+      Too many ML practitioners struggle because they skipped or rushed through
+      the math foundations. They can use libraries, but don't understand what's
+      happening inside. This creates a ceiling on what they can debug, improve,
       or innovate.
-      
-      We want to lower the barrier to mathematical intuition, making it as easy 
-      as playing with sliders and watching animations. No prerequisites required — 
+
+      We want to lower the barrier to mathematical intuition, making it as easy
+      as playing with sliders and watching animations. No prerequisites required —
       just curiosity and a willingness to experiment.
     `,
   },
@@ -41,12 +41,12 @@ const sections = [
     title: 'Educational Disclaimer',
     color: 'amber',
     content: `
-      This is an educational visualization tool, not a comprehensive mathematics 
-      course. The visualizations are simplified 2D representations that capture 
+      This is an educational visualization tool, not a comprehensive mathematics
+      course. The visualizations are simplified 2D representations that capture
       the essence of concepts but may not cover all edge cases or higher dimensions.
-      
-      For rigorous mathematical foundations, we recommend supplementing with 
-      textbooks like "Mathematics for Machine Learning" by Deisenroth et al. 
+
+      For rigorous mathematical foundations, we recommend supplementing with
+      textbooks like "Mathematics for Machine Learning" by Deisenroth et al.
       or 3Blue1Brown's "Essence of Linear Algebra" video series.
     `,
   },
@@ -55,12 +55,12 @@ const sections = [
     title: 'Technical Details',
     color: 'green',
     content: `
-      All visualizations run entirely in your browser — no data is sent to any server. 
-      This is a frontend-only application built with React, using the HTML5 Canvas API 
+      All visualizations run entirely in your browser — no data is sent to any server.
+      This is a frontend-only application built with React, using the HTML5 Canvas API
       for graphics and Framer Motion for animations.
-      
-      Numerical computations are performed in JavaScript with standard floating-point 
-      precision. For actual ML implementations, you'd use optimized libraries like 
+
+      Numerical computations are performed in JavaScript with standard floating-point
+      precision. For actual ML implementations, you'd use optimized libraries like
       NumPy, PyTorch, or TensorFlow that handle numerical stability better.
     `,
   },
@@ -136,7 +136,7 @@ export default function AboutPage() {
             About <span className="gradient-text">This Project</span>
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            Building mathematical intuition for machine learning through 
+            Building mathematical intuition for machine learning through
             interactive visualizations and experiments.
           </p>
         </motion.div>
@@ -149,7 +149,7 @@ export default function AboutPage() {
           className="grid md:grid-cols-3 gap-6 mb-16"
         >
           {principles.map((principle, idx) => (
-            <div 
+            <div
               key={idx}
               className="glass-card p-6 text-center"
             >
@@ -270,12 +270,14 @@ export default function AboutPage() {
           <Github className="w-12 h-12 text-slate-400 mx-auto mb-4" />
           <h2 className="text-xl font-bold mb-2">Open Source</h2>
           <p className="text-slate-600 dark:text-slate-400 mb-6 max-w-xl mx-auto">
-            This project is open source. Feel free to explore the code, 
+            This project is open source. Feel free to explore the code,
             suggest improvements, or use it as a learning resource for React and Canvas visualizations.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="#"
+              href="https://github.com/subhajitlucky/cscosmos"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary inline-flex items-center gap-2"
             >
               <Github className="w-4 h-4" />

@@ -56,7 +56,7 @@ export function CoherenceLab() {
   const corePanel = (core: 0 | 1, mesi: MesiState) => {
     const meta = MESI_META[mesi];
     return (
-      <div className="rounded-xl border p-4 text-center space-y-2" style={{ borderColor: 'var(--arch-border)', backgroundColor: 'var(--arch-surface)' }}>
+      <div className="min-w-0 rounded-xl border p-4 text-center space-y-2" style={{ borderColor: 'var(--arch-border)', backgroundColor: 'var(--arch-surface)' }}>
         <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--arch-muted)' }}>
           Core {core} · L1
         </div>
@@ -70,8 +70,8 @@ export function CoherenceLab() {
   };
 
   return (
-    <div className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] items-stretch">
+    <div className="min-w-0 space-y-5">
+      <div className="grid min-w-0 gap-4 sm:grid-cols-[1fr_auto_1fr] items-stretch">
         {corePanel(0, state.core0)}
         <div className="flex sm:flex-col items-center justify-center gap-2 px-2 py-2">
           <ArrowRight className="w-5 h-5 rotate-90 sm:rotate-0 text-violet-500" />

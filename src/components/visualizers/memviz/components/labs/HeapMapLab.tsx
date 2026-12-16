@@ -96,7 +96,7 @@ export function HeapMapLab() {
             setPlaying(false);
             setStep(0);
           }}
-          className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+          className="mobile-touch-square inline-flex items-center justify-center p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
           aria-label="Reset scenario"
         >
           <RotateCcw className="w-4 h-4" />
@@ -108,7 +108,7 @@ export function HeapMapLab() {
             setPlaying(false);
             setStep((s) => Math.max(0, s - 1));
           }}
-          className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors disabled:opacity-40"
+          className="mobile-touch-square inline-flex items-center justify-center p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors disabled:opacity-40"
           aria-label="Previous operation"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -122,7 +122,7 @@ export function HeapMapLab() {
             setPlaying(false);
             setStep(Number(e.target.value));
           }}
-          className="flex-1 max-w-xs accent-emerald-600"
+          className="mobile-touch min-w-[110px] flex-1 max-w-xs accent-emerald-600"
           aria-label="Scenario step"
         />
         <button
@@ -132,7 +132,7 @@ export function HeapMapLab() {
             setPlaying(false);
             setStep((s) => Math.min(SCENARIO.length, s + 1));
           }}
-          className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors disabled:opacity-40"
+          className="mobile-touch-square inline-flex items-center justify-center p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors disabled:opacity-40"
           aria-label="Next operation"
         >
           <ChevronRight className="w-4 h-4" />
@@ -143,7 +143,7 @@ export function HeapMapLab() {
             if (step >= SCENARIO.length) setStep(0);
             setPlaying((p) => !p);
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+          className="mobile-touch inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
         >
           {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           {playing ? 'Pause' : step >= SCENARIO.length ? 'Replay' : 'Play'}
@@ -160,11 +160,11 @@ export function HeapMapLab() {
         </div>
       )}
 
-      <div className="rounded-xl border p-4 space-y-3" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
+      <div className="min-w-0 rounded-xl border p-4 space-y-3" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
         <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--mem-muted)' }}>
           Main heap — 64 units (1 unit = 16 B, toy scale)
         </div>
-        <div className="flex w-full gap-0.5" role="img" aria-label="Heap block layout">
+        <div className="flex w-full min-w-0 gap-0.5" role="img" aria-label="Heap block layout">
           {snap.blocks.map((b, i) => {
             const isTop = !b.free && false;
             void isTop;
@@ -225,11 +225,11 @@ export function HeapMapLab() {
         </div>
       </div>
 
-      <div className="rounded-xl border p-4" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
+      <div className="min-w-0 rounded-xl border p-4" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
         <div className="text-xs font-bold mb-2" style={{ color: 'var(--mem-text)' }}>
           Fragmentation over operations
         </div>
-        <div className="h-44">
+        <div className="h-44 w-full min-w-0">
           <HeapMapChart series={series} />
         </div>
         <p className="text-[11px] mt-2" style={{ color: 'var(--mem-muted)' }}>

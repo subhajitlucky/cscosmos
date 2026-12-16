@@ -135,7 +135,7 @@ export function RiscvLab() {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         {(['R', 'I', 'S', 'B'] as Fmt[]).map((f) => (
           <button

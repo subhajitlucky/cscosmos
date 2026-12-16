@@ -149,7 +149,7 @@ export function Home() {
         ].map((m, i) => (
           <div
             key={m.label}
-            className="mem-rise mem-lift rounded-xl border p-4"
+            className="mem-rise mem-lift min-w-0 rounded-xl border p-4"
             style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)', animationDelay: `${i * 70}ms` }}
           >
             <div className="font-mono text-3xl font-black tabular-nums" style={{ color: 'var(--mem-primary)' }}>
@@ -161,7 +161,7 @@ export function Home() {
       </section>
 
       <section className="space-y-4 border-t pt-8" style={{ borderColor: 'var(--mem-border)' }}>
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-black tracking-tight" style={{ color: 'var(--mem-text)' }}>Inside the allocator</h2>
           <Link href={`${basePath}/learn`} className="memviz-link inline-flex items-center gap-1 text-xs font-bold">
             All lessons <ArrowRight className="h-3.5 w-3.5" />
@@ -174,7 +174,7 @@ export function Home() {
               <Link
                 key={chapter.id}
                 href={`${basePath}/learn/${chapter.id}`}
-                className="mem-lift mem-rise group flex items-start gap-3 rounded-xl border p-4"
+                className="mem-lift mem-rise group flex min-w-0 items-start gap-3 rounded-xl border p-4"
                 style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)', animationDelay: `${Math.min(i, 5) * 60}ms` }}
               >
                 <span
@@ -213,7 +213,7 @@ export function Home() {
             <Link
               key={lab.tab}
               href={`${basePath}/lab?lab=${lab.tab}`}
-              className="mem-lift rounded-xl border p-4"
+              className="mem-lift min-w-0 rounded-xl border p-4"
               style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}
             >
               <div className="text-sm font-bold" style={{ color: 'var(--mem-text)' }}>{lab.title}</div>

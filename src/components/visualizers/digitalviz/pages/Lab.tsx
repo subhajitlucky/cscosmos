@@ -74,7 +74,7 @@ export function Lab() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className="rounded-xl border p-3.5 text-left transition-colors"
+              className="min-w-0 rounded-xl border p-3.5 text-left transition-colors"
               style={{
                 borderColor: active ? 'var(--dl-primary)' : 'var(--dl-border)',
                 backgroundColor: active ? 'var(--dl-primary-soft)' : 'var(--dl-surface)',

@@ -12,7 +12,7 @@ const CodeEditor = ({ initialCode = '', onRun, readOnly = false, className = '' 
         setMounted(true);
     }, []);
 
-    const isDark = mounted 
+    const isDark = mounted
         ? (resolvedTheme === 'dark' || (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')))
         : resolvedTheme === 'dark';
     const monacoTheme = isDark ? 'vs-dark' : 'vs';
@@ -123,24 +123,24 @@ const CodeEditor = ({ initialCode = '', onRun, readOnly = false, className = '' 
     }, [output]);
 
     return (
-        <div 
-            className={`flex flex-col h-full w-full min-h-[460px] border border-brand-border rounded-lg overflow-hidden ${className}`} 
+        <div
+            className={`flex flex-col h-full w-full min-w-0 max-w-full min-h-[460px] border border-brand-border rounded-lg overflow-hidden ${className}`}
             style={{ backgroundColor: 'var(--bg-surface)' }}
         >
             {/* Toolbar */}
-            <div 
-                className="flex items-center justify-between px-4 py-2 border-b border-brand-border flex-shrink-0" 
+            <div
+                className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-brand-border flex-shrink-0 sm:px-4"
                 style={{ backgroundColor: 'var(--bg-surface)' }}
             >
-                <div className="flex items-center space-x-2">
-                    <Code size={14} style={{ color: 'var(--accent-main)' }} />
-                    <span className="text-xs font-bold uppercase tracking-wider font-mono text-zinc-700 dark:text-zinc-300">JavaScript Editor</span>
+                <div className="flex min-w-0 items-center space-x-2">
+                    <Code size={14} className="shrink-0" style={{ color: 'var(--accent-main)' }} />
+                    <span className="truncate text-xs font-bold uppercase tracking-wider font-mono text-zinc-700 dark:text-zinc-300">JavaScript Editor</span>
                 </div>
-                <div className="flex space-x-2">
+                <div className="flex shrink-0 items-center space-x-2">
                     {!readOnly && (
                         <button
                             onClick={executeCode}
-                            className="neo-btn px-3 py-1 text-xs flex items-center gap-1.5 transition-transform active:scale-95 font-bold"
+                            className="neo-btn mobile-touch inline-flex shrink-0 items-center justify-center gap-1.5 px-3 py-1 text-xs transition-transform active:scale-95 font-bold"
                         >
                             <Play size={12} fill="currentColor" className="text-emerald-500" />
                             Run Code
@@ -150,10 +150,10 @@ const CodeEditor = ({ initialCode = '', onRun, readOnly = false, className = '' 
             </div>
 
             {/* Editor & Console Split */}
-            <div className="flex-1 flex flex-col min-h-0 w-full overflow-hidden">
+            <div className="flex-1 flex flex-col min-h-0 min-w-0 w-full overflow-hidden">
                 {/* Monaco Editor Container with Absolute Pinning */}
-                <div 
-                    className="flex-1 min-h-[220px] relative w-full overflow-hidden" 
+                <div
+                    className="flex-1 min-h-[220px] min-w-0 relative w-full overflow-hidden"
                     style={{ backgroundColor: isDark ? '#1e1e1e' : '#ffffff' }}
                 >
                     <div className="absolute inset-0 w-full h-full">
@@ -180,33 +180,34 @@ const CodeEditor = ({ initialCode = '', onRun, readOnly = false, className = '' 
                 </div>
 
                 {/* Console Output - Dedicated section */}
-                <div 
-                    className="h-44 sm:h-48 flex-shrink-0 flex flex-col border-t border-brand-border min-h-0" 
+                <div
+                    className="h-44 sm:h-48 flex-shrink-0 flex flex-col border-t border-brand-border min-h-0 min-w-0"
                     style={{ backgroundColor: 'var(--bg-main)' }}
                 >
-                    <div 
-                        className="px-4 py-1.5 border-b border-brand-border flex justify-between items-center flex-shrink-0" 
+                    <div
+                        className="px-3 py-1.5 border-b border-brand-border flex justify-between items-center gap-2 flex-shrink-0 sm:px-4"
                         style={{ backgroundColor: 'var(--bg-surface)' }}
                     >
-                        <div className="flex items-center space-x-2">
-                            <Terminal size={12} style={{ color: 'var(--text-main)' }} />
-                            <span className="text-xs font-bold uppercase tracking-wider font-mono text-zinc-700 dark:text-zinc-300">Console Output</span>
+                        <div className="flex min-w-0 items-center space-x-2">
+                            <Terminal size={12} className="shrink-0" style={{ color: 'var(--text-main)' }} />
+                            <span className="truncate text-xs font-bold uppercase tracking-wider font-mono text-zinc-700 dark:text-zinc-300">Console Output</span>
                         </div>
                         <button
                             onClick={clearConsole}
-                            className="p-1 hover:text-red-400 transition-colors"
+                            className="mobile-touch-square inline-flex items-center justify-center rounded p-1 hover:text-red-400 transition-colors"
                             style={{ color: 'var(--text-muted)' }}
                             title="Clear Console"
+                            aria-label="Clear Console"
                         >
                             <Trash2 size={12} />
                         </button>
                     </div>
-                    <div ref={outputRef} className="flex-grow p-3 overflow-y-auto font-mono text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-main)' }}>
+                    <div ref={outputRef} className="flex-grow min-w-0 overflow-y-auto overflow-x-auto p-3 font-mono text-xs leading-relaxed" style={{ backgroundColor: 'var(--bg-main)' }}>
                         {output.length === 0 ? (
                             <span className="italic text-xs font-mono" style={{ color: 'var(--text-muted)' }}>Waiting for output...</span>
                         ) : (
                             output.map((line, index) => (
-                                <div key={index} className={`mb-1 font-mono text-xs ${isError ? 'text-red-500' : ''}`} style={{ color: isError ? undefined : 'var(--text-main)' }}>
+                                <div key={index} className={`mb-1 break-words whitespace-pre-wrap font-mono text-xs ${isError ? 'text-red-500' : ''}`} style={{ color: isError ? undefined : 'var(--text-main)' }}>
                                     <span style={{ color: 'var(--accent-main)' }} className="mr-2 font-bold">➜</span>
                                     {line}
                                 </div>

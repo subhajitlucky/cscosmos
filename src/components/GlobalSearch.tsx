@@ -13,6 +13,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   BookOpen,
   Compass,
+  History,
   Layers,
   Lightbulb,
   ListChecks,
@@ -22,15 +23,28 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import {
+  addRecentSearch,
+  filterSearchItemsByScope,
   MAX_SEARCH_RESULTS,
+  normalizeRecentSearches,
   searchItems,
   type SearchItem,
   type SearchItemKind,
+  type SearchScope,
 } from '../lib/search';
 import { cn } from '../lib/utils';
 
-const GLOBAL_SEARCH_OPEN_EVENT = 'cscosmos:open-global-search';
+export const GLOBAL_SEARCH_OPEN_EVENT = 'cscosmos:open-global-search';
 const SEARCH_CACHE_KEY = 'cscosmos:search-index:v1';
+const RECENT_SEARCHES_KEY = 'cscosmos:recent-searches:v1';
+
+const FILTER_OPTIONS: { key: SearchScope; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'topics', label: 'Topics' },
+  { key: 'lessons', label: 'Lessons & Concepts' },
+  { key: 'problems', label: 'Problems' },
+  { key: 'interview', label: 'Interview' },
+];
 
 const KIND_LABELS: Record<SearchItemKind, string> = {
   topic: 'Topic',
@@ -71,6 +85,37 @@ function isEmbedPathname(pathname: string | null): boolean {
 function isEmbedEnvironment(): boolean {
   if (typeof document === 'undefined') return false;
   return document.documentElement.dataset.embed === 'true';
+}
+
+export function openGlobalSearch(): void {
+  if (typeof window === 'undefined' || isEmbedEnvironment()) return;
+  window.dispatchEvent(new Event(GLOBAL_SEARCH_OPEN_EVENT));
+}
+
+function readRecentSearches(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(RECENT_SEARCHES_KEY);
+    return raw ? normalizeRecentSearches(JSON.parse(raw)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeRecentSearches(searches: string[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (searches.length === 0) {
+      window.localStorage.removeItem(RECENT_SEARCHES_KEY);
+    } else {
+      window.localStorage.setItem(
+        RECENT_SEARCHES_KEY,
+        JSON.stringify(searches),
+      );
+    }
+  } catch {
+    // Local storage can be disabled or full; recents still work in memory.
+  }
 }
 
 function isSearchItem(value: unknown): value is SearchItem {
@@ -164,7 +209,7 @@ export function GlobalSearchTrigger({ onOpen }: { onOpen?: () => void }) {
   const handleClick = () => {
     if (isEmbedEnvironment()) return;
     onOpen?.();
-    window.dispatchEvent(new Event(GLOBAL_SEARCH_OPEN_EVENT));
+    openGlobalSearch();
   };
 
   return (
@@ -193,12 +238,15 @@ export function GlobalSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [searchScope, setSearchScope] = useState<SearchScope>('all');
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [loadState, setLoadState] = useState<LoadState>('idle');
   const [items, setItems] = useState<SearchItem[]>([]);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
+  const recentSearchesRef = useRef<string[]>([]);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -206,6 +254,12 @@ export function GlobalSearch() {
     return () => {
       mountedRef.current = false;
     };
+  }, []);
+
+  useEffect(() => {
+    const stored = readRecentSearches();
+    recentSearchesRef.current = stored;
+    setRecentSearches(stored);
   }, []);
 
   useEffect(() => {
@@ -226,6 +280,7 @@ export function GlobalSearch() {
       activeElement instanceof HTMLElement ? activeElement : null;
     setQuery('');
     setActiveIndex(0);
+    setSearchScope('all');
     setOpen(true);
   }, [isEmbedPath, open]);
 
@@ -236,6 +291,25 @@ export function GlobalSearch() {
     window.setTimeout(() => {
       if (target && document.contains(target)) target.focus();
     }, 0);
+  }, []);
+
+  const rememberQuery = useCallback((rawQuery: string) => {
+    const next = addRecentSearch(recentSearchesRef.current, rawQuery);
+    if (
+      next.length === recentSearchesRef.current.length &&
+      next.every((entry, index) => entry === recentSearchesRef.current[index])
+    ) {
+      return;
+    }
+    recentSearchesRef.current = next;
+    setRecentSearches(next);
+    writeRecentSearches(next);
+  }, []);
+
+  const clearRecentSearches = useCallback(() => {
+    recentSearchesRef.current = [];
+    setRecentSearches([]);
+    writeRecentSearches([]);
   }, []);
 
   useEffect(() => {
@@ -302,16 +376,22 @@ export function GlobalSearch() {
       });
   }, [open, loadState]);
 
+  const scopedItems = useMemo(
+    () => filterSearchItemsByScope(items, searchScope),
+    [items, searchScope],
+  );
   const results = useMemo(
     () =>
       loadState === 'ready'
-        ? searchItems(items, query, MAX_SEARCH_RESULTS)
+        ? searchItems(scopedItems, query, MAX_SEARCH_RESULTS)
         : [],
-    [items, loadState, query],
+    [scopedItems, loadState, query],
   );
   const safeActiveIndex =
     results.length === 0 ? -1 : Math.min(activeIndex, results.length - 1);
   const isLoading = loadState === 'idle' || loadState === 'loading';
+  const activeScopeLabel =
+    FILTER_OPTIONS.find((option) => option.key === searchScope)?.label ?? 'All';
 
   useEffect(() => {
     if (!open || safeActiveIndex < 0) return;
@@ -323,10 +403,11 @@ export function GlobalSearch() {
 
   const navigateTo = useCallback(
     (item: SearchItem) => {
+      rememberQuery(query);
       closeSearch();
       router.push(item.url);
     },
-    [closeSearch, router],
+    [closeSearch, query, rememberQuery, router],
   );
 
   const handleInputKeyDown = (
@@ -451,9 +532,36 @@ export function GlobalSearch() {
         </div>
 
         <div
-          id="global-search-results"
-          role={results.length > 0 ? 'listbox' : undefined}
-          aria-label="Search results"
+          role="group"
+          aria-label="Filter search results by type"
+          className="flex flex-wrap items-center gap-1.5 border-b border-border bg-muted/20 px-4 py-2.5"
+        >
+          {FILTER_OPTIONS.map((option) => {
+            const isSelected = searchScope === option.key;
+            return (
+              <button
+                key={option.key}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => {
+                  setSearchScope(option.key);
+                  setActiveIndex(0);
+                  inputRef.current?.focus();
+                }}
+                className={cn(
+                  'rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  isSelected
+                    ? 'border-foreground bg-foreground text-background'
+                    : 'border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground',
+                )}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
           aria-busy={isLoading}
           className="max-h-[min(60vh,28rem)] overflow-y-auto p-2"
         >
@@ -487,90 +595,164 @@ export function GlobalSearch() {
           )}
 
           {loadState === 'ready' && query.trim().length === 0 && (
-            <div className="space-y-3 px-3 py-5">
+            <div className="space-y-4 px-3 py-5">
               <p className="text-sm text-muted-foreground">
                 Search across topics, lessons, problems, and interview
                 questions.
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                {SUGGESTED_QUERIES.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    type="button"
-                    onClick={() => {
-                      setQuery(suggestion);
-                      setActiveIndex(0);
-                      inputRef.current?.focus();
-                    }}
-                    className="rounded-full border border-border bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {suggestion}
-                  </button>
-                ))}
+
+              {recentSearches.length > 0 && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                      <History className="h-3.5 w-3.5" aria-hidden="true" />
+                      Recent searches
+                    </p>
+                    <button
+                      type="button"
+                      onClick={clearRecentSearches}
+                      aria-label="Clear recent searches"
+                      className="rounded px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {recentSearches.map((recent) => (
+                      <button
+                        key={recent}
+                        type="button"
+                        onClick={() => {
+                          setQuery(recent);
+                          setActiveIndex(0);
+                          inputRef.current?.focus();
+                        }}
+                        className="rounded-full border border-border bg-background px-2.5 py-1 text-xs text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {recent}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Try searching for
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {SUGGESTED_QUERIES.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => {
+                        setQuery(suggestion);
+                        setActiveIndex(0);
+                        inputRef.current?.focus();
+                      }}
+                      className="rounded-full border border-border bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           )}
 
-          {loadState === 'ready' &&
-            query.trim().length > 0 &&
-            results.length === 0 && (
-              <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                No matches for{' '}
-                <span className="font-medium text-foreground">
+          {loadState === 'ready' && query.trim().length > 0 && (
+            <>
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex items-center justify-between gap-2 px-3 pb-1.5 pt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
+              >
+                <span>
+                  {results.length}{' '}
+                  {results.length === 1 ? 'result' : 'results'}
+                  {results.length === MAX_SEARCH_RESULTS ? ' (top)' : ''} for{' '}
                   &ldquo;{query.trim()}&rdquo;
                 </span>
-                . Try a shorter or different term.
-              </p>
-            )}
-
-          {results.map((item, index) => {
-            const Icon = KIND_ICONS[item.kind] ?? Compass;
-            const isActive = index === safeActiveIndex;
-            return (
-              <div
-                key={item.id}
-                id={`global-search-option-${index}`}
-                role="option"
-                aria-selected={isActive}
-                onMouseEnter={() => setActiveIndex(index)}
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => navigateTo(item)}
-                className={cn(
-                  'flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors',
-                  isActive
-                    ? 'border-border bg-secondary text-foreground'
-                    : 'border-transparent text-foreground hover:bg-secondary/50',
+                {searchScope !== 'all' && (
+                  <span className="shrink-0 normal-case tracking-normal text-muted-foreground/80">
+                    {activeScopeLabel}
+                  </span>
                 )}
-              >
-                <span
+              </div>
+
+              {results.length === 0 && (
+                <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+                  No matches for{' '}
+                  <span className="font-medium text-foreground">
+                    &ldquo;{query.trim()}&rdquo;
+                  </span>
+                  {searchScope !== 'all'
+                    ? ` in ${activeScopeLabel.toLowerCase()}`
+                    : ''}
+                  . Try a shorter or different term
+                  {searchScope !== 'all'
+                    ? ' or switch the filter to All'
+                    : ''}
+                  .
+                </p>
+              )}
+            </>
+          )}
+
+          <div
+            id="global-search-results"
+            role={results.length > 0 ? 'listbox' : undefined}
+            aria-label={results.length > 0 ? 'Search results' : undefined}
+          >
+            {results.map((item, index) => {
+              const Icon = KIND_ICONS[item.kind] ?? Compass;
+              const isActive = index === safeActiveIndex;
+              return (
+                <div
+                  key={item.id}
+                  id={`global-search-option-${index}`}
+                  role="option"
+                  aria-selected={isActive}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => navigateTo(item)}
                   className={cn(
-                    'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border',
+                    'flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors',
                     isActive
-                      ? 'border-border bg-background text-foreground'
-                      : 'border-border/70 bg-background/60 text-muted-foreground',
+                      ? 'border-border bg-secondary text-foreground'
+                      : 'border-transparent text-foreground hover:bg-secondary/50',
                   )}
                 >
-                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-medium">
-                      {item.title}
+                  <span
+                    className={cn(
+                      'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border',
+                      isActive
+                        ? 'border-border bg-background text-foreground'
+                        : 'border-border/70 bg-background/60 text-muted-foreground',
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="truncate text-sm font-medium">
+                        {item.title}
+                      </span>
+                      <span className="shrink-0 rounded border border-border/70 bg-background/70 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                        {KIND_LABELS[item.kind] ?? item.kind}
+                      </span>
                     </span>
-                    <span className="shrink-0 rounded border border-border/70 bg-background/70 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-                      {KIND_LABELS[item.kind] ?? item.kind}
+                    <span className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </span>
+                    <span className="mt-1 block truncate font-mono text-[10px] text-muted-foreground/80">
+                      {item.category} · {item.url}
                     </span>
                   </span>
-                  <span className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </span>
-                  <span className="mt-1 block truncate font-mono text-[10px] text-muted-foreground/80">
-                    {item.category} · {item.url}
-                  </span>
-                </span>
-              </div>
-            );
-          })}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-3 border-t border-border bg-muted/40 px-4 py-2.5 font-mono text-[10px] text-muted-foreground">

@@ -4,8 +4,12 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { Download, Upload } from "lucide-react";
 import {
   buildExport,
+  mergeImportedLearning,
   parseImport,
+  summarizeImport,
   LEARNING_EXPORT_MAX_BYTES,
+  type ImportedLearning,
+  type ImportSummary,
 } from "@/lib/learning-export";
 import {
   readLearningState,
@@ -14,10 +18,25 @@ import {
   writeNotes,
 } from "@/lib/local-learning";
 
+interface PendingImport {
+  fileName: string;
+  data: ImportedLearning;
+  exportedAt?: string;
+  summary: ImportSummary;
+}
+
+function formatExportedAt(value: string | undefined): string {
+  if (!value) return "Unknown export date";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleString();
+}
+
 export function DataPortability() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error" | "info">("idle");
   const [message, setMessage] = useState("");
+  const [pending, setPending] = useState<PendingImport | null>(null);
 
   const handleExport = () => {
     try {
@@ -47,6 +66,7 @@ export function DataPortability() {
     const file = input.files?.[0];
     if (!file) return;
 
+    setPending(null);
     setStatus("idle");
     setMessage("");
     try {
@@ -63,16 +83,14 @@ export function DataPortability() {
         return;
       }
 
-      writeLearningState({
-        bookmarks: result.data.bookmarks,
-        completed: result.data.completed,
-        visited: result.data.visited,
+      setPending({
+        fileName: file.name,
+        data: result.data,
+        ...(result.exportedAt ? { exportedAt: result.exportedAt } : {}),
+        summary: summarizeImport(result.data, result.exportedAt),
       });
-      writeNotes(result.data.notes);
-      setStatus("success");
-      setMessage(
-        `Imported ${result.data.completed.length} completed topics, ${result.data.bookmarks.length} bookmarks, and ${Object.keys(result.data.notes).length} notes.`
-      );
+      setStatus("info");
+      setMessage("Review the import preview and choose how to apply it.");
     } catch {
       setStatus("error");
       setMessage("Could not read that file. Try again.");
@@ -80,6 +98,77 @@ export function DataPortability() {
       input.value = "";
     }
   };
+
+  const handleMerge = () => {
+    if (!pending) return;
+    try {
+      const local = readLearningState();
+      const localNotes = readNotes();
+      const { data, summary } = mergeImportedLearning(
+        { ...local, notes: localNotes },
+        pending.data
+      );
+      writeLearningState({
+        bookmarks: data.bookmarks,
+        completed: data.completed,
+        visited: data.visited,
+      });
+      writeNotes(data.notes);
+
+      const parts = [
+        `${summary.bookmarksAdded} bookmarks added`,
+        `${summary.completedAdded} completed topics added`,
+        `${summary.visitedAdded} visited topics added`,
+        ...(summary.visitedUpdated > 0
+          ? [`${summary.visitedUpdated} visited timestamps updated`]
+          : []),
+        `${summary.notesAdded} notes added`,
+        ...(summary.notesOverwritten > 0
+          ? [`${summary.notesOverwritten} notes overwritten`]
+          : []),
+      ];
+      setPending(null);
+      setStatus("success");
+      setMessage(`Merged backup with local data: ${parts.join(", ")}.`);
+    } catch {
+      setStatus("error");
+      setMessage("Could not merge that backup into local data.");
+    }
+  };
+
+  const handleReplace = () => {
+    if (!pending) return;
+    try {
+      const { data } = pending;
+      writeLearningState({
+        bookmarks: data.bookmarks,
+        completed: data.completed,
+        visited: data.visited,
+      });
+      writeNotes(data.notes);
+      setPending(null);
+      setStatus("success");
+      setMessage(
+        `Replaced local data. Imported ${data.completed.length} completed topics, ${data.bookmarks.length} bookmarks, and ${Object.keys(data.notes).length} notes.`
+      );
+    } catch {
+      setStatus("error");
+      setMessage("Could not import that backup.");
+    }
+  };
+
+  const handleCancel = () => {
+    setPending(null);
+    setStatus("info");
+    setMessage("Import cancelled. Local data was not changed.");
+  };
+
+  const statusClass =
+    status === "success"
+      ? "text-emerald-500"
+      : status === "error"
+        ? "text-red-500"
+        : "text-muted-foreground";
 
   return (
     <div className="rounded-xl border border-border bg-card/60 p-4">
@@ -120,17 +209,74 @@ export function DataPortability() {
           />
         </div>
       </div>
-      {message && (
-        <p
-          role="status"
-          aria-live="polite"
-          className={`mt-2 text-xs ${
-            status === "success" ? "text-emerald-500" : "text-red-500"
-          }`}
+
+      {pending && (
+        <div
+          role="region"
+          aria-label="Import preview"
+          className="mt-3 rounded-lg border border-border bg-background/50 p-3"
         >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-xs font-semibold text-foreground">
+              Import preview: {pending.fileName}
+            </p>
+            <p className="text-[11px] font-mono text-muted-foreground">
+              Exported {formatExportedAt(pending.exportedAt)}
+            </p>
+          </div>
+          <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <PreviewStat label="Bookmarks" value={pending.summary.bookmarks} />
+            <PreviewStat label="Completed" value={pending.summary.completed} />
+            <PreviewStat label="Visited" value={pending.summary.visited} />
+            <PreviewStat label="Notes" value={pending.summary.notes} />
+          </dl>
+          <p className="mt-2 text-[11px] text-muted-foreground">
+            Merge keeps your local items and adds imported ones, using the newest visited
+            timestamps and letting imported notes overwrite matching notes. Replace discards
+            local data before importing.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleMerge}
+              className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-[11px] font-semibold text-background hover:opacity-90"
+            >
+              Merge with local
+            </button>
+            <button
+              type="button"
+              onClick={handleReplace}
+              className="inline-flex h-8 items-center rounded-lg border border-border bg-background px-3 text-[11px] font-semibold text-foreground hover:bg-secondary/40"
+            >
+              Replace local
+            </button>
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="inline-flex h-8 items-center rounded-lg border border-border bg-background px-3 text-[11px] font-semibold text-muted-foreground hover:bg-secondary/40 hover:text-foreground"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {message && (
+        <p role="status" aria-live="polite" className={`mt-2 text-xs ${statusClass}`}>
           {message}
         </p>
       )}
+    </div>
+  );
+}
+
+function PreviewStat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-lg border border-border bg-card/60 px-2.5 py-2">
+      <dt className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
+        {label}
+      </dt>
+      <dd className="mt-0.5 text-lg font-black text-foreground">{value}</dd>
     </div>
   );
 }

@@ -30,7 +30,7 @@ export function CacheLab() {
   const resetConfig = () => setStepIdx(-1);
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         {CACHE_TRACES.map((t) => (
           <button

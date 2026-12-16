@@ -1,11 +1,11 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { Github, Twitter, Linkedin, ArrowLeft } from 'lucide-react';
+import { Github, Twitter, ArrowLeft } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer 
+    <footer
       className="border-t mt-20 transition-colors duration-300"
       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-main)' }}
     >
@@ -15,8 +15,8 @@ const Footer = () => {
             <span className="text-xl font-bold tracking-tighter" style={{ color: 'var(--text-main)' }}>
               JS_VIZ
             </span>
-            <Link 
-              href="/topics" 
+            <Link
+              href="/topics"
               className="text-xs font-mono flex items-center gap-1 hover:text-brand-lime transition-all"
               style={{ color: 'var(--text-muted)' }}
             >
@@ -29,14 +29,11 @@ const Footer = () => {
         </div>
 
         <div className="flex space-x-6 opacity-70">
-          <a href="#" aria-label="GitHub" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
-            <Github size={20} />
+          <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
+            <Github size={20} aria-hidden="true" />
           </a>
-          <a href="#" aria-label="Twitter" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
-            <Twitter size={20} />
-          </a>
-          <a href="#" aria-label="LinkedIn" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
-            <Linkedin size={20} />
+          <a href="https://twitter.com/subhajitlucky" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="hover:text-brand-lime transition-colors" style={{ color: 'var(--text-muted)' }}>
+            <Twitter size={20} aria-hidden="true" />
           </a>
         </div>
       </div>

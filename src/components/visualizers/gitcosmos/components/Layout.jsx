@@ -18,7 +18,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
       <div className="fixed inset-0 bg-[#F05033]/[0.04] pointer-events-none" />
-      
+
       <nav className="sticky top-0 z-50 glass border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between">
@@ -136,8 +136,9 @@ export default function Layout() {
             © 2024 GitCosmos. Visualizing the Git universe.
           </p>
           <div className="flex items-center gap-6">
-            <a href="#" className="text-sm text-slate-500 hover:text-emerald-500 transition-colors">GitHub</a>
-            <a href="#" className="text-sm text-slate-500 hover:text-emerald-500 transition-colors">Documentation</a>
+            <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 hover:text-emerald-500 transition-colors">GitHub</a>
+            <a href="https://github.com/subhajitlucky/cscosmos#readme" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 hover:text-emerald-500 transition-colors">Documentation</a>
+            <a href="/topics" className="text-sm text-slate-500 hover:text-emerald-500 transition-colors">CSCosmos Topics</a>
           </div>
         </div>
       </footer>

@@ -110,7 +110,7 @@ export function SequentialLab() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border p-4 space-y-4" style={{ borderColor: 'var(--dl-border)', backgroundColor: 'var(--dl-surface)' }}>
+        <div className="min-w-0 rounded-xl border p-4 space-y-4" style={{ borderColor: 'var(--dl-border)', backgroundColor: 'var(--dl-surface)' }}>
           <h3 className="text-sm font-bold" style={{ color: 'var(--dl-text)' }}>Flip-flop explorer</h3>
           <div className="flex flex-wrap gap-1.5">
             {ffTypes.map((f) => (
@@ -161,7 +161,7 @@ export function SequentialLab() {
             </div>
           )}
 
-          <div className="flex items-end gap-6">
+          <div className="flex flex-wrap items-end gap-4 sm:gap-6">
             <Lamp on={displayQ === true} invalid={displayQ === 'X'} label="Q" />
             <Lamp on={displayQ === false} invalid={displayQ === 'X'} label="Q̅" />
             {!isSr && (
@@ -210,7 +210,7 @@ export function SequentialLab() {
           </div>
         </div>
 
-        <div className="rounded-xl border p-4 space-y-4" style={{ borderColor: 'var(--dl-border)', backgroundColor: 'var(--dl-surface)' }}>
+        <div className="min-w-0 rounded-xl border p-4 space-y-4" style={{ borderColor: 'var(--dl-border)', backgroundColor: 'var(--dl-surface)' }}>
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-bold mr-auto" style={{ color: 'var(--dl-text)' }}>FSM stepper — traffic light (Moore)</h3>
             <button
@@ -230,7 +230,7 @@ export function SequentialLab() {
             </button>
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             <div className="flex flex-col gap-2 p-3 rounded-2xl border" style={{ borderColor: 'var(--dl-border)', backgroundColor: '#111827' }}>
               <span className={`h-9 w-9 rounded-full border-2 transition-all ${outputs.r ? 'bg-red-500 border-red-400 shadow-[0_0_16px_rgba(239,68,68,0.7)]' : 'bg-zinc-800 border-zinc-700'}`} aria-label="Red lamp" />
               <span className={`h-9 w-9 rounded-full border-2 transition-all ${outputs.y ? 'bg-amber-400 border-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.7)]' : 'bg-zinc-800 border-zinc-700'}`} aria-label="Yellow lamp" />

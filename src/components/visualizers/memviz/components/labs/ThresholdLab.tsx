@@ -75,8 +75,8 @@ export function ThresholdLab() {
   }, [threads, threadArenas, overflowThreads]);
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-xl border p-4 space-y-4" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
+    <div className="min-w-0 space-y-5">
+      <div className="min-w-0 rounded-xl border p-4 space-y-4" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
         <div className="flex flex-wrap items-baseline gap-3">
           <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mem-muted)' }}>
             Request size
@@ -89,7 +89,7 @@ export function ThresholdLab() {
           >
             {isMmap ? 'mmap path (≥128 KB)' : 'heap bins path'}
           </span>
-          <span className="font-mono text-xs ml-auto" style={{ color: 'var(--mem-muted)' }}>
+          <span className="font-mono text-xs sm:ml-auto" style={{ color: 'var(--mem-muted)' }}>
             modelled latency ≈ {latency} ns
           </span>
         </div>
@@ -99,16 +99,16 @@ export function ThresholdLab() {
           max={24}
           value={expIdx}
           onChange={(e) => setExpIdx(Number(e.target.value))}
-          className="w-full accent-emerald-600"
+          className="mobile-touch w-full min-w-0 accent-emerald-600"
           aria-label="Request size"
         />
-        <div className="flex justify-between font-mono text-[9px]" style={{ color: 'var(--mem-muted)' }}>
+        <div className="flex flex-wrap justify-between gap-x-2 font-mono text-[9px]" style={{ color: 'var(--mem-muted)' }}>
           <span>1 KB</span>
           <span>128 KB threshold</span>
           <span>4 MB</span>
         </div>
 
-        <div className="h-56">
+        <div className="h-56 w-full min-w-0">
           <ThresholdChart
             data={CHART_DATA}
             threshold={THRESHOLD}
@@ -123,9 +123,9 @@ export function ThresholdLab() {
         </p>
       </div>
 
-      <div className="rounded-xl border p-4 space-y-3" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
-        <div className="flex flex-wrap items-center gap-4">
-          <label className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--mem-muted)' }}>
+      <div className="min-w-0 rounded-xl border p-4 space-y-3" style={{ borderColor: 'var(--mem-border)', backgroundColor: 'var(--mem-surface)' }}>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label className="flex min-w-0 items-center gap-2 text-xs font-medium" style={{ color: 'var(--mem-muted)' }}>
             Threads
             <input
               type="range"
@@ -133,12 +133,12 @@ export function ThresholdLab() {
               max={24}
               value={threads}
               onChange={(e) => setThreads(Number(e.target.value))}
-              className="w-32 accent-emerald-600"
+              className="mobile-touch w-28 min-w-0 accent-emerald-600 sm:w-32"
               aria-label="Thread count"
             />
             <span className="font-mono font-bold" style={{ color: 'var(--mem-text)' }}>{threads}</span>
           </label>
-          <label className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--mem-muted)' }}>
+          <label className="flex min-w-0 items-center gap-2 text-xs font-medium" style={{ color: 'var(--mem-muted)' }}>
             Cores
             <input
               type="range"
@@ -146,17 +146,17 @@ export function ThresholdLab() {
               max={16}
               value={cores}
               onChange={(e) => setCores(Number(e.target.value))}
-              className="w-28 accent-emerald-600"
+              className="mobile-touch w-28 min-w-0 accent-emerald-600"
               aria-label="Core count"
             />
             <span className="font-mono font-bold" style={{ color: 'var(--mem-text)' }}>{cores}</span>
           </label>
-          <span className="font-mono text-[11px] ml-auto" style={{ color: 'var(--mem-muted)' }}>
+          <span className="font-mono text-[11px] sm:ml-auto" style={{ color: 'var(--mem-muted)' }}>
             arena cap = 8 × cores = {arenaCap}
           </span>
         </div>
 
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid min-w-0 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {arenaBoxes.map((box) => (
             <div
               key={box.name}

@@ -15,15 +15,15 @@ const Footer = () => {
             <span>React Cosmos</span>
           </Link>
           <p className="text-muted-foreground text-[13px] max-w-xs leading-relaxed mb-6">
-            A technical visualization engine for understanding React Fiber, 
+            A technical visualization engine for understanding React Fiber,
             State Reconciliation, and Hook internals. Built for the modern engineer.
           </p>
           <div className="flex gap-3">
-            <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noreferrer" className="p-2 rounded-md bg-muted text-muted-foreground hover:text-foreground transition-all">
-              <Github className="w-4 h-4" />
+            <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noreferrer" aria-label="CSCosmos on GitHub" className="p-2 rounded-md bg-muted text-muted-foreground hover:text-foreground transition-all">
+              <Github className="w-4 h-4" aria-hidden="true" />
             </a>
-            <a href="#" className="p-2 rounded-md bg-muted text-muted-foreground hover:text-foreground transition-all">
-              <Twitter className="w-4 h-4" />
+            <a href="https://twitter.com/subhajitlucky" target="_blank" rel="noreferrer" aria-label="CSCosmos on X (Twitter)" className="p-2 rounded-md bg-muted text-muted-foreground hover:text-foreground transition-all">
+              <Twitter className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>

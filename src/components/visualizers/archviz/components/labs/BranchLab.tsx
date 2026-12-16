@@ -28,7 +28,7 @@ export function BranchLab() {
   }, [partial, tableSize]);
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         {Object.entries(BRANCH_TRACES).map(([id, t]) => (
           <button

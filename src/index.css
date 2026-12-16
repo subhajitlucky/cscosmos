@@ -206,8 +206,8 @@
     --grid-color: rgba(0, 0, 0, 0.04);
     background-color: #ffffff !important;
     color: #0a0a0a !important;
-    background-image: 
-      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0, transparent 50%), 
+    background-image:
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0, transparent 50%),
       radial-gradient(at 100% 0%, rgba(0, 0, 0, 0.03) 0, transparent 50%) !important;
     background-attachment: fixed !important;
   }
@@ -240,8 +240,8 @@
     --ring: 217.2 91.2% 59.8%;
     --grid-color: rgba(255, 255, 255, 0.04);
     background-color: #0b0f19 !important;
-    background-image: 
-      radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0, transparent 50%), 
+    background-image:
+      radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0, transparent 50%),
       radial-gradient(at 100% 0%, rgba(30, 41, 59, 0.3) 0, transparent 50%) !important;
     background-attachment: fixed !important;
   }
@@ -312,7 +312,7 @@
 }
 
 .merkletree-theme .refinery-grid {
-  background-image: 
+  background-image:
     linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px) !important;
   background-size: 30px 30px !important;
@@ -562,7 +562,7 @@
 
 /* MerkleTreeViz Shared Utilities */
 .refinery-grid {
-  background-image: 
+  background-image:
     linear-gradient(to right, var(--grid-color, rgba(0, 0, 0, 0.04)) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-color, rgba(0, 0, 0, 0.04)) 1px, transparent 1px);
   background-size: 30px 30px;
@@ -760,4 +760,78 @@
 
 [data-embed="true"] body {
   background: var(--background);
+}
+
+/* ---- Mobile ergonomics helpers ---- */
+/* Scroll container helper that is safe at every width. */
+.mobile-scroll-x {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Touch-target helpers only kick in below the md breakpoint so desktop layouts
+   (and desktop visual snapshots) keep their existing proportions. */
+@media (max-width: 767px) {
+  .mobile-touch {
+    min-height: 2.5rem;
+    touch-action: manipulation;
+  }
+
+  .mobile-touch-square {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    touch-action: manipulation;
+  }
+
+  .mobile-touch-scope button,
+  .mobile-touch-scope select,
+  .mobile-touch-scope input:not([type='hidden']):not([type='checkbox']):not([type='radio']) {
+    min-height: 2.5rem;
+    touch-action: manipulation;
+  }
+
+  .mobile-touch-scope button[aria-label] {
+    min-width: 2.5rem;
+  }
+
+  /* The TSViz shell header is a nowrap flex row; let its items reflow cleanly on
+     narrow screens without changing the engine layout component. */
+  .tsviz-root > header .container {
+    height: auto;
+    min-height: 3.5rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .tsviz-root > header .container > div:first-child {
+    display: contents;
+  }
+
+  .tsviz-root > header .container > div:last-child {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .tsviz-root > header nav {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .tsviz-root > header a,
+  .tsviz-root > header button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+
+  .tsviz-root > header button,
+  .tsviz-root > header a > div {
+    min-width: 2.5rem;
+    justify-content: center;
+  }
 }

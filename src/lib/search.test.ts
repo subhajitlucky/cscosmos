@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  addRecentSearch,
   buildSearchIndex,
+  filterSearchItemsByScope,
   MAX_DESCRIPTION_LENGTH,
   MAX_KEYWORDS,
+  MAX_RECENT_SEARCHES,
   MAX_SEARCH_RESULTS,
+  normalizeRecentSearches,
   searchItems,
   type SearchItem,
 } from './search';
@@ -179,6 +183,72 @@ describe('buildSearchIndex', () => {
 
   it('returns an empty index for empty input', () => {
     expect(buildSearchIndex([])).toEqual([]);
+  });
+});
+
+describe('search scopes and recent searches', () => {
+  const items = [
+    makeItem({ id: 'topic', title: 'Topic', kind: 'topic' }),
+    makeItem({ id: 'module', title: 'Module', kind: 'module' }),
+    makeItem({ id: 'lesson', title: 'Lesson', kind: 'lesson' }),
+    makeItem({ id: 'concept', title: 'Concept', kind: 'concept' }),
+    makeItem({ id: 'problem', title: 'Problem', kind: 'problem' }),
+    makeItem({ id: 'interview', title: 'Interview', kind: 'interview' }),
+  ];
+
+  it('filters index items by quick-filter scope', () => {
+    expect(filterSearchItemsByScope(items, 'all')).toEqual(items);
+    expect(
+      filterSearchItemsByScope(items, 'topics').map((item) => item.id),
+    ).toEqual(['topic', 'module']);
+    expect(
+      filterSearchItemsByScope(items, 'lessons').map((item) => item.id),
+    ).toEqual(['lesson', 'concept']);
+    expect(
+      filterSearchItemsByScope(items, 'problems').map((item) => item.id),
+    ).toEqual(['problem']);
+    expect(
+      filterSearchItemsByScope(items, 'interview').map((item) => item.id),
+    ).toEqual(['interview']);
+  });
+
+  it('normalizes persisted recent searches with trimming, dedupe, and cap', () => {
+    expect(MAX_RECENT_SEARCHES).toBe(6);
+    expect(normalizeRecentSearches(null)).toEqual([]);
+    expect(normalizeRecentSearches('react')).toEqual([]);
+    expect(
+      normalizeRecentSearches([
+        '  React   Fiber ',
+        '',
+        42,
+        'react fiber',
+        'TCP',
+        'sql',
+        'css',
+        'http',
+        'tls',
+        'react',
+      ]),
+    ).toEqual(['React Fiber', 'TCP', 'sql', 'css', 'http', 'tls']);
+  });
+
+  it('adds recent searches newest-first with case-insensitive dedupe and cap', () => {
+    expect(addRecentSearch(['TCP', 'SQL'], '  tcp  ')).toEqual(['tcp', 'SQL']);
+    expect(addRecentSearch(['TCP'], '   ')).toEqual(['TCP']);
+
+    let recent: string[] = [];
+    for (const query of ['a', 'b', 'c', 'd', 'e', 'f', 'g']) {
+      recent = addRecentSearch(recent, query);
+    }
+    expect(recent).toEqual(['g', 'f', 'e', 'd', 'c', 'b']);
+    expect(addRecentSearch(recent, 'D')).toEqual([
+      'D',
+      'g',
+      'f',
+      'e',
+      'c',
+      'b',
+    ]);
   });
 });
 

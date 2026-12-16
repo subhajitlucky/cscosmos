@@ -49,8 +49,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 key={item.path}
                 to={item.path}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  location.pathname === item.path 
-                    ? 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20' 
+                  location.pathname === item.path
+                    ? 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20'
                     : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
@@ -58,9 +58,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <span>{item.name}</span>
               </Link>
             ))}
-            
+
             <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
-            
+
             <button
               onClick={toggleDarkMode}
               className="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
@@ -94,8 +94,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   key={item.path}
                   to={item.path}
                   className={`flex items-center gap-3 p-4 rounded-xl text-base font-bold transition-colors ${
-                    location.pathname === item.path 
-                      ? 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20' 
+                    location.pathname === item.path
+                      ? 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                   }`}
                 >
@@ -118,8 +118,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             © 2025 StringCosmos • Visual String Algorithm Learning
           </div>
           <div className="flex items-center gap-6">
-            <a href="#" className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
-              <Github size={20} />
+            <a href="/topics" className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+              ← CSCosmos Topics
+            </a>
+            <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" aria-label="CSCosmos on GitHub" className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+              <Github size={20} aria-hidden="true" />
             </a>
           </div>
         </div>
