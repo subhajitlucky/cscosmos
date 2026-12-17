@@ -1,3 +1,4 @@
+import { selectTopicStaticParams } from '@/lib/build-static-routes';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -13,7 +14,7 @@ import { TopicNotes } from '@/components/learning/TopicNotes';
 import { RelatedTopics } from '@/components/learning/RelatedTopics';
 import { TopicComments } from '@/components/learning/TopicComments';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const modules = getAllModules();
   const engineTopicSlugs = new Set(engineRoutes.map((route) => route.topicSlug));
   const params: { domain: string; topicSlug: string; segments: string[] }[] = [];
@@ -240,4 +241,20 @@ export default async function UniversalTopicPage({
   }
 
   notFound();
+}
+
+export function generateStaticParams() {
+  const allParams = generateAllStaticParams();
+  // Only registered module landing pages are prerendered. Catalog landings and
+  // every module view/lesson render on demand (and are cached by the platform).
+  return selectTopicStaticParams(
+    allParams,
+    (param) => {
+      const registeredModule = getModule(param.topicSlug);
+      return (
+        registeredModule?.domain === param.domain &&
+        (!param.segments || param.segments.length === 0)
+      );
+    },
+  );
 }

@@ -257,7 +257,7 @@ export default async function PublicPortfolioPage({
             <p className="font-mono text-xs tracking-[0.08em] text-muted-foreground print:text-neutral-600">
               @{projection.handle}
             </p>
-            <h1 className="csc-display mt-4 break-words text-[clamp(2.9rem,8vw,5.75rem)] leading-[0.88] text-foreground print:text-neutral-900">
+            <h1 className="csc-display mt-4 break-words text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[1.02] text-foreground print:text-neutral-900">
               {projection.displayName}
             </h1>
             {projection.headline ? (
@@ -312,7 +312,7 @@ export default async function PublicPortfolioPage({
                 <p className="csc-kicker print:!text-neutral-600">Credentials</p>
                 <h2
                   id="credentials-heading"
-                  className="csc-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95] text-foreground print:text-neutral-900"
+                  className="csc-display mt-3 text-[clamp(1.65rem,3vw,2.3rem)] leading-[1.08] text-foreground print:text-neutral-900"
                 >
                   Verified Credentials
                 </h2>
@@ -433,7 +433,7 @@ export default async function PublicPortfolioPage({
                 <p className="csc-kicker print:!text-neutral-600">Learning snapshot</p>
                 <h2
                   id="mastery-heading"
-                  className="csc-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95] text-foreground print:text-neutral-900"
+                  className="csc-display mt-3 text-[clamp(1.65rem,3vw,2.3rem)] leading-[1.08] text-foreground print:text-neutral-900"
                 >
                   Mastery Snapshot
                 </h2>
@@ -562,7 +562,7 @@ export default async function PublicPortfolioPage({
                 <p className="csc-kicker print:!text-neutral-600">Practice</p>
                 <h2
                   id="reports-heading"
-                  className="csc-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95] text-foreground print:text-neutral-900"
+                  className="csc-display mt-3 text-[clamp(1.65rem,3vw,2.3rem)] leading-[1.08] text-foreground print:text-neutral-900"
                 >
                   Mock Interview Reports
                 </h2>
@@ -625,7 +625,7 @@ export default async function PublicPortfolioPage({
                 <p className="csc-kicker print:!text-neutral-600">From the notebook</p>
                 <h2
                   id="notes-heading"
-                  className="csc-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95] text-foreground print:text-neutral-900"
+                  className="csc-display mt-3 text-[clamp(1.65rem,3vw,2.3rem)] leading-[1.08] text-foreground print:text-neutral-900"
                 >
                   Notes Excerpt
                 </h2>

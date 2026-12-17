@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -18,7 +19,7 @@ import { MONGO_TOPICS } from '@/components/visualizers/mongocosmos/data/topics';
 
 const CANONICAL_BASE = 'https://cscosmos.vercel.app/fullstack/mongocosmos';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
@@ -180,4 +181,8 @@ export default async function MongoCosmosPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('mongocosmos', generateAllStaticParams());
 }

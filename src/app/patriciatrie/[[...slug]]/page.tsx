@@ -1,10 +1,11 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
 import EngineMount from './EngineMount';
 import { topicData } from '@/components/visualizers/patriciatrie/utils/topicContent';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -50,4 +51,8 @@ export default async function PatriciatriePage({
       <EngineMount slug={resolved?.slug || []} />
     </Suspense>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('patriciatrie', generateAllStaticParams());
 }

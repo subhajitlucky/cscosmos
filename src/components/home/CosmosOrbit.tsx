@@ -4,13 +4,13 @@ import { useEffect, useRef } from 'react';
 
 const NODES = [
   { label: 'Core CS', left: '50%', top: '7%', delay: '0s' },
-  { label: 'AI', left: '84%', top: '19%', delay: '0.6s' },
-  { label: 'Web3', left: '93%', top: '52%', delay: '1.2s' },
-  { label: 'Security', left: '82%', top: '83%', delay: '1.8s' },
-  { label: 'Systems', left: '48%', top: '93%', delay: '2.4s' },
-  { label: 'DevOps', left: '16%', top: '81%', delay: '3s' },
-  { label: 'Full Stack', left: '7%', top: '51%', delay: '3.6s' },
-  { label: 'DSA', left: '17%', top: '20%', delay: '4.2s' },
+  { label: 'AI', left: '83%', top: '21%', delay: '0.6s' },
+  { label: 'Web3', left: '89%', top: '52%', delay: '1.2s' },
+  { label: 'Security', left: '79%', top: '81%', delay: '1.8s' },
+  { label: 'Systems', left: '50%', top: '92%', delay: '2.4s' },
+  { label: 'DevOps', left: '18%', top: '81%', delay: '3s' },
+  { label: 'Full Stack', left: '11%', top: '52%', delay: '3.6s' },
+  { label: 'DSA', left: '18%', top: '21%', delay: '4.2s' },
 ] as const;
 
 const DOTS = [
@@ -65,7 +65,8 @@ export function CosmosOrbit() {
       className="relative mx-auto w-full max-w-[620px]"
     >
       {/* soft halo */}
-      <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(circle,var(--csc-glow),transparent_65%)] blur-2xl" />
+      <div className="pointer-events-none absolute inset-[10%] rounded-full bg-[radial-gradient(circle,var(--csc-glow),transparent_64%)] blur-3xl" />
+      <div className="pointer-events-none absolute inset-[30%] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--csc-accent-2)_18%,transparent),transparent_70%)] blur-2xl" />
 
       <div
         className="relative transition-transform duration-500 ease-out will-change-transform"

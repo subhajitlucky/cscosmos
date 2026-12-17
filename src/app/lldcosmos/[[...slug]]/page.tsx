@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
@@ -13,7 +14,7 @@ import { PatternsLab } from '@/components/visualizers/lldcosmos/pages/PatternsLa
 import { About } from '@/components/visualizers/lldcosmos/pages/About';
 import { lldTopics } from '@/components/visualizers/lldcosmos/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -75,4 +76,8 @@ export default async function LldCosmosPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('lldcosmos', generateAllStaticParams());
 }

@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -37,9 +38,9 @@ function validateSlug(slug?: string[]): { first: string; second: string } {
   notFound();
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   return [
     { slug: [] },
     { slug: ['learn'] },
@@ -114,4 +115,8 @@ export default async function MemoryAllocatorsPage({
   const { slug } = await params;
   validateSlug(slug);
   return <EngineMount slug={slug || []} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('memory-allocators', generateAllStaticParams());
 }

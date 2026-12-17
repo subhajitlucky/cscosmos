@@ -35,7 +35,7 @@ export function HeroSearch({ totalTopics, indexedItems }: HeroSearchProps) {
         onClick={() => openGlobalSearch()}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
-        className="group flex h-14 w-full min-w-0 items-center gap-4 rounded-full border border-[var(--csc-line-strong)] bg-[color-mix(in_srgb,var(--csc-surface)_72%,transparent)] px-5 text-left backdrop-blur-xl transition-all duration-300 hover:border-[var(--csc-accent)] hover:shadow-[0_0_0_5px_var(--csc-glow)] focus-ring"
+        className="group flex h-14 w-full min-w-0 items-center gap-3.5 rounded-2xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_78%,transparent)] px-4 text-left shadow-[0_18px_44px_-32px_rgba(2,6,23,0.65)] backdrop-blur-xl transition-all duration-300 hover:border-[color-mix(in_srgb,var(--csc-accent)_45%,var(--csc-line))] hover:shadow-[0_18px_46px_-26px_var(--csc-glow)] focus-ring sm:px-5"
       >
         <Search
           className="h-5 w-5 shrink-0 text-[var(--csc-muted)] transition-colors group-hover:text-[var(--csc-ink)]"
@@ -47,7 +47,7 @@ export function HeroSearch({ totalTopics, indexedItems }: HeroSearchProps) {
         <span className="min-w-0 flex-1 truncate text-[15px] text-[var(--csc-muted)] transition-colors group-hover:text-[var(--csc-ink)]">
           Search topics, lessons, problems…
         </span>
-        <kbd className="hidden shrink-0 items-center rounded-full border border-[var(--csc-line)] px-2.5 py-1 font-mono text-[10px] font-medium text-[var(--csc-muted)] sm:inline-flex">
+        <kbd className="hidden shrink-0 items-center rounded-lg border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface-2)_70%,transparent)] px-2 py-1 font-mono text-[10px] font-medium text-[var(--csc-muted)] sm:inline-flex">
           {shortcutLabel}
         </kbd>
       </button>
@@ -60,7 +60,7 @@ export function HeroSearch({ totalTopics, indexedItems }: HeroSearchProps) {
             type="button"
             onClick={() => openGlobalSearch(suggestion)}
             aria-label={`Search for ${suggestion}`}
-            className="rounded-sm underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-[var(--csc-ink)] hover:decoration-[var(--csc-accent)] focus-ring"
+            className="rounded-sm text-[var(--csc-muted)] underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-[var(--csc-accent)] hover:decoration-[var(--csc-accent)] focus-ring"
           >
             {suggestion}
           </button>

@@ -1,10 +1,11 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import EngineMount from './EngineMount';
 import { concepts } from '@/components/visualizers/k8scosmos/data/concepts';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -49,4 +50,8 @@ export default async function K8scosmosPage({
 }) {
   const resolved = await params;
   return <EngineMount slug={resolved?.slug || []} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('k8scosmos', generateAllStaticParams());
 }

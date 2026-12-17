@@ -1,10 +1,11 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import EngineMount from './EngineMount';
 import { topicContent } from '@/components/visualizers/consensusviz/data/content';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -49,4 +50,8 @@ export default async function ConsensusvizPage({
 }) {
   const resolved = await params;
   return <EngineMount slug={resolved?.slug || []} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('consensusviz', generateAllStaticParams());
 }

@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -42,7 +43,7 @@ function pageMetadata(title: string, description: string, suffix: string): Metad
     };
 }
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
     const conceptParams = concepts.map((c) => ({ slug: ['concepts', c.id] }));
     const problemParams = problems.map((p) => ({ slug: ['problems', p.id] }));
 
@@ -161,4 +162,8 @@ export default async function TsVizAppPage({
             </Suspense>
         </MainLayout>
     );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('tsviz', generateAllStaticParams());
 }

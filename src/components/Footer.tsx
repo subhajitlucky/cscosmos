@@ -141,7 +141,7 @@ export function Footer() {
             </div>
 
             <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden leading-[0.68]">
-                <p className="display -mb-[0.18em] whitespace-nowrap text-center text-[19vw] font-extrabold tracking-[-0.09em] text-[color-mix(in_srgb,var(--csc-ink)_5%,transparent)]">
+                <p className="display -mb-[0.16em] whitespace-nowrap text-center text-[15vw] font-bold tracking-[-0.07em] text-[color-mix(in_srgb,var(--csc-ink)_4%,transparent)]">
                     CSCosmos
                 </p>
             </div>

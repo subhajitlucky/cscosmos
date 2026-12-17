@@ -1,9 +1,10 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
 import EngineMount from './EngineMount';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
@@ -51,4 +52,8 @@ export default async function BlockchainVizPage({
       <EngineMount slug={resolved?.slug || []} />
     </Suspense>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('blockchainviz', generateAllStaticParams());
 }

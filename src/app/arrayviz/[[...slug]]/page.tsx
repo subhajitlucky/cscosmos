@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -16,7 +17,7 @@ import Flashcards from '@/components/visualizers/arrayviz/pages/Flashcards';
 import CheatSheet from '@/components/visualizers/arrayviz/pages/CheatSheet';
 import { ARRAY_TOPICS } from '@/components/visualizers/arrayviz/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
@@ -86,4 +87,8 @@ export default async function ArrayVizPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('arrayviz', generateAllStaticParams());
 }

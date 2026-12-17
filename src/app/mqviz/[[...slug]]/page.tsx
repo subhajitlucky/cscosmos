@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
@@ -13,7 +14,7 @@ import { RetrySimulator } from '@/components/visualizers/mqviz/pages/RetrySimula
 import { About } from '@/components/visualizers/mqviz/pages/About';
 import { mqTopics } from '@/components/visualizers/mqviz/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -75,4 +76,8 @@ export default async function MqVizPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('mqviz', generateAllStaticParams());
 }

@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -17,7 +18,7 @@ import { SQL_TOPICS } from '@/components/visualizers/sqlcosmos/data/topics';
 
 const CANONICAL_BASE = 'https://cscosmos.vercel.app/fullstack/sqlcosmos';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
@@ -167,4 +168,8 @@ export default async function SqlCosmosPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('sqlcosmos', generateAllStaticParams());
 }

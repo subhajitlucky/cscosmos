@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -6,7 +7,7 @@ import { rustConcepts } from '@/components/visualizers/rustviz/data/concepts';
 import { rustProblems } from '@/components/visualizers/rustviz/data/problems';
 import { rustInterviewQuestions } from '@/components/visualizers/rustviz/data/interview';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const conceptRoutes = rustConcepts.map((concept) => ({
     slug: ['concepts', concept.slug],
   }));
@@ -56,4 +57,8 @@ export default async function RustVizPage({
   const slug = resolvedParams?.slug || [];
 
   return <EngineMount slug={slug} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('rustviz', generateAllStaticParams());
 }

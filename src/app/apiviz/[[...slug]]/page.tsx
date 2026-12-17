@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -10,7 +11,7 @@ import { Playground } from '@/components/visualizers/apiviz/pages/Playground';
 import { About } from '@/components/visualizers/apiviz/pages/About';
 import { learningPath } from '@/components/visualizers/apiviz/data/learning-path';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -60,4 +61,8 @@ export default async function ApiVizPage({
   }
 
   return <Layout>{content}</Layout>;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('apiviz', generateAllStaticParams());
 }

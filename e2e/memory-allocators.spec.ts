@@ -33,9 +33,9 @@ test.describe('memory-allocators smoke & architecture suite', () => {
       page.getByRole('heading', { level: 1, name: /Inside the allocator/i }),
     ).toBeVisible();
 
-    // 6 chapter cards + continue-studying link (hrefs render engine-relative
-    // because usePathname follows the rewrite to the engine route).
-    const lessonCards = page.locator('a[href^="/memory-allocators/learn/"]');
+    // 6 chapter cards + continue-studying link render with canonical hrefs on
+    // the on-demand route.
+    const lessonCards = page.locator('a[href^="/corecs/memory-allocators/learn/"]');
     await expect(lessonCards).toHaveCount(7);
   });
 

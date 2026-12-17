@@ -15,7 +15,7 @@ export default function NotesPage() {
         <header className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
           <div className="min-w-0">
             <p className="csc-kicker csc-rise">Personal knowledge base</p>
-            <h1 className="csc-display csc-rise csc-rise-1 mt-6 text-[clamp(2.8rem,7vw,5.8rem)] leading-[0.88]">
+            <h1 className="csc-display csc-rise csc-rise-1 mt-6 text-[clamp(2.25rem,4.8vw,3.6rem)] leading-[1.02]">
               Your <span className="text-primary">notes</span>
             </h1>
             <p className="csc-lede csc-rise csc-rise-2 mt-7">

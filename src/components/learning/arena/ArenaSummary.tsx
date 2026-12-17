@@ -62,7 +62,7 @@ export default function ArenaSummary({
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="display max-w-3xl break-words text-[clamp(2.4rem,5.5vw,4.5rem)] font-extrabold leading-[0.95] text-[var(--csc-ink)] outline-none"
+              className="display max-w-3xl break-words text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.04] text-[var(--csc-ink)] outline-none"
             >
               {entry.percent >= 80
                 ? "Strong session."

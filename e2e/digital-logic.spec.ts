@@ -35,7 +35,7 @@ test.describe('digital-logic smoke & architecture suite', () => {
 
     // 8 chapter cards + the continue-studying link. Hrefs render engine-relative
     // because usePathname follows the rewrite to the engine route.
-    const lessonCards = page.locator('a[href^="/digital-logic/learn/"]');
+    const lessonCards = page.locator('a[href^="/corecs/digital-logic/learn/"]');
     await expect(lessonCards).toHaveCount(9);
   });
 

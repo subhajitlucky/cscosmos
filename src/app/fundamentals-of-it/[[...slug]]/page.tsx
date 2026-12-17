@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import EngineMount from './EngineMount';
@@ -6,7 +7,7 @@ import { getITProblem, itProblems } from '@/components/visualizers/fundamentalsv
 
 const CANONICAL_BASE = '/corecs/fundamentals-of-it';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   return [
     { slug: [] },
     { slug: ['learn'] },
@@ -81,4 +82,8 @@ export default async function FundamentalsOfITPage({
 }) {
   const { slug } = await params;
   return <EngineMount slug={slug || []} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('fundamentals-of-it', generateAllStaticParams());
 }

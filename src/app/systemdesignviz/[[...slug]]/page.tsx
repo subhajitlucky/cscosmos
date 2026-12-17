@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -17,7 +18,7 @@ import Flashcards from '@/components/visualizers/systemdesignviz/pages/Flashcard
 import CheatSheet from '@/components/visualizers/systemdesignviz/pages/CheatSheet';
 import { SYSTEM_DESIGN_TOPICS } from '@/components/visualizers/systemdesignviz/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
@@ -90,4 +91,8 @@ export default async function SystemDesignVizPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('systemdesignviz', generateAllStaticParams());
 }

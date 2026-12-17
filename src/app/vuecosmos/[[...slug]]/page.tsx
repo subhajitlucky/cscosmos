@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -12,7 +13,7 @@ import { Playground } from '@/components/visualizers/vuecosmos/pages/Playground'
 import { About } from '@/components/visualizers/vuecosmos/pages/About';
 import { allTopics, slugify } from '@/components/visualizers/vuecosmos/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -72,4 +73,8 @@ export default async function VueCosmosPage({
       </div>
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('vuecosmos', generateAllStaticParams());
 }

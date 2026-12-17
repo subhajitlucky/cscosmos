@@ -291,7 +291,7 @@ export function RoomsLobby({
       <div className="mx-auto w-full max-w-6xl space-y-12 sm:space-y-16">
         <header className="min-w-0 max-w-3xl">
           <p className="csc-kicker csc-rise">Live study rooms · Free, no account</p>
-          <h1 className="csc-display csc-rise csc-rise-1 mt-5 text-[clamp(2.9rem,7vw,5rem)] leading-[0.9]">
+          <h1 className="csc-display csc-rise csc-rise-1 mt-5 text-[clamp(2.25rem,4.8vw,3.6rem)] leading-[1.02]">
             Study <span className="text-primary">Rooms</span>
           </h1>
           <p className="csc-lede csc-rise csc-rise-2 mt-5">

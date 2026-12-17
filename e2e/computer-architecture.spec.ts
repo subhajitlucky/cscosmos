@@ -33,9 +33,9 @@ test.describe('computer-architecture smoke & architecture suite', () => {
       page.getByRole('heading', { level: 1, name: /Inside the machine room/i }),
     ).toBeVisible();
 
-    // 8 chapter cards + continue-studying link (hrefs render engine-relative
-    // because usePathname follows the rewrite to the engine route).
-    const lessonCards = page.locator('a[href^="/computer-architecture/learn/"]');
+    // 8 chapter cards + continue-studying link render with canonical hrefs on
+    // the on-demand route.
+    const lessonCards = page.locator('a[href^="/corecs/computer-architecture/learn/"]');
     await expect(lessonCards).toHaveCount(9);
   });
 

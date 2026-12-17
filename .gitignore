@@ -47,3 +47,6 @@ blob-report/
 # Python
 __pycache__/
 *.pyc
+
+# Build-time sitemap route manifest
+.cscosmos-route-manifest/

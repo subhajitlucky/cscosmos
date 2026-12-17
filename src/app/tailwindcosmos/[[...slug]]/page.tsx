@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
@@ -13,7 +14,7 @@ import { TokenMatrix } from '@/components/visualizers/tailwindcosmos/pages/Token
 import { About } from '@/components/visualizers/tailwindcosmos/pages/About';
 import { tailwindTopics } from '@/components/visualizers/tailwindcosmos/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -75,4 +76,8 @@ export default async function TailwindCosmosPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('tailwindcosmos', generateAllStaticParams());
 }

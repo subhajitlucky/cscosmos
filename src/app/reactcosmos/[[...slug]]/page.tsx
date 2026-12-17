@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -85,7 +86,7 @@ const TOPIC_COMPONENTS: Record<string, React.ComponentType> = {
   'scheduler-internals': SchedulerInternals,
 };
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const topicParams = TOPICS.map(topic => ({ slug: ['topic', topic.id] }));
   return [
     { slug: [] },
@@ -138,4 +139,8 @@ export default async function ReactCosmosPage({ params }: { params: Promise<{ sl
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('reactcosmos', generateAllStaticParams());
 }

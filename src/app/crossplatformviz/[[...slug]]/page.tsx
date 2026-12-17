@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -12,7 +13,7 @@ import { EngineMatrix } from '@/components/visualizers/crossplatformviz/pages/En
 import { About } from '@/components/visualizers/crossplatformviz/pages/About';
 import { crossPlatformTopics, getCrossPlatformTopic } from '@/components/visualizers/crossplatformviz/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -116,4 +117,8 @@ export default async function CrossPlatformVizPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('crossplatformviz', generateAllStaticParams());
 }

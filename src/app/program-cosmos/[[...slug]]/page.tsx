@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -77,7 +78,7 @@ const SUB_ROUTE_META: Record<string, { title: string; description: string }> = {
     },
 };
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
     return [
         { slug: [] },
         { slug: ['concepts'] },
@@ -215,4 +216,8 @@ export default async function ProgramCosmosPage({ params }: { params: Promise<{ 
             </Layout>
         </ProgressProvider>
     );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('program-cosmos', generateAllStaticParams());
 }

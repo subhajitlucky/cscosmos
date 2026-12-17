@@ -1,10 +1,11 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import EngineMount from './EngineMount';
 import { TOPICS } from '@/components/visualizers/stringalgoviz/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -48,4 +49,8 @@ export default async function StringalgovizPage({
 }) {
   const resolved = await params;
   return <EngineMount slug={resolved?.slug || []} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('stringalgoviz', generateAllStaticParams());
 }

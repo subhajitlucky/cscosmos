@@ -571,12 +571,12 @@ export function TutorDock() {
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         className={cn(
-          "fixed bottom-[max(1.1rem,env(safe-area-inset-bottom))] right-[max(1.1rem,env(safe-area-inset-right))] z-[90] inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-transparent bg-[var(--csc-accent)] px-0 text-xs font-bold text-[var(--csc-accent-ink)] shadow-[0_20px_44px_-18px_color-mix(in_srgb,var(--csc-accent)_85%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[color-mix(in_srgb,var(--csc-accent)_86%,white)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-11 sm:w-auto sm:px-5 print:hidden",
+          "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[90] inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_88%,transparent)] px-0 text-[11px] font-semibold text-[var(--csc-ink)] shadow-[0_16px_36px_-18px_rgba(2,6,23,0.65)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--csc-accent)_45%,var(--csc-line))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto sm:px-3.5 print:hidden",
           open && "hidden",
         )}
       >
-        <Sparkles className="h-4 w-4" aria-hidden="true" />
-        <span className="hidden sm:inline">Ask AI Tutor</span>
+        <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+        <span className="hidden sm:inline">AI Tutor</span>
       </button>
 
       {open &&

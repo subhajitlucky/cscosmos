@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React, { Suspense } from 'react';
@@ -11,7 +12,7 @@ import SandboxPage from '@/components/visualizers/browseruniverse/pages/sandbox/
 import AboutPage from '@/components/visualizers/browseruniverse/pages/about/AboutPage';
 import { topics } from '@/components/visualizers/browseruniverse/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const topicParams = topics.map((t) => ({ slug: ['topics', t.slug] }));
 
   return [
@@ -66,4 +67,8 @@ export default async function BrowserUniverseAppPage({
       </Suspense>
     </AppShell>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('browseruniverse', generateAllStaticParams());
 }

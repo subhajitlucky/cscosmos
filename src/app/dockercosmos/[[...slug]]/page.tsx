@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -16,7 +17,7 @@ import Flashcards from '@/components/visualizers/dockercosmos/pages/Flashcards';
 import CheatSheet from '@/components/visualizers/dockercosmos/pages/CheatSheet';
 import { DOCKER_TOPICS } from '@/components/visualizers/dockercosmos/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
@@ -86,4 +87,8 @@ export default async function DockerCosmosPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('dockercosmos', generateAllStaticParams());
 }

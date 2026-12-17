@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -16,7 +17,7 @@ import { problems } from '@/components/visualizers/htmlviz/data/problems';
 /** The lookup `ProblemSolver` performs, used here so the params cannot drift from the data. */
 type HtmlProblem = { id: number | string };
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
     const learnParams = htmlTags.map(tag => ({ slug: ['learn', tag.id] }));
     // FS-18: this listed `problems/1`–`problems/3` by hand while `ProblemList` links every one
     // of the 50 problems in `data/problems.js`, so 47 challenge routes were never pre-rendered.
@@ -74,4 +75,8 @@ export default async function HtmlCosmosPage({ params }: { params: Promise<{ slu
             {content}
         </Layout>
     );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('html-cosmos', generateAllStaticParams());
 }

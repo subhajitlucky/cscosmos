@@ -1,9 +1,10 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import EngineMount from './EngineMount';
 import { allConcepts } from '@/components/visualizers/golangviz/data/concepts-data';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const conceptRoutes = allConcepts.map((concept) => ({
     slug: ['concepts', concept.slug],
   }));
@@ -33,4 +34,8 @@ export default async function GolangVizPage({ params }: { params: Promise<{ slug
   const slug = resolvedParams?.slug || [];
 
   return <EngineMount slug={slug} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('golangviz', generateAllStaticParams());
 }

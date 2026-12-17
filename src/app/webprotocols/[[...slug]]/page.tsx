@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -26,7 +27,7 @@ const TOPIC_DESCRIPTION =
     WEBPROTOCOLS_TOPIC?.shortDescription ??
     'Interactive visualizers for HTTP, DNS, TCP/IP, caching, cookies, and HTTP/3.';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
     return [
         { slug: [] },
         { slug: ['path'] },
@@ -228,4 +229,8 @@ export default async function WebProtocolsPage({ params }: { params: Promise<{ s
             <Footer />
         </div>
     );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('webprotocols', generateAllStaticParams());
 }

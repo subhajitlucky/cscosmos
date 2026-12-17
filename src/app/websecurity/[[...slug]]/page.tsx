@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -35,7 +36,7 @@ const LEGACY_TOPIC_ROUTES = new Map<string, string>([
   ['csp', 'content-security-policy'],
 ]);
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   return [
     { slug: [] },
     { slug: ['concepts'] },
@@ -283,4 +284,8 @@ export default async function WebSecurityPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('websecurity', generateAllStaticParams());
 }

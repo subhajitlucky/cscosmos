@@ -51,7 +51,7 @@ export default async function PortfolioPage() {
       <div className="mx-auto w-full max-w-5xl space-y-10 md:space-y-14">
         <header className="min-w-0 max-w-3xl">
           <p className="csc-kicker csc-rise">Public skill portfolio · Free, no paywall</p>
-          <h1 className="csc-display csc-rise csc-rise-1 mt-5 text-[clamp(2.75rem,6.5vw,4.75rem)] leading-[0.9]">
+          <h1 className="csc-display csc-rise csc-rise-1 mt-5 text-[clamp(2.25rem,4.8vw,3.6rem)] leading-[1.02]">
             Your public <span className="text-primary">skill portfolio.</span>
           </h1>
           <p className="csc-lede csc-rise csc-rise-2 mt-5">

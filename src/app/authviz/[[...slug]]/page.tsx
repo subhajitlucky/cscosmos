@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -18,7 +19,7 @@ import Flashcards from '@/components/visualizers/authviz/pages/Flashcards';
 import CheatSheet from '@/components/visualizers/authviz/pages/CheatSheet';
 import { AUTH_TOPICS } from '@/components/visualizers/authviz/data/topics';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
@@ -96,4 +97,8 @@ export default async function AuthVizPage({
       <Footer />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('authviz', generateAllStaticParams());
 }

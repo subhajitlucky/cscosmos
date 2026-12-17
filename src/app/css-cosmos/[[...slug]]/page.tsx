@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
@@ -12,7 +13,7 @@ import TopicPage from '@/components/visualizers/cssviz/pages/topics/TopicPage';
 import { topics } from '@/components/visualizers/cssviz/data/topics';
 import { cssProblems } from '@/components/visualizers/cssviz/data/problems';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
     const topicParams = topics.map(topic => ({ slug: ['topics', topic.path.replace(/^\//, '')] }));
     const directTopicParams = topics.map(topic => ({ slug: [topic.path.replace(/^\//, '')] }));
     const problemParams = cssProblems.map(p => ({ slug: ['problems', String(p.id)] }));
@@ -72,4 +73,8 @@ export default async function CssCosmosPage({ params }: { params: Promise<{ slug
             {content}
         </RootLayout>
     );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('css-cosmos', generateAllStaticParams());
 }

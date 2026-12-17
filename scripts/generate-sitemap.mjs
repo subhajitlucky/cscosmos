@@ -1,12 +1,42 @@
 #!/usr/bin/env node
 
-/* global process, console */
+/* global process, console, URL */
 
 import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const DEFAULT_BASE_URL = 'https://cscosmos.vercel.app';
+const ROUTE_MANIFEST_DIRNAME = '.cscosmos-route-manifest';
+
+/**
+ * Routes that were intentionally not prerendered during the build (engine
+ * section/content pages and module views) are recorded here by
+ * `src/lib/build-static-routes.ts` so the sitemap stays complete.
+ */
+async function collectRecordedRoutes(projectRoot) {
+  const dir = path.join(projectRoot, ROUTE_MANIFEST_DIRNAME);
+  const routes = [];
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return routes;
+  }
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+    try {
+      const parsed = JSON.parse(await readFile(path.join(dir, entry.name), 'utf8'));
+      if (!Array.isArray(parsed)) continue;
+      for (const value of parsed) {
+        if (typeof value === 'string' && value.startsWith('/')) routes.push(value);
+      }
+    } catch {
+      // Ignore malformed manifest files; prerendered HTML remains authoritative.
+    }
+  }
+  return routes;
+}
 
 /**
  * Routes that should never appear in the public sitemap: framework error
@@ -272,9 +302,17 @@ function normalizeLastmod(value) {
   return /^\d{4}-\d{2}-\d{2}(?:T[\d:.+-Z]+)?$/.test(trimmed) ? trimmed : '';
 }
 
-export async function buildSitemapEntries({ appDir, baseUrl, redirects }) {
-  const files = await collectHtmlFiles(appDir);
+export async function buildSitemapEntries({ appDir, baseUrl, redirects, recordedRoutes = [], existingPaths = [] }) {
+  const files = appDir ? await collectHtmlFiles(appDir) : [];
   const routeSet = new Set();
+
+  for (const rawPath of existingPaths) {
+    const normalized = normalizeRoutePath(rawPath);
+    if (isExcludedRoute(normalized)) continue;
+    const canonical = canonicalizeRoutePath(normalized, redirects);
+    if (isExcludedRoute(canonical)) continue;
+    routeSet.add(canonical);
+  }
 
   for (const file of files) {
     const rawRoute = htmlFileToRoutePath(appDir, file);
@@ -282,6 +320,14 @@ export async function buildSitemapEntries({ appDir, baseUrl, redirects }) {
     if (isExcludedRoute(rawRoute)) continue;
 
     const canonical = canonicalizeRoutePath(rawRoute, redirects);
+    if (isExcludedRoute(canonical)) continue;
+    routeSet.add(canonical);
+  }
+
+  for (const rawRoute of recordedRoutes) {
+    const normalized = normalizeRoutePath(rawRoute);
+    if (isExcludedRoute(normalized)) continue;
+    const canonical = canonicalizeRoutePath(normalized, redirects);
     if (isExcludedRoute(canonical)) continue;
     routeSet.add(canonical);
   }
@@ -353,6 +399,23 @@ async function countExistingSitemap(outputPath) {
   }
 }
 
+async function readExistingSitemapPaths(outputPath) {
+  try {
+    const existing = await readFile(outputPath, 'utf8');
+    const paths = [];
+    for (const match of existing.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      try {
+        paths.push(new URL(match[1]).pathname);
+      } catch {
+        // Ignore malformed loc entries; the rewrite below replaces them.
+      }
+    }
+    return paths;
+  } catch {
+    return [];
+  }
+}
+
 export async function generateSitemap(options = {}) {
   const projectRoot = options.projectRoot ?? process.cwd();
   const outputPath =
@@ -370,22 +433,47 @@ export async function generateSitemap(options = {}) {
   const appDir =
     options.appDir ?? (await findBuildAppDir(projectRoot));
 
+  const redirects = options.redirects ?? (await loadRedirects(projectRoot));
+  const recordedRoutes = options.recordedRoutes ?? (await collectRecordedRoutes(projectRoot));
+
   if (!appDir) {
     const existingCount = await countExistingSitemap(outputPath);
-    if (existingCount > 0) {
-      return {
-        count: existingCount,
-        outputPath,
-        keptExisting: true,
-      };
+    if (existingCount === 0) {
+      throw new Error(
+        'No prerendered app directory with HTML was found (.next/server/app or .vercel/output/static). Run a production build before generating the sitemap.',
+      );
     }
-    throw new Error(
-      'No prerendered app directory with HTML was found (.next/server/app or .vercel/output/static). Run a production build before generating the sitemap.',
+
+    // Vercel's postbuild hook may run after Next's output has been moved to the
+    // Build Output API directory. When trim manifests are available, merge them
+    // with the previously generated routes so new on-demand pages are listed.
+    const existingPaths = await readExistingSitemapPaths(outputPath);
+    if (recordedRoutes.length === 0 || existingPaths.length === 0) {
+      return { count: existingCount, outputPath, keptExisting: true };
+    }
+    const mergedEntries = await buildSitemapEntries({
+      appDir: null,
+      baseUrl,
+      redirects,
+      recordedRoutes,
+      existingPaths,
+    });
+    if (mergedEntries.length === 0) {
+      return { count: existingCount, outputPath, keptExisting: true };
+    }
+    const mergedXml = renderSitemapXml(mergedEntries, process.env.SITEMAP_LAST_MOD ?? '');
+    const mergedDir = path.dirname(outputPath);
+    await mkdir(mergedDir, { recursive: true });
+    const mergedTemp = path.join(
+      mergedDir,
+      `.sitemap.xml.${process.pid}.${Date.now()}.tmp`,
     );
+    await writeFile(mergedTemp, mergedXml, 'utf8');
+    await rename(mergedTemp, outputPath);
+    return { count: mergedEntries.length, outputPath, xml: mergedXml };
   }
 
-  const redirects = options.redirects ?? (await loadRedirects(projectRoot));
-  const entries = await buildSitemapEntries({ appDir, baseUrl, redirects });
+  const entries = await buildSitemapEntries({ appDir, baseUrl, redirects, recordedRoutes });
   if (entries.length === 0) {
     const existingCount = await countExistingSitemap(outputPath);
     if (existingCount > 0) {

@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import EngineMount from './EngineMount';
@@ -6,7 +7,7 @@ import { dbmsProblems, getDBMSProblem } from '@/components/visualizers/dbmsviz/d
 
 const CANONICAL_BASE = '/corecs/dbms';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   return [
     { slug: [] },
     { slug: ['learn'] },
@@ -81,4 +82,8 @@ export default async function DBMSPage({
 }) {
   const { slug } = await params;
   return <EngineMount slug={slug || []} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('dbms', generateAllStaticParams());
 }

@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/reset-route-manifest.mjs",
     "build": "next build --experimental-app-only",
     "postbuild": "node scripts/generate-sitemap.mjs",
     "start": "next start",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit --incremental false",
     "test": "vitest run",
     "bundle:check": "node scripts/check-bundle-size.mjs",
     "test:watch": "vitest",

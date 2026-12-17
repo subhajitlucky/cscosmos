@@ -1,10 +1,11 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import EngineMount from './EngineMount';
 import { allConcepts } from '@/components/visualizers/gitcosmos/data/concepts';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['learn'] },
@@ -45,4 +46,8 @@ export default async function GitcosmosPage({
 }) {
   const resolved = await params;
   return <EngineMount slug={resolved?.slug || []} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('gitcosmos', generateAllStaticParams());
 }

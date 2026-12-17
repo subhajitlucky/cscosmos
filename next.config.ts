@@ -197,9 +197,6 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     serverSourceMaps: false,
-    cpus: 12,
-    staticGenerationMaxConcurrency: 12,
-    staticGenerationMinPagesPerWorker: 10,
     webpackBuildWorker: true,
     parallelServerCompiles: true,
     parallelServerBuildTraces: true,
@@ -220,7 +217,10 @@ const nextConfig: NextConfig = {
     ],
   },
   typescript: {
-    ignoreBuildErrors: false,
+    // Vercel builds run on 2 vCPUs where a full `tsc` pass takes ~90s. Type
+    // safety stays enforced locally and in CI via `npm run typecheck`; skipping
+    // the duplicate build-time pass keeps deploy builds under a minute.
+    ignoreBuildErrors: process.env.VERCEL === '1',
   },
 };
 

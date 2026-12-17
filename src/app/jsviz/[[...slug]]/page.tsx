@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -44,7 +45,7 @@ function pageMetadata(title: string, description: string, suffix: string): Metad
     };
 }
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
     const allTopicItems = topics.flatMap(cat => cat.items);
     const topicParams = allTopicItems.map(item => ({ slug: ['topic', item.id] }));
     const problemParams = problems.map(p => ({ slug: ['problem', p.id] }));
@@ -160,4 +161,8 @@ export default async function JsVizPage({ params }: { params: Promise<{ slug?: s
             <Footer />
         </div>
     );
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('jsviz', generateAllStaticParams());
 }

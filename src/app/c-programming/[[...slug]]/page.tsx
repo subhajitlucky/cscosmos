@@ -1,3 +1,4 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
 import type { Metadata } from 'next';
 import EngineMount from './EngineMount';
@@ -6,7 +7,7 @@ import { cProblems, getCProblem } from '@/components/visualizers/cviz/data/probl
 
 const CANONICAL_BASE = '/corecs/c-programming';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   return [
     { slug: [] },
     { slug: ['learn'] },
@@ -81,4 +82,8 @@ export default async function CProgrammingPage({
 }) {
   const { slug } = await params;
   return <EngineMount slug={slug || []} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('c-programming', generateAllStaticParams());
 }

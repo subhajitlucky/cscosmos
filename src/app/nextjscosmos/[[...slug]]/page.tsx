@@ -1,9 +1,10 @@
+import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import { allConceptsFlat } from '@/components/visualizers/nextjscosmos/lib/concepts-data';
 import EngineMount from './EngineMount';
 
-export function generateStaticParams() {
+function generateAllStaticParams() {
   const routes = [
     { slug: [] },
     { slug: ['concepts'] },
@@ -30,4 +31,8 @@ export default async function NextJSCosmosPage({ params }: { params: Promise<{ s
   const slugArray = resolvedParams?.slug || [];
 
   return <EngineMount slug={slugArray} />;
+}
+
+export function generateStaticParams() {
+  return selectEngineStaticParams('nextjscosmos', generateAllStaticParams());
 }
