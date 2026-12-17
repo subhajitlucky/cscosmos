@@ -30,15 +30,15 @@ const DOMAIN_ICONS: Record<DomainKey, LucideIcon> = {
   advanced: Layers,
 };
 
-const PALETTES: Record<DomainKey, { accent: string; accent2: string; glow: string; wash: string }> = {
-  fullstack: { accent: '#8ea2ff', accent2: '#5b7cff', glow: 'rgba(91,124,255,0.35)', wash: 'rgba(91,124,255,0.14)' },
-  dsa: { accent: '#63e6be', accent2: '#2dd4bf', glow: 'rgba(45,212,191,0.32)', wash: 'rgba(45,212,191,0.13)' },
-  web3: { accent: '#c4a6ff', accent2: '#a78bfa', glow: 'rgba(167,139,250,0.34)', wash: 'rgba(167,139,250,0.14)' },
-  security: { accent: '#ff9ab3', accent2: '#fb7185', glow: 'rgba(251,113,133,0.32)', wash: 'rgba(251,113,133,0.13)' },
-  ai: { accent: '#ffd166', accent2: '#fbbf24', glow: 'rgba(251,191,36,0.32)', wash: 'rgba(251,191,36,0.13)' },
-  corecs: { accent: '#7de3ff', accent2: '#38bdf8', glow: 'rgba(56,189,248,0.32)', wash: 'rgba(56,189,248,0.13)' },
-  devops: { accent: '#ffb38a', accent2: '#fb923c', glow: 'rgba(251,146,60,0.32)', wash: 'rgba(251,146,60,0.13)' },
-  advanced: { accent: '#d9ff7a', accent2: '#c7ff5a', glow: 'rgba(199,255,90,0.28)', wash: 'rgba(199,255,90,0.12)' },
+const PALETTES: Record<DomainKey, { accent: string }> = {
+  fullstack: { accent: '#8ea2ff' },
+  dsa: { accent: '#63e6be' },
+  web3: { accent: '#c4a6ff' },
+  security: { accent: '#ff9ab3' },
+  ai: { accent: '#ffd166' },
+  corecs: { accent: '#7de3ff' },
+  devops: { accent: '#ffb38a' },
+  advanced: { accent: '#d9ff7a' },
 };
 
 function domainTopics(domain: Domain) {
@@ -86,7 +86,7 @@ export function SubjectExplorer() {
               <span
                 className={`display min-w-0 flex-1 text-left text-[clamp(1.35rem,2.35vw,2.05rem)] leading-none tracking-[-0.04em] transition-all duration-200 ${
                   active
-                    ? 'csc-gradient-text'
+                    ? 'text-[var(--csc-accent-2)]'
                     : 'text-[var(--csc-ink)] opacity-60 group-hover:opacity-100'
                 }`}
               >
@@ -117,21 +117,14 @@ export function SubjectExplorer() {
         id="subject-preview"
         key={selected.domainKey}
         className="csc-glass csc-rise relative flex min-h-[26rem] flex-col overflow-hidden rounded-[28px] p-6 sm:p-8"
-        style={{
-          backgroundImage: `radial-gradient(circle at 88% 8%, ${palette.glow}, transparent 56%), radial-gradient(circle at 8% 96%, ${palette.wash}, transparent 52%)`,
-        }}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-3 -right-3 h-40 w-52 origin-bottom-right scale-[1.7] text-[var(--csc-ink)] opacity-[0.13]"
+          className="pointer-events-none absolute -bottom-3 -right-3 h-40 w-52 origin-bottom-right scale-[1.7] text-[var(--csc-ink)] opacity-[0.09]"
           style={{ color: palette.accent }}
         >
           <SubjectDoodle kind={selected.domainKey} />
         </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
-        />
 
         <div className="relative flex items-center justify-between gap-3">
           <span

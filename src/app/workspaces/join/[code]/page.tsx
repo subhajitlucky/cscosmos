@@ -141,10 +141,6 @@ export default async function JoinWorkspacePage({
   return (
     <JoinShell>
       <section className="glass-card relative min-w-0 overflow-hidden rounded-2xl border p-6 md:p-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
-        />
         <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
           Workspace
         </p>

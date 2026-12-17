@@ -57,7 +57,6 @@ const LIVE_LESSONS: ReadonlyArray<{
   href: string;
   copy: string;
   icon: LucideIcon;
-  glow: string;
   tile: string;
 }> = [
   {
@@ -66,7 +65,6 @@ const LIVE_LESSONS: ReadonlyArray<{
     href: '/corecs/memory-allocators',
     copy: 'Watch malloc split, coalesce, and fragment a real heap — block by block.',
     icon: HardDrive,
-    glow: 'radial-gradient(circle at 85% 15%, rgba(139,92,246,0.32), transparent 58%)',
     tile: 'bg-[rgba(139,92,246,0.18)] text-[#c4b5fd]',
   },
   {
@@ -75,7 +73,6 @@ const LIVE_LESSONS: ReadonlyArray<{
     href: '/fullstack/jsviz',
     copy: 'Trace the call stack, microtasks, and timers in real time.',
     icon: Code2,
-    glow: 'radial-gradient(circle at 85% 15%, rgba(255,126,157,0.28), transparent 58%)',
     tile: 'bg-[rgba(255,126,157,0.16)] text-[#ff9bb1]',
   },
 ];
@@ -88,7 +85,6 @@ const TOOLS: ReadonlyArray<{
   action: string;
   icon: LucideIcon;
   tile: string;
-  glow: string;
 }> = [
   {
     index: '01',
@@ -98,7 +94,6 @@ const TOOLS: ReadonlyArray<{
     action: 'Start a session',
     icon: Target,
     tile: 'bg-[rgba(199,255,90,0.14)] text-[var(--csc-highlight)]',
-    glow: 'rgba(199,255,90,0.16)',
   },
   {
     index: '02',
@@ -108,7 +103,6 @@ const TOOLS: ReadonlyArray<{
     action: 'Open the studio',
     icon: Mic,
     tile: 'bg-[rgba(167,139,250,0.16)] text-[#c4b5fd]',
-    glow: 'rgba(167,139,250,0.18)',
   },
   {
     index: '03',
@@ -118,7 +112,6 @@ const TOOLS: ReadonlyArray<{
     action: 'Take an assessment',
     icon: Award,
     tile: 'bg-[rgba(94,231,242,0.14)] text-[var(--csc-accent-2)]',
-    glow: 'rgba(94,231,242,0.16)',
   },
   {
     index: '04',
@@ -128,7 +121,6 @@ const TOOLS: ReadonlyArray<{
     action: 'Open the tutor',
     icon: Sparkles,
     tile: 'bg-[rgba(255,126,157,0.14)] text-[#ff9bb1]',
-    glow: 'rgba(255,126,157,0.16)',
   },
 ];
 
@@ -140,9 +132,15 @@ export default function HomePage() {
     <div className="overflow-hidden">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="relative">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            maskImage: 'linear-gradient(to bottom, black 72%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 72%, transparent)',
+          }}
+        >
           <CosmicField className="absolute inset-0 h-full w-full opacity-80" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,var(--csc-bg)_100%)] opacity-60" />
         </div>
 
         <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-12 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:pb-24 lg:pt-16">
@@ -154,7 +152,7 @@ export default function HomePage() {
             <h1 className="csc-display csc-rise csc-rise-1 mt-5 text-[clamp(3rem,7.2vw,6.2rem)] leading-[0.88] tracking-[-0.055em] text-[var(--csc-ink)]">
               Learn
               <span className="block">anything.</span>
-              <span className="csc-gradient-text font-serif-accent mt-1 block text-[0.9em] font-medium italic tracking-[-0.03em]">
+              <span className="font-serif-accent mt-1 block text-[0.9em] font-medium italic tracking-[-0.03em] text-[var(--csc-accent-2)]">
                 See it happen.
               </span>
             </h1>
@@ -238,7 +236,7 @@ export default function HomePage() {
             <p className="csc-kicker">The learning universe</p>
             <h2 className="csc-page-title mt-3">
               Choose your{' '}
-              <span className="csc-gradient-text font-serif-accent font-medium italic">
+              <span className="font-serif-accent font-medium italic text-[var(--csc-accent-2)]">
                 universe.
               </span>
             </h2>
@@ -262,7 +260,7 @@ export default function HomePage() {
               <p className="csc-kicker">Learn by playing</p>
               <h2 className="csc-page-title mt-3">
                 Less reading.{' '}
-                <span className="csc-gradient-text font-serif-accent font-medium italic">
+                <span className="font-serif-accent font-medium italic text-[var(--csc-accent-2)]">
                   More understanding.
                 </span>
               </h2>
@@ -287,7 +285,6 @@ export default function HomePage() {
                   <Link
                     key={lesson.href}
                     href={lesson.href}
-                    style={{ backgroundImage: lesson.glow }}
                     className="csc-glass group relative flex min-h-[12rem] flex-1 flex-col overflow-hidden rounded-[24px] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--csc-accent-2)_45%,var(--csc-line))] sm:p-6"
                   >
                     <div className="flex items-center justify-between">
@@ -329,7 +326,7 @@ export default function HomePage() {
           <p className="csc-kicker">Beyond the lessons</p>
           <h2 className="csc-page-title mt-3">
             Practice. Prove.{' '}
-            <span className="csc-gradient-text font-serif-accent font-medium italic">Own it.</span>
+            <span className="font-serif-accent font-medium italic text-[var(--csc-accent-2)]">Own it.</span>
           </h2>
         </div>
 
@@ -341,11 +338,6 @@ export default function HomePage() {
                 key={tool.href}
                 className="csc-glass group relative flex flex-col overflow-hidden rounded-[24px] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--csc-accent-2)_40%,var(--csc-line))]"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full blur-2xl"
-                  style={{ backgroundColor: tool.glow }}
-                />
                 <div className="relative flex items-center justify-between">
                   <span className={`flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 ${tool.tile}`}>
                     <Icon className="h-5 w-5" aria-hidden="true" />
@@ -377,8 +369,6 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-[1240px] px-5 pb-16 sm:px-8 sm:pb-24">
         <div className="csc-glass-strong relative overflow-hidden rounded-[32px] px-6 py-16 text-center sm:px-12 sm:py-20">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div className="absolute -left-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.3),transparent_64%)] blur-2xl" />
-            <div className="absolute -bottom-32 -right-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.24),transparent_64%)] blur-2xl" />
             <div className="csc-orbit absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[var(--csc-line)] opacity-70" />
             <div className="absolute left-1/2 top-1/2 h-[22rem] w-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--csc-line)] opacity-60" />
           </div>
@@ -387,7 +377,7 @@ export default function HomePage() {
             <p className="csc-kicker justify-center">Free forever · Open source</p>
             <h2 className="csc-page-title mt-5 max-w-3xl text-[clamp(2.4rem,5.2vw,4.2rem)]">
               Curiosity is the only{' '}
-              <span className="csc-gradient-text font-serif-accent font-medium italic">
+              <span className="font-serif-accent font-medium italic text-[var(--csc-accent-2)]">
                 prerequisite.
               </span>
             </h2>

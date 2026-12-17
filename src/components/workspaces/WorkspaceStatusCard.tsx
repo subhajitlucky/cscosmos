@@ -56,10 +56,6 @@ export function WorkspaceStatusCard({
   const { icon: Icon, iconClass } = VARIANT_STYLES[variant];
   return (
     <section className="glass-card relative min-w-0 overflow-hidden rounded-2xl border p-6 md:p-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
-      />
       <span
         className={`flex h-11 w-11 items-center justify-center rounded-xl border ${iconClass}`}
       >

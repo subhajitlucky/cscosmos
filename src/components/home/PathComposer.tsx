@@ -46,20 +46,10 @@ export function PathComposer() {
 
   return (
     <div className="relative">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-10 rounded-[48px] bg-[radial-gradient(circle_at_30%_20%,rgba(139,92,246,0.35),transparent_58%),radial-gradient(circle_at_75%_70%,rgba(34,211,238,0.28),transparent_58%)] blur-2xl"
-      />
-
       <section
         aria-label="AI learning path composer"
         className="csc-glass-strong relative overflow-hidden rounded-[28px] p-5 sm:p-6"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--csc-accent-2)] to-transparent opacity-80"
-        />
-
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--csc-accent-2)]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -143,7 +133,7 @@ export function PathComposer() {
                     className="csc-rise group flex items-center gap-3 rounded-2xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface-solid)_36%,transparent)] px-3 py-3 transition-all duration-200 hover:border-[color-mix(in_srgb,var(--csc-accent-2)_45%,var(--csc-line))] hover:bg-[var(--csc-glass-hover)]"
                     style={{ animationDelay: `${index * 70}ms` }}
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--csc-accent),var(--csc-accent-2))] text-[11px] font-extrabold text-white shadow-[0_0_18px_-4px_var(--csc-accent-2)]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--csc-accent-2)] text-[11px] font-extrabold text-[var(--csc-accent-ink)]">
                       {index + 1}
                     </span>
                     <span className="min-w-0 flex-1">
