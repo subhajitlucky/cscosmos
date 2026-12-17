@@ -186,6 +186,7 @@ const Playground = () => {
     const preset = PRESETS[name];
     if (!preset) return;
     clearTimers();
+    setIsRunning(false);
     setMethod(preset.method);
     setProtocol(preset.protocol);
     setStatus(preset.status);
@@ -253,16 +254,53 @@ const Playground = () => {
       setLogs((prev) => [{ id: Date.now(), text: `[TCP] Connected to 93.184.216.34:443 (${protocol === 'HTTP/3' ? 'UDP/QUIC' : 'TLS'} setup ${tlsMs}ms)`, type: 'info' as const }, ...prev].slice(0, 15));
     }, Math.max(80, Math.round(latency * 0.18)));
     const responseTimer = window.setTimeout(() => {
-      let effectiveStatus = status;
-      if (status === '304' && !cacheEnabled) effectiveStatus = '200';
       const accept = headerValue(requestHeaders, 'Accept');
       const origin = headerValue(requestHeaders, 'Origin');
+      const auth = headerValue(requestHeaders, 'Authorization');
+      const ifNoneMatch = headerValue(requestHeaders, 'If-None-Match');
+      const rangeHeader = headerValue(requestHeaders, 'Range');
+      const cookieNames = Object.keys(cookies);
       const contentType = accept.includes('image/webp') ? 'image/webp' : accept.includes('text/html') ? 'text/html; charset=utf-8' : 'application/json';
+      let effectiveStatus = status;
+      let ruleNote = '';
+
+      // Authorization rule: malformed/expired bearer tokens fail, valid token overrides a 401 scenario.
+      if (method !== 'OPTIONS' && auth) {
+        const validBearer = /^Bearer\s+token_123$/i.test(auth);
+        if (!validBearer) {
+          effectiveStatus = '401';
+          ruleNote = 'Authorization header rejected → 401 Unauthorized';
+        } else if (status === '401') {
+          effectiveStatus = '200';
+          ruleNote = 'Valid bearer token satisfied the 401 scenario → 200 OK';
+        }
+      }
+
+      // Conditional GET rule: If-None-Match drives 304 vs 200 when the cache is enabled.
+      if (method === 'GET' && (status === '200' || status === '304') && ifNoneMatch) {
+        if (cacheEnabled && ifNoneMatch === '"v2.1"') {
+          effectiveStatus = '304';
+          ruleNote = 'If-None-Match matched ETag "v2.1" → 304 Not Modified';
+        } else {
+          effectiveStatus = '200';
+          ruleNote = cacheEnabled ? 'If-None-Match mismatch → full 200 response' : 'Cache disabled → full 200 response';
+        }
+      } else if (status === '304' && !cacheEnabled) {
+        effectiveStatus = '200';
+        ruleNote = 'Cache disabled → no stored validator, full 200 response';
+      }
+
+      // Range rule: partial GET returns 206 with Content-Range.
+      if (method === 'GET' && rangeHeader && (effectiveStatus === '200' || effectiveStatus === '206')) {
+        effectiveStatus = '206';
+        ruleNote = 'Range header present → 206 Partial Content';
+      }
+
       const isCacheHit = cacheEnabled && effectiveStatus === '304';
       const resHeaders: Record<string, string> = {
         Date: new Date().toUTCString(),
         Server: 'WebProtocols-Edge/2.1',
-        'X-Cache': !cacheEnabled ? 'BYPASS' : isCacheHit ? 'HIT' : origin ? 'MISS' : 'MISS',
+        'X-Cache': !cacheEnabled ? 'BYPASS' : isCacheHit ? 'HIT' : 'MISS',
         'Strict-Transport-Security': 'max-age=63072000; includeSubDomains',
         'X-Content-Type-Options': 'nosniff',
       };
@@ -272,19 +310,29 @@ const Playground = () => {
         resHeaders.Upgrade = 'websocket';
         resHeaders.Connection = 'Upgrade';
         resHeaders['Sec-WebSocket-Accept'] = 's3pPLMBiTxaQ9kYGzzhZRbK+xOo=';
+        ruleNote = 'WebSocket upgrade accepted → 101 Switching Protocols';
       } else {
         if (effectiveStatus !== '204' && effectiveStatus !== '304') {
           resHeaders['Content-Type'] = contentType;
         }
-        resHeaders['Cache-Control'] = cacheEnabled ? 'public, max-age=3600' : 'no-store';
+        resHeaders['Cache-Control'] = !cacheEnabled
+          ? 'no-store'
+          : cookieNames.length > 0
+            ? 'private, max-age=3600'
+            : 'public, max-age=3600';
         if (method === 'GET' && (effectiveStatus === '200' || effectiveStatus === '304' || effectiveStatus === '206')) {
           resHeaders.ETag = '"v2.1"';
+        }
+        if (auth && /^Bearer\s+token_123$/i.test(auth)) {
+          resHeaders['X-Auth-User'] = 'ada';
         }
         if (origin) {
           resHeaders['Access-Control-Allow-Origin'] = origin;
           resHeaders['Access-Control-Allow-Credentials'] = 'true';
-          resHeaders.Vary = 'Origin';
         }
+        const varyParts = [origin ? 'Origin' : '', cookieNames.length > 0 ? 'Cookie' : ''].filter(Boolean);
+        if (varyParts.length > 0) resHeaders.Vary = varyParts.join(', ');
+        if (cookieNames.length > 0) resHeaders['X-Request-Cookies'] = cookieNames.join(', ');
         if (effectiveStatus === '301' || effectiveStatus === '307' || effectiveStatus === '308') {
           resHeaders.Location = '/api/v2/resource';
         }
@@ -292,8 +340,12 @@ const Playground = () => {
         if (effectiveStatus === '412') resHeaders['WWW-Authenticate'] = 'If-Match failed';
         if (effectiveStatus === '429') resHeaders['Retry-After'] = '30';
         if (effectiveStatus === '206') {
-          resHeaders['Content-Range'] = 'bytes 0-1023/8192';
-          body = '{"slice":"first 1024 bytes"}';
+          const rangeMatch = rangeHeader.match(/bytes=(\d+)-(\d+)/);
+          const start = rangeMatch ? Number(rangeMatch[1]) : 0;
+          const end = rangeMatch ? Number(rangeMatch[2]) : 1023;
+          resHeaders['Content-Range'] = `bytes ${start}-${end}/8192`;
+          resHeaders['Content-Length'] = String(Math.max(1, end - start + 1));
+          body = JSON.stringify({ slice: `${start}-${end}`, bytes: end - start + 1 });
         } else if (effectiveStatus === '200' || effectiveStatus === '201') {
           body = JSON.stringify(
             contentType === 'image/webp'
@@ -316,12 +368,20 @@ const Playground = () => {
       ];
 
       setResponse({ status: effectiveStatus, protocol, headers: resHeaders, body, waterfall });
+      const extraLogs: LogItem[] = [];
+      if (ruleNote) {
+        extraLogs.push({ id: Date.now() + 2, text: `[RULE] ${ruleNote}`, type: 'info' as const });
+      }
+      if (effectiveStatus === '101') {
+        extraLogs.push({ id: Date.now() + 3, text: '[WS] Frames: client {"type":"ping"} → server {"type":"pong"}', type: 'success' as const });
+      }
       setLogs((prev) => [
         {
           id: Date.now() + 1,
           text: `[RESPONSE] ${protocol} ${effectiveStatus} ${STATUS_TEXT[effectiveStatus] ?? ''} · X-Cache: ${resHeaders['X-Cache']} (${latency}ms)`,
           type: (effectiveStatus.startsWith('2') || effectiveStatus === '304' || effectiveStatus === '101' ? 'success' : 'error') as 'success' | 'error',
         },
+        ...extraLogs,
         ...prev,
       ].slice(0, 15));
       setIsRunning(false);

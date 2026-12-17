@@ -1,10 +1,10 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
 import { WEB_PROTOCOL_PROBLEMS, getDisplayedOptions } from '../data/problems';
 
-export function InlineLessonChecks({ topicId }: { topicId: string }) {
+export function InlineLessonChecks({ topicId, onCompleteChange }: { topicId: string; onCompleteChange?: (allCorrect: boolean) => void }) {
   const pool = useMemo(
     () => WEB_PROTOCOL_PROBLEMS.filter((problem) => problem.topicId === topicId),
     [topicId],
@@ -12,7 +12,9 @@ export function InlineLessonChecks({ topicId }: { topicId: string }) {
   const checks = useMemo(() => pool.slice(0, 2), [pool]);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
-  if (checks.length === 0) return null;
+  useEffect(() => {
+    setAnswers({});
+  }, [topicId]);
 
   const answeredCount = checks.filter((check) => answers[check.id] !== undefined).length;
   const correctCount = checks.filter((check) => {
@@ -20,6 +22,13 @@ export function InlineLessonChecks({ topicId }: { topicId: string }) {
     if (picked === undefined) return false;
     return picked === getDisplayedOptions(check).correctIndex;
   }).length;
+  const allCorrect = checks.length > 0 && answeredCount === checks.length && correctCount === checks.length;
+
+  useEffect(() => {
+    onCompleteChange?.(allCorrect);
+  }, [allCorrect, onCompleteChange]);
+
+  if (checks.length === 0) return null;
 
   return (
     <section aria-labelledby="inline-checks-heading" className="rounded-2xl border border-border bg-card p-5 sm:p-6">

@@ -18,6 +18,7 @@ const ROUTES = [
   { name: 'webprotocols-lesson', path: '/fullstack/webprotocols/topics/http-semantics' },
   { name: 'webprotocols-playground', path: '/fullstack/webprotocols/playground' },
   { name: 'webprotocols-problems', path: '/fullstack/webprotocols/problems' },
+  { name: 'webprotocols-security', path: '/fullstack/webprotocols/topics/security-headers' },
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {

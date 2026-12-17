@@ -51,15 +51,15 @@ export const WEB_PROTOCOL_PROBLEMS: WebProtocolProblem[] = [
     "topicId": "http-intro",
     "category": "What is HTTP?",
     "difficulty": "Beginner",
-    "question": "What does the acronym HTTP stand for in computer networking?",
+    "question": "A signed-in user sends a request with `Cookie: session=abc123`, while a new visitor sends no cookie. Which HTTP property makes that cookie necessary to recognize the user?",
     "options": [
-      "Hypertext Transfer Protocol",
-      "High Transmission Telecommunications Port",
-      "Host Terminal Tracking Process",
-      "Hybrid Text Transport Pipe"
+      "HTTP is stateless by default — each request is handled without memory of previous exchanges",
+      "HTTP encrypts all cookies automatically",
+      "HTTP/2 requires cookies on every request",
+      "DNS stores user sessions between requests"
     ],
     "correctIndex": 0,
-    "explanation": "HTTP stands for Hypertext Transfer Protocol. It is an application-layer protocol designed to transfer hypermedia documents (like HTML, CSS, JavaScript, and JSON) between web clients and servers."
+    "explanation": "HTTP is stateless: the server does not automatically remember earlier requests. Cookies or token headers explicitly carry state, letting the server associate a request with an existing session (RFC 6265, RFC 9110 §9.2.1)."
   },
   {
     "id": 2,
@@ -1747,6 +1747,158 @@ export const WEB_PROTOCOL_PROBLEMS: WebProtocolProblem[] = [
     "options": ["default-src", "form-action", "base-uri", "frame-ancestors"],
     "correctIndex": 3,
     "explanation": "CSP frame-ancestors restricts which origins may embed the page in a frame and replaces X-Frame-Options. Keep X-Frame-Options only for legacy browser compatibility if needed."
+  }
+
+  ,
+  {
+    "id": 121,
+    "topicId": "request-response",
+    "category": "Request–Response Cycle",
+    "difficulty": "Beginner",
+    "question": "Which part of an HTTP request contains the method, target path, and protocol version?",
+    "options": ["A header field", "The optional body", "The request line", "The status line"],
+    "correctIndex": 2,
+    "explanation": "The request line is the first line of a request (for example `GET /about HTTP/1.1`). Headers follow it, then a blank line, then an optional body. The status line belongs to responses."
+  },
+  {
+    "id": 122,
+    "topicId": "headers-intro",
+    "category": "Headers (Overview)",
+    "difficulty": "Beginner",
+    "question": "Which header group describes the response body itself — its media type, length, and encoding?",
+    "options": ["Request headers", "Representation metadata headers", "Authentication headers", "Status headers"],
+    "correctIndex": 1,
+    "explanation": "Content-Type, Content-Length, Content-Encoding, and Content-Language are representation metadata (historically called entity headers). They describe the selected representation rather than the request."
+  },
+  {
+    "id": 123,
+    "topicId": "headers-intro",
+    "category": "Headers (Overview)",
+    "difficulty": "Beginner",
+    "question": "How should HTTP header field names such as `Content-Type` and `content-type` be treated?",
+    "options": ["They are case-sensitive and distinct fields", "They must always be lowercase in HTTP/1.1", "They are case-insensitive", "Only response headers are case-insensitive"],
+    "correctIndex": 2,
+    "explanation": "Header field names are case-insensitive: `Content-Type` and `content-type` refer to the same field. Header values may still be case-sensitive depending on the field definition."
+  },
+  {
+    "id": 124,
+    "topicId": "headers-intro",
+    "category": "Headers (Overview)",
+    "difficulty": "Intermediate",
+    "question": "A response is Brotli-compressed for clients sending `Accept-Encoding: br`, but the response omits `Vary: Accept-Encoding`. What is the likely consequence?",
+    "options": ["The browser refuses to decode the response", "A shared cache may serve the Brotli variant to a client that does not support Brotli", "The response becomes uncacheable forever", "ETag validation stops working for all clients"],
+    "correctIndex": 1,
+    "explanation": "Without Vary, caches treat the URL as a single representation and may reuse the first stored encoding variant for clients that advertised different capabilities. Vary tells caches which request fields change the selected representation."
+  },
+  {
+    "id": 125,
+    "topicId": "response-headers",
+    "category": "Response Headers",
+    "difficulty": "Beginner",
+    "question": "Which response header asks the browser to store a value and send it back on later matching requests?",
+    "options": ["Set-Cookie", "Cookie", "Location", "Content-Disposition"],
+    "correctIndex": 0,
+    "explanation": "Set-Cookie is a response header that creates or updates a cookie in the browser. Cookie is the request header the browser sends back on matching requests."
+  },
+  {
+    "id": 126,
+    "topicId": "response-headers",
+    "category": "Response Headers",
+    "difficulty": "Intermediate",
+    "question": "What must a server avoid sending in a `204 No Content` response?",
+    "options": ["A Date header", "A Cache-Control header", "A response body or Content-Length describing one", "An ETag header"],
+    "correctIndex": 2,
+    "explanation": "204 signals success with no content, so there is no message body. Metadata headers like Date and Cache-Control are allowed; a body or a non-zero Content-Length is not."
+  },
+  {
+    "id": 127,
+    "topicId": "caching-basics",
+    "category": "Caching Fundamentals",
+    "difficulty": "Beginner",
+    "question": "Which cache layer is private to a single user's browser?",
+    "options": ["Shared CDN edge cache", "Reverse proxy cache", "Browser cache", "Origin gateway cache"],
+    "correctIndex": 2,
+    "explanation": "The browser cache is private to one client/profile. CDNs and reverse proxies are shared caches that serve many users, so `private` and `s-maxage` rules matter there."
+  },
+  {
+    "id": 128,
+    "topicId": "caching-basics",
+    "category": "Caching Fundamentals",
+    "difficulty": "Beginner",
+    "question": "What happens on a cache MISS for a cacheable GET request?",
+    "options": ["The browser shows an error page", "The request is forwarded to the next cache/origin and the response can be stored", "The server automatically returns 304", "The cache serves an older different URL"],
+    "correctIndex": 1,
+    "explanation": "A miss means no usable stored response exists, so the request continues toward the origin. If the response is cacheable, the cache stores it for future HITs."
+  },
+  {
+    "id": 129,
+    "topicId": "etag-last-modified",
+    "category": "ETag & Last-Modified",
+    "difficulty": "Intermediate",
+    "question": "Which request header carries a stored ETag back to the origin for cache validation?",
+    "options": ["If-Match", "If-Modified-Since", "If-None-Match", "Cache-Control"],
+    "correctIndex": 2,
+    "explanation": "If-None-Match asks the server to return 304 Not Modified if the current representation still matches the supplied ETag. If-Match is a write precondition that returns 412 on mismatch."
+  },
+  {
+    "id": 130,
+    "topicId": "browser-vs-cdn",
+    "category": "Browser vs CDN Cache",
+    "difficulty": "Intermediate",
+    "question": "What does purging a CDN cache guarantee?",
+    "options": ["All individual browsers immediately delete their local copies", "Shared edge copies are invalidated, but private browser caches may still hold copies until they expire", "All DNS caches are cleared globally", "The origin server's database cache is cleared"],
+    "correctIndex": 1,
+    "explanation": "A CDN purge affects shared edge caches. You cannot reach into every visitor's browser cache; use versioned filenames or short max-age for assets that must update quickly."
+  },
+  {
+    "id": 131,
+    "topicId": "http-semantics",
+    "category": "HTTP Semantics & Range",
+    "difficulty": "Intermediate",
+    "question": "A `PATCH` request includes `If-Match: \"v7\"`, but the resource is now at ETag `\"v8\"`. What should the server return?",
+    "options": ["200 OK and overwrite the resource", "304 Not Modified", "412 Precondition Failed", "206 Partial Content"],
+    "correctIndex": 2,
+    "explanation": "If-Match proves the client is editing the version it last read. When the current ETag no longer matches, the precondition fails with 412 so the client can re-read and avoid a lost update."
+  },
+  {
+    "id": 132,
+    "topicId": "cookie-security",
+    "category": "Cookie Security",
+    "difficulty": "Intermediate",
+    "question": "Which `SameSite` value sends a cookie on top-level cross-site link navigation, but blocks it on cross-site POST requests?",
+    "options": ["Strict", "Lax", "None", "Origin"],
+    "correctIndex": 1,
+    "explanation": "SameSite=Lax is the common browser default: it allows cookies on safe top-level navigations (GET) while withholding them from cross-site subrequests and state-changing POSTs. Strict is more restrictive; None requires Secure."
+  },
+  {
+    "id": 133,
+    "topicId": "advanced-caching",
+    "category": "Advanced Caching (RFC 9111)",
+    "difficulty": "Advanced",
+    "question": "Which Cache-Control directive lets a cache serve a stale response when the origin returns a 5xx error or is unreachable?",
+    "options": ["stale-while-revalidate", "must-revalidate", "stale-if-error", "immutable"],
+    "correctIndex": 2,
+    "explanation": "stale-if-error permits serving a stale stored response for a bounded window when revalidation fails due to a server error or network outage. stale-while-revalidate instead serves stale while fetching a fresh copy normally."
+  },
+  {
+    "id": 134,
+    "topicId": "tls-certificates",
+    "category": "TLS 1.3 & Certificates",
+    "difficulty": "Advanced",
+    "question": "In TLS 1.3, what does the server send in its encrypted handshake flight before Finished?",
+    "options": ["Only a plaintext ServerHello with no certificate", "EncryptedExtensions, Certificate, and CertificateVerify", "A DNS zone transfer", "An HTTP 103 Early Hints response"],
+    "correctIndex": 1,
+    "explanation": "After ServerHello (which carries the key share), TLS 1.3 encrypts EncryptedExtensions, the server Certificate chain, CertificateVerify (proof of private-key possession), and Finished."
+  },
+  {
+    "id": 135,
+    "topicId": "security-headers",
+    "category": "Security Headers & Isolation",
+    "difficulty": "Beginner",
+    "question": "Which response header stops browsers from MIME-sniffing a response away from its declared `Content-Type`?",
+    "options": ["X-Frame-Options", "Referrer-Policy", "X-Content-Type-Options: nosniff", "Cache-Control: no-store"],
+    "correctIndex": 2,
+    "explanation": "X-Content-Type-Options: nosniff instructs browsers to trust the declared Content-Type instead of guessing, preventing script/style execution from mislabeled uploads."
   }
 
 ];

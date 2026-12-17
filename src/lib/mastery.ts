@@ -398,6 +398,35 @@ export function queueTopicForReview(
   return outcome;
 }
 
+/**
+ * Re-queues a topic immediately after a missed practice question.
+ * New topics enter the due queue; already-scheduled topics keep their history
+ * but become due now and record a lapse.
+ */
+export function flagTopicForReview(
+  slug: string,
+  now: number = Date.now()
+): { store: ReviewStore; state: TopicReviewState; added: boolean } {
+  const store = readReviewStore();
+  const existing = store.reviews[slug];
+  if (!existing) {
+    const outcome = addToReviewQueue(store, slug, now);
+    if (outcome.added) writeReviewStore(outcome.store);
+    return outcome;
+  }
+  const next: TopicReviewState = {
+    ...existing,
+    dueAt: Math.min(existing.dueAt, now),
+    lapses: existing.lapses + 1,
+  };
+  const nextStore: ReviewStore = {
+    ...store,
+    reviews: { ...store.reviews, [slug]: next },
+  };
+  writeReviewStore(nextStore);
+  return { store: nextStore, state: next, added: false };
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Review queue / daily goal / streak                                        */
 /* -------------------------------------------------------------------------- */

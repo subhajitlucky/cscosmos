@@ -25,6 +25,7 @@ interface TopicActionBarProps {
   name: string;
   domain: string;
   showBreadcrumb?: boolean;
+  showCompletion?: boolean;
   className?: string;
 }
 
@@ -36,6 +37,7 @@ export function TopicActionBar({
   name,
   domain,
   showBreadcrumb = true,
+  showCompletion = true,
   className,
 }: TopicActionBarProps) {
   const [mounted, setMounted] = useState(false);
@@ -95,24 +97,26 @@ export function TopicActionBar({
           !showBreadcrumb && "w-full justify-end",
         )}
       >
-        <button
-          type="button"
-          onClick={() => {
-            const next = toggleCompleted(slug);
-            setCompleted(next.completed.includes(slug));
-          }}
-          aria-pressed={completed}
-          aria-label={completed ? 'Topic completed' : 'Mark topic complete'}
-          title={completed ? 'Topic completed' : 'Mark topic complete'}
-          className={actionClass}
-        >
-          {completed ? (
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
-          ) : (
-            <Circle className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-          <span className="hidden sm:inline">{mounted && completed ? "Topic completed" : "Mark topic complete"}</span>
-        </button>
+        {showCompletion && (
+          <button
+            type="button"
+            onClick={() => {
+              const next = toggleCompleted(slug);
+              setCompleted(next.completed.includes(slug));
+            }}
+            aria-pressed={completed}
+            aria-label={completed ? 'Topic completed' : 'Mark topic complete'}
+            title={completed ? 'Topic completed' : 'Mark topic complete'}
+            className={actionClass}
+          >
+            {completed ? (
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+            ) : (
+              <Circle className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">{mounted && completed ? "Topic completed" : "Mark topic complete"}</span>
+          </button>
+        )}
 
         <button
           type="button"

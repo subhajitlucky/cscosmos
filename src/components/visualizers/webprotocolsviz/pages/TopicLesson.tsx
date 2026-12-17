@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Lightbulb, Play, Terminal } from 'lucide-react';
 import { topics } from '../data/topics';
@@ -22,9 +22,11 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
   // (AGENTS.md §1/§3). The route validates the id and 404s for unknown topics.
   const topic = topics.find((t) => t.id === topicId);
   const { completed, isComplete, toggle, completedCount } = useModuleProgress();
+  const [checksPassed, setChecksPassed] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setChecksPassed(false);
   }, [topicId]);
 
   if (!topic) return null;
@@ -38,6 +40,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
   const enhancement = LESSON_ENHANCEMENTS[topic.id];
 
   const handleToggleModule = () => {
+    if (!isDone && !checksPassed) return;
     const nextDone = toggle(topic.id);
     const nextCount = Object.keys(completed).length + (nextDone ? 1 : 0);
     setTopicCompleted(TOPIC_SLUG, nextDone ? nextCount >= topics.length : false);
@@ -71,6 +74,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
         name={TOPIC_NAME}
         domain={TOPIC_DOMAIN}
         showBreadcrumb={false}
+        showCompletion={false}
         className="mb-0 border-b-0 pb-0"
       />
 
@@ -120,7 +124,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
           <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
             <Terminal size={16} className="text-primary" /> Syntax
           </h3>
-          <pre className="bg-slate-900 text-green-400 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800">
+          <pre tabIndex={0} aria-label="Code example" className="bg-slate-900 text-green-400 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <code>{syntax}</code>
           </pre>
         </div>
@@ -134,7 +138,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
             {example.request && (
               <div className="space-y-2">
                 <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Request</p>
-                <pre className="bg-slate-900 text-green-400 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800">
+                <pre tabIndex={0} aria-label="Code example" className="bg-slate-900 text-green-400 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   <code>{example.request}</code>
                 </pre>
               </div>
@@ -142,7 +146,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
             {example.response && (
               <div className="space-y-2">
                 <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Response</p>
-                <pre className="bg-slate-900 text-sky-300 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800">
+                <pre tabIndex={0} aria-label="Code example" className="bg-slate-900 text-sky-300 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   <code>{example.response}</code>
                 </pre>
               </div>
@@ -182,7 +186,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
                 </ul>
               )}
               {sec.code && (
-                <pre className="bg-slate-900 text-green-400 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800">
+                <pre tabIndex={0} aria-label="Code example" className="bg-slate-900 text-green-400 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   <code>{sec.code}</code>
                 </pre>
               )}
@@ -191,7 +195,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
         </div>
       )}
 
-      <InlineLessonChecks topicId={topic.id} />
+      <InlineLessonChecks topicId={topic.id} onCompleteChange={setChecksPassed} />
 
       {enhancement && (
         <div className="grid gap-4 md:grid-cols-2">
@@ -228,6 +232,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
         isDone={isDone}
         difficulty={moduleMeta?.difficulty}
         minutes={moduleMeta?.minutes}
+        canComplete={checksPassed}
         onToggle={handleToggleModule}
       />
 

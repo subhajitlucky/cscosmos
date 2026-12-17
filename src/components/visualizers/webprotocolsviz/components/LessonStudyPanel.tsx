@@ -13,6 +13,7 @@ interface LessonStudyPanelProps {
   isDone: boolean;
   difficulty?: string;
   minutes?: number;
+  canComplete?: boolean;
   onToggle: () => void;
 }
 
@@ -23,8 +24,10 @@ export function LessonStudyPanel({
   isDone,
   difficulty,
   minutes,
+  canComplete = true,
   onToggle,
 }: LessonStudyPanelProps) {
+  const locked = !isDone && !canComplete;
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border/70 px-5 py-4">
@@ -52,18 +55,27 @@ export function LessonStudyPanel({
               {isDone ? 'Completed' : 'Not completed yet'}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onToggle}
-            className="inline-flex items-center gap-2 rounded-lg border border-border px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            {isDone ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-hidden="true" />
-            ) : (
-              <Circle className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+          <div className="flex flex-col items-end gap-1">
+            <button
+              type="button"
+              onClick={onToggle}
+              disabled={locked}
+              aria-describedby={locked ? 'module-complete-hint' : undefined}
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+            >
+              {isDone ? (
+                <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+              ) : (
+                <Circle className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              )}
+              {isDone ? 'Completed' : 'Mark module complete'}
+            </button>
+            {locked && (
+              <p id="module-complete-hint" className="text-[10px] font-semibold text-muted-foreground">
+                Answer the Quick check questions correctly to unlock
+              </p>
             )}
-            {isDone ? 'Completed' : 'Mark module complete'}
-          </button>
+          </div>
         </div>
 
         <div className="px-5 py-4">

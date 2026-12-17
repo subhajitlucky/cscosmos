@@ -134,7 +134,7 @@ function CodeBlock({ children, tone = 'default' }: { children: React.ReactNode; 
         ? 'border-emerald-500/40 bg-emerald-500/5'
         : 'border-border bg-muted/40';
   return (
-    <pre className={`overflow-x-auto whitespace-pre-wrap rounded-xl border p-3 font-mono text-[11px] leading-relaxed text-foreground ${toneClass}`}>
+    <pre tabIndex={0} role="region" aria-label="Code example" className={`overflow-x-auto whitespace-pre-wrap rounded-xl border p-3 font-mono text-[11px] leading-relaxed text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${toneClass}`}>
       <code>{children}</code>
     </pre>
   );
@@ -231,19 +231,21 @@ function RequestFlowLab() {
 function HttpIntroLab() {
   const [method, setMethod] = useState<'GET' | 'POST' | 'DELETE'>('GET');
   const [sent, setSent] = useState(false);
+  const [remember, setRemember] = useState(false);
+  const cookieLine = remember ? '\nCookie: session=abc123' : '';
   const request = method === 'GET'
-    ? 'GET /index.html HTTP/1.1\nHost: example.com\nAccept: text/html'
+    ? `GET /index.html HTTP/1.1\nHost: example.com\nAccept: text/html${cookieLine}`
     : method === 'POST'
-      ? 'POST /api/users HTTP/1.1\nHost: example.com\nContent-Type: application/json\n\n{"name":"Ada"}'
-      : 'DELETE /api/users/42 HTTP/1.1\nHost: example.com';
+      ? `POST /api/users HTTP/1.1\nHost: example.com\nContent-Type: application/json${cookieLine}\n\n{"name":"Ada"}`
+      : `DELETE /api/users/42 HTTP/1.1\nHost: example.com${cookieLine}`;
   const response = method === 'GET'
-    ? 'HTTP/1.1 200 OK\nContent-Type: text/html\nCache-Control: max-age=60\n\n<!doctype html>…'
+    ? `HTTP/1.1 200 OK\nContent-Type: text/html\nCache-Control: max-age=60\n\n<!doctype html>…${remember ? '\n<!-- Welcome back, Ada (session=abc123) -->' : ''}`
     : method === 'POST'
-      ? 'HTTP/1.1 201 Created\nLocation: /api/users/43\n\n{"id":43,"name":"Ada"}'
+      ? `HTTP/1.1 201 Created\nLocation: /api/users/43\n${remember ? 'Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax\n' : ''}\n{"id":43,"name":"Ada"}`
       : 'HTTP/1.1 204 No Content\n\n';
 
   return (
-    <LabShell title="Stateless request → response" subtitle="Pick a method and send a request. Notice that the server keeps no memory of this exchange unless headers like Cookie or Authorization add state.">
+    <LabShell title="Stateless request → response" subtitle="Pick a method and send a request. Switch the session cookie on to see how a header adds state to an otherwise stateless protocol.">
       <div className="flex flex-wrap items-center gap-2">
         {(['GET', 'POST', 'DELETE'] as const).map((value) => (
           <Choice key={value} active={method === value} onClick={() => { setMethod(value); setSent(false); }}>{value}</Choice>
@@ -251,6 +253,9 @@ function HttpIntroLab() {
         <button type="button" onClick={() => setSent(true)} className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <Send className="h-3.5 w-3.5" /> Send request
         </button>
+      </div>
+      <div className="mt-3 max-w-sm">
+        <Toggle label="Browser sends session cookie (adds state)" checked={remember} onChange={(next) => { setRemember(next); setSent(false); }} />
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div>
@@ -263,6 +268,9 @@ function HttpIntroLab() {
         </div>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        {remember
+          ? 'With Cookie: session=abc123 attached, the server can recognize this user and attach Set-Cookie on login — headers carry state across otherwise independent requests.'
+          : 'Without a cookie or token, the server treats this as a brand-new stranger: HTTP itself has no memory between requests.'}{' '}
         {method === 'GET' && 'GET is safe and idempotent: it reads a representation without changing server state.'}
         {method === 'POST' && 'POST is neither safe nor idempotent: retrying may create a second user. Use an Idempotency-Key for safe retries.'}
         {method === 'DELETE' && 'DELETE is idempotent: deleting the same resource twice leaves the same end state (the second call may return 404 or 204).'}

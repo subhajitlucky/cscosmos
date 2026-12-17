@@ -1,14 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { WEB_PROTOCOL_PROBLEMS, WEB_PROTOCOL_CATEGORIES, getDisplayedOptions } from './problems';
+import { PROBLEM_REFERENCES } from './problemReferences';
 import { topics } from './topics';
 
 describe('Web Protocols Practice Problems Dataset', () => {
-  it('contains 120 curated problems across 23 modules', () => {
+  it('contains 135 curated problems across 23 modules', () => {
     expect(topics).toHaveLength(23);
-    expect(WEB_PROTOCOL_PROBLEMS).toHaveLength(120);
+    expect(WEB_PROTOCOL_PROBLEMS).toHaveLength(135);
   });
 
-  it('has sequential IDs from 1 to 120', () => {
+  it('has sequential IDs from 1 to 135', () => {
     WEB_PROTOCOL_PROBLEMS.forEach((p, index) => {
       expect(p.id).toBe(index + 1);
     });
@@ -75,9 +76,20 @@ describe('Web Protocols Practice Problems Dataset', () => {
     }
     expect(positions.reduce((sum, count) => sum + count, 0)).toBe(WEB_PROTOCOL_PROBLEMS.length);
     for (const count of positions) {
-      expect(count).toBeGreaterThanOrEqual(20);
+      expect(count).toBeGreaterThanOrEqual(25);
     }
-    expect(Math.max(...positions) - Math.min(...positions)).toBeLessThanOrEqual(20);
+    expect(Math.max(...positions) - Math.min(...positions)).toBeLessThanOrEqual(10);
+  });
+
+  it('has at least five questions per module and a reference for every module', () => {
+    for (const topic of topics) {
+      const inTopic = WEB_PROTOCOL_PROBLEMS.filter((problem) => problem.topicId === topic.id);
+      expect(inTopic.length, topic.id).toBeGreaterThanOrEqual(5);
+      expect(PROBLEM_REFERENCES[topic.id], topic.id).toBeTruthy();
+    }
+    for (const category of WEB_PROTOCOL_CATEGORIES) {
+      expect(PROBLEM_REFERENCES[category.id], category.id).toBeTruthy();
+    }
   });
 });
 

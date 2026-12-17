@@ -1,3 +1,5 @@
+import { CONTENT_SUPPLEMENTS } from './contentSupplements';
+
 export interface DetailedSection {
   title: string;
   content?: string;
@@ -25,7 +27,7 @@ export interface Topic {
   };
 }
 
-export const topics: Topic[] = [
+const baseTopics: Topic[] = [
   {
     id: 'http-intro',
     name: 'What is HTTP?',
@@ -43,6 +45,19 @@ export const topics: Topic[] = [
         {
           title: 'Statelessness',
           content: 'By default, HTTP is "stateless". This means the server doesn\'t remember you from your last request. To "remember" you (like staying logged in), we use things like Cookies or Tokens, which are sent inside HTTP Headers.'
+        },
+        {
+          title: 'Message anatomy',
+          content: 'Every HTTP message has the same skeleton: a start line, header fields, an empty line, and an optional body. Requests start with METHOD /path HTTP/version; responses start with HTTP/version status reason-phrase. HTTPS is simply HTTP sent inside an encrypted TLS connection, so eavesdroppers cannot read headers or bodies.',
+          code: 'POST /api/users HTTP/1.1\nHost: example.com\nContent-Type: application/json\n\n{"name":"Ada"}\n\nHTTP/1.1 201 Created\nLocation: /api/users/43'
+        },
+        {
+          title: 'HTTP versions at a glance',
+          subItems: [
+            { label: 'HTTP/1.1 (1997)', description: 'Text-based, persistent keep-alive connections, one in-flight request per connection unless pipelining.' },
+            { label: 'HTTP/2 (2015)', description: 'Binary framing and multiplexed streams over one TCP connection with HPACK header compression.' },
+            { label: 'HTTP/3 (2022)', description: 'Same HTTP semantics over QUIC/UDP with independent streams, faster handshakes, and connection migration.' }
+          ]
         }
       ],
       example: {
@@ -732,3 +747,18 @@ export const topics: Topic[] = [
     }
   }
 ];
+
+export const topics: Topic[] = baseTopics.map((topic) => {
+  const supplement = CONTENT_SUPPLEMENTS[topic.id];
+  if (!supplement) return topic;
+  return {
+    ...topic,
+    content: {
+      ...topic.content,
+      ...supplement,
+      detailedSections: supplement.detailedSections
+        ? [...(topic.content.detailedSections ?? []), ...supplement.detailedSections]
+        : topic.content.detailedSections,
+    },
+  };
+});

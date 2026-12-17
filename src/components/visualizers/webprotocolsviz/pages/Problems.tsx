@@ -24,9 +24,15 @@ import {
 import { topics } from '../data/topics';
 import { TOPIC_BASE_PATH, TOPIC_SLUG } from '../data/topic';
 import { markVisited } from '@/lib/local-learning';
+import {
+  flagTopicForReview,
+  queueTopicForReview,
+  readReviewStore,
+  recordTopicReview,
+} from '@/lib/mastery';
+import { readSolvedAnswers, writeSolvedAnswers } from '../data/progress';
+import { PROBLEM_REFERENCES } from '../data/problemReferences';
 import { cn } from '@/lib/utils';
-
-const STORAGE_KEY = 'webprotocols_solved_problems';
 
 export default function Problems() {
   const [selectedId, setSelectedId] = useState<number>(1);
@@ -43,35 +49,39 @@ export default function Problems() {
 
   // Load saved progress from localStorage on mount
   useEffect(() => {
+    setUserAnswers(readSolvedAnswers());
+  }, []);
+
+  const syncPracticeToMastery = (isCorrect: boolean) => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        setUserAnswers(JSON.parse(stored));
+      if (isCorrect) {
+        const existing = readReviewStore().reviews[TOPIC_SLUG];
+        if (existing) recordTopicReview(TOPIC_SLUG, 'good');
+        else queueTopicForReview(TOPIC_SLUG);
+      } else {
+        flagTopicForReview(TOPIC_SLUG);
       }
     } catch {
-      // Ignore localStorage errors
+      // Mastery sync is best-effort when storage is unavailable.
     }
-  }, []);
+  };
 
   // Save answer to localStorage and trigger milestone confetti
   const recordAnswer = (problemId: number, index: number, isCorrect: boolean) => {
     markVisited(TOPIC_SLUG);
+    syncPracticeToMastery(isCorrect);
     setUserAnswers((prev) => {
       const updated = {
         ...prev,
         [problemId]: { selectedIndex: index, isCorrect },
       };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      } catch {
-        // Ignore
-      }
+      writeSolvedAnswers(updated);
       return updated;
     });
 
     if (isCorrect) {
       const currentSolved = Object.values(userAnswers).filter((a) => a.isCorrect).length;
-      if ([29, 59, 89, 119].includes(currentSolved)) {
+      if ([29, 59, 89, 119, 134].includes(currentSolved)) {
         void import('canvas-confetti').then(({ default: confetti }) => {
           confetti({
             particleCount: 80,
@@ -87,11 +97,7 @@ export default function Problems() {
   const resetAllProgress = () => {
     if (window.confirm(`Reset all your practice progress across the ${WEB_PROTOCOL_PROBLEMS.length} questions?`)) {
       setUserAnswers({});
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore
-      }
+      writeSolvedAnswers({});
     }
   };
 
@@ -101,11 +107,7 @@ export default function Problems() {
       for (const [key, value] of Object.entries(prev)) {
         if (value.isCorrect) next[Number(key)] = value;
       }
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore
-      }
+      writeSolvedAnswers(next);
       return next;
     });
   };
@@ -449,13 +451,26 @@ export default function Problems() {
                   <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
                     {activeProblem.explanation}
                   </p>
-                  <div className="pt-2 border-t border-border/40 flex items-center justify-between text-[11px]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 border-t border-border/40 text-[11px]">
                     <span className="text-muted-foreground">
                       Covered in chapter: {activeProblem.category}
                     </span>
+                    {PROBLEM_REFERENCES[activeProblem.topicId] && (
+                      <a
+                        href={PROBLEM_REFERENCES[activeProblem.topicId].href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-primary hover:underline"
+                      >
+                        Reference: {PROBLEM_REFERENCES[activeProblem.topicId].label} ↗
+                      </a>
+                    )}
+                    <span className="text-muted-foreground">
+                      {activeAnswer.isCorrect ? 'Synced to Mastery review' : 'Queued for immediate Mastery review'}
+                    </span>
                     <Link
                       href={activeTopic ? `${TOPIC_BASE_PATH}${activeTopic.path}` : `${TOPIC_BASE_PATH}/path`}
-                      className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline transition-colors"
+                      className="ml-auto inline-flex items-center gap-1 font-semibold text-foreground hover:underline transition-colors"
                     >
                       <span>Study Chapter Lesson</span>
                       <ArrowRight className="w-3 h-3" />
