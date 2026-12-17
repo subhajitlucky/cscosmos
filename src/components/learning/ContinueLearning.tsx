@@ -2,9 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, History } from "lucide-react";
+import { ArrowRight, History, Sparkles } from "lucide-react";
+import { domains } from "@/data/domains";
 import { topics } from "@/data/topics";
 import { readLearningState, LEARNING_EVENT } from "@/lib/local-learning";
+
+const STARTER_TOPIC =
+  topics.find((topic) => topic.status === "active" && topic.slug === "arrayviz") ??
+  topics.find((topic) => topic.status === "active");
 
 export function ContinueLearning() {
   const [slug, setSlug] = useState<string | null>(null);
@@ -22,20 +27,32 @@ export function ContinueLearning() {
     return () => window.removeEventListener(LEARNING_EVENT, sync);
   }, []);
 
-  const topic = slug ? topics.find((item) => item.slug === slug) : undefined;
+  const recentTopic = slug ? topics.find((item) => item.slug === slug) : undefined;
+  const topic = recentTopic ?? STARTER_TOPIC;
   if (!topic) return null;
 
+  const isContinue = Boolean(recentTopic);
+  const domainName = domains.find((domain) => domain.domainKey === topic.domain)?.name ?? topic.domain;
+  const Icon = isContinue ? History : Sparkles;
+
   return (
-    <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <article className="csc-surface flex h-full flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--csc-line)] bg-[var(--csc-surface)]">
-          <History className="h-4 w-4 text-primary" aria-hidden="true" />
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--csc-accent-soft)] text-[var(--csc-accent)]">
+          <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <p className="text-xs font-medium text-[var(--csc-muted)]">Continue learning</p>
-          <p className="mt-0.5 truncate text-sm font-semibold text-foreground">{topic.name}</p>
-          <p className="mt-0.5 text-xs text-[var(--csc-muted)]">
-            {topic.domain} · {timestamp ? new Date(timestamp).toLocaleDateString() : "recently viewed"}
+          <p className="text-xs font-bold text-[var(--csc-muted)]">
+            {isContinue ? "Continue learning" : "Pick up a first lesson"}
+          </p>
+          <p className="mt-1 line-clamp-2 text-sm font-extrabold leading-snug text-foreground">
+            {topic.name}
+          </p>
+          <p className="mt-1 text-xs text-[var(--csc-muted)]">
+            {domainName} ·{" "}
+            {isContinue && timestamp
+              ? `last opened ${new Date(timestamp).toLocaleDateString()}`
+              : "interactive lesson"}
           </p>
         </div>
       </div>
@@ -43,9 +60,9 @@ export function ContinueLearning() {
         href={topic.canonicalPath}
         className="csc-btn csc-btn-ghost h-10 min-h-0 shrink-0 px-4 text-xs"
       >
-        Resume topic
+        {isContinue ? "Resume lesson" : "Start now"}
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </Link>
-    </div>
+    </article>
   );
 }

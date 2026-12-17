@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Flame } from "lucide-react";
+import { domains } from "@/data/domains";
 import { topics } from "@/data/topics";
 
 function todayKey(): string {
@@ -19,26 +20,30 @@ export function DailyChallenge() {
   const active = topics.filter((topic) => topic.status === "active");
   if (active.length === 0) return null;
   const challenge = active[hash(todayKey()) % active.length];
+  const domainName =
+    domains.find((domain) => domain.domainKey === challenge.domain)?.name ?? challenge.domain;
 
   return (
-    <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <article className="csc-surface flex h-full flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--csc-line)] bg-[var(--csc-surface)]">
-          <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--csc-highlight)_16%,transparent)] text-[#b77900] dark:text-[var(--csc-highlight)]">
+          <Flame className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <p className="text-xs font-medium text-[var(--csc-muted)]">Daily challenge</p>
-          <p className="mt-0.5 truncate text-sm font-semibold text-foreground">{challenge.name}</p>
-          <p className="mt-0.5 text-xs text-[var(--csc-muted)]">{challenge.domain}</p>
+          <p className="text-xs font-bold text-[var(--csc-muted)]">Daily challenge</p>
+          <p className="mt-1 line-clamp-2 text-sm font-extrabold leading-snug text-foreground">
+            {challenge.name}
+          </p>
+          <p className="mt-1 text-xs text-[var(--csc-muted)]">{domainName} · one fresh topic a day</p>
         </div>
       </div>
       <Link
         href={challenge.canonicalPath}
-        className="csc-btn csc-btn-primary h-10 min-h-0 shrink-0 px-4 text-xs"
+        className="csc-btn csc-btn-ghost h-10 min-h-0 shrink-0 px-4 text-xs"
       >
         Open challenge
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </Link>
-    </div>
+    </article>
   );
 }

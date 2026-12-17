@@ -17,7 +17,7 @@ export default function InterviewHubPage() {
       <header className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
         <div className="min-w-0">
           <p className="csc-kicker">Interview preparation</p>
-          <h1 className="csc-display mt-6 text-[clamp(2.7rem,6.6vw,5.5rem)] leading-[0.9]">
+          <h1 className="csc-display mt-5 text-[clamp(2.1rem,4.1vw,3.3rem)] leading-[1.08]">
             Understand one question <span className="text-primary">completely.</span>
           </h1>
           <p className="csc-lede mt-7">

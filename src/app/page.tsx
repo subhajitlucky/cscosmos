@@ -3,14 +3,22 @@ import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
-  Award,
-  Mic,
+  Blocks,
+  BookOpen,
+  Boxes,
+  BrainCircuit,
+  Check,
+  Code2,
+  Cpu,
+  HardDrive,
+  Layers,
+  ShieldCheck,
   Target,
   type LucideIcon,
 } from 'lucide-react';
-import { domains, domainPath } from '@/data/domains';
+import { domains, domainPath, type DomainKey } from '@/data/domains';
 import { topics } from '@/data/topics';
-import { CosmosOrbit } from '@/components/home/CosmosOrbit';
+import { MiniLessonDemo } from '@/components/home/MiniLessonDemo';
 import { HeroSearch } from '@/components/home/HeroSearch';
 import { ContinueLearning } from '@/components/learning/ContinueLearning';
 import { DailyChallenge } from '@/components/learning/DailyChallenge';
@@ -34,52 +42,85 @@ export const metadata: Metadata = {
   twitter: { card: 'summary' },
 };
 
-const TICKER_ITEMS = [
-  'Memory Allocators',
-  'JavaScript Runtime',
-  'TCP/IP Packets',
-  'CPU Pipeline',
-  'SQL Query Engine',
-  'Merkle Trees',
-  'EVM Opcodes',
-  'Neural Networks',
-  'Docker Namespaces',
-  'B-Tree Indexes',
-] as const;
+const DOMAIN_STYLES: Record<
+  DomainKey,
+  { icon: LucideIcon; tile: string }
+> = {
+  fullstack: { icon: Code2, tile: 'bg-blue-500/10 text-blue-700 dark:text-blue-300' },
+  dsa: { icon: HardDrive, tile: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' },
+  web3: { icon: Blocks, tile: 'bg-violet-500/10 text-violet-700 dark:text-violet-300' },
+  security: { icon: ShieldCheck, tile: 'bg-rose-500/10 text-rose-700 dark:text-rose-300' },
+  ai: { icon: BrainCircuit, tile: 'bg-amber-500/10 text-amber-700 dark:text-amber-300' },
+  corecs: { icon: Cpu, tile: 'bg-teal-500/10 text-teal-700 dark:text-teal-300' },
+  devops: { icon: Boxes, tile: 'bg-sky-500/10 text-sky-700 dark:text-sky-300' },
+  advanced: { icon: Layers, tile: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300' },
+};
 
-const PATHWAYS: ReadonlyArray<{
-  index: string;
+const FEATURED_LESSONS: ReadonlyArray<{
   title: string;
-  copy: string;
+  domain: string;
   href: string;
-  action: string;
+  copy: string;
   icon: LucideIcon;
+  tile: string;
+  band: string;
+  bar: string;
 }> = [
   {
-    index: '01',
-    title: 'Problem Arena',
-    copy: 'Adaptive mixed practice that learns your weak spots and queues the review.',
-    href: '/arena',
-    action: 'Start a session',
-    icon: Target,
+    title: 'Memory Allocators & Heap Management',
+    domain: 'Core Computer Science',
+    href: '/corecs/memory-allocators',
+    copy: 'Watch malloc split, coalesce, and fragment a real heap — block by block.',
+    icon: HardDrive,
+    tile: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
+    band: 'from-amber-500/10 via-amber-400/5 to-transparent',
+    bar: 'bg-amber-500',
   },
   {
-    index: '02',
-    title: 'Interview Studio',
-    copy: 'Timed role tracks, anchored rubrics, and private reports you choose to share.',
-    href: '/mock-interview/studio',
-    action: 'Open the studio',
-    icon: Mic,
+    title: 'JavaScript Runtime & Event Loop',
+    domain: 'Full Stack Development',
+    href: '/fullstack/jsviz',
+    copy: 'Step through the call stack, microtasks, and timers in real time.',
+    icon: Code2,
+    tile: 'bg-blue-500/10 text-blue-700 dark:text-blue-300',
+    band: 'from-blue-500/10 via-blue-400/5 to-transparent',
+    bar: 'bg-blue-500',
   },
   {
-    index: '03',
-    title: 'Verified Assessments',
-    copy: 'Short timed checks with full explanations and a shareable credential.',
-    href: '/assessments',
-    action: 'Take an assessment',
-    icon: Award,
+    title: 'CPU Pipeline & Instruction Cycle',
+    domain: 'Core Computer Science',
+    href: '/corecs/program-cosmos',
+    copy: 'Fetch, decode, and execute instructions while registers update live.',
+    icon: Cpu,
+    tile: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+    band: 'from-violet-500/10 via-violet-400/5 to-transparent',
+    bar: 'bg-violet-500',
   },
 ];
+
+const LEARNING_LOOP = [
+  {
+    step: '01',
+    title: 'Visualize it',
+    copy: 'See the concept move before you read a definition.',
+    href: '/topics',
+    action: 'Browse lessons',
+  },
+  {
+    step: '02',
+    title: 'Practice it',
+    copy: 'Adaptive questions meet you at your level and explain every miss.',
+    href: '/arena',
+    action: 'Try the Arena',
+  },
+  {
+    step: '03',
+    title: 'Prove it',
+    copy: 'Timed assessments and mock interviews turn effort into evidence.',
+    href: '/assessments',
+    action: 'Take an assessment',
+  },
+] as const;
 
 export default function HomePage() {
   const totalTopics = topics.length;
@@ -90,184 +131,198 @@ export default function HomePage() {
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="relative">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -top-64 right-[-12rem] h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(circle,var(--csc-aurora-1),transparent_66%)] blur-2xl" />
-          <div className="absolute left-[-14rem] top-24 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,var(--csc-aurora-2),transparent_66%)] blur-2xl" />
-          <div className="csc-dot-grid absolute inset-x-0 top-0 h-[38rem] opacity-35" />
+          <div className="absolute -top-56 right-[-10rem] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,var(--csc-aurora-1),transparent_66%)] blur-2xl" />
+          <div className="absolute left-[-12rem] top-36 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,var(--csc-aurora-2),transparent_66%)] blur-2xl" />
+          <div className="csc-dot-grid absolute right-0 top-0 h-[34rem] w-[54%] opacity-30" />
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-10 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-20 lg:pt-14">
+        <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-10 px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:pb-20 lg:pt-16">
           <div className="min-w-0">
-            <p className="csc-kicker csc-rise">
-              {liveTopics} live engines · {totalTopics} modules
+            <p className="csc-rise inline-flex items-center gap-2 rounded-full border border-[var(--csc-line)] bg-[var(--csc-surface)] px-3 py-1.5 text-xs font-bold text-[var(--csc-muted)] shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-[var(--csc-accent)]" aria-hidden="true" />
+              Interactive computer science · {totalTopics} modules
             </p>
 
-            <h1 className="csc-display csc-rise csc-rise-1 mt-6 text-[clamp(2.9rem,5.8vw,5.25rem)] leading-[0.98]">
+            <h1 className="csc-display csc-rise csc-rise-1 mt-6 text-[clamp(2.85rem,5.2vw,4.6rem)] leading-[1.05]">
               <span className="block">See how</span>
               <span className="block text-primary">code moves.</span>
             </h1>
 
-            <p className="csc-lede csc-rise csc-rise-2 mt-6">
-              Interactive deep-dives into the systems behind computing — from one
-              array index to the edge of AI.
+            <p className="csc-lede csc-rise csc-rise-2 mt-5 max-w-lg">
+              Interactive lessons that let you watch algorithms run, practice with instant
+              feedback, and prove what you know.
             </p>
 
-            <div className="csc-rise csc-rise-3 mt-8 flex flex-wrap items-center gap-3">
+            <div className="csc-rise csc-rise-3 mt-7 flex flex-wrap items-center gap-3">
               <Link href="/topics" className="csc-btn csc-btn-primary">
-                Start exploring
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Start learning free
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link href="/arena" className="csc-btn csc-btn-ghost">
-                Try the Arena
+                Try a quick problem
               </Link>
             </div>
 
-            <div className="csc-rise csc-rise-4 mt-8 max-w-xl">
+            <div className="csc-rise csc-rise-4 mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-[var(--csc-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-[var(--csc-accent)]" aria-hidden="true" />
+                Free forever
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-[var(--csc-accent)]" aria-hidden="true" />
+                No account needed
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-[var(--csc-accent)]" aria-hidden="true" />
+                {liveTopics} live lessons
+              </span>
+            </div>
+
+            <div className="csc-rise csc-rise-4 mt-7 max-w-xl">
               <HeroSearch totalTopics={totalTopics} indexedItems={INDEXED_SEARCH_ITEMS} />
             </div>
           </div>
 
-          <div className="csc-rise csc-rise-2 relative min-w-0">
-            <CosmosOrbit />
+          <div className="csc-rise csc-rise-2 min-w-0">
+            <MiniLessonDemo />
           </div>
         </div>
       </section>
 
-      {/* ── Live engine ticker ───────────────────────────────────────── */}
-      <div
-        className="csc-marquee relative overflow-hidden border-y border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_45%,transparent)] py-3.5"
-        style={{
-          maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-        }}
-      >
-        <div className="csc-marquee-track">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center gap-7 pr-7" aria-hidden="true">
-              {TICKER_ITEMS.map((item) => (
-                <span key={`${copy}-${item}`} className="flex items-center gap-7 whitespace-nowrap">
-                  <span className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--csc-muted)]">
-                    {item}
-                  </span>
-                  <span className="h-1 w-1 rounded-full bg-[var(--csc-accent)]" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Today strip ──────────────────────────────────────────────── */}
-      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8">
-        <div className="divide-y divide-[var(--csc-line)]">
+      {/* ── For you today ────────────────────────────────────────────── */}
+      <section aria-label="For you today" className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+        <div className="grid gap-4 md:grid-cols-2">
           <ContinueLearning />
           <DailyChallenge />
         </div>
-      </div>
+      </section>
 
-      {/* ── Three pathways ───────────────────────────────────────────── */}
-      <section className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      {/* ── Featured interactive lessons ─────────────────────────────── */}
+      <section className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-20">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="csc-kicker">Beyond reading</p>
-            <h2 className="csc-display mt-4 max-w-2xl text-[clamp(2.1rem,4vw,3.2rem)]">
-              Practice, prove, <span className="text-primary">and remember.</span>
-            </h2>
+            <p className="csc-kicker">Learn by doing</p>
+            <h2 className="csc-page-title mt-3">Start with something visual.</h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-[var(--csc-muted)]">
-            Three ways to turn curiosity into skill — all free, all in your browser.
-          </p>
+          <Link
+            href="/topics"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--csc-accent)] transition-colors hover:text-[color-mix(in_srgb,var(--csc-accent)_80%,black)]"
+          >
+            Browse all {totalTopics} topics
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {PATHWAYS.map((path) => {
-            const Icon = path.icon;
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {FEATURED_LESSONS.map((lesson) => {
+            const Icon = lesson.icon;
             return (
               <Link
-                key={path.href}
-                href={path.href}
-                className="group relative flex flex-col overflow-hidden rounded-[22px] border border-[var(--csc-line)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--csc-surface)_96%,white_4%),var(--csc-surface))] p-6 shadow-[0_24px_60px_-46px_rgba(2,6,23,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--csc-accent)_45%,var(--csc-line))] hover:shadow-[0_28px_58px_-34px_var(--csc-glow)]"
+                key={lesson.href}
+                href={lesson.href}
+                className="csc-surface group flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--csc-accent)_40%,var(--csc-line))] hover:shadow-[0_22px_44px_-30px_rgba(18,33,27,0.4)]"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--csc-accent)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                />
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-accent)_10%,transparent)] text-primary">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                <div
+                  className={`relative flex h-32 items-end overflow-hidden border-b border-[var(--csc-line)] bg-gradient-to-br ${lesson.band} p-5`}
+                >
+                  <div className="csc-dot-grid absolute inset-0 opacity-50" aria-hidden="true" />
+                  <div className="absolute right-5 top-5 flex items-center gap-1.5 text-[11px] font-bold text-[var(--csc-muted)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                    Live lesson
+                  </div>
+                  <span
+                    className={`relative flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-surface)] shadow-sm ${lesson.tile}`}
+                  >
+                    <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--csc-muted)]">{path.index}</span>
+                  <div className="relative ml-auto flex items-end gap-1" aria-hidden="true">
+                    {[30, 48, 38, 62].map((height, index) => (
+                      <span
+                        key={index}
+                        className={`w-2 rounded-full opacity-30 transition-opacity duration-300 group-hover:opacity-60 ${lesson.bar}`}
+                        style={{ height }}
+                      />
+                    ))}
+                  </div>
                 </div>
-                <h3 className="display mt-6 text-[1.45rem] font-semibold tracking-[-0.03em]">
-                  {path.title}
-                </h3>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-[var(--csc-muted)]">
-                  {path.copy}
-                </p>
-                <span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--csc-ink)]">
-                  {path.action}
-                  <ArrowRight
-                    className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-xs font-bold text-[var(--csc-muted)]">{lesson.domain}</p>
+                  <h3 className="mt-2 text-[1.05rem] font-extrabold leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-[var(--csc-accent)]">
+                    {lesson.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--csc-muted)]">{lesson.copy}</p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--csc-accent)]">
+                    Open visualizer
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* ── Domain map ───────────────────────────────────────────────── */}
-      <section className="border-y border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_35%,transparent)]">
-        <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      {/* ── Course library ───────────────────────────────────────────── */}
+      <section className="border-y border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_55%,transparent)]">
+        <div className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="csc-kicker">Eight disciplines</p>
-              <h2 className="csc-display mt-4 text-[clamp(2.1rem,4vw,3.2rem)]">
-                The whole map.
-              </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--csc-muted)]">
-                One catalog, from foundations to frontier. Pick a door and go as deep as you want.
+              <p className="csc-kicker">Course library</p>
+              <h2 className="csc-page-title mt-3">Eight disciplines. One clear path.</h2>
+              <p className="csc-lede mt-3 text-base">
+                Pick a subject, build the foundations, then go as deep as you want.
               </p>
             </div>
-            <Link
-              href="/topics"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--csc-ink)] transition-colors hover:text-primary"
-            >
-              Browse all {totalTopics} topics
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <Link href="/topics" className="csc-btn csc-btn-ghost h-10 min-h-0 px-4 text-xs">
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              View all topics
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {domains.map((domain, index) => {
-              const count = topics.filter(
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {domains.map((domain) => {
+              const style = DOMAIN_STYLES[domain.domainKey];
+              const Icon = style.icon;
+              const inDomain = topics.filter(
                 (topic) =>
                   topic.domain === domain.domainKey ||
                   topic.crossListedDomains?.includes(domain.domainKey)
-              ).length;
+              );
+              const liveCount = inDomain.filter((topic) => topic.status === 'active').length;
               return (
                 <Link
                   key={domain.domainKey}
                   href={domainPath(domain.domainKey)}
-                  className="group flex min-h-[8.5rem] flex-col justify-between rounded-2xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_85%,transparent)] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--csc-accent)_45%,var(--csc-line))] hover:bg-[var(--csc-surface)]"
+                  className="csc-surface group flex flex-col p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--csc-accent)_35%,var(--csc-line))]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] text-[var(--csc-muted)]">
-                      {String(index + 1).padStart(2, '0')}
+                    <span
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${style.tile}`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <ArrowUpRight
-                      className="h-4 w-4 text-[var(--csc-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                      className="h-4 w-4 text-[var(--csc-muted)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--csc-accent)]"
                       aria-hidden="true"
                     />
                   </div>
-                  <div>
-                    <h3 className="display text-[1.05rem] font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-primary">
-                      {domain.name}
-                    </h3>
-                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--csc-muted)]">
-                      {count} {count === 1 ? 'module' : 'modules'}
-                    </p>
-                  </div>
+                  <h3 className="mt-4 text-[1.02rem] font-extrabold leading-snug tracking-[-0.02em] text-foreground">
+                    {domain.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs font-semibold text-[var(--csc-muted)]">
+                    {liveCount} live · {inDomain.length} modules
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--csc-accent)]">
+                    Explore course
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </Link>
               );
             })}
@@ -275,28 +330,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Closing invitation ───────────────────────────────────────── */}
-      <section className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24">
-        <div className="relative overflow-hidden rounded-[32px] border border-[var(--csc-line)] bg-[var(--csc-surface)] px-6 py-16 text-center shadow-[0_36px_90px_-60px_rgba(2,6,23,0.8)] sm:px-12 sm:py-20">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div className="absolute -right-24 -top-32 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,var(--csc-aurora-1),transparent_64%)] blur-2xl" />
-            <div className="absolute -bottom-40 -left-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,var(--csc-aurora-2),transparent_64%)] blur-2xl" />
-            <div className="absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--csc-line)] opacity-70" />
-          </div>
-          <div className="relative flex flex-col items-center">
-            <p className="csc-kicker">Free, open, and built to be explored</p>
-            <h2 className="csc-display mt-5 max-w-3xl text-[clamp(2.1rem,4.6vw,3.8rem)]">
-              Curiosity is the only <span className="text-primary">prerequisite.</span>
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--csc-muted)]">
-              Start with one topic. Go as deep as you want.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/topics" className="csc-btn csc-btn-primary">
-                Pick your first topic
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+      {/* ── Learning loop ────────────────────────────────────────────── */}
+      <section className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-20">
+        <div className="max-w-2xl">
+          <p className="csc-kicker">Built for understanding</p>
+          <h2 className="csc-page-title mt-3">A learning loop that sticks.</h2>
+        </div>
+
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {LEARNING_LOOP.map((item) => (
+            <article key={item.step} className="csc-surface flex flex-col p-6">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--csc-accent-soft)] text-xs font-extrabold text-[var(--csc-accent)]">
+                  {item.step}
+                </span>
+                <h3 className="text-lg font-extrabold tracking-[-0.02em] text-foreground">
+                  {item.title}
+                </h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--csc-muted)]">{item.copy}</p>
+              <Link
+                href={item.href}
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--csc-accent)] transition-colors hover:text-[color-mix(in_srgb,var(--csc-accent)_80%,black)]"
+              >
+                {item.action}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/revision" className="csc-btn csc-btn-ghost">
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Closing invitation ───────────────────────────────────────── */}
+      <section className="mx-auto w-full max-w-[1240px] px-5 pb-16 sm:px-8 sm:pb-20">
+        <div className="relative overflow-hidden rounded-[28px] bg-[#123a31] px-6 py-14 text-[#f5f3e9] sm:px-12 sm:py-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:radial-gradient(#f5f3e9_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
+          />
+          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="flex items-center gap-2 text-xs font-bold text-[#9fe6d3]">
+                <Target className="h-4 w-4" aria-hidden="true" />
+                Free, open, and built to be explored
+              </p>
+              <h2 className="display mt-4 text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.1] text-[#f8f6ec]">
+                Curiosity is the only prerequisite.
+              </h2>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#c8d8d2]">
+                Start with one topic. Go as deep as you want — your progress stays in your
+                browser, and nothing sits behind a paywall.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link
+                href="/topics"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#f4c152] px-5 text-sm font-bold text-[#17231d] transition-colors hover:bg-[#ffd27a] focus-ring"
+              >
+                Pick your first topic
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/revision"
+                className="inline-flex h-11 items-center justify-center rounded-xl border border-white/25 px-5 text-sm font-bold text-[#f5f3e9] transition-colors hover:bg-white/10 focus-ring"
+              >
                 Print a revision sheet
               </Link>
             </div>

@@ -53,34 +53,41 @@ const COLUMNS: {
 
 export function Footer() {
     return (
-        <footer className="relative mt-16 overflow-hidden border-t border-[var(--csc-line)]">
-            <div className="mx-auto w-full max-w-[1400px] px-5 pt-14 sm:px-8 sm:pt-16">
-                <div className="grid gap-12 lg:grid-cols-[1.05fr_1.8fr] lg:gap-16">
+        <footer className="mt-20 border-t border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_64%,transparent)]">
+            <div className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8 sm:py-14">
+                <div className="grid gap-10 lg:grid-cols-[1fr_1.75fr] lg:gap-16">
                     <div className="max-w-sm">
                         <Link
                             href="/"
                             aria-label="CSCosmos home"
-                            className="inline-flex rounded-full focus-ring"
+                            className="inline-flex rounded-lg focus-ring"
                         >
-                            <Logo markClassName="h-9 w-9" wordmarkClassName="text-[19px] tracking-[-0.05em]" />
+                            <Logo
+                                markClassName="h-9 w-9"
+                                wordmarkClassName="text-[19px] font-extrabold tracking-[-0.04em]"
+                            />
                         </Link>
-                        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                            Visual, interactive deep-dives into the core of computing — for
-                            engineers who want to see how the machine actually works.
+                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                            Learn computer science by seeing it work — interactive lessons,
+                            adaptive practice, and proof of what you know.
                         </p>
-                        <p className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--csc-accent)]" aria-hidden="true" />
-                            Free &amp; open source · No paywalls
-                        </p>
+                        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-muted-foreground">
+                            <span className="inline-flex items-center gap-1.5">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[var(--csc-accent)]" aria-hidden="true" />
+                                Free forever
+                            </span>
+                            <span>Open source</span>
+                            <span>No paywalls</span>
+                        </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
                         {COLUMNS.map((column) => (
                             <div key={column.title}>
-                                <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                                <h2 className="text-xs font-bold text-foreground">
                                     {column.title}
                                 </h2>
-                                <ul className="mt-3.5 space-y-0.5">
+                                <ul className="mt-3 space-y-0.5">
                                     {column.links.map((link) =>
                                         link.external ? (
                                             <li key={link.href}>
@@ -108,12 +115,12 @@ export function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-12 flex flex-col gap-3 border-t border-[var(--csc-line)] py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-12 flex flex-col gap-3 border-t border-[var(--csc-line)] pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
                     <p className="flex items-center gap-1.5">
                         Built with
                         <Heart className="h-3 w-3 fill-[var(--csc-accent)] text-[var(--csc-accent)]" aria-hidden="true" />
                         <span className="sr-only">love</span>
-                        for curious CS explorers.
+                        for curious CS learners.
                     </p>
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                         <a
@@ -138,12 +145,6 @@ export function Footer() {
                         </span>
                     </div>
                 </div>
-            </div>
-
-            <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden leading-[0.68]">
-                <p className="display -mb-[0.16em] whitespace-nowrap text-center text-[15vw] font-bold tracking-[-0.07em] text-[color-mix(in_srgb,var(--csc-ink)_4%,transparent)]">
-                    CSCosmos
-                </p>
             </div>
         </footer>
     )

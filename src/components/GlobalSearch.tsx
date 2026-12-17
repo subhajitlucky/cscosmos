@@ -256,7 +256,7 @@ export function GlobalSearchTrigger({ onOpen }: { onOpen?: () => void }) {
     <button
       type="button"
       onClick={handleClick}
-      className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_55%,transparent)] px-3 text-sm font-medium text-[var(--csc-muted)] transition-all duration-200 hover:border-[var(--csc-line-strong)] hover:bg-[var(--csc-surface)] hover:text-[var(--csc-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-4"
+      className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--csc-line)] bg-[var(--csc-surface)] px-3 text-sm font-medium text-[var(--csc-muted)] transition-all duration-200 hover:border-[var(--csc-line-strong)] hover:bg-[var(--csc-surface)] hover:text-[var(--csc-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-4"
       aria-haspopup="dialog"
       aria-keyshortcuts="Control+K Meta+K"
     >

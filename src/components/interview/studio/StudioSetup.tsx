@@ -154,7 +154,7 @@ export function StudioSetup({
             <p className="csc-kicker csc-rise">Interview practice, local-first</p>
             <h1
               id="studio-hero-title"
-              className="csc-display csc-rise csc-rise-1 mt-6 text-[clamp(2.7rem,7.4vw,6.2rem)] leading-[0.88]"
+              className="csc-display csc-rise csc-rise-1 mt-5 text-[clamp(2.1rem,4.1vw,3.3rem)] leading-[1.08]"
             >
               Mock Interview <span className="text-primary">Studio</span>
             </h1>
