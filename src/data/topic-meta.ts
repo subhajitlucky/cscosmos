@@ -43,7 +43,7 @@ const TOPIC_OVERRIDES: Record<string, Partial<TopicMeta>> = {
   },
   'webprotocols': {
     difficulty: 'beginner',
-    estimatedMinutes: 40,
+    estimatedMinutes: 72,
     tags: ['http', 'dns', 'tcp', 'networking'],
     prerequisites: ['program-cosmos'],
     related: ['websecurity', 'browseruniverse', 'apiviz'],

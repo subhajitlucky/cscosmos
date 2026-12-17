@@ -21441,6 +21441,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/advanced-caching</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/browser-vs-cdn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -21452,6 +21457,11 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/caching-basics</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/cookie-security</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -21482,6 +21492,11 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/http-intro</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/http-semantics</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -21521,7 +21536,17 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/security-headers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/status-codes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/webprotocols/topics/tls-certificates</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

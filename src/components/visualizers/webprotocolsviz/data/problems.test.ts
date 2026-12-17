@@ -1,13 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { WEB_PROTOCOL_PROBLEMS, WEB_PROTOCOL_CATEGORIES } from './problems';
+import { WEB_PROTOCOL_PROBLEMS, WEB_PROTOCOL_CATEGORIES, getDisplayedOptions } from './problems';
 import { topics } from './topics';
 
-describe('Web Protocols 100 Practice Problems Dataset', () => {
-  it('contains exactly 100 curated problems', () => {
-    expect(WEB_PROTOCOL_PROBLEMS.length).toBe(100);
+describe('Web Protocols Practice Problems Dataset', () => {
+  it('contains 120 curated problems across 23 modules', () => {
+    expect(topics).toHaveLength(23);
+    expect(WEB_PROTOCOL_PROBLEMS).toHaveLength(120);
   });
 
-  it('has sequential IDs from 1 to 100', () => {
+  it('has sequential IDs from 1 to 120', () => {
     WEB_PROTOCOL_PROBLEMS.forEach((p, index) => {
       expect(p.id).toBe(index + 1);
     });
@@ -31,7 +32,7 @@ describe('Web Protocols 100 Practice Problems Dataset', () => {
     });
   });
 
-  it('covers all 18 topics across the curriculum', () => {
+  it('covers all 23 topics across the curriculum', () => {
     const coveredTopicIds = new Set(WEB_PROTOCOL_PROBLEMS.map((p) => p.topicId));
     topics.forEach((t) => {
       expect(coveredTopicIds.has(t.id)).toBe(true);
@@ -49,7 +50,34 @@ describe('Web Protocols 100 Practice Problems Dataset', () => {
   });
 
   it('has valid categories mapping', () => {
-    expect(WEB_PROTOCOL_CATEGORIES.length).toBe(18);
+    expect(WEB_PROTOCOL_CATEGORIES).toHaveLength(23);
+    expect(new Set(WEB_PROTOCOL_CATEGORIES.map((c) => c.id)).size).toBe(23);
+  });
+
+  it('has unique questions and no duplicate options per question', () => {
+    const questions = WEB_PROTOCOL_PROBLEMS.map((p) => p.question.trim().toLowerCase());
+    expect(new Set(questions).size).toBe(WEB_PROTOCOL_PROBLEMS.length);
+    for (const problem of WEB_PROTOCOL_PROBLEMS) {
+      expect(new Set(problem.options.map((option) => option.trim().toLowerCase())).size).toBe(problem.options.length);
+    }
+  });
+
+  it('shuffles displayed answers into a balanced position distribution', () => {
+    const positions = [0, 0, 0, 0];
+    for (const problem of WEB_PROTOCOL_PROBLEMS) {
+      const displayed = getDisplayedOptions(problem);
+      expect(displayed.options).toHaveLength(problem.options.length);
+      expect([...displayed.options].sort()).toEqual([...problem.options].sort());
+      expect(displayed.options[displayed.correctIndex]).toBe(problem.options[problem.correctIndex]);
+      positions[displayed.correctIndex] += 1;
+      // Deterministic across renders.
+      expect(getDisplayedOptions(problem)).toEqual(displayed);
+    }
+    expect(positions.reduce((sum, count) => sum + count, 0)).toBe(WEB_PROTOCOL_PROBLEMS.length);
+    for (const count of positions) {
+      expect(count).toBeGreaterThanOrEqual(20);
+    }
+    expect(Math.max(...positions) - Math.min(...positions)).toBeLessThanOrEqual(20);
   });
 });
 

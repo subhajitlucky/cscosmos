@@ -16,15 +16,15 @@ test.describe('webprotocols smoke', () => {
     expect(navHrefs).toEqual([BASE, `${BASE}/path`, `${BASE}/playground`, `${BASE}/problems`]);
   });
 
-  test('shows all 18 modules in the learning path', async ({ page }) => {
+  test('shows all 23 modules in the learning path', async ({ page }) => {
     await page.goto(`${BASE}/path`);
 
     await expect(page.getByRole('heading', { name: 'Your Learning Roadmap' })).toBeVisible();
-    await expect(page.getByText(/18 modules/).first()).toBeVisible();
+    await expect(page.getByText(/23 modules/).first()).toBeVisible();
 
     const cards = page.locator('h3');
-    await expect(cards).toHaveCount(19); // 18 modules + the completion heading
-    for (let index = 0; index < 19; index += 1) {
+    await expect(cards).toHaveCount(23); // one heading per module
+    for (let index = 0; index < 23; index += 1) {
       await expect(cards.nth(index)).toBeVisible();
     }
   });
@@ -35,7 +35,7 @@ test.describe('webprotocols smoke', () => {
     await page.locator('select').nth(1).selectOption('304');
     await page.getByRole('button', { name: /^Send$/ }).click();
 
-    await expect(page.getByText('304 Not Modified').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText('304 Not Modified', { exact: true }).last()).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText('304 Error')).toHaveCount(0);
     await expect(page.getByRole('switch', { name: 'Persistent cache' })).toHaveAttribute(
       'aria-checked',
@@ -52,15 +52,15 @@ test.describe('webprotocols smoke', () => {
     await expect(page.getByText('Open a connection')).toBeVisible();
   });
 
-  test('interacts with 100 practice problems arena', async ({ page }) => {
+  test('interacts with 120 practice problems arena', async ({ page }) => {
     await page.goto(`${BASE}/problems`);
 
     await expect(page.getByRole('heading', { name: /Practice Arena/i })).toBeVisible();
-    await expect(page.getByText('100 Line-by-Line System & Protocol Questions')).toBeVisible();
+    await expect(page.getByText('120 Scenario & Protocol Questions')).toBeVisible();
 
     // Verify navigator pills exist
     const pillButtons = page.locator('button[aria-label^="Jump to Question"]');
-    await expect(pillButtons).toHaveCount(100);
+    await expect(pillButtons).toHaveCount(120);
 
     // Verify question 1 content
     await expect(page.getByText('What does the acronym HTTP stand for in computer networking?')).toBeVisible();
@@ -72,6 +72,40 @@ test.describe('webprotocols smoke', () => {
 
     // Verify explanation appears
     await expect(page.getByText(/Correct! Technical Explanation/i)).toBeVisible();
+  });
+
+  test('interactive lesson labs respond to controls', async ({ page }) => {
+    await page.goto(`${BASE}/topics/http2-http3`);
+    await expect(page.getByRole('heading', { name: /HTTP\/2, HTTP\/3 & QUIC/i })).toBeVisible();
+    await page.getByRole('button', { name: 'HTTP/3' }).click();
+    await expect(page.getByText(/stream 2 retransmits/i)).toBeVisible();
+
+    await page.goto(`${BASE}/topics/cors-security`);
+    await page.getByLabel('Request Origin').selectOption('https://evil.example');
+    await page.getByLabel('Server Access-Control-Allow-Origin').selectOption('https://app.example.com');
+    await expect(page.getByText('Browser blocks JS read')).toBeVisible();
+  });
+
+  test('playground handles 101 preset and cache bypass', async ({ page }) => {
+    await page.goto(`${BASE}/playground`);
+    await page.getByRole('button', { name: /WEBSOCKET UPGRADE/i }).click();
+    await expect(page.getByLabel('Status scenario')).toHaveValue('101');
+    await page.getByRole('button', { name: /^Send$/ }).click();
+    await expect(page.getByText('101 Switching Protocols', { exact: true }).last()).toBeVisible({ timeout: 10_000 });
+
+    await page.getByRole('button', { name: /STATIC FILE/i }).click();
+    await page.getByRole('switch', { name: 'Persistent cache' }).click();
+    await page.getByRole('button', { name: /^Send$/ }).click();
+    await expect(page.getByText('200 OK', { exact: true }).last()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText('BYPASS').first()).toBeVisible();
+  });
+
+  test('inline lesson check gives instant feedback', async ({ page }) => {
+    await page.goto(`${BASE}/topics/http-semantics`);
+    const checks = page.getByRole('region', { name: /Check your mental model/i });
+    await expect(checks).toBeVisible();
+    await checks.getByRole('button', { name: /PUT and DELETE/i }).click();
+    await expect(checks.getByText('Correct', { exact: true }).first()).toBeVisible();
   });
 });
 
@@ -89,6 +123,6 @@ test.describe('webprotocols mobile navigation', () => {
     await expect(mobileNav.getByRole('link', { name: 'Overview' })).toBeVisible();
     await expect(mobileNav.getByRole('link', { name: 'Learning Path' })).toBeVisible();
     await expect(mobileNav.getByRole('link', { name: 'HTTP Playground' })).toBeVisible();
-    await expect(mobileNav.getByRole('link', { name: 'Practice (100 Qs)' })).toBeVisible();
+    await expect(mobileNav.getByRole('link', { name: 'Practice (120 Qs)' })).toBeVisible();
   });
 });

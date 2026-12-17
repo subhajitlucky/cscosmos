@@ -14,6 +14,10 @@ const ROUTES = [
   { name: 'calibration', path: '/calibrate' },
   { name: 'tutor', path: '/tutor' },
   { name: 'blueprint', path: '/dsa/red-black-tree-balancing-rules' },
+  { name: 'webprotocols-home', path: '/fullstack/webprotocols' },
+  { name: 'webprotocols-lesson', path: '/fullstack/webprotocols/topics/http-semantics' },
+  { name: 'webprotocols-playground', path: '/fullstack/webprotocols/playground' },
+  { name: 'webprotocols-problems', path: '/fullstack/webprotocols/problems' },
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {

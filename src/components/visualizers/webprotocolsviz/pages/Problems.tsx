@@ -15,14 +15,15 @@ import {
   CheckSquare,
   BookOpen,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import {
   WEB_PROTOCOL_PROBLEMS,
   WEB_PROTOCOL_CATEGORIES,
+  getDisplayedOptions,
   type WebProtocolProblem,
 } from '../data/problems';
 import { topics } from '../data/topics';
-import { TOPIC_BASE_PATH } from '../data/topic';
+import { TOPIC_BASE_PATH, TOPIC_SLUG } from '../data/topic';
+import { markVisited } from '@/lib/local-learning';
 import { cn } from '@/lib/utils';
 
 const STORAGE_KEY = 'webprotocols_solved_problems';
@@ -54,6 +55,7 @@ export default function Problems() {
 
   // Save answer to localStorage and trigger milestone confetti
   const recordAnswer = (problemId: number, index: number, isCorrect: boolean) => {
+    markVisited(TOPIC_SLUG);
     setUserAnswers((prev) => {
       const updated = {
         ...prev,
@@ -69,19 +71,21 @@ export default function Problems() {
 
     if (isCorrect) {
       const currentSolved = Object.values(userAnswers).filter((a) => a.isCorrect).length;
-      if ([24, 49, 74, 99].includes(currentSolved)) {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#10b981', '#ffffff', '#e2e8f0', '#94a3b8', '#059669'],
-        });
+      if ([29, 59, 89, 119].includes(currentSolved)) {
+        void import('canvas-confetti').then(({ default: confetti }) => {
+          confetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#10b981', '#ffffff', '#e2e8f0', '#94a3b8', '#059669'],
+          });
+        }).catch(() => undefined);
       }
     }
   };
 
   const resetAllProgress = () => {
-    if (window.confirm('Reset all your practice progress across the 100 questions?')) {
+    if (window.confirm(`Reset all your practice progress across the ${WEB_PROTOCOL_PROBLEMS.length} questions?`)) {
       setUserAnswers({});
       try {
         localStorage.removeItem(STORAGE_KEY);
@@ -89,6 +93,21 @@ export default function Problems() {
         // Ignore
       }
     }
+  };
+
+  const resetMissedOnly = () => {
+    setUserAnswers((prev) => {
+      const next: typeof prev = {};
+      for (const [key, value] of Object.entries(prev)) {
+        if (value.isCorrect) next[Number(key)] = value;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore
+      }
+      return next;
+    });
   };
 
   // Filter problems by topic, difficulty, and search term
@@ -120,12 +139,25 @@ export default function Problems() {
   }, [selectedId]);
 
   const activeAnswer = userAnswers[activeProblem.id];
+  const displayed = useMemo(() => getDisplayedOptions(activeProblem), [activeProblem]);
+
+  useEffect(() => {
+    if (filteredProblems.length > 0 && !filteredProblems.some((p) => p.id === activeProblem.id)) {
+      setSelectedId(filteredProblems[0].id);
+    }
+  }, [filteredProblems, activeProblem.id]);
 
   // Stats calculation
   const totalQuestions = WEB_PROTOCOL_PROBLEMS.length;
   const solvedCount = Object.values(userAnswers).filter((a) => a.isCorrect).length;
   const attemptedCount = Object.keys(userAnswers).length;
   const percent = Math.round((solvedCount / totalQuestions) * 100);
+  const wrongCount = Object.values(userAnswers).filter((a) => !a.isCorrect).length;
+  const difficultyCounts = {
+    Beginner: WEB_PROTOCOL_PROBLEMS.filter((p) => p.difficulty === 'Beginner').length,
+    Intermediate: WEB_PROTOCOL_PROBLEMS.filter((p) => p.difficulty === 'Intermediate').length,
+    Advanced: WEB_PROTOCOL_PROBLEMS.filter((p) => p.difficulty === 'Advanced').length,
+  };
 
   // Next / Previous navigation within the active filter
   const currentIndexInFiltered = filteredProblems.findIndex((p) => p.id === activeProblem.id);
@@ -145,14 +177,14 @@ export default function Problems() {
       <header className="space-y-3 pt-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-muted/60 text-foreground text-xs font-mono font-semibold">
           <CheckSquare className="w-3.5 h-3.5" />
-          <span>100 Line-by-Line System &amp; Protocol Questions</span>
+          <span>{WEB_PROTOCOL_PROBLEMS.length} Scenario &amp; Protocol Questions</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
           Web Protocols Practice Arena
         </h1>
         <p className="text-base text-muted-foreground max-w-3xl leading-relaxed">
-          Master the complete HTTP protocol stack line-by-line: from sockets and DNS to TLS 1.3 handshakes,
-          RFC caching semantics, CORS preflight engines, HTTP/2 multiplexing, and HTTP/3 QUIC connection migration.
+          Master the HTTP stack through scenario-based questions: sockets and DNS, TLS 1.3, RFC 9110 semantics,
+          RFC 9111 caching, CORS, HTTP/2/3, cookies, and security headers — with shuffled answer positions and RFC references.
         </p>
       </header>
 
@@ -176,15 +208,31 @@ export default function Problems() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {wrongCount > 0 && (
+              <button
+                type="button"
+                onClick={resetMissedOnly}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Retry missed ({wrongCount})</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={resetAllProgress}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
             </button>
+            <Link href="/mastery" className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted/50">
+              Mastery review
+            </Link>
+            <Link href="/revision" className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted/50">
+              Revision sheet
+            </Link>
           </div>
         </div>
 
@@ -212,7 +260,7 @@ export default function Problems() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search in 100 questions (e.g. ETag, CORS, HTTP/2, QUIC, max-age, 304)..."
+              placeholder={`Search in ${totalQuestions} questions (e.g. ETag, CORS, HTTP/2, QUIC, max-age, 304)…`}
               className="w-full pl-9 pr-4 py-2 rounded-xl border border-border/80 bg-card text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
@@ -224,10 +272,10 @@ export default function Problems() {
               aria-label="Filter questions by difficulty"
               className="py-2 px-3 rounded-xl border border-border/80 bg-card text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             >
-              <option value="all">All Difficulties (100)</option>
-              <option value="Beginner">Beginner (1–33)</option>
-              <option value="Intermediate">Intermediate (34–85)</option>
-              <option value="Advanced">Advanced (86–100)</option>
+              <option value="all">All Difficulties ({totalQuestions})</option>
+              <option value="Beginner">Beginner ({difficultyCounts.Beginner})</option>
+              <option value="Intermediate">Intermediate ({difficultyCounts.Intermediate})</option>
+              <option value="Advanced">Advanced ({difficultyCounts.Advanced})</option>
             </select>
           </div>
         </div>
@@ -244,7 +292,7 @@ export default function Problems() {
                 : 'bg-card border border-border/80 text-muted-foreground hover:text-foreground'
             )}
           >
-            All Chapters (100)
+            All Chapters ({totalQuestions})
           </button>
           {WEB_PROTOCOL_CATEGORIES.map((cat) => {
             const count = WEB_PROTOCOL_PROBLEMS.filter((p) => p.topicId === cat.id).length;
@@ -278,6 +326,11 @@ export default function Problems() {
       </div>
 
       {/* Main Practice Workbench Grid */}
+      {filteredProblems.length === 0 && (
+        <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
+          No questions match this filter. Clear the search or choose another chapter.
+        </div>
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Active Problem Card */}
         <div className="lg:col-span-8 space-y-6" ref={cardRef}>
@@ -303,11 +356,11 @@ export default function Problems() {
                   className={cn(
                     'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase',
                     activeProblem.difficulty === 'Beginner' &&
-                      'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20',
+                      'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-600/40',
                     activeProblem.difficulty === 'Intermediate' &&
                       'bg-muted text-foreground border border-border',
                     activeProblem.difficulty === 'Advanced' &&
-                      'bg-rose-500/10 text-rose-500 border border-rose-500/20'
+                      'bg-red-500/10 text-red-700 dark:text-red-300 border border-red-600/40'
                   )}
                 >
                   {activeProblem.difficulty}
@@ -322,9 +375,9 @@ export default function Problems() {
 
             {/* Multiple Choice Options */}
             <div className="space-y-3 pt-2">
-              {activeProblem.options.map((option, idx) => {
+              {displayed.options.map((option, idx) => {
                 const isSelected = activeAnswer?.selectedIndex === idx;
-                const isCorrectOption = idx === activeProblem.correctIndex;
+                const isCorrectOption = idx === displayed.correctIndex;
                 const answered = Boolean(activeAnswer);
 
                 let buttonStyle = 'border-border/80 bg-card hover:bg-muted/50 text-foreground';
@@ -393,7 +446,7 @@ export default function Problems() {
                         : 'Explanation & RFC Specification Takeaway:'}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-mono">
+                  <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
                     {activeProblem.explanation}
                   </p>
                   <div className="pt-2 border-t border-border/40 flex items-center justify-between text-[11px]">
@@ -451,10 +504,10 @@ export default function Problems() {
           </div>
         </div>
 
-        {/* Right: 100-Question Quick Jump Matrix */}
+        {/* Right: question quick-jump matrix */}
         <div className="lg:col-span-4 rounded-2xl border border-border/80 bg-card p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-border/80 pb-3">
-            <h3 className="text-sm font-bold text-foreground">Question Navigator (100)</h3>
+            <h3 className="text-sm font-bold text-foreground">Question Navigator ({totalQuestions})</h3>
             <span className="text-xs font-mono text-muted-foreground">
               {filteredProblems.length} shown
             </span>
@@ -476,7 +529,7 @@ export default function Problems() {
             </span>
           </div>
 
-          {/* 100-Pill Grid */}
+          {/* Question navigator grid */}
           <div className="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[480px] overflow-y-auto pr-1">
             {filteredProblems.map((prob) => {
               const answer = userAnswers[prob.id];

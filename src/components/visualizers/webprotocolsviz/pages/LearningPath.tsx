@@ -1,106 +1,116 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, PlayCircle } from 'lucide-react';
 import { topics } from '../data/topics';
 import { TOPIC_BASE_PATH } from '../data/topic';
 import { useModuleProgress } from '../hooks/useModuleProgress';
 import { MODULE_META } from '../data/moduleMeta';
 
+const SECTIONS: { title: string; ids: string[] }[] = [
+  { title: 'Foundations & semantics', ids: ['http-intro', 'request-response', 'methods', 'headers-intro', 'request-headers', 'response-headers', 'status-codes', 'http-semantics', 'dns-connection-lifecycle'] },
+  { title: 'Caching & validation', ids: ['caching-basics', 'cache-control', 'etag-last-modified', 'browser-vs-cdn', 'advanced-caching'] },
+  { title: 'Security & identity', ids: ['https', 'tls-certificates', 'cookies', 'cookie-security', 'cors-security', 'security-headers'] },
+  { title: 'Modern transport & realtime', ids: ['http2-http3', 'websockets-sse'] },
+  { title: 'Performance', ids: ['performance'] },
+];
+
 const LearningPath = () => {
   const { isComplete, completedCount, mounted } = useModuleProgress();
   const progressPercent = Math.round((completedCount / topics.length) * 100);
   const totalMinutes = Object.values(MODULE_META).reduce((total, meta) => total + meta.minutes, 0);
+  const nextTopic = topics.find((topic) => !isComplete(topic.id)) ?? topics[0];
+  const topicById = new Map(topics.map((topic) => [topic.id, topic]));
+  let runningIndex = 0;
 
   return (
-    <div className="max-w-3xl mx-auto py-8">
-      <div className="flex flex-col gap-2 mb-12">
-        <div className="flex items-center gap-3">
-          <Link href="/topics" className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground bg-card border border-border px-3 py-1 rounded-full transition-all hover:border-primary/50">
-            ← CSCosmos
+    <div className="mx-auto max-w-3xl py-8">
+      <div className="mb-10 flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/topics" className="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground">
+            ← CSCosmos catalog
           </Link>
           <Link href={TOPIC_BASE_PATH} className="text-xs font-semibold text-primary hover:underline">
-            Web Protocols Home
+            Web Protocols home
           </Link>
         </div>
         <h1 className="text-4xl font-bold text-foreground">Your Learning Roadmap</h1>
         <p className="text-lg text-muted-foreground">
           {topics.length} modules · ~{totalMinutes} min · self-paced
         </p>
-        <div className="mt-2 flex items-center gap-3">
-          <div className="h-1 w-40 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progressPercent}%` }} />
-          </div>
+        <div className="mt-1 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-muted">
+          <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progressPercent}%` }} />
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-medium text-muted-foreground">
             {mounted ? `${completedCount} of ${topics.length} complete` : `${topics.length} modules`}
           </span>
+          <Link
+            href={`${TOPIC_BASE_PATH}${nextTopic.path}`}
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <PlayCircle className="h-4 w-4" />
+            {mounted && completedCount > 0 ? `Continue: ${nextTopic.name}` : `Start: ${nextTopic.name}`}
+          </Link>
         </div>
       </div>
 
-      <div className="relative">
-        <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-border/80" />
-
-        <div className="space-y-12 relative">
-          {topics.map((topic, index) => (
-            <motion.div 
-              key={topic.id}
-              initial={{ opacity: 1, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              className="flex gap-8 group"
-            >
-              <div className="relative z-10">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-full border-4 border-background transition-colors ${
-                  mounted && isComplete(topic.id)
-                    ? 'bg-emerald-500 text-white'
-                    : index === 0
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-card text-muted-foreground group-hover:border-primary/20'
-                }`}>
-                  {mounted && isComplete(topic.id) ? (
-                    <CheckCircle2 size={20} />
-                  ) : index === 0 ? (
-                    <BookOpen size={20} />
-                  ) : (
-                    <span className="font-bold">{index + 1}</span>
-                  )}
-                </div>
+      <div className="space-y-10">
+        {SECTIONS.map((section) => {
+          const sectionTopics = section.ids.map((id) => topicById.get(id)).filter((topic): topic is NonNullable<typeof topic> => Boolean(topic));
+          return (
+            <section key={section.title} aria-labelledby={`section-${section.title.replace(/\W+/g, '-').toLowerCase()}`}>
+              <h2 id={`section-${section.title.replace(/\W+/g, '-').toLowerCase()}`} className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                {section.title}
+              </h2>
+              <div className="space-y-3">
+                {sectionTopics.map((topic) => {
+                  runningIndex += 1;
+                  const index = runningIndex - 1;
+                  const done = mounted && isComplete(topic.id);
+                  const meta = MODULE_META[topic.id];
+                  return (
+                    <Link
+                      key={topic.id}
+                      href={`${TOPIC_BASE_PATH}${topic.path}`}
+                      className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-5 sm:p-6"
+                    >
+                      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-background ${
+                        done ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950' : index === 0 ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
+                      }`}>
+                        {done ? <CheckCircle2 size={19} /> : index === 0 ? <BookOpen size={19} /> : <span className="text-sm font-bold">{index + 1}</span>}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <h3 className="text-lg font-bold text-foreground sm:text-xl">{topic.name}</h3>
+                        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{topic.content.definition}</p>
+                        {meta && (
+                          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+                            {meta.difficulty} · {meta.minutes} min{done ? ' · completed' : ''}
+                          </p>
+                        )}
+                      </div>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
+                        <ArrowRight size={18} />
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
-
-              <Link 
-                href={`${TOPIC_BASE_PATH}${topic.path}`}
-                className="flex-1 bg-card border border-border/80 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-primary/30 transition-all flex items-center justify-between group-hover:-translate-y-1"
-              >
-                <div className="space-y-1">
-                  <h3 className="font-bold text-xl text-foreground">{topic.name}</h3>
-                  <p className="text-muted-foreground text-sm line-clamp-1">
-                    {topic.content.definition}
-                  </p>
-                  {MODULE_META[topic.id] && (
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                      {MODULE_META[topic.id].difficulty} · {MODULE_META[topic.id].minutes} min
-                    </p>
-                  )}
-                </div>
-                <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
-                  <ArrowRight size={20} />
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+            </section>
+          );
+        })}
       </div>
-      
-      <div className="mt-16 p-8 bg-card border border-border/80 rounded-3xl text-foreground text-center transition-colors shadow-lg">
-        <h3 className="text-2xl font-bold mb-4">Ready to reach the end?</h3>
-        <p className="text-muted-foreground mb-6">Complete all {topics.length} modules to build a working model of HTTP headers, caching, and the network path.</p>
-        <Link 
+
+      <div className="mt-14 rounded-3xl border border-border bg-card p-8 text-center text-foreground shadow-sm">
+        <h2 className="mb-3 text-2xl font-bold">Ready to reach the end?</h2>
+        <p className="mb-6 text-muted-foreground">
+          Complete all {topics.length} modules to build a working model of HTTP semantics, caching, security, and modern transport.
+        </p>
+        <Link
           href={`${TOPIC_BASE_PATH}${topics[0].path}`}
-          className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-bold hover:bg-primary/90 transition-all"
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          Start with "{topics[0].name}"
+          Start with “{topics[0].name}”
         </Link>
       </div>
     </div>

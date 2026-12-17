@@ -5,7 +5,7 @@ export interface ModuleMeta {
   minutes: number;
 }
 
-/** Per-lesson pacing. Keep the total close to the topic estimate in topic-meta.ts. */
+/** Per-lesson pacing. Keep the total aligned with the topic estimate in topic-meta.ts. */
 export const MODULE_META: Record<string, ModuleMeta> = {
   'http-intro': { difficulty: 'Beginner', minutes: 3 },
   'request-response': { difficulty: 'Beginner', minutes: 3 },
@@ -25,4 +25,9 @@ export const MODULE_META: Record<string, ModuleMeta> = {
   'websockets-sse': { difficulty: 'Intermediate', minutes: 3 },
   'dns-connection-lifecycle': { difficulty: 'Intermediate', minutes: 4 },
   performance: { difficulty: 'Intermediate', minutes: 4 },
+  'http-semantics': { difficulty: 'Intermediate', minutes: 4 },
+  'cookie-security': { difficulty: 'Intermediate', minutes: 3 },
+  'advanced-caching': { difficulty: 'Intermediate', minutes: 4 },
+  'tls-certificates': { difficulty: 'Intermediate', minutes: 4 },
+  'security-headers': { difficulty: 'Intermediate', minutes: 3 },
 };

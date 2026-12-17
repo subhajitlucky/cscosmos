@@ -1,6 +1,6 @@
-// 100 Comprehensive Practice Questions for HTTP & Web Protocols
-// Ordered pedagogically from Easy (Beginner) to Advanced.
-// Covers all 18 core chapters in the Web Protocols curriculum.
+// Practice questions for HTTP & Web Protocols.
+// Ordered pedagogically from Beginner to Advanced across all 23 modules.
+// getDisplayedOptions() deterministically shuffles answer positions at render time.
 
 export interface WebProtocolProblem {
   id: number;
@@ -38,6 +38,11 @@ export const WEB_PROTOCOL_CATEGORIES: { id: string; name: string }[] = [
   { id: 'websockets-sse', name: 'WebSockets & SSE' },
   { id: 'dns-connection-lifecycle', name: 'DNS & Connection Lifecycle' },
   { id: 'performance', name: 'Performance & Best Practices' },
+  { id: 'http-semantics', name: 'HTTP Semantics & Range' },
+  { id: 'cookie-security', name: 'Cookie Security' },
+  { id: 'advanced-caching', name: 'Advanced Caching (RFC 9111)' },
+  { id: 'tls-certificates', name: 'TLS 1.3 & Certificates' },
+  { id: 'security-headers', name: 'Security Headers & Isolation' },
 ];
 
 export const WEB_PROTOCOL_PROBLEMS: WebProtocolProblem[] = [
@@ -513,13 +518,13 @@ export const WEB_PROTOCOL_PROBLEMS: WebProtocolProblem[] = [
     "difficulty": "Beginner",
     "question": "What are the three steps of the TCP 3-Way Handshake used to establish a reliable connection?",
     "options": [
-      "SYN &rarr; SYN-ACK &rarr; ACK",
-      "HELLO &rarr; VERIFY &rarr; OK",
-      "PING &rarr; PONG &rarr; ECHO",
-      "REQUEST &rarr; RESPONSE &rarr; CLOSE"
+      "SYN → SYN-ACK → ACK",
+      "HELLO → VERIFY → OK",
+      "PING → PONG → ECHO",
+      "REQUEST → RESPONSE → CLOSE"
     ],
     "correctIndex": 0,
-    "explanation": "The TCP handshake synchronizes initial sequence numbers (ISN) between client and server: Client sends SYN &rarr; Server replies with SYN-ACK &rarr; Client responds with ACK."
+    "explanation": "The TCP handshake synchronizes initial sequence numbers (ISN) between client and server: Client sends SYN → Server replies with SYN-ACK → Client responds with ACK."
   },
   {
     "id": 33,
@@ -1533,12 +1538,235 @@ export const WEB_PROTOCOL_PROBLEMS: WebProtocolProblem[] = [
     "difficulty": "Advanced",
     "question": "From a holistic systems perspective, what is the complete network journey of an HTTPS request from the moment a user presses Enter in the browser address bar?",
     "options": [
-      "DNS resolution (Cache &rarr; Resolver &rarr; Root/TLD/Auth) &rarr; TCP 3-Way Handshake &rarr; TLS 1.3 Key Exchange & SNI/ALPN &rarr; HTTP Request Serialization &rarr; CDN Edge Cache Lookup / Origin Routing &rarr; Server Kernel / Reverse Proxy &rarr; Application Handler &rarr; HTTP Response Streaming &rarr; Browser Frame Parsing & DOM / CSSOM Rendering.",
-      "Browser &rarr; Wi-Fi Router &rarr; Hard Drive &rarr; Display Monitor.",
-      "Typing URL &rarr; Direct connection to satellite &rarr; Immediate display of web page.",
-      "JavaScript compiler &rarr; Operating system kernel &rarr; CPU registers &rarr; RAM."
+      "DNS resolution (Cache → Resolver → Root/TLD/Auth) → TCP 3-Way Handshake → TLS 1.3 Key Exchange & SNI/ALPN → HTTP Request Serialization → CDN Edge Cache Lookup / Origin Routing → Server Kernel / Reverse Proxy → Application Handler → HTTP Response Streaming → Browser Frame Parsing & DOM / CSSOM Rendering.",
+      "Browser → Wi-Fi Router → Hard Drive → Display Monitor.",
+      "Typing URL → Direct connection to satellite → Immediate display of web page.",
+      "JavaScript compiler → Operating system kernel → CPU registers → RAM."
     ],
     "correctIndex": 0,
     "explanation": "The grand unified journey of the web: DNS translates names to IP, TCP establishes reliable byte delivery, TLS verifies identity and negotiates forward-secret symmetric keys, HTTP structures the semantic intent, CDN/proxies evaluate cache freshness, and the server executes application logic to stream responses back for client rendering."
   }
+
+  ,
+  {
+    "id": 101,
+    "topicId": "http-semantics",
+    "category": "HTTP Semantics & Range",
+    "difficulty": "Intermediate",
+    "question": "Which pair of HTTP methods is idempotent but NOT safe?",
+    "options": ["GET and HEAD", "POST and PATCH", "PUT and DELETE", "OPTIONS and TRACE"],
+    "correctIndex": 2,
+    "explanation": "Safe methods (GET, HEAD, OPTIONS, TRACE) never change server state. PUT and DELETE change state but are idempotent: repeating the same request leaves the resource in the same final state. RFC 9110 §9.2."
+  },
+  {
+    "id": 102,
+    "topicId": "http-semantics",
+    "category": "HTTP Semantics & Range",
+    "difficulty": "Intermediate",
+    "question": "A client wants to update a record only if it still has the version it read earlier. Which precondition prevents a lost update?",
+    "options": ["If-None-Match", "If-Match", "If-Modified-Since", "Range"],
+    "correctIndex": 1,
+    "explanation": "If-Match with the current ETag makes PUT/PATCH/DELETE conditional: if the resource changed, the server responds 412 Precondition Failed instead of overwriting another user's update. If-None-Match is primarily for cache revalidation with GET/HEAD."
+  },
+  {
+    "id": 103,
+    "topicId": "http-semantics",
+    "category": "HTTP Semantics & Range",
+    "difficulty": "Advanced",
+    "question": "A client sends `Range: bytes=1024-2047`. Which response header must accompany a 206 Partial Content response?",
+    "options": ["Accept-Ranges: none", "ETag: weak", "Vary: Range", "Content-Range: bytes 1024-2047/total"],
+    "correctIndex": 3,
+    "explanation": "206 Partial Content includes Content-Range to tell the client which slice and total length were returned, plus Content-Length for the slice itself. RFC 9110 §14.4."
+  },
+  {
+    "id": 104,
+    "topicId": "http-semantics",
+    "category": "HTTP Semantics & Range",
+    "difficulty": "Intermediate",
+    "question": "A server compresses responses with Brotli when `Accept-Encoding: br` is sent. Which response header prevents a cache from serving the compressed body to a client that does not support Brotli?",
+    "options": ["Vary: Accept-Encoding", "Cache-Control: no-store", "Content-Encoding: identity", "Accept: text/html"],
+    "correctIndex": 0,
+    "explanation": "Vary lists request headers that alter the selected representation. Vary: Accept-Encoding tells caches to key compressed and uncompressed variants separately. RFC 9110 §12.5.5 and RFC 9111."
+  },
+  {
+    "id": 105,
+    "topicId": "cookie-security",
+    "category": "Cookie Security",
+    "difficulty": "Beginner",
+    "question": "Which Set-Cookie attribute prevents client-side JavaScript from reading the cookie via `document.cookie`?",
+    "options": ["SameSite=Strict", "HttpOnly", "Secure", "Path=/"],
+    "correctIndex": 1,
+    "explanation": "HttpOnly removes the cookie from document.cookie, limiting session theft from XSS. Secure restricts transport to HTTPS, and SameSite limits cross-site sending — different protections."
+  },
+  {
+    "id": 106,
+    "topicId": "cookie-security",
+    "category": "Cookie Security",
+    "difficulty": "Intermediate",
+    "question": "What must be true for a cookie with `SameSite=None` to be accepted by modern browsers?",
+    "options": ["It must use Domain=*", "It must omit Path", "It must also set Secure and be sent over HTTPS", "It must be a session cookie without Max-Age"],
+    "correctIndex": 2,
+    "explanation": "Modern browsers require the Secure attribute whenever SameSite=None so cross-site cookies cannot travel over plaintext HTTP. SameSite=Lax is the common default for first-party sessions."
+  },
+  {
+    "id": 107,
+    "topicId": "cookie-security",
+    "category": "Cookie Security",
+    "difficulty": "Advanced",
+    "question": "Why do security guidelines recommend the `__Host-` cookie name prefix?",
+    "options": ["It forces Domain to be omitted, Path=/, and Secure in compliant browsers", "It encrypts the cookie value automatically", "It makes the cookie readable by only localhost", "It disables SameSite checks"],
+    "correctIndex": 0,
+    "explanation": "A __Host- prefixed cookie must be Secure, have Path=/, and must not specify a Domain attribute, pinning it to the exact host that set it. This prevents subdomain cookie tossing and insecure transport."
+  },
+  {
+    "id": 108,
+    "topicId": "cookie-security",
+    "category": "Cookie Security",
+    "difficulty": "Intermediate",
+    "question": "How does a server typically delete a cookie during logout?",
+    "options": ["Send 204 No Content without headers", "Send a cookie with SameSite=Strict", "Set the cookie value to an empty JSON object", "Send Set-Cookie with the same name/path and Max-Age=0 (or an expired Expires date)"],
+    "correctIndex": 3,
+    "explanation": "Browsers do not provide a Delete-Cookie header. Overwriting the cookie with Max-Age=0 and matching Domain/Path expires it immediately, and server-side session invalidation is still required."
+  },
+  {
+    "id": 109,
+    "topicId": "advanced-caching",
+    "category": "Advanced Caching (RFC 9111)",
+    "difficulty": "Intermediate",
+    "question": "Which Cache-Control directive overrides max-age specifically for shared caches such as CDNs?",
+    "options": ["private", "immutable", "s-maxage", "must-revalidate"],
+    "correctIndex": 2,
+    "explanation": "s-maxage sets the freshness lifetime for shared caches only and takes precedence over max-age in those caches. Browsers ignore s-maxage. RFC 9111 §5.2.2.10."
+  },
+  {
+    "id": 110,
+    "topicId": "advanced-caching",
+    "category": "Advanced Caching (RFC 9111)",
+    "difficulty": "Intermediate",
+    "question": "What does `stale-while-revalidate=60` allow a cache to do?",
+    "options": ["Revalidate synchronously before serving every request", "Serve a stale response for up to 60 seconds while fetching a fresh copy asynchronously", "Keep the response immutable for 60 days", "Store the response for 60 seconds before first use"],
+    "correctIndex": 1,
+    "explanation": "stale-while-revalidate lets a cache return an already-stale response immediately while triggering async revalidation, hiding origin latency without serving stale data indefinitely."
+  },
+  {
+    "id": 111,
+    "topicId": "advanced-caching",
+    "category": "Advanced Caching (RFC 9111)",
+    "difficulty": "Beginner",
+    "question": "Which statement correctly distinguishes `no-store` from `no-cache`?",
+    "options": ["no-store forbids storing the response at all; no-cache stores it but requires revalidation before reuse", "no-store caches for one year; no-cache deletes old files", "They are aliases with identical behavior", "no-store applies only to CDNs; no-cache applies only to browsers"],
+    "correctIndex": 0,
+    "explanation": "no-cache does not mean 'do not cache' — it allows storage but requires successful validation before reuse. no-store prohibits writing any part of the request/response to non-volatile cache storage."
+  },
+  {
+    "id": 112,
+    "topicId": "advanced-caching",
+    "category": "Advanced Caching (RFC 9111)",
+    "difficulty": "Advanced",
+    "question": "A CDN is serving a Brotli response to a client that sent `Accept-Encoding: identity`. What is the most likely root cause?",
+    "options": ["The ETag was weak", "max-age was set too low", "The origin returned 304", "The response omitted Vary: Accept-Encoding so cache keys ignored encoding"],
+    "correctIndex": 3,
+    "explanation": "Without Vary, the cache treats the URL as one representation and may reuse the first stored variant across different Accept-Encoding requests. Add Vary: Accept-Encoding on negotiated responses."
+  },
+  {
+    "id": 113,
+    "topicId": "tls-certificates",
+    "category": "TLS 1.3 & Certificates",
+    "difficulty": "Intermediate",
+    "question": "How many round trips does a full TLS 1.3 handshake take before application data can be sent?",
+    "options": ["0-RTT always", "1-RTT", "2-RTT", "3-RTT"],
+    "correctIndex": 1,
+    "explanation": "TLS 1.3 sends a key share in ClientHello and completes the handshake in one round trip. 0-RTT is only available after session resumption and carries replay risk. RFC 8446 §2."
+  },
+  {
+    "id": 114,
+    "topicId": "tls-certificates",
+    "category": "TLS 1.3 & Certificates",
+    "difficulty": "Intermediate",
+    "question": "Which certificate field must include the hostname the browser is connecting to?",
+    "options": ["Serial Number", "OCSP URL", "Subject Alternative Name (SAN)", "Cipher Suite"],
+    "correctIndex": 2,
+    "explanation": "Modern browsers match the requested hostname against Subject Alternative Name entries. Common Name matching is deprecated; a certificate without the hostname in SAN fails validation."
+  },
+  {
+    "id": 115,
+    "topicId": "tls-certificates",
+    "category": "TLS 1.3 & Certificates",
+    "difficulty": "Advanced",
+    "question": "Why must servers restrict TLS 1.3 0-RTT early data to idempotent requests?",
+    "options": ["Early data is unencrypted", "0-RTT disables certificates", "Early data uses HTTP/1.0", "An attacker can capture and replay the 0-RTT flight"],
+    "correctIndex": 3,
+    "explanation": "0-RTT uses previously negotiated keys and lacks a fresh server challenge, so recorded early-data requests can be replayed. Only safe/idempotent operations should be accepted; reject early data for POST/PATCH."
+  },
+  {
+    "id": 116,
+    "topicId": "tls-certificates",
+    "category": "TLS 1.3 & Certificates",
+    "difficulty": "Beginner",
+    "question": "What is ALPN used for during the TLS handshake?",
+    "options": ["Negotiating the application protocol such as h2 or http/1.1", "Compressing HTTP headers", "Resolving DNS hostnames", "Assigning TCP port numbers"],
+    "correctIndex": 0,
+    "explanation": "Application-Layer Protocol Negotiation lets the client and server agree on the protocol spoken inside TLS (for example h2 vs http/1.1) without an extra round trip."
+  },
+  {
+    "id": 117,
+    "topicId": "security-headers",
+    "category": "Security Headers & Isolation",
+    "difficulty": "Intermediate",
+    "question": "Which CSP directive pair best blocks injected inline scripts while allowing your own external scripts to load?",
+    "options": ["script-src 'unsafe-inline' 'self'", "script-src 'nonce-...' 'strict-dynamic'", "default-src *", "frame-ancestors 'none'"],
+    "correctIndex": 1,
+    "explanation": "A per-response nonce or hash plus strict-dynamic allows explicitly trusted scripts and scripts they load, while injected inline scripts without the nonce are blocked. Avoid unsafe-inline."
+  },
+  {
+    "id": 118,
+    "topicId": "security-headers",
+    "category": "Security Headers & Isolation",
+    "difficulty": "Beginner",
+    "question": "Which response header instructs browsers to upgrade future requests to HTTPS for a defined period?",
+    "options": ["Content-Security-Policy", "Referrer-Policy", "Strict-Transport-Security", "Permissions-Policy"],
+    "correctIndex": 2,
+    "explanation": "Strict-Transport-Security (HSTS) with max-age and optional includeSubDomains/preload tells browsers to never downgrade to HTTP for the host during that window."
+  },
+  {
+    "id": 119,
+    "topicId": "security-headers",
+    "category": "Security Headers & Isolation",
+    "difficulty": "Advanced",
+    "question": "What capability do COOP and COEP primarily enable when configured together?",
+    "options": ["A cross-origin isolated context for features such as SharedArrayBuffer", "Automatic gzip compression", "Cookie encryption", "HTTP/3 connection migration"],
+    "correctIndex": 0,
+    "explanation": "Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy isolate the browsing context from cross-origin windows and disallow unapproved embedded resources, enabling crossOriginIsolated features."
+  },
+  {
+    "id": 120,
+    "topicId": "security-headers",
+    "category": "Security Headers & Isolation",
+    "difficulty": "Intermediate",
+    "question": "Which CSP directive supersedes the legacy X-Frame-Options header for clickjacking protection?",
+    "options": ["default-src", "form-action", "base-uri", "frame-ancestors"],
+    "correctIndex": 3,
+    "explanation": "CSP frame-ancestors restricts which origins may embed the page in a frame and replaces X-Frame-Options. Keep X-Frame-Options only for legacy browser compatibility if needed."
+  }
+
 ];
+
+export function getDisplayedOptions(problem: WebProtocolProblem): { options: string[]; correctIndex: number } {
+  const order = problem.options.map((_, index) => index);
+  let state = (problem.id * 1597334677 + 101) >>> 0;
+  if (state === 0) state = 0x9e3779b9;
+  const random = () => {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    return ((state >>> 0) % 100000) / 100000;
+  };
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return {
+    options: order.map((index) => problem.options[index]),
+    correctIndex: order.indexOf(problem.correctIndex),
+  };
+}

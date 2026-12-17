@@ -1,0 +1,12 @@
+/* Web Protocols engine theme bridge — aligns the engine accents with CSCosmos Lumen tokens without changing engine layout. */
+.webprotocols-shell {
+  --primary: 187 92% 24%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 187 92% 35%;
+}
+
+.dark .webprotocols-shell {
+  --primary: 187 92% 60%;
+  --primary-foreground: 230 45% 6%;
+  --ring: 187 90% 67%;
+}

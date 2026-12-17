@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme as useCSCosmosTheme } from '@/context/useTheme';
-import { Globe, Map, Terminal, Moon, Sun, ArrowLeft, Menu, X, CheckSquare } from 'lucide-react';
+import { Globe, Map, Terminal, Moon, Sun, Menu, X, CheckSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ENGINE_BASE_PATH, TOPIC_BASE_PATH } from '../data/topic';
+import { WEB_PROTOCOL_PROBLEMS } from '../data/problems';
 
 const NAV_ITEMS = [
   {
@@ -30,7 +31,7 @@ const NAV_ITEMS = [
   {
     href: `${TOPIC_BASE_PATH}/problems`,
     match: `${ENGINE_BASE_PATH}/problems`,
-    label: 'Practice (100 Qs)',
+    label: `Practice (${WEB_PROTOCOL_PROBLEMS.length} Qs)`,
     icon: CheckSquare,
   },
 ];
@@ -61,23 +62,13 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-3 sm:gap-4">
           <Link
-            href="/topics"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-muted/50 px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-all hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            title="Return to CSCosmos Catalog"
-            aria-label="Back to CSCosmos catalog"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">CSCosmos</span>
-          </Link>
-
-          <Link
             href={TOPIC_BASE_PATH}
             className="flex items-center gap-2 text-lg font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span className="rounded-lg border border-border bg-foreground text-background p-1.5 shadow-xs">
               <Globe className="w-5 h-5" />
             </span>
-            <span className="text-foreground">WebProtocols</span>
+            <span className="text-foreground">Web Protocols</span>
           </Link>
         </div>
 

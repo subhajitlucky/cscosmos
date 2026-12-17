@@ -11,6 +11,8 @@ import { LessonStudyPanel } from '../components/LessonStudyPanel';
 import { useModuleProgress } from '../hooks/useModuleProgress';
 import { MODULE_META } from '../data/moduleMeta';
 import { setTopicCompleted } from '@/lib/local-learning';
+import { LESSON_ENHANCEMENTS } from '../data/lessonEnhancements';
+import { InlineLessonChecks } from '../components/InlineLessonChecks';
 
 export default function TopicLesson({ topicId }: { topicId: string }) {
   // Resolve during render, NOT in an effect. `topics` is a static import, so this
@@ -19,7 +21,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
   // page shipped with an empty body and was filled in only after hydration
   // (AGENTS.md §1/§3). The route validates the id and 404s for unknown topics.
   const topic = topics.find((t) => t.id === topicId);
-  const { isComplete, toggle, completedCount } = useModuleProgress();
+  const { completed, isComplete, toggle, completedCount } = useModuleProgress();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -33,14 +35,12 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
   const { analogy, syntax, example, detailedSections } = topic.content;
   const isDone = isComplete(topic.id);
   const moduleMeta = MODULE_META[topic.id];
+  const enhancement = LESSON_ENHANCEMENTS[topic.id];
 
   const handleToggleModule = () => {
     const nextDone = toggle(topic.id);
-    if (nextDone && completedCount + 1 === topics.length) {
-      setTopicCompleted(TOPIC_SLUG, true);
-    } else if (!nextDone) {
-      setTopicCompleted(TOPIC_SLUG, false);
-    }
+    const nextCount = Object.keys(completed).length + (nextDone ? 1 : 0);
+    setTopicCompleted(TOPIC_SLUG, nextDone ? nextCount >= topics.length : false);
   };
 
   return (
@@ -78,6 +78,19 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
       <div className="flex flex-col gap-4">
         <h1 className="text-4xl font-extrabold text-foreground tracking-tight">{topic.name}</h1>
         <p className="text-xl text-muted-foreground leading-relaxed">{topic.content.definition}</p>
+        {enhancement && (
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary">Learning objectives</p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+              {enhancement.objectives.map((objective) => (
+                <li key={objective} className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                  <span>{objective}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       {/* Analogy */}
@@ -175,6 +188,36 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
               )}
             </div>
           ))}
+        </div>
+      )}
+
+      <InlineLessonChecks topicId={topic.id} />
+
+      {enhancement && (
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary">Common pitfalls</p>
+            <ul className="mt-3 space-y-2">
+              {enhancement.pitfalls.map((pitfall) => (
+                <li key={pitfall} className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" aria-hidden="true" />
+                  <span>{pitfall}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary">Specifications &amp; further reading</p>
+            <ul className="mt-3 space-y-2">
+              {enhancement.references.map((reference) => (
+                <li key={reference.href}>
+                  <a href={reference.href} target="_blank" rel="noreferrer" className="text-xs font-semibold text-foreground underline decoration-border underline-offset-4 hover:text-primary">
+                    {reference.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
 

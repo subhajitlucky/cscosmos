@@ -9,7 +9,11 @@ import Problems from '@/components/visualizers/webprotocolsviz/pages/Problems';
 import TopicLesson from '@/components/visualizers/webprotocolsviz/pages/TopicLesson';
 import Navbar from '@/components/visualizers/webprotocolsviz/components/Navbar';
 import Footer from '@/components/visualizers/webprotocolsviz/components/Footer';
+import '@/components/visualizers/webprotocolsviz/styles.css';
 import { topics } from '@/components/visualizers/webprotocolsviz/data/topics';
+import { WEB_PROTOCOL_PROBLEMS } from '@/components/visualizers/webprotocolsviz/data/problems';
+import { MODULE_META } from '@/components/visualizers/webprotocolsviz/data/moduleMeta';
+import { LESSON_ENHANCEMENTS } from '@/components/visualizers/webprotocolsviz/data/lessonEnhancements';
 import { TOPIC_BASE_PATH } from '@/components/visualizers/webprotocolsviz/data/topic';
 import { siteConfig } from '@/config/site';
 import { engineRoutes } from '@/data/engine-routes';
@@ -97,8 +101,8 @@ export async function generateMetadata({
 
     if (first === 'problems' && segments.length === 1) {
         return pageMetadata(
-            'HTTP & Web Protocols Practice Arena (100 Problems) - CSCosmos',
-            'Master HTTP methods, status codes, headers, caching, CORS, TLS 1.3, HTTP/2/3, and WebSockets with 100 interactive questions and detailed explanations.',
+            `HTTP & Web Protocols Practice Arena (${WEB_PROTOCOL_PROBLEMS.length} Problems) - CSCosmos`,
+            `Master HTTP methods, status codes, headers, caching, CORS, TLS 1.3, HTTP/2/3, and WebSockets with ${WEB_PROTOCOL_PROBLEMS.length} scenario questions and detailed RFC-backed explanations.`,
             '/problems',
         );
     }
@@ -121,6 +125,7 @@ function buildJsonLd(first: string, second: string) {
     if (first === 'topics') {
         const topic = topics.find((item) => item.id === second);
         if (!topic) return null;
+        const meta = MODULE_META[topic.id];
         return {
             '@context': 'https://schema.org',
             '@type': 'LearningResource',
@@ -128,7 +133,9 @@ function buildJsonLd(first: string, second: string) {
             description: topic.content.definition,
             url: `${siteConfig.url}${TOPIC_BASE_PATH}/topics/${topic.id}`,
             learningResourceType: 'Interactive Visualization',
-            educationalLevel: 'Beginner',
+            educationalLevel: meta?.difficulty ?? 'Beginner',
+            timeRequired: meta ? `PT${meta.minutes}M` : undefined,
+            teaches: LESSON_ENHANCEMENTS[topic.id]?.objectives,
             inLanguage: 'en',
             isAccessibleForFree: true,
             provider,
@@ -167,8 +174,8 @@ function buildJsonLd(first: string, second: string) {
         return {
             '@context': 'https://schema.org',
             '@type': 'Quiz',
-            name: 'HTTP & Web Protocols 100 Practice Problems',
-            description: '100 comprehensive questions covering HTTP methods, headers, status codes, caching, HTTPS, CORS, HTTP/2/3, and WebSockets.',
+            name: `HTTP & Web Protocols ${WEB_PROTOCOL_PROBLEMS.length} Scenario & Protocol Questions`,
+            description: `${WEB_PROTOCOL_PROBLEMS.length} scenario questions covering HTTP semantics, headers, status codes, caching, HTTPS/TLS, CORS, cookies, HTTP/2/3, security headers, and WebSockets.`,
             url: `${siteConfig.url}${TOPIC_BASE_PATH}/problems`,
             isAccessibleForFree: true,
             provider,
@@ -215,7 +222,7 @@ export default async function WebProtocolsPage({ params }: { params: Promise<{ s
     }
 
     return (
-        <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
+        <div className="webprotocols-shell min-h-screen flex flex-col bg-background text-foreground transition-colors">
             <Navbar />
             <div className="flex-1 px-4 sm:px-6 max-w-7xl mx-auto w-full pt-6">
                 {jsonLd && (
