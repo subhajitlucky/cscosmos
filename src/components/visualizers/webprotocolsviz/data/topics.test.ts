@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { topics } from './topics';
 import { MODULE_META } from './moduleMeta';
 import { LESSON_ENHANCEMENTS } from './lessonEnhancements';
+import { LESSON_PRIMERS } from './lessonPrimers';
 
 describe('web protocols curriculum completeness', () => {
   it('has 23 unique modules with pacing and enhancements', () => {
@@ -9,6 +10,10 @@ describe('web protocols curriculum completeness', () => {
     expect(new Set(topics.map((topic) => topic.id)).size).toBe(23);
     for (const topic of topics) {
       expect(MODULE_META[topic.id], topic.id).toBeTruthy();
+      const primer = LESSON_PRIMERS[topic.id];
+      expect(primer, `${topic.id} primer`).toBeTruthy();
+      expect(primer.bigIdea.length, `${topic.id} bigIdea`).toBeGreaterThan(40);
+      expect(primer.keyTerms.length, `${topic.id} keyTerms`).toBeGreaterThanOrEqual(3);
       const enhancement = LESSON_ENHANCEMENTS[topic.id];
       expect(enhancement, topic.id).toBeTruthy();
       expect(enhancement.objectives.length).toBeGreaterThanOrEqual(3);

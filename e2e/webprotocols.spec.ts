@@ -129,7 +129,7 @@ test.describe('webprotocols smoke', () => {
     await page.goto(`${BASE}/topics/http-intro`);
     const completeButton = page.getByRole('button', { name: 'Mark module complete' });
     await expect(completeButton).toBeDisabled();
-    const checks = page.getByRole('region', { name: /Check your mental model/i });
+    const checks = page.getByRole('region', { name: /Check your understanding/i });
     await checks.getByRole('button', { name: /HTTP is stateless by default/i }).click();
     await checks.getByRole('button', { name: /server does not remember anything/i }).click();
     await expect(completeButton).toBeEnabled();
@@ -141,7 +141,7 @@ test.describe('webprotocols smoke', () => {
 
   test('inline lesson check gives instant feedback', async ({ page }) => {
     await page.goto(`${BASE}/topics/http-semantics`);
-    const checks = page.getByRole('region', { name: /Check your mental model/i });
+    const checks = page.getByRole('region', { name: /Check your understanding/i });
     await expect(checks).toBeVisible();
     await checks.getByRole('button', { name: /PUT and DELETE/i }).click();
     await expect(checks.getByText('Correct', { exact: true }).first()).toBeVisible();

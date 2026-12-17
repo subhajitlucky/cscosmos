@@ -38,9 +38,12 @@ export function InlineLessonChecks({ topicId, onCompleteChange }: { topicId: str
             <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
             Quick check
           </p>
-          <h2 id="inline-checks-heading" className="mt-1 text-lg font-bold tracking-tight text-foreground">
-            Check your mental model
+          <h2 id="inline-checks-heading" className="mt-1 text-xl font-bold tracking-tight text-foreground">
+            Check your understanding
           </h2>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Answer both questions correctly to unlock “Mark module complete”.
+          </p>
         </div>
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold text-muted-foreground">
@@ -106,7 +109,7 @@ export function InlineLessonChecks({ topicId, onCompleteChange }: { topicId: str
                 })}
               </div>
               {answered && (
-                <p aria-live="polite" className="mt-3 rounded-lg border border-border bg-card px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+                <p aria-live="polite" className="mt-3 rounded-xl border border-border bg-card px-3.5 py-3 text-sm leading-relaxed text-muted-foreground">
                   <strong className="text-foreground">{isCorrect ? 'Correct. ' : 'Not quite. '}</strong>
                   {check.explanation}
                 </p>
