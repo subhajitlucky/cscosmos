@@ -10,6 +10,10 @@ const ROUTES = [
   { name: 'memory-allocators', path: '/corecs/memory-allocators' },
   { name: 'jsviz', path: '/fullstack/jsviz' },
   { name: 'websecurity', path: '/security/websecurity' },
+  { name: 'atlas', path: '/atlas' },
+  { name: 'calibration', path: '/calibrate' },
+  { name: 'tutor', path: '/tutor' },
+  { name: 'blueprint', path: '/dsa/red-black-tree-balancing-rules' },
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {

@@ -111,7 +111,7 @@ export function TopicActionBar({
           ) : (
             <Circle className="h-3.5 w-3.5" aria-hidden="true" />
           )}
-          <span className="hidden sm:inline">{mounted && completed ? "Completed" : "Mark complete"}</span>
+          <span className="hidden sm:inline">{mounted && completed ? "Topic completed" : "Mark topic complete"}</span>
         </button>
 
         <button
@@ -130,7 +130,7 @@ export function TopicActionBar({
           ) : (
             <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
           )}
-          <span className="hidden sm:inline">{mounted && bookmarked ? "Bookmarked" : "Bookmark"}</span>
+          <span className="hidden sm:inline">{mounted && bookmarked ? "Remove bookmark" : "Bookmark topic"}</span>
         </button>
 
         <span className="mx-1 hidden h-4 w-px bg-border/70 sm:block" aria-hidden="true" />

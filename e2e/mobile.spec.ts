@@ -11,6 +11,10 @@ test.use({
 const MOBILE_ROUTES = [
   { name: 'home', path: '/' },
   { name: 'topics', path: '/topics' },
+  { name: 'atlas', path: '/atlas' },
+  { name: 'calibration', path: '/calibrate' },
+  { name: 'guided tutor', path: '/tutor' },
+  { name: 'topic blueprint', path: '/dsa/red-black-tree-balancing-rules' },
   { name: 'memory-allocators home', path: '/corecs/memory-allocators' },
   { name: 'memory-allocators lab', path: '/corecs/memory-allocators/lab' },
   { name: 'memory-allocators lesson', path: '/corecs/memory-allocators/learn/heap-anatomy' },

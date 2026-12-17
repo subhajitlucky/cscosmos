@@ -17,6 +17,7 @@ type PrimaryLink = {
 
 const PRIMARY_LINKS: PrimaryLink[] = [
     { href: "/topics", label: "Topics" },
+    { href: "/atlas", label: "Atlas" },
     { href: "/arena", label: "Arena" },
     { href: "/mastery", label: "Mastery" },
     { href: "/assessments", label: "Assessments" },
@@ -26,6 +27,7 @@ const PRIMARY_LINKS: PrimaryLink[] = [
 ];
 
 const SECONDARY_LINKS: PrimaryLink[] = [
+    { href: "/calibrate", label: "Calibration" },
     { href: "/mock-interview/studio", label: "Interview Studio" },
     { href: "/rooms", label: "Study Rooms" },
     { href: "/portfolio", label: "Skill Portfolio" },

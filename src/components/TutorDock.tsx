@@ -18,7 +18,6 @@ import {
   Bot,
   Check,
   ExternalLink,
-  KeyRound,
   Loader2,
   Send,
   Settings2,
@@ -51,9 +50,15 @@ import {
   type TutorChatMessage,
 } from "@/lib/tutor-chat";
 import { cn } from "@/lib/utils";
+import type { GuidedReply } from "@/lib/guided-tutor";
+import { GuidedReplyView } from "@/components/learning/GuidedReplyView";
 
 const REQUEST_TIMEOUT_MS = 45000;
 const EMPTY_TUTOR_SNAPSHOT = () => "";
+
+interface DockMessage extends TutorChatMessage {
+  reply?: GuidedReply;
+}
 
 const fieldClass =
   "mt-1.5 h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -213,7 +218,7 @@ export function TutorDock() {
   const [queryEmbed, setQueryEmbed] = useState(false);
   const [open, setOpen] = useState(false);
   const [pageHeading, setPageHeading] = useState("");
-  const [messages, setMessages] = useState<TutorChatMessage[]>([]);
+  const [messages, setMessages] = useState<DockMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -320,7 +325,7 @@ export function TutorDock() {
   useEffect(() => {
     if (!open) return;
     const timer = window.setTimeout(() => {
-      if (!hasKey || showSettings) {
+      if (showSettings) {
         const field = dialogRef.current?.querySelector<HTMLElement>(
           "input:not([disabled]), textarea:not([disabled])",
         );
@@ -330,7 +335,7 @@ export function TutorDock() {
       textareaRef.current?.focus();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [open, hasKey, showSettings]);
+  }, [open, showSettings]);
 
   // Close on Escape without interfering with the global search modal or Ctrl+K.
   useEffect(() => {
@@ -377,33 +382,80 @@ export function TutorDock() {
         if (rawText.trim().length > 0) setError(validation.error);
         return;
       }
-      if (!hasKey || loading || sendingRef.current) return;
+      if (loading || sendingRef.current) return;
+
+      const text = validation.content;
+      setError(null);
+      setInput("");
+      setStatusMessage(hasKey ? "Tutor is thinking…" : "Guided tutor is thinking…");
+      setMessages((previous) => [...previous, { role: "user", content: text }]);
+      setLoading(true);
+      sendingRef.current = true;
+      const requestId = ++requestIdRef.current;
+
+      if (!hasKey) {
+        try {
+          const response = await fetch("/api/tutor/guided", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: text,
+              pathname,
+              fallbackTitle: pageHeading || undefined,
+            }),
+          });
+          const payload = (await response.json()) as GuidedReply | { error?: string };
+          if (!response.ok || !("heading" in payload)) {
+            throw new Error(
+              "error" in payload && payload.error
+                ? payload.error
+                : "Guided Tutor could not answer that right now.",
+            );
+          }
+          if (requestIdRef.current !== requestId) return;
+          setMessages((previous) => [
+            ...previous,
+            { role: "assistant", content: payload.answer, reply: payload },
+          ]);
+          setStatusMessage("Tutor replied.");
+        } catch (requestError) {
+          if (requestIdRef.current !== requestId) return;
+          setError(
+            requestError instanceof Error
+              ? requestError.message
+              : "Guided Tutor could not answer that right now.",
+          );
+          setStatusMessage("");
+        } finally {
+          if (requestIdRef.current === requestId) {
+            sendingRef.current = false;
+            setLoading(false);
+          }
+        }
+        return;
+      }
 
       let request: ReturnType<typeof buildTutorChatRequest>;
       try {
         const apiMessages = buildTutorRequestMessages({
           systemPrompt,
-          history: messages,
-          userMessage: validation.content,
+          history: messages.map((message) => ({
+            role: message.role,
+            content: message.content,
+          })),
+          userMessage: text,
         });
         request = buildTutorChatRequest(settings, apiMessages);
       } catch (requestError) {
         setError(describeTutorFetchError(requestError));
         setStatusMessage("");
+        setLoading(false);
+        sendingRef.current = false;
         return;
       }
 
-      const text = validation.content;
-      sendingRef.current = true;
-      setError(null);
-      setInput("");
-      setStatusMessage("Tutor is thinking…");
-      setMessages((previous) => [...previous, { role: "user", content: text }]);
-      setLoading(true);
-
       const controller = new AbortController();
       abortRef.current = controller;
-      const requestId = ++requestIdRef.current;
       let timedOut = false;
       const timeoutId = window.setTimeout(() => {
         timedOut = true;
@@ -466,7 +518,7 @@ export function TutorDock() {
         }
       }
     },
-    [hasKey, loading, messages, settings, systemPrompt],
+    [hasKey, loading, messages, settings, systemPrompt, pathname, pageHeading],
   );
 
   const handleSaveSettings = useCallback(
@@ -601,7 +653,7 @@ export function TutorDock() {
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    AI Tutor
+                    Cosmos Tutor
                   </p>
                   <h2
                     id={dialogTitleId}
@@ -618,23 +670,21 @@ export function TutorDock() {
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
-                  {hasKey && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFormError(null);
-                        setShowSettings((value) => !value);
-                      }}
-                      aria-label={
-                        showSettings ? "Back to chat" : "Tutor settings"
-                      }
-                      aria-pressed={showSettings}
-                      title={showSettings ? "Back to chat" : "Tutor settings"}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <Settings2 className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFormError(null);
+                      setShowSettings((value) => !value);
+                    }}
+                    aria-label={
+                      showSettings ? "Back to chat" : "Tutor settings"
+                    }
+                    aria-pressed={showSettings}
+                    title={showSettings ? "Back to chat" : "Model settings (optional)"}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Settings2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
                   <Link
                     href="/tutor"
                     aria-label="Open full-page AI tutor"
@@ -663,57 +713,22 @@ export function TutorDock() {
                 {statusMessage}
               </div>
 
-              {!hasKey ? (
-                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-4 sm:px-5">
-                  <div className="space-y-1">
-                    <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                      <KeyRound className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                      Bring your own key
-                    </p>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      Connect any OpenAI-compatible endpoint to chat about this
-                      page. No CSCosmos account or key is required.
-                    </p>
-                  </div>
-                  <div className="mt-4">
-                    <ProviderSettingsForm
-                      initial={settings}
-                      keyRequired
-                      submitLabel="Save key & start chatting"
-                      error={formError}
-                      onSubmit={handleSaveSettings}
-                    />
-                  </div>
-                  <div className="mt-4 space-y-2 rounded-xl border border-border bg-muted/30 p-3">
-                    <p className="text-[11px] leading-relaxed text-muted-foreground">
-                      {
-                        "Key stays in this browser session and calls go directly to your provider"
-                      }
-                    </p>
-                    <Link
-                      href="/tutor"
-                      className="inline-flex items-center gap-1 rounded text-[11px] font-semibold text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      Open full-page tutor
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              ) : showSettings ? (
+              {showSettings ? (
                 <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-4 sm:px-5">
                   <div className="space-y-1">
                     <p className="text-sm font-semibold text-foreground">
-                      Provider settings
+                      Optional model provider
                     </p>
                     <p className="text-xs leading-relaxed text-muted-foreground">
-                      Update the endpoint, model, or API key for this session.
+                      Guided mode works with no key. Add any OpenAI-compatible endpoint for
+                      open-ended model answers; the key stays in this browser session.
                     </p>
                   </div>
                   <div className="mt-4">
                     <ProviderSettingsForm
                       initial={settings}
                       keyRequired={false}
-                      submitLabel="Save settings"
+                      submitLabel="Save key & settings"
                       error={formError}
                       onSubmit={handleSaveSettings}
                       onCancel={() => {
@@ -763,12 +778,13 @@ export function TutorDock() {
                             Ask about this page
                           </p>
                           <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                            Get a simple explanation, a hint, a quiz, or a
-                            real-world example grounded in{" "}
+                            {hasKey
+                              ? "Get a simple explanation, a hint, a quiz, or a real-world example grounded in "
+                              : "Guided mode is on — no key needed. Ask for a mental model, hint, pitfalls, or a mini quiz about "}
                             <span className="font-medium text-foreground">
                               {context.title}
                             </span>
-                            . Responses use your own provider key.
+                            {hasKey ? ". Responses use your provider key." : "."}
                           </p>
                         </div>
                         <div>
@@ -814,7 +830,7 @@ export function TutorDock() {
                         )}
                         <div
                           className={cn(
-                            "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
+                            "max-w-[92%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
                             message.role === "user"
                               ? "rounded-br-md bg-foreground text-background"
                               : "rounded-bl-md border border-border bg-muted/50 text-foreground",
@@ -825,9 +841,20 @@ export function TutorDock() {
                               ? "You said: "
                               : "Tutor said: "}
                           </span>
-                          <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
-                            {message.content}
-                          </p>
+                          {message.reply ? (
+                            <GuidedReplyView
+                              reply={message.reply}
+                              compact
+                              disabled={loading}
+                              onFollowUp={(prompt) => {
+                                void sendMessage(prompt);
+                              }}
+                            />
+                          ) : (
+                            <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+                              {message.content}
+                            </p>
+                          )}
                         </div>
                       </div>
                     ))}

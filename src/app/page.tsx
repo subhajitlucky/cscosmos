@@ -17,6 +17,8 @@ import { PathComposer } from '@/components/home/PathComposer';
 import { SubjectExplorer } from '@/components/home/SubjectExplorer';
 import { MiniLessonDemo } from '@/components/home/MiniLessonDemo';
 import { HeroSearch } from '@/components/home/HeroSearch';
+import { PlacementCard } from '@/components/home/PlacementCard';
+import { getCatalog } from '@/lib/catalog-server';
 import { ContinueLearning } from '@/components/learning/ContinueLearning';
 import { DailyChallenge } from '@/components/learning/DailyChallenge';
 import { siteConfig } from '@/config/site';
@@ -116,7 +118,7 @@ const TOOLS: ReadonlyArray<{
   {
     index: '04',
     title: 'AI Tutor 2.0',
-    copy: 'A Socratic study companion that understands the page you are on.',
+    copy: 'A grounded Socratic tutor for this page — hints, pitfalls, and quizzes without a key.',
     href: '/tutor',
     action: 'Open the tutor',
     icon: Sparkles,
@@ -127,6 +129,7 @@ const TOOLS: ReadonlyArray<{
 export default function HomePage() {
   const totalTopics = topics.length;
   const liveTopics = topics.filter((topic) => topic.status === 'active').length;
+  const catalog = getCatalog();
 
   return (
     <div className="overflow-hidden">
@@ -189,7 +192,7 @@ export default function HomePage() {
           </div>
 
           <div className="csc-rise csc-rise-2 min-w-0">
-            <PathComposer />
+            <PathComposer catalog={catalog} />
           </div>
         </div>
 
@@ -223,9 +226,10 @@ export default function HomePage() {
         aria-label="For you today"
         className="mx-auto w-full max-w-[1240px] px-5 pt-10 sm:px-8 sm:pt-12"
       >
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <ContinueLearning />
           <DailyChallenge />
+          <PlacementCard />
         </div>
       </section>
 
@@ -241,10 +245,19 @@ export default function HomePage() {
               </span>
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-[var(--csc-muted)]">
-            Eight disciplines, {totalTopics} modules, one connected map. Preview a track
-            before you dive in.
-          </p>
+          <div className="flex max-w-sm flex-col gap-3">
+            <p className="text-sm leading-relaxed text-[var(--csc-muted)]">
+              Eight disciplines, {totalTopics} modules, one connected map. Preview a track
+              before you dive in.
+            </p>
+            <Link
+              href="/atlas"
+              className="inline-flex w-fit items-center gap-1.5 text-sm font-extrabold text-[var(--csc-accent-2)] transition-colors hover:text-[var(--csc-ink)]"
+            >
+              Open the Skill Atlas
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="mt-9">

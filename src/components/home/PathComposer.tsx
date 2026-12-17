@@ -2,13 +2,27 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, RotateCcw, Sparkles } from 'lucide-react';
-import { PATH_GOALS, matchPathGoal, type LearningPathGoal } from '@/lib/learning-path';
+import { ArrowRight, ArrowUpRight, Compass, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  PATH_PRESETS,
+  composeAdaptivePath,
+  type AdaptivePath,
+  type CatalogItem,
+} from '@/lib/catalog';
 
 const BUILD_DELAY_MS = 520;
 
-export function PathComposer() {
-  const [goal, setGoal] = useState<LearningPathGoal>(PATH_GOALS[0]);
+export function PathComposer({ catalog }: { catalog: CatalogItem[] }) {
+  const [goal, setGoal] = useState<AdaptivePath>(() => {
+    const preset = PATH_PRESETS[0];
+    return composeAdaptivePath(catalog, {
+      query: preset.query,
+      seedSlug: preset.seedSlug,
+      intent: preset.intent,
+      promptOverride: preset.prompt,
+    });
+  });
+  const [activePreset, setActivePreset] = useState<string | null>(PATH_PRESETS[0].id);
   const [input, setInput] = useState('');
   const [building, setBuilding] = useState(false);
   const [runId, setRunId] = useState(0);
@@ -20,9 +34,10 @@ export function PathComposer() {
     };
   }, []);
 
-  const assemble = (nextGoal: LearningPathGoal) => {
+  const assemble = (nextGoal: AdaptivePath, presetId: string | null) => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     setGoal(nextGoal);
+    setActivePreset(presetId);
     setBuilding(true);
     setRunId((value) => value + 1);
     timerRef.current = window.setTimeout(() => {
@@ -31,17 +46,35 @@ export function PathComposer() {
     }, BUILD_DELAY_MS);
   };
 
+  const buildFromQuery = (query: string) => {
+    assemble(composeAdaptivePath(catalog, { query }), null);
+  };
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nextGoal = matchPathGoal(input);
+    const query = input;
     setInput('');
-    assemble(nextGoal);
+    buildFromQuery(query);
+  };
+
+  const selectPreset = (presetId: string) => {
+    const preset = PATH_PRESETS.find((item) => item.id === presetId);
+    if (!preset) return;
+    assemble(
+      composeAdaptivePath(catalog, {
+        query: preset.query,
+        seedSlug: preset.seedSlug,
+        intent: preset.intent,
+        promptOverride: preset.prompt,
+      }),
+      preset.id,
+    );
   };
 
   const tryAnother = () => {
-    const currentIndex = PATH_GOALS.findIndex((item) => item.id === goal.id);
-    const nextGoal = PATH_GOALS[(currentIndex + 1 + PATH_GOALS.length) % PATH_GOALS.length];
-    assemble(nextGoal);
+    const currentIndex = PATH_PRESETS.findIndex((item) => item.id === activePreset);
+    const nextPreset = PATH_PRESETS[(currentIndex + 1 + PATH_PRESETS.length) % PATH_PRESETS.length];
+    selectPreset(nextPreset.id);
   };
 
   return (
@@ -57,7 +90,7 @@ export function PathComposer() {
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--csc-line)] bg-[var(--csc-surface-2)] px-2.5 py-1 text-[10px] font-bold text-[var(--csc-muted)]">
             <span className="csc-pulse-dot h-1.5 w-1.5 rounded-full bg-[var(--csc-highlight)]" aria-hidden="true" />
-            Live catalog
+            {catalog.length} modules indexed
           </span>
         </div>
 
@@ -83,13 +116,13 @@ export function PathComposer() {
         </form>
 
         <div className="mt-3 flex flex-wrap gap-2">
-          {PATH_GOALS.map((item) => {
-            const active = item.id === goal.id;
+          {PATH_PRESETS.map((item) => {
+            const active = activePreset === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => assemble(item)}
+                onClick={() => selectPreset(item.id)}
                 aria-pressed={active}
                 className={`rounded-full border px-3 py-1.5 text-[11px] font-bold transition-all duration-200 ${
                   active
@@ -103,14 +136,20 @@ export function PathComposer() {
           })}
         </div>
 
-        <div className="mt-5 rounded-2xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-bg)_42%,transparent)] p-4">
+        <div className="mt-5 rounded-2xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-bg)_42%,transparent)] p-4" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold text-[var(--csc-ink)]">{goal.prompt}</p>
+            <p className="min-w-0 text-xs font-bold text-[var(--csc-ink)]">{goal.prompt}</p>
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--csc-muted)]">
               {goal.totalMinutes} min · 3 steps
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--csc-muted)]">{goal.summary}</p>
+          {goal.matchedStatus === 'coming-soon' && (
+            <p className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--csc-accent-2)]">
+              <Compass className="h-3 w-3" aria-hidden="true" />
+              Planned module · live fast-track generated
+            </p>
+          )}
 
           <div className="mt-4 space-y-2">
             {building
@@ -128,7 +167,7 @@ export function PathComposer() {
                 ))
               : goal.steps.map((step, index) => (
                   <Link
-                    key={`${goal.id}-${runId}-${step.href}`}
+                    key={`${goal.id}-${runId}-${index}-${step.href}`}
                     href={step.href}
                     className="csc-rise group flex items-center gap-3 rounded-2xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface-solid)_36%,transparent)] px-3 py-3 transition-all duration-200 hover:border-[color-mix(in_srgb,var(--csc-accent-2)_45%,var(--csc-line))] hover:bg-[var(--csc-glass-hover)]"
                     style={{ animationDelay: `${index * 70}ms` }}
@@ -154,13 +193,21 @@ export function PathComposer() {
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/tutor"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--csc-ink)] transition-colors hover:text-[var(--csc-accent-2)]"
-          >
-            Continue with AI Tutor
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link
+              href="/tutor"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--csc-ink)] transition-colors hover:text-[var(--csc-accent-2)]"
+            >
+              Continue with Guided Tutor
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/calibrate"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--csc-accent-2)] underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:decoration-[var(--csc-accent-2)]"
+            >
+              Calibrate in 60s
+            </Link>
+          </div>
           <button
             type="button"
             onClick={tryAnother}
