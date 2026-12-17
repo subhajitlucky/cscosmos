@@ -18,9 +18,9 @@ import { topics } from '../data/topics';
 import FlowVisualizer from '../components/visualizations/FlowVisualizer';
 import { TOPIC_BASE_PATH, TOPIC_DOMAIN, TOPIC_NAME, TOPIC_SLUG } from '../data/topic';
 import { TopicActionBar } from '@/components/learning/TopicActionBar';
-import { LessonStudyPanel } from '../components/LessonStudyPanel';
-import { LessonToc, type TocItem } from '../components/LessonToc';
-import { LessonCodeBlock } from '../components/LessonCodeBlock';
+import { LessonStudyPanel } from '@/components/learning/LessonStudyPanel';
+import { LessonToc, type LessonTocItem as TocItem } from '@/components/learning/LessonToc';
+import { LessonCodeBlock } from '@/components/learning/LessonCodeBlock';
 import { useModuleProgress } from '../hooks/useModuleProgress';
 import { MODULE_META } from '../data/moduleMeta';
 import { setTopicCompleted } from '@/lib/local-learning';
@@ -415,7 +415,7 @@ export default function TopicLesson({ topicId }: { topicId: string }) {
             </div>
           )}
 
-          <LessonStudyPanel />
+          <LessonStudyPanel slug={TOPIC_SLUG} name={TOPIC_NAME} domain={TOPIC_DOMAIN} />
 
           {/* Prev / Next */}
           <nav aria-label="Module navigation" className="grid gap-3 border-t border-border pt-6 sm:grid-cols-2">

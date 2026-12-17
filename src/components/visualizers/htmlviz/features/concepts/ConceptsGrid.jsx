@@ -1,112 +1,217 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { htmlTags } from '../../data/html-tags';
-import { Search, Grid, Map } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Grid, Map as MapIcon, Search, X } from 'lucide-react';
 import clsx from 'clsx';
+import { htmlTags } from '../../data/html-tags';
+import { HTML_LESSONS } from '../../data/lessons';
 import { BASE } from '../../constants';
+import { useConceptProgress } from '../../hooks/useConceptProgress';
+
+const TRACKS = [
+    {
+        key: 'Core Concept',
+        number: '00',
+        label: 'Core ideas',
+        description: 'Start here: how HTML documents and layout boxes fit together.',
+    },
+    {
+        key: '1. Foundation',
+        number: '01',
+        label: 'Document foundation',
+        description: 'The skeleton every page needs: html, head, title, and body.',
+    },
+    {
+        key: '2. Content',
+        number: '02',
+        label: 'Text content',
+        description: 'Headings, paragraphs, and inline elements that give writing meaning.',
+    },
+    {
+        key: '3. Layout',
+        number: '03',
+        label: 'Structure & landmarks',
+        description: 'Regions such as header, nav, main, article, section, and aside.',
+    },
+    {
+        key: '4. Lists & Tables',
+        number: '04',
+        label: 'Lists & tables',
+        description: 'Group related items and present row-and-column data clearly.',
+    },
+    {
+        key: '5. Media',
+        number: '05',
+        label: 'Links & media',
+        description: 'Anchors, images, video, and responsive picture sources.',
+    },
+    {
+        key: '6. Forms',
+        number: '06',
+        label: 'Forms & controls',
+        description: 'Inputs, labels, buttons, and pickers people can actually use.',
+    },
+    {
+        key: '6. Interactive',
+        number: '07',
+        label: 'Interactive widgets',
+        description: 'Native details and summary disclosures that work without JavaScript.',
+    },
+];
 
 export default function ConceptsGrid() {
     const [search, setSearch] = useState('');
     const [viewMode, setViewMode] = useState('path');
+    const { mounted, isComplete, completedCount } = useConceptProgress();
 
-    const filteredTags = htmlTags.filter(tag =>
-        tag.tag.toLowerCase().includes(search.toLowerCase()) ||
-        tag.description.toLowerCase().includes(search.toLowerCase())
-    );
+    const normalizedSearch = search.trim().toLowerCase();
 
-    const levels = {
-        'Core Concept': [],
-        '1. Foundation': [],
-        '2. Content': [],
-        '3. Layout': [],
-        '4. Lists & Tables': [],
-        '5. Media': [],
-        '6. Forms': [],
-        '6. Interactive': []
-    };
+    const filteredTags = useMemo(() => {
+        if (!normalizedSearch) return htmlTags;
+        return htmlTags.filter((tag) =>
+            [tag.tag, tag.description, tag.category, tag.id, tag.explanation]
+                .filter(Boolean)
+                .some((value) => value.toLowerCase().includes(normalizedSearch)),
+        );
+    }, [normalizedSearch]);
 
-    filteredTags.forEach(tag => {
-        const level = tag.level || 'Other';
-        if (!levels[level]) levels[level] = [];
-        levels[level].push(tag);
-    });
+    const grouped = useMemo(() => {
+        const map = new Map(TRACKS.map((track) => [track.key, []]));
+        filteredTags.forEach((tag) => {
+            const key = map.has(tag.level) ? tag.level : 'Core Concept';
+            map.get(key).push(tag);
+        });
+        return map;
+    }, [filteredTags]);
+
+    const clearSearch = () => setSearch('');
 
     return (
-        <div className="min-h-screen pt-6 pb-20 px-2">
-            <div className="max-w-7xl mx-auto">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
-                    <div>
-                        <h1 className="text-4xl font-display font-bold text-slate-900 dark:text-white mb-2">Concept Galaxy</h1>
-                        <p className="text-slate-600 dark:text-slate-400">Master the building blocks of the web.</p>
+        <div className="min-h-screen pt-6 pb-20">
+            <div className="mx-auto max-w-7xl">
+                <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                    <div className="max-w-[62ch]">
+                        <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">Concept library</p>
+                        <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+                            HTML &amp; Accessibility concepts
+                        </h1>
+                        <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+                            {htmlTags.length} individual lessons organised from foundations to forms. Each one has a big idea, a live sandbox, and a quick check.
+                            {mounted && completedCount > 0 ? ` You have completed ${completedCount} of ${htmlTags.length}.` : ''}
+                        </p>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-1 flex items-center shadow-sm">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <div className="inline-flex items-center gap-1 rounded-xl border border-border bg-card p-1" role="group" aria-label="Browse view">
                             <button
+                                type="button"
                                 onClick={() => setViewMode('path')}
+                                aria-pressed={viewMode === 'path'}
                                 className={clsx(
-                                    "px-3 py-1.5 rounded-md text-sm font-bold flex items-center gap-2 transition-all",
-                                    viewMode === 'path' ? "bg-lime-400 text-slate-950" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                    'px-3 py-1.5 rounded-lg text-sm font-bold inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                                    viewMode === 'path' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                                 )}
                             >
-                                <Map size={16} /> Path
+                                <MapIcon size={16} aria-hidden="true" /> Path
                             </button>
                             <button
+                                type="button"
                                 onClick={() => setViewMode('grid')}
+                                aria-pressed={viewMode === 'grid'}
                                 className={clsx(
-                                    "px-3 py-1.5 rounded-md text-sm font-bold flex items-center gap-2 transition-all",
-                                    viewMode === 'grid' ? "bg-lime-400 text-slate-950" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                    'px-3 py-1.5 rounded-lg text-sm font-bold inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                                    viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                                 )}
                             >
-                                <Grid size={16} /> Grid
+                                <Grid size={16} aria-hidden="true" /> Grid
                             </button>
                         </div>
 
                         <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+                            <label htmlFor="concept-search" className="sr-only">Search concepts</label>
+                            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} aria-hidden="true" />
                             <input
-                                type="text"
-                                placeholder="Search tags..."
+                                id="concept-search"
+                                type="search"
+                                placeholder="Search concepts or tags"
                                 value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-none focus:border-lime-400/50 focus:ring-1 focus:ring-lime-400/50 w-64 transition-all shadow-sm"
+                                onChange={(event) => setSearch(event.target.value)}
+                                className="w-full sm:w-72 bg-card border border-border rounded-xl pl-10 pr-9 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                             />
+                            {search && (
+                                <button
+                                    type="button"
+                                    onClick={clearSearch}
+                                    aria-label="Clear search"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                >
+                                    <X size={15} aria-hidden="true" />
+                                </button>
+                            )}
                         </div>
                     </div>
                 </div>
 
-                {viewMode === 'path' && (
-                    <div className="space-y-16 relative">
-                        <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-lime-400/20 hidden md:block" />
+                <p className="sr-only" role="status" aria-live="polite">
+                    {filteredTags.length} of {htmlTags.length} concepts shown.
+                </p>
 
-                        {Object.entries(levels).map(([levelName, tags]) => (
-                            tags.length > 0 && (
-                                <div key={levelName} className="relative md:pl-24">
-                                    <div className="absolute left-0 top-0 hidden md:flex items-center justify-center w-16 h-16 rounded-full bg-white dark:bg-slate-950 border-2 border-lime-400 text-lime-600 dark:text-lime-400 font-bold shadow-[0_0_20px_rgba(163,230,53,0.2)] z-10">
-                                        {levelName.split('.')[0]}
+                {filteredTags.length === 0 ? (
+                    <div className="rounded-2xl border border-border bg-card p-10 text-center">
+                        <h2 className="text-xl font-bold text-foreground">No concepts match “{search.trim()}”</h2>
+                        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+                            Try a tag name like “form”, a category like “tables”, or a plain-English word like “accessible”.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={clearSearch}
+                            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            Clear search and show all
+                        </button>
+                    </div>
+                ) : viewMode === 'path' ? (
+                    <div className="space-y-10">
+                        {TRACKS.map((track) => {
+                            const tags = grouped.get(track.key) ?? [];
+                            if (tags.length === 0) return null;
+                            const headingId = `track-${track.number}`;
+                            return (
+                                <section key={track.key} aria-labelledby={headingId} className="rounded-3xl border border-border bg-card/50 p-4 sm:p-6">
+                                    <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+                                        <span
+                                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 font-mono text-sm font-bold text-primary"
+                                            aria-hidden="true"
+                                        >
+                                            {track.number}
+                                        </span>
+                                        <div>
+                                            <h2 id={headingId} className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                                                {track.label}
+                                            </h2>
+                                            <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
+                                                {track.description}
+                                            </p>
+                                        </div>
+                                        <span className="sm:ml-auto shrink-0 font-mono text-xs font-semibold text-muted-foreground">
+                                            {tags.length} {tags.length === 1 ? 'concept' : 'concepts'}
+                                        </span>
                                     </div>
 
-                                    <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
-                                        <span className="md:hidden text-lime-500">#</span> {levelName.replace(/^\d+\.\s/, '')}
-                                    </h2>
-
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                        {tags.map(tag => (
-                                            <TagCard key={tag.id} tag={tag} />
+                                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                        {tags.map((tag) => (
+                                            <TagCard key={tag.id} tag={tag} done={mounted && isComplete(tag.id)} />
                                         ))}
                                     </div>
-                                </div>
-                            )
-                        ))}
+                                </section>
+                            );
+                        })}
                     </div>
-                )}
-
-                {viewMode === 'grid' && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ) : (
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         {filteredTags.map((tag) => (
-                            <TagCard key={tag.id} tag={tag} />
+                            <TagCard key={tag.id} tag={tag} done={mounted && isComplete(tag.id)} />
                         ))}
                     </div>
                 )}
@@ -115,28 +220,41 @@ export default function ConceptsGrid() {
     );
 }
 
-function TagCard({ tag }) {
+function TagCard({ tag, done }) {
     const Icon = tag.icon;
+    const lesson = HTML_LESSONS[tag.id];
+
     return (
         <Link
             href={`${BASE}/learn/${tag.id}`}
-            className="group relative bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-xl p-5 hover:border-lime-400/50 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-md"
+            className="group relative flex flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-            <div className="flex items-start justify-between mb-4">
-                <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center group-hover:bg-lime-400 group-hover:text-slate-950 transition-colors">
-                    <Icon size={20} className="text-slate-600 dark:text-slate-400 group-hover:text-slate-950" />
-                </div>
-                <span className="text-xs font-mono text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 px-2 py-1 rounded-full uppercase tracking-wider">
-                    {tag.category}
+            <div className="mb-4 flex items-start justify-between gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    {Icon ? <Icon size={20} aria-hidden="true" /> : null}
+                </span>
+                <span className="flex items-center gap-1.5">
+                    {done && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                            <CheckCircle2 size={11} aria-hidden="true" /> Done
+                        </span>
+                    )}
+                    <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        {tag.category}
+                    </span>
                 </span>
             </div>
 
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1 group-hover:text-lime-500 dark:group-hover:text-lime-400 transition-colors">
+            <h3 className="text-lg font-bold text-foreground transition-colors group-hover:text-primary">
                 {tag.tag}
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {tag.description}
             </p>
+            <span className="mt-4 flex items-center gap-2 text-sm font-bold text-primary">
+                {lesson ? `${lesson.minutes} min lesson` : 'Open lesson'}
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
         </Link>
     );
 }

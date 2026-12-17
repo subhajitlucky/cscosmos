@@ -1,0 +1,32 @@
+/* HTMLCosmos theme bridge — aligns reader controls with the CSCosmos Lumen tokens. */
+.htmlcosmos-shell {
+  --primary: 84 74% 24%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 84 74% 32%;
+}
+
+.dark .htmlcosmos-shell {
+  --primary: 83 78% 67%;
+  --primary-foreground: 90 30% 8%;
+  --ring: 83 78% 67%;
+}
+
+.htmlcosmos-shell :focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.htmlcosmos-reader p,
+.htmlcosmos-reader li {
+  text-wrap: pretty;
+}
+
+.htmlcosmos-reader h1,
+.htmlcosmos-reader h2,
+.htmlcosmos-reader h3 {
+  text-wrap: balance;
+}
+
+.htmlcosmos-lab textarea {
+  tab-size: 2;
+}

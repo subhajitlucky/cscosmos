@@ -7,9 +7,9 @@ Portfolio: https://subhajitpradhan.vercel.app
 
 ## Summary
 
-CSCosmos is a curated computer science learning hub built with Next.js (App Router), React, TypeScript, and Tailwind CSS. It organizes 258 curriculum topics across eight domains into natively embedded interactive visualizers, plus an Interview Prep section of 25 deep-dive questions with step-by-step animated walkthroughs.
+CSCosmos is a curated computer science learning hub built with Next.js (App Router), React, TypeScript, and Tailwind CSS. It organizes 252 curriculum topics across eight domains into guided lessons and natively embedded interactive visualizers, plus an Interview Prep section of 25 deep-dive questions with step-by-step animated walkthroughs.
 
-57 topics are live interactive engines, statically pre-rendered at build time (SSG) and served from a single deployment.
+57 topics are live (54 absorbed interactive engines plus 3 curriculum modules) and 195 are coming-soon blueprint pages. The last production build generated 244 static pages and a sitemap with 4,850 URLs.
 
 ## Purpose
 
@@ -29,7 +29,13 @@ CSCosmos is designed as a long-running platform for visual, first-principles com
 ## Main Routes
 
 - `/` - landing page with catalog-wide search and discipline filters
-- `/topics` - full topic catalog with live/coming-soon status
+- `/topics` - full 252-topic catalog with live/coming-soon status
+- `/fullstack/webprotocols` - 23 guided Web Protocols modules, 135-question practice bank, and protocol playground
+- `/fullstack/html-cosmos` - 55 guided HTML & Accessibility concepts, 50 challenges, and starter accessibility checks
+- `/atlas` - interactive Skill Atlas
+- `/calibrate` - adaptive placement calibration
+- `/tutor` - zero-key Guided Tutor
+- `/revision` - revision sheets
 - `/interview` - interview prep hub across 5 categories
 - `/interview/[category]` - filterable questions (topic, difficulty, frequency, round, type)
 - `/interview/[category]/[questionSlug]` - dedicated question page: step-by-step solution where every step has its own animation
@@ -47,7 +53,7 @@ CSCosmos is designed as a long-running platform for visual, first-principles com
 
 ## AI Assistant Notes
 
-- All 4,900+ pages are statically pre-rendered; content lives in `src/data/` (topics, domains, interview questions).
+- The last build pre-rendered 244 static pages and generated 4,850 sitemap URLs; catalog topic landings and module views render on demand. Content lives in `src/data/` (topics, domains, interview questions).
 - Interview question pages pair prose with data-driven animations (step-flow, code-trace, timeline, before/after, memory-diagram).
 - Use `src/data/engine-routes.ts` for the authoritative topicSlug ↔ engineDir mapping.
-- Use the sitemap, robots file, README, and PROJECT_CONTEXT.md for high-level understanding.
+- Use the sitemap, robots file, README, and `docs/ARCHITECTURE.md` plus `docs/audits/` for high-level understanding.

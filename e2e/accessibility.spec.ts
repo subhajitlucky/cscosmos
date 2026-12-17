@@ -19,6 +19,13 @@ const ROUTES = [
   { name: 'webprotocols-playground', path: '/fullstack/webprotocols/playground' },
   { name: 'webprotocols-problems', path: '/fullstack/webprotocols/problems' },
   { name: 'webprotocols-security', path: '/fullstack/webprotocols/topics/security-headers' },
+  { name: 'htmlcosmos-home', path: '/fullstack/html-cosmos' },
+  { name: 'htmlcosmos-learn', path: '/fullstack/html-cosmos/learn' },
+  { name: 'htmlcosmos-lesson', path: '/fullstack/html-cosmos/learn/section' },
+  { name: 'htmlcosmos-box-model', path: '/fullstack/html-cosmos/learn/box-model' },
+  { name: 'htmlcosmos-playground', path: '/fullstack/html-cosmos/playground' },
+  { name: 'htmlcosmos-problems', path: '/fullstack/html-cosmos/problems' },
+  { name: 'htmlcosmos-challenge', path: '/fullstack/html-cosmos/problems/15' },
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {

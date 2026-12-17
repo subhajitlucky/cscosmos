@@ -1,52 +1,78 @@
 'use client';
 
 import React from 'react';
-import { Code2, Globe } from 'lucide-react';
+import { BookOpen, CheckCircle2, Code2, Globe, ShieldCheck } from 'lucide-react';
+import { htmlTags } from '../../data/html-tags';
+import { problems } from '../../data/problems';
 
 export default function About() {
     return (
-        <div className="max-w-4xl mx-auto py-20">
-            <div className="text-center mb-16">
-                <h1 className="text-5xl font-display font-bold text-slate-900 dark:text-white mb-6">About HTMLViz</h1>
-                <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                    A visual, interactive learning platform designed to help developers master HTML through intuition, not memorization.
+        <div className="mx-auto max-w-4xl py-10 pb-20">
+            <div className="mb-12 max-w-[62ch]">
+                <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">About this engine</p>
+                <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+                    About HTMLCosmos
+                </h1>
+                <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+                    A guided, interactive way to learn semantic HTML and accessibility. Each concept explains the idea in plain English, lets you try the markup, and checks your understanding before moving on.
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm">
-                    <div className="w-12 h-12 bg-lime-400/10 rounded-xl flex items-center justify-center mb-6 border border-lime-400/20">
-                        <Globe className="text-lime-600 dark:text-lime-400" size={24} />
-                    </div>
-                    <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white mb-4">Our Mission</h3>
-                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                        We believe that coding is best learned by doing and seeing. Traditional documentation is dry and abstract.
-                        HTMLViz brings concepts to life with interactive visualizers and real-time feedback.
+            <div className="mb-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+                <section className="rounded-2xl border border-border bg-card p-6">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <Globe size={20} aria-hidden="true" />
+                    </span>
+                    <h2 className="mt-4 text-xl font-bold text-foreground">Why it exists</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        Reference docs are thorough but dense. HTMLCosmos breaks HTML into {htmlTags.length} focused lessons, each starting with the big idea and an everyday analogy before showing syntax. You can read a lesson in a few minutes and immediately test the markup in the browser.
                     </p>
-                </div>
+                </section>
 
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm">
-                    <div className="w-12 h-12 bg-lime-400/10 rounded-xl flex items-center justify-center mb-6 border border-lime-400/20">
-                        <Code2 className="text-lime-600 dark:text-lime-400" size={24} />
-                    </div>
-                    <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white mb-4">Open Source</h3>
-                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                        This project is open source and built for the community. We welcome contributions, feedback, and new ideas
-                        to make learning web development accessible to everyone.
+                <section className="rounded-2xl border border-border bg-card p-6">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <ShieldCheck size={20} aria-hidden="true" />
+                    </span>
+                    <h2 className="mt-4 text-xl font-bold text-foreground">Honest accessibility checks</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        The playground runs six starter checks: doctype, page language, document title, image alt attributes, form labels, and an h1 heading. These catch common mistakes quickly, but they are not a full WCAG audit. Real testing still means using a keyboard and, where possible, a screen reader.
                     </p>
-                </div>
+                </section>
             </div>
 
-            <div className="text-center border-t border-slate-200 dark:border-slate-800 pt-16">
-                <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white mb-8">Built with Modern Tech</h3>
-                <div className="flex flex-wrap justify-center gap-4">
-                    {['React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Monaco Editor'].map((tech) => (
-                        <span key={tech} className="px-4 py-2 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 font-mono text-sm font-semibold">
-                            {tech}
-                        </span>
-                    ))}
-                </div>
-            </div>
+            <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+                <h2 className="text-2xl font-bold tracking-tight text-foreground">What is inside</h2>
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                    <li className="flex items-start gap-3">
+                        <BookOpen size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                        <div>
+                            <h3 className="text-sm font-bold text-foreground">{htmlTags.length} guided concept pages</h3>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Objectives, plain-English summary, analogy, examples, common mistakes, key terms, and two quick-check questions each.</p>
+                        </div>
+                    </li>
+                    <li className="flex items-start gap-3">
+                        <Code2 size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                        <div>
+                            <h3 className="text-sm font-bold text-foreground">Live sandbox on every lesson</h3>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Edit the markup and run the preview right on the page, or continue the same code in the full playground.</p>
+                        </div>
+                    </li>
+                    <li className="flex items-start gap-3">
+                        <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                        <div>
+                            <h3 className="text-sm font-bold text-foreground">Box model visualizer</h3>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Move margin, border, and padding sliders to see how each layer changes the rendered width and height.</p>
+                        </div>
+                    </li>
+                    <li className="flex items-start gap-3">
+                        <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                        <div>
+                            <h3 className="text-sm font-bold text-foreground">{problems.length} practice challenges</h3>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Filter by difficulty, write HTML against a concrete brief, preview it live, and submit to check your solution.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
         </div>
     );
 }

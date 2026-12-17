@@ -8,7 +8,7 @@ import clsx from 'clsx';
 import { useTheme as useCSCosmosTheme } from '@/context/useTheme';
 import { BASE } from '../../constants';
 
-const NavLink = ({ href, icon: Icon, children, className, onClick }) => {
+const NavLink = ({ href, icon: Icon, children, onClick }) => {
     const pathname = usePathname();
     const isActive = href === BASE
         ? (pathname === BASE || pathname === '/html-cosmos')
@@ -18,16 +18,16 @@ const NavLink = ({ href, icon: Icon, children, className, onClick }) => {
         <Link
             href={href}
             onClick={onClick}
+            aria-current={isActive ? 'page' : undefined}
             className={clsx(
-                "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition-all duration-300",
-                className,
+                'flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                 isActive
-                    ? "bg-lime-400 text-slate-950 shadow-[0_0_15px_rgba(163,230,53,0.4)]"
-                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-card'
             )}
         >
-            <Icon size={16} strokeWidth={2.5} />
-            <span className="font-display tracking-wide">{children}</span>
+            <Icon size={16} strokeWidth={2.5} aria-hidden="true" />
+            <span>{children}</span>
         </Link>
     );
 };
@@ -40,10 +40,13 @@ export default function Navbar() {
 
     React.useEffect(() => {
         setMounted(true);
+    }, []);
+
+    React.useEffect(() => {
         setIsMenuOpen(false);
     }, [pathname]);
 
-    const isDark = mounted 
+    const isDark = mounted
         ? (theme === 'dark' || (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches))
         : false;
 
@@ -52,63 +55,75 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800/80 transition-all duration-300">
-            <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                {/* Logo & Catalog Back Link */}
-                <div className="flex items-center gap-4">
-                    <Link href="/topics" className="text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-full transition-all hover:border-lime-400/50">
-                        <ArrowLeft size={14} />
+        <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                    <Link
+                        href="/topics"
+                        className="hidden sm:inline-flex text-xs font-semibold text-muted-foreground hover:text-foreground items-center gap-1.5 bg-muted border border-border px-3 py-1.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        <ArrowLeft size={14} aria-hidden="true" />
                         <span>CSCosmos</span>
                     </Link>
-                    <Link href={BASE} className="flex items-center gap-3 group">
-                        <div className="w-10 h-10 rounded-xl bg-[#E34F26] flex items-center justify-center shadow-[0_0_20px_rgba(227,79,38,0.3)] group-hover:scale-105 transition-transform">
-                            <Code2 className="text-slate-950" size={24} strokeWidth={2.5} />
-                        </div>
-                        <div>
-                            <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-lime-500 transition-colors">
-                                HTML<span className="text-lime-500 dark:text-lime-400">Cosmos</span>
+                    <Link
+                        href={BASE}
+                        className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
+                    >
+                        <span className="w-10 h-10 rounded-xl bg-[#C2410C] flex items-center justify-center shrink-0">
+                            <Code2 className="text-white" size={22} strokeWidth={2.5} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0">
+                            <span className="block font-extrabold text-lg sm:text-xl tracking-tight leading-tight text-foreground">
+                                HTML<span className="text-primary">Cosmos</span>
                             </span>
-                            <span className="block text-[10px] uppercase font-bold tracking-widest text-slate-500 dark:text-slate-400 -mt-1">
-                                Accessibility & Semantics
+                            <span className="hidden sm:block text-[10px] uppercase font-bold tracking-widest text-muted-foreground -mt-0.5">
+                                Accessibility &amp; Semantics
                             </span>
-                        </div>
+                        </span>
                     </Link>
                 </div>
 
-                {/* Desktop Nav Items */}
-                <div className="hidden md:flex items-center gap-2 bg-slate-100 dark:bg-slate-900/60 p-1.5 rounded-full border border-slate-200 dark:border-slate-800/80">
+                <nav aria-label="Primary" className="hidden md:flex items-center gap-1 bg-muted/60 p-1.5 rounded-full border border-border">
                     <NavLink href={`${BASE}/learn`} icon={BookOpen}>Learn</NavLink>
                     <NavLink href={`${BASE}/playground`} icon={Terminal}>Playground</NavLink>
                     <NavLink href={`${BASE}/problems`} icon={Trophy}>Problems</NavLink>
-                </div>
+                </nav>
 
-                {/* Theme Toggle & Mobile Menu */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                     <button
+                        type="button"
                         onClick={toggleTheme}
-                        className="p-2.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all border border-slate-200 dark:border-slate-800"
-                        aria-label="Toggle Theme"
+                        className="p-2.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+                        title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
                     >
-                        {isDark ? <Sun size={18} /> : <Moon size={18} />}
+                        {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
                     </button>
-                    
+
                     <button
-                        onClick={() => setIsMenuOpen(!isMenuOpen)}
-                        className="md:hidden p-2.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+                        type="button"
+                        onClick={() => setIsMenuOpen((open) => !open)}
+                        className="md:hidden p-2.5 rounded-full text-muted-foreground hover:text-foreground bg-muted border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="htmlcosmos-mobile-nav"
                     >
-                        {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                        {isMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
                     </button>
                 </div>
             </div>
 
-            {/* Mobile Dropdown */}
             {isMenuOpen && (
-                <div className="md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex flex-col gap-2 animate-in slide-in-from-top-2">
-                    <NavLink href={`${BASE}/learn`} icon={BookOpen}>Learn</NavLink>
-                    <NavLink href={`${BASE}/playground`} icon={Terminal}>Playground</NavLink>
-                    <NavLink href={`${BASE}/problems`} icon={Trophy}>Problems</NavLink>
-                </div>
+                <nav
+                    id="htmlcosmos-mobile-nav"
+                    aria-label="Mobile primary"
+                    className="md:hidden bg-background border-b border-border px-4 py-4 flex flex-col gap-2"
+                >
+                    <NavLink href={`${BASE}/learn`} icon={BookOpen} onClick={() => setIsMenuOpen(false)}>Learn</NavLink>
+                    <NavLink href={`${BASE}/playground`} icon={Terminal} onClick={() => setIsMenuOpen(false)}>Playground</NavLink>
+                    <NavLink href={`${BASE}/problems`} icon={Trophy} onClick={() => setIsMenuOpen(false)}>Problems</NavLink>
+                </nav>
             )}
-        </nav>
+        </header>
     );
 }

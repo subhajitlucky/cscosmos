@@ -3,9 +3,16 @@
 import { TopicNotes } from '@/components/learning/TopicNotes';
 import { RelatedTopics } from '@/components/learning/RelatedTopics';
 import { TopicComments } from '@/components/learning/TopicComments';
-import { TOPIC_DOMAIN, TOPIC_NAME, TOPIC_SLUG } from '../data/topic';
 
-export function LessonStudyPanel() {
+export function LessonStudyPanel({
+  slug,
+  name,
+  domain,
+}: {
+  slug: string;
+  name: string;
+  domain: string;
+}) {
   return (
     <section aria-labelledby="keep-exploring-heading" className="overflow-hidden rounded-3xl border border-border bg-card">
       <div className="border-b border-border px-5 py-4 sm:px-6">
@@ -20,13 +27,13 @@ export function LessonStudyPanel() {
 
       <div className="divide-y divide-border">
         <div className="px-5 py-5 sm:px-6">
-          <TopicNotes slug={TOPIC_SLUG} name={TOPIC_NAME} domain={TOPIC_DOMAIN} bare />
+          <TopicNotes slug={slug} name={name} domain={domain} bare />
         </div>
         <div className="px-5 py-5 sm:px-6">
-          <RelatedTopics slug={TOPIC_SLUG} domain={TOPIC_DOMAIN} bare />
+          <RelatedTopics slug={slug} domain={domain} bare />
         </div>
         <div className="px-5 py-5 sm:px-6">
-          <TopicComments slug={TOPIC_SLUG} bare />
+          <TopicComments slug={slug} bare />
         </div>
       </div>
     </section>

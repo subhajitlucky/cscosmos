@@ -8,14 +8,14 @@ export default function CodeEditor({ code, onChange, language = 'html' }) {
     };
 
     return (
-        <div className="h-full w-full rounded-xl overflow-hidden border border-slate-700 shadow-2xl bg-[#1e1e1e]">
-            <div className="h-9 bg-[#1e1e1e] border-b border-slate-800 flex items-center px-4 gap-2">
-                <div className="flex gap-1.5">
+        <div className="h-full w-full rounded-xl overflow-hidden border border-slate-700 bg-[#1e1e1e] text-slate-100">
+            <div className="h-9 bg-[#1e1e1e] border-b border-slate-700 flex items-center px-4 gap-2">
+                <div className="flex gap-1.5" aria-hidden="true">
                     <div className="w-3 h-3 rounded-full bg-red-500/80" />
                     <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
                     <div className="w-3 h-3 rounded-full bg-green-500/80" />
                 </div>
-                <span className="text-xs text-slate-500 font-mono ml-2">index.html</span>
+                <span className="text-xs text-slate-300 font-mono ml-2">index.html</span>
             </div>
             <Editor
                 height="calc(100% - 36px)"
@@ -32,6 +32,7 @@ export default function CodeEditor({ code, onChange, language = 'html' }) {
                     smoothScrolling: true,
                     cursorBlinking: 'smooth',
                     cursorSmoothCaretAnimation: 'on',
+                    ariaLabel: 'HTML code editor',
                 }}
             />
         </div>

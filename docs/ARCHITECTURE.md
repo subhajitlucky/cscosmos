@@ -1,18 +1,18 @@
 # CSCosmos Architecture
 
-CSCosmos is a visual computer science learning platform: 258 catalog topics, 53 live
-interactive visualizer topics (50 absorbed engines + 3 curriculum modules), interview
-walkthroughs, and a local-first learning layer with optional accounts. Another 205
-catalog topics are `coming-soon`; 21 of those are retired engines awaiting a rebuild.
+CSCosmos is a visual computer science learning platform: 252 catalog topics, 57 live
+interactive visualizer topics (54 absorbed engines + 3 curriculum modules), interview
+walkthroughs, and a local-first learning layer with optional accounts. Another 195
+catalog topics are `coming-soon` and present honest blueprint pages.
 
 ## System overview
 
 ```text
 src/data/
   domains.ts       8 domains
-  topics.ts        258 topics + metadata
+  topics.ts        252 topics + metadata
   topic-meta.ts    difficulty, time, tags, prerequisites, related topics
-  engine-routes.ts 47 topicSlug -> engineDir mappings
+  engine-routes.ts 54 topicSlug -> engineDir mappings
   interview/       5 categories, questions, companies, animations
   exercises.ts     auto-graded original questions
 
@@ -25,7 +25,11 @@ src/app/
   /review                         spaced repetition
   /exercises                      auto-graded exercises
   /mock-interview                 timed self-scored interviews
-  /tutor                          BYO-key AI tutor
+  /atlas                          interactive Skill Atlas
+  /calibrate                      adaptive placement calibration
+  /tutor                          zero-key Guided Tutor (optional BYO-key AI)
+  /revision                       revision sheets
+  /mastery                        spaced-repetition mastery queue
   /progress                       local/account progress
   /leaderboard                    opt-in completed-topic ranking
   /certificate/[certificateId]               public certificate
@@ -65,8 +69,9 @@ See [`NAMING.md`](./NAMING.md) for the vocabulary used across the codebase.
 ## Rendering and SSG
 
 - The site is static-first via Next.js App Router and `generateStaticParams`.
-- The universal topic route pre-renders all views and subtopics.
+- Registered module landing pages are pre-rendered; catalog topic landings and module views render on demand and are cached by the platform.
 - Visualizer engines are client components and must not touch `window` at module scope.
+- Rebuilt guided engines (Web Protocols, HTML & Accessibility) share `LessonToc`, `LessonCodeBlock`, and `LessonStudyPanel` from `src/components/learning/`.
 - Embed mode hides site chrome with `?embed=1` and a global `data-embed` flag.
 - Account, leaderboard, certificate, and progress pages are request-time rendered because
   they read cookies or Postgres.

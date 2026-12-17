@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react';
 import { List } from 'lucide-react';
 
-export interface TocItem {
+export interface LessonTocItem {
   id: string;
   label: string;
 }
 
-export function LessonToc({ items }: { items: TocItem[] }) {
+export function LessonToc({ items, ariaLabel = 'On this page' }: { items: LessonTocItem[]; ariaLabel?: string }) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? '');
 
   useEffect(() => {
@@ -31,10 +31,14 @@ export function LessonToc({ items }: { items: TocItem[] }) {
     return () => observer.disconnect();
   }, [items]);
 
+  useEffect(() => {
+    setActiveId(items[0]?.id ?? '');
+  }, [items]);
+
   if (items.length === 0) return null;
 
   return (
-    <nav aria-label="On this page" className="rounded-2xl border border-border bg-card p-4">
+    <nav aria-label={ariaLabel} className="rounded-2xl border border-border bg-card p-4">
       <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
         <List className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
         On this page
