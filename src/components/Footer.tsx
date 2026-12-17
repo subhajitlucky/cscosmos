@@ -11,8 +11,10 @@ const COLUMNS: {
         title: "Learn",
         links: [
             { href: "/topics", label: "Topics" },
+            { href: "/arena", label: "Problem Arena" },
             { href: "/mastery", label: "Mastery" },
             { href: "/assessments", label: "Assessments" },
+            { href: "/revision", label: "Revision Sheets" },
             { href: "/notes", label: "Notes" },
             { href: "/interview", label: "Interview" },
             { href: "/roadmap", label: "Roadmap" },
@@ -26,6 +28,7 @@ const COLUMNS: {
             { href: "/mock-interview/studio", label: "Interview Studio" },
             { href: "/mock-interview", label: "Mock interview" },
             { href: "/tutor", label: "AI tutor" },
+            { href: "/rooms", label: "Study Rooms" },
             { href: "/leaderboard", label: "Leaderboard" },
         ],
     },
@@ -34,6 +37,7 @@ const COLUMNS: {
         links: [
             { href: "/progress", label: "Progress" },
             { href: "/workspaces", label: "Workspaces" },
+            { href: "/portfolio", label: "Skill Portfolio" },
             { href: "/bookmarks", label: "Bookmarks" },
             { href: "/login", label: "Sign in" },
         ],

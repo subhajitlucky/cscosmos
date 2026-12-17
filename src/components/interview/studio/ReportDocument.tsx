@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, Share2, Sparkles, Target, TrendingUp } from "lucide-react";
+import { ArrowRight, Mic, Share2, Sparkles, Target, TrendingUp } from "lucide-react";
 import {
   STUDIO_ROUND_LABELS,
   formatDuration,
@@ -10,7 +10,13 @@ import {
   summarizeReport,
   type StudioReport,
 } from "@/lib/interview-studio";
+import { aggregateVoiceMetrics, type VoiceMetrics } from "@/lib/interview-voice";
 import { RoundBadge, ScoreRing } from "./StudioVisuals";
+import {
+  AiFeedbackCard,
+  PracticeOutLoudCard,
+  VoiceDeliveryCard,
+} from "./VoiceDeliveryCard";
 import {
   formatStudioDate,
   formatStudioDateTime,
@@ -82,6 +88,13 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
   const summary = useMemo(() => summarizeReport(report), [report]);
   const track = getTrack(report.trackId);
   const isMixed = report.round === "mixed";
+  const voiceAnswerCount = report.answers.filter((answer) => answer.voice).length;
+  const sessionVoice = useMemo(() => {
+    const metrics = report.answers
+      .map((answer) => answer.voice)
+      .filter((item): item is VoiceMetrics => Boolean(item));
+    return aggregateVoiceMetrics(metrics);
+  }, [report]);
 
   return (
     <article
@@ -217,6 +230,43 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
           </div>
         </div>
       </header>
+
+      {/* Voice delivery */}
+      <section
+        aria-labelledby="report-voice-title"
+        className="studio-print-card glass-card rounded-2xl p-5 sm:p-6"
+      >
+        <div className="flex items-start gap-2.5">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300">
+            <Mic className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className={STUDIO_EYEBROW_CLASS}>Delivery</p>
+            <h2
+              id="report-voice-title"
+              className="mt-0.5 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+            >
+              Voice delivery
+            </h2>
+          </div>
+        </div>
+        {sessionVoice ? (
+          <>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Voice metrics were recorded for {voiceAnswerCount} of {report.answers.length}{" "}
+              {report.answers.length === 1 ? "answer" : "answers"}. Metrics are computed locally
+              from browser speech-to-text transcripts; audio is never stored.
+            </p>
+            <div className="mt-4">
+              <VoiceDeliveryCard metrics={sessionVoice} heading="Session voice totals" />
+            </div>
+          </>
+        ) : (
+          <div className="mt-3">
+            <PracticeOutLoudCard variant="report" />
+          </div>
+        )}
+      </section>
 
       {/* Strengths & growth */}
       <section aria-labelledby="report-insights-title" className="grid gap-4 md:grid-cols-2">
@@ -410,6 +460,15 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
                       </p>
                     ) : null}
                   </div>
+                ) : null}
+
+                {answer.voice ? <VoiceDeliveryCard metrics={answer.voice} /> : null}
+
+                {answer.aiFeedback ? (
+                  <AiFeedbackCard
+                    feedback={answer.aiFeedback}
+                    truncated={answer.aiFeedbackTruncated}
+                  />
                 ) : null}
               </div>
 

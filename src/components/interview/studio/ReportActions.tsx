@@ -76,7 +76,8 @@ export function ReportActions({
         if (!sharedAnswer) return false;
         return (
           (sharedAnswer.notesTruncated === true && answer.notesTruncated !== true) ||
-          (sharedAnswer.reflectionTruncated === true && answer.reflectionTruncated !== true)
+          (sharedAnswer.reflectionTruncated === true && answer.reflectionTruncated !== true) ||
+          (sharedAnswer.aiFeedbackTruncated === true && answer.aiFeedbackTruncated !== true)
         );
       });
     }

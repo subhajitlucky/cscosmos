@@ -1,4 +1,18 @@
 import { interviewQuestions } from "@/data/interview";
+import {
+  FILLER_IDS,
+  MAX_AI_FEEDBACK_LENGTH,
+  MAX_VOICE_FILLER_COUNT,
+  MAX_VOICE_PAUSE_COUNT,
+  MAX_VOICE_SENTENCE_WORDS,
+  MAX_VOICE_SPEAKING_SECONDS,
+  MAX_VOICE_WORD_COUNT,
+  MAX_VOICE_WPM,
+  getPacingFeedback,
+  getTopFillers,
+  sanitizeVoiceMetrics,
+  type VoiceMetrics,
+} from "./interview-voice";
 
 /**
  * Mock Interview Studio — pure, local-first engine.
@@ -2064,6 +2078,7 @@ export const REPORT_VERSION = 1 as const;
 export const MAX_SHARED_REPORT_LENGTH = 18_000;
 export const MAX_REPORT_NOTES_LENGTH = 4_000;
 export const MAX_REPORT_REFLECTION_LENGTH = 600;
+export const MAX_REPORT_AI_FEEDBACK_LENGTH = MAX_AI_FEEDBACK_LENGTH;
 export const MAX_NICKNAME_LENGTH = 24;
 export const MAX_REPORT_ID_LENGTH = 64;
 export const MAX_REPORT_TITLE_LENGTH = 160;
@@ -2092,6 +2107,11 @@ export interface ReportAnswer {
   /** Optional note added while self-scoring. */
   reflection?: string;
   reflectionTruncated?: boolean;
+  /** Optional locally computed voice delivery metrics (never audio or transcript). */
+  voice?: VoiceMetrics;
+  /** Optional AI feedback generated with the candidate's own provider key. */
+  aiFeedback?: string;
+  aiFeedbackTruncated?: boolean;
   scores: Record<string, StudioScore>;
 }
 
@@ -2117,6 +2137,8 @@ export interface ReportAnswerInput {
   questionId: string;
   notes?: string;
   reflection?: string;
+  voice?: VoiceMetrics;
+  aiFeedback?: string;
   scores: Record<string, number>;
 }
 
@@ -2152,8 +2174,21 @@ const REPORT_ANSWER_KEYS = [
   "notesTruncated",
   "reflection",
   "reflectionTruncated",
+  "voice",
+  "aiFeedback",
+  "aiFeedbackTruncated",
   "scores",
 ] as const;
+const REPORT_VOICE_KEYS = [
+  "wordCount",
+  "speakingSeconds",
+  "wordsPerMinute",
+  "fillerCounts",
+  "fillerTotal",
+  "longestSentenceWords",
+  "pauseCount",
+] as const;
+const FILLER_ID_SET = new Set<string>(FILLER_IDS);
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -2263,6 +2298,62 @@ function parseReportQuestion(
   return { id, round, title, prompt, timeMinutes };
 }
 
+function isBoundedVoiceInt(value: unknown, max: number): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= max
+  );
+}
+
+function parseReportVoiceMetrics(value: unknown): VoiceMetrics | null {
+  if (!isPlainRecord(value) || !hasOnlyKeys(value, REPORT_VOICE_KEYS)) return null;
+  const {
+    wordCount,
+    speakingSeconds,
+    wordsPerMinute,
+    fillerCounts,
+    fillerTotal,
+    longestSentenceWords,
+    pauseCount,
+  } = value;
+  if (!isBoundedVoiceInt(wordCount, MAX_VOICE_WORD_COUNT)) return null;
+  if (
+    typeof speakingSeconds !== "number" ||
+    !Number.isFinite(speakingSeconds) ||
+    speakingSeconds < 0 ||
+    speakingSeconds > MAX_VOICE_SPEAKING_SECONDS
+  ) {
+    return null;
+  }
+  if (!isBoundedVoiceInt(wordsPerMinute, MAX_VOICE_WPM)) return null;
+  if (!isBoundedVoiceInt(fillerTotal, MAX_VOICE_FILLER_COUNT)) return null;
+  if (!isPlainRecord(fillerCounts) || !hasOnlyKeys(fillerCounts, FILLER_IDS)) return null;
+  const parsedCounts: VoiceMetrics["fillerCounts"] = {};
+  for (const [key, count] of Object.entries(fillerCounts)) {
+    if (!FILLER_ID_SET.has(key)) return null;
+    if (!isBoundedVoiceInt(count, MAX_VOICE_FILLER_COUNT)) return null;
+    parsedCounts[key as keyof VoiceMetrics["fillerCounts"]] = count;
+  }
+  const parsed: VoiceMetrics = {
+    wordCount,
+    speakingSeconds,
+    wordsPerMinute,
+    fillerCounts: parsedCounts,
+    fillerTotal,
+  };
+  if (longestSentenceWords !== undefined) {
+    if (!isBoundedVoiceInt(longestSentenceWords, MAX_VOICE_SENTENCE_WORDS)) return null;
+    parsed.longestSentenceWords = longestSentenceWords;
+  }
+  if (pauseCount !== undefined) {
+    if (!isBoundedVoiceInt(pauseCount, MAX_VOICE_PAUSE_COUNT)) return null;
+    parsed.pauseCount = pauseCount;
+  }
+  return parsed;
+}
+
 function parseReportAnswer(value: unknown, question: ReportQuestion): ReportAnswer | null {
   if (!isPlainRecord(value) || !hasOnlyKeys(value, REPORT_ANSWER_KEYS)) return null;
   if (value.questionId !== question.id) return null;
@@ -2279,6 +2370,20 @@ function parseReportAnswer(value: unknown, question: ReportQuestion): ReportAnsw
     if (typeof value.reflectionTruncated !== "boolean") return null;
     if (value.reflection === undefined) return null;
   }
+  let voice: VoiceMetrics | undefined;
+  if (value.voice !== undefined) {
+    const parsedVoice = parseReportVoiceMetrics(value.voice);
+    if (!parsedVoice) return null;
+    voice = parsedVoice;
+  }
+  if (value.aiFeedback !== undefined) {
+    if (typeof value.aiFeedback !== "string") return null;
+    if (codePointLength(value.aiFeedback) > MAX_REPORT_AI_FEEDBACK_LENGTH) return null;
+  }
+  if (value.aiFeedbackTruncated !== undefined) {
+    if (typeof value.aiFeedbackTruncated !== "boolean") return null;
+    if (value.aiFeedback === undefined) return null;
+  }
   const scores = parseScoresStrict(question.round, value.scores);
   if (!scores) return null;
   return {
@@ -2287,6 +2392,9 @@ function parseReportAnswer(value: unknown, question: ReportQuestion): ReportAnsw
     ...(value.notesTruncated === true ? { notesTruncated: true } : {}),
     ...(typeof value.reflection === "string" ? { reflection: value.reflection } : {}),
     ...(value.reflectionTruncated === true ? { reflectionTruncated: true } : {}),
+    ...(voice ? { voice } : {}),
+    ...(typeof value.aiFeedback === "string" ? { aiFeedback: value.aiFeedback } : {}),
+    ...(value.aiFeedbackTruncated === true ? { aiFeedbackTruncated: true } : {}),
     scores,
   };
 }
@@ -2470,6 +2578,20 @@ export function createReport(input: CreateReportInput): StudioReport {
       trimmedReflection.length > 0
         ? truncateUnicode(trimmedReflection, MAX_REPORT_REFLECTION_LENGTH)
         : null;
+    let voice: VoiceMetrics | undefined;
+    if (raw.voice !== undefined && raw.voice !== null) {
+      const sanitizedVoice = sanitizeVoiceMetrics(raw.voice);
+      if (!sanitizedVoice) throw new Error(`Voice metrics for ${question.id} are invalid.`);
+      voice = sanitizedVoice;
+    }
+    if (raw.aiFeedback !== undefined && typeof raw.aiFeedback !== "string") {
+      throw new Error(`AI feedback for ${question.id} must be text.`);
+    }
+    const trimmedFeedback = (raw.aiFeedback ?? "").trim();
+    const aiFeedback =
+      trimmedFeedback.length > 0
+        ? truncateUnicode(trimmedFeedback, MAX_REPORT_AI_FEEDBACK_LENGTH)
+        : null;
     const scores = parseScoresStrict(question.round, raw.scores);
     if (!scores) {
       throw new RangeError(
@@ -2484,6 +2606,13 @@ export function createReport(input: CreateReportInput): StudioReport {
         ? {
             reflection: reflection.text,
             ...(reflection.truncated ? { reflectionTruncated: true } : {}),
+          }
+        : {}),
+      ...(voice ? { voice } : {}),
+      ...(aiFeedback
+        ? {
+            aiFeedback: aiFeedback.text,
+            ...(aiFeedback.truncated ? { aiFeedbackTruncated: true } : {}),
           }
         : {}),
       scores,
@@ -2527,6 +2656,7 @@ function normalizeReportForEncode(
   report: StudioReport,
   notesLimit: number,
   reflectionLimit: number,
+  aiFeedbackLimit: number,
 ): StudioReport {
   if (!isPlainRecord(report as unknown)) throw new Error("Report must be an object.");
   const input = report as unknown as Record<string, unknown>;
@@ -2589,6 +2719,28 @@ function normalizeReportForEncode(
       }
     }
 
+    // Voice metrics are strictly sanitized: only known numeric fields survive,
+    // so accidental transcript text or other unknown properties never leak.
+    let voice: VoiceMetrics | undefined;
+    if (raw.voice !== undefined && raw.voice !== null) {
+      const sanitizedVoice = sanitizeVoiceMetrics(raw.voice);
+      if (sanitizedVoice) voice = sanitizedVoice;
+    }
+
+    let aiFeedback: string | undefined;
+    let aiFeedbackTruncated = false;
+    if (raw.aiFeedback !== undefined && raw.aiFeedback !== null) {
+      if (typeof raw.aiFeedback !== "string") {
+        throw new Error(`AI feedback for ${question.id} must be text.`);
+      }
+      const trimmedFeedback = raw.aiFeedback.trim();
+      if (trimmedFeedback.length > 0) {
+        const truncated = truncateUnicode(trimmedFeedback, aiFeedbackLimit);
+        aiFeedback = truncated.text;
+        aiFeedbackTruncated = raw.aiFeedbackTruncated === true || truncated.truncated;
+      }
+    }
+
     const scores = parseScoresStrict(question.round, raw.scores);
     if (!scores) throw new Error(`Invalid scores for question ${question.id}.`);
 
@@ -2600,6 +2752,13 @@ function normalizeReportForEncode(
         ? {
             reflection,
             ...(reflectionTruncated ? { reflectionTruncated: true } : {}),
+          }
+        : {}),
+      ...(voice ? { voice } : {}),
+      ...(aiFeedback !== undefined
+        ? {
+            aiFeedback,
+            ...(aiFeedbackTruncated ? { aiFeedbackTruncated: true } : {}),
           }
         : {}),
       scores,
@@ -2669,12 +2828,20 @@ export function isValidShareToken(token: unknown): token is string {
 export function encodeReport(report: StudioReport): string {
   let notesLimit = MAX_REPORT_NOTES_LENGTH;
   let reflectionLimit = MAX_REPORT_REFLECTION_LENGTH;
+  let aiFeedbackLimit = MAX_REPORT_AI_FEEDBACK_LENGTH;
   for (let attempt = 0; attempt < 96; attempt += 1) {
-    const canonical = normalizeReportForEncode(report, notesLimit, reflectionLimit);
+    const canonical = normalizeReportForEncode(
+      report,
+      notesLimit,
+      reflectionLimit,
+      aiFeedbackLimit,
+    );
     const token = encodeReportToken(canonical);
     if (token.length <= MAX_SHARED_REPORT_LENGTH) return token;
     if (reflectionLimit > 0) {
       reflectionLimit = Math.floor(reflectionLimit / 2);
+    } else if (aiFeedbackLimit > 0) {
+      aiFeedbackLimit = Math.floor(aiFeedbackLimit / 2);
     } else if (notesLimit > 0) {
       const next = Math.floor(notesLimit * 0.7);
       notesLimit = next < notesLimit ? next : notesLimit - 1;
@@ -3002,6 +3169,34 @@ export function reportToMarkdown(report: StudioReport): string {
         lines.push("");
         lines.push("_Reflection was shortened to fit the shared report._");
       }
+    }
+    if (answer.voice) {
+      const pacing = getPacingFeedback(answer.voice.wordsPerMinute);
+      const topFillers = getTopFillers(answer.voice.fillerCounts, 5);
+      lines.push("");
+      lines.push("**Voice delivery**");
+      lines.push("");
+      lines.push(
+        `- Words: ${answer.voice.wordCount} · Pace: ${answer.voice.wordsPerMinute > 0 ? `${answer.voice.wordsPerMinute} wpm` : "n/a"} (${pacing.label}) · Speaking time: ${formatDuration(answer.voice.speakingSeconds)}`,
+      );
+      lines.push(
+        `- Fillers: ${answer.voice.fillerTotal}${topFillers.length > 0 ? ` (${topFillers.map((filler) => `${filler.label} ×${filler.count}`).join(", ")})` : ""}`,
+      );
+      if (answer.voice.pauseCount !== undefined) {
+        lines.push(`- Pauses between recorded segments: ${answer.voice.pauseCount}`);
+      }
+    }
+    if (answer.aiFeedback) {
+      lines.push("");
+      lines.push("**AI feedback (BYO key)**");
+      lines.push("");
+      lines.push(answer.aiFeedback);
+      if (answer.aiFeedbackTruncated) {
+        lines.push("");
+        lines.push("_AI feedback was shortened to fit the shared report._");
+      }
+      lines.push("");
+      lines.push("_AI-generated feedback can be inaccurate; use your own judgment._");
     }
     lines.push("");
     lines.push("**Rubric**");

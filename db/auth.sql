@@ -191,3 +191,132 @@ BEGIN
   END LOOP;
 END
 $$;
+
+-- ===== Public Skill Portfolio =====
+-- Public Skill Portfolios. Free and auth-gated at the application layer;
+-- browser-facing roles have no table privileges (see the RLS/revoke block below).
+--
+-- Idempotent: safe to apply repeatedly. Later merge this block into db/auth.sql
+-- right after the cscosmos_users table (and add cscosmos_portfolios to the
+-- existing RLS/REVOKE block there).
+CREATE TABLE IF NOT EXISTS cscosmos_portfolios (
+  user_id BIGINT PRIMARY KEY REFERENCES cscosmos_users(id) ON DELETE CASCADE,
+  handle TEXT UNIQUE NOT NULL,
+  display_name TEXT NOT NULL,
+  headline TEXT,
+  bio TEXT,
+  show_mastery BOOLEAN NOT NULL DEFAULT TRUE,
+  show_certificates BOOLEAN NOT NULL DEFAULT TRUE,
+  show_reports BOOLEAN NOT NULL DEFAULT TRUE,
+  show_notes BOOLEAN NOT NULL DEFAULT FALSE,
+  featured_certificate_ids UUID[] NOT NULL DEFAULT '{}',
+  report_links JSONB NOT NULL DEFAULT '[]'::jsonb,
+  notes_snippet TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS cscosmos_portfolios_handle_idx
+  ON cscosmos_portfolios (handle);
+
+ALTER TABLE cscosmos_portfolios ENABLE ROW LEVEL SECURITY;
+
+DO $$
+DECLARE
+  role_name TEXT;
+BEGIN
+  FOR role_name IN
+    SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')
+  LOOP
+    EXECUTE format(
+      'REVOKE ALL PRIVILEGES ON TABLE cscosmos_portfolios FROM %I',
+      role_name
+    );
+  END LOOP;
+END
+$$;
+
+-- ===== Live Study Rooms =====
+-- Live Study Rooms: free, guest-friendly synchronized study sessions.
+-- Idempotent and Postgres 16 compatible. Safe to merge into db/auth.sql later.
+-- The app talks to Postgres only through its server-side role; RLS is enabled
+-- and browser-facing roles (anon/authenticated) are explicitly revoked below.
+
+CREATE TABLE IF NOT EXISTS cscosmos_study_rooms (
+  id UUID PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  topic_path TEXT NOT NULL,
+  topic_title TEXT NOT NULL,
+  topic_domain TEXT,
+  host_token_hash TEXT NOT NULL,
+  step_index INTEGER NOT NULL DEFAULT 0,
+  step_count INTEGER NOT NULL DEFAULT 1,
+  timer_duration_seconds INTEGER NOT NULL DEFAULT 1500,
+  timer_started_at TIMESTAMPTZ,
+  timer_remaining_seconds INTEGER NOT NULL DEFAULT 1500,
+  timer_running BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  expires_at TIMESTAMPTZ NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS cscosmos_study_rooms_expires_at_idx
+  ON cscosmos_study_rooms (expires_at);
+
+CREATE TABLE IF NOT EXISTS cscosmos_study_room_members (
+  room_id UUID NOT NULL REFERENCES cscosmos_study_rooms(id) ON DELETE CASCADE,
+  member_id TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('host', 'member')),
+  last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (room_id, member_id)
+);
+
+CREATE INDEX IF NOT EXISTS cscosmos_study_room_members_room_seen_idx
+  ON cscosmos_study_room_members (room_id, last_seen_at);
+
+CREATE INDEX IF NOT EXISTS cscosmos_study_room_members_last_seen_idx
+  ON cscosmos_study_room_members (last_seen_at);
+
+CREATE TABLE IF NOT EXISTS cscosmos_study_room_messages (
+  id BIGSERIAL PRIMARY KEY,
+  room_id UUID NOT NULL REFERENCES cscosmos_study_rooms(id) ON DELETE CASCADE,
+  member_id TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  body TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS cscosmos_study_room_messages_room_id_idx
+  ON cscosmos_study_room_messages (room_id, id);
+
+ALTER TABLE cscosmos_study_rooms ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_study_room_members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_study_room_messages ENABLE ROW LEVEL SECURITY;
+
+DO $$
+DECLARE
+  role_name TEXT;
+  seq_name TEXT;
+BEGIN
+  FOR role_name IN
+    SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')
+  LOOP
+    EXECUTE format(
+      'REVOKE ALL PRIVILEGES ON TABLE cscosmos_study_rooms, cscosmos_study_room_members, cscosmos_study_room_messages FROM %I',
+      role_name
+    );
+    FOR seq_name IN
+      SELECT s FROM unnest(ARRAY[
+        'cscosmos_study_room_messages_id_seq'
+      ]) AS s
+    LOOP
+      IF to_regclass(seq_name) IS NOT NULL THEN
+        EXECUTE format('REVOKE ALL PRIVILEGES ON SEQUENCE %I FROM %I', seq_name, role_name);
+      END IF;
+    END LOOP;
+  END LOOP;
+END
+$$;

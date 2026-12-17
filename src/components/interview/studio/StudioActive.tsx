@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -14,7 +14,10 @@ import {
   Clock3,
   Flag,
   Lightbulb,
+  Mic,
   Save,
+  Square,
+  X,
 } from "lucide-react";
 import {
   STUDIO_ROUND_LABELS,
@@ -35,16 +38,42 @@ import {
   STUDIO_EYEBROW_CLASS,
 } from "./studio-helpers";
 import type { DraftStatus, FinishReason } from "./studio-draft";
+import {
+  DEFAULT_VOICE_LANGUAGE,
+  INITIAL_VOICE_STATE,
+  VOICE_LANGUAGES,
+  appendTranscript,
+  applyTranscriptEvent,
+  computeVoiceMetrics,
+  createSpeechRecognition,
+  createTranscriptState,
+  formatVoiceDuration,
+  formatVoiceMetricsSummary,
+  getFinalTranscript,
+  getInterimTranscript,
+  getPreviewTranscript,
+  isSpeechRecognitionSupported,
+  recomputeVoiceMetrics,
+  reduceVoiceState,
+  type SpeechRecognitionLike,
+  type TranscriptState,
+  type VoiceAction,
+  type VoiceMetrics,
+  type VoiceSegment,
+  type VoiceState,
+} from "@/lib/interview-voice";
 
 interface StudioActiveProps {
   session: StudioSession;
   nickname: string;
   index: number;
   answers: Record<string, string>;
+  voice: Record<string, VoiceMetrics>;
   deadlineMs: number;
   draftStatus: DraftStatus;
   onIndexChange: (index: number) => void;
   onAnswerChange: (questionId: string, value: string) => void;
+  onVoiceChange: (questionId: string, metrics: VoiceMetrics | null) => void;
   onFinish: (reason: FinishReason) => void;
 }
 
@@ -68,16 +97,24 @@ export function StudioActive({
   nickname,
   index,
   answers,
+  voice,
   deadlineMs,
   draftStatus,
   onIndexChange,
   onAnswerChange,
+  onVoiceChange,
   onFinish,
 }: StudioActiveProps) {
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [tipsOpen, setTipsOpen] = useState<Record<string, boolean>>({});
   const [confirmFinish, setConfirmFinish] = useState(false);
   const confirmRef = useRef<HTMLButtonElement>(null);
+  const [voiceState, setVoiceState] = useState<VoiceState>(INITIAL_VOICE_STATE);
+  const [recognitionSupported, setRecognitionSupported] = useState<boolean | null>(null);
+  const [language, setLanguage] = useState(DEFAULT_VOICE_LANGUAGE);
+  const [previewFinal, setPreviewFinal] = useState("");
+  const [previewInterim, setPreviewInterim] = useState("");
+  const [liveElapsed, setLiveElapsed] = useState(0);
 
   const currentIndex = Math.min(Math.max(index, 0), session.questions.length - 1);
   const prompt = session.questions[currentIndex];
@@ -111,6 +148,311 @@ export function StudioActive({
   ).length;
   const isTipsOpen = Boolean(tipsOpen[prompt.id]);
   const bankReference = getPromptBankReference(prompt);
+
+  /* --------------------------- Voice dictation --------------------------- */
+  const voiceStateRef = useRef<VoiceState>(INITIAL_VOICE_STATE);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const transcriptRef = useRef<TranscriptState>(createTranscriptState());
+  const preRecordingTextRef = useRef("");
+  const stopIntentRef = useRef<"keep" | "discard" | null>(null);
+  const stopRequestedAtRef = useRef(0);
+  const failedRef = useRef(false);
+  const segmentStartMsRef = useRef(0);
+  const segmentTimelineStartRef = useRef(0);
+  const stopTimerRef = useRef<number | null>(null);
+  const recordingLogRef = useRef<
+    Record<string, { originMs: number; segments: VoiceSegment[] }>
+  >({});
+  const lastPromptIdRef = useRef(prompt.id);
+  const languageRef = useRef(language);
+  languageRef.current = language;
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
+  const voiceRef = useRef(voice);
+  voiceRef.current = voice;
+  const promptRef = useRef(prompt);
+  promptRef.current = prompt;
+  const onAnswerChangeRef = useRef(onAnswerChange);
+  onAnswerChangeRef.current = onAnswerChange;
+  const onVoiceChangeRef = useRef(onVoiceChange);
+  onVoiceChangeRef.current = onVoiceChange;
+
+  const transitionVoice = useCallback((action: VoiceAction) => {
+    const next = reduceVoiceState(voiceStateRef.current, action);
+    voiceStateRef.current = next;
+    setVoiceState(next);
+  }, []);
+
+  const clearStopTimer = useCallback(() => {
+    if (stopTimerRef.current !== null) {
+      window.clearTimeout(stopTimerRef.current);
+      stopTimerRef.current = null;
+    }
+  }, []);
+
+  const cancelActiveRecognition = useCallback(
+    (resetUi: boolean) => {
+      const rec = recognitionRef.current;
+      if (rec) {
+        rec.onresult = null;
+        rec.onerror = null;
+        rec.onend = null;
+        rec.onstart = null;
+        try {
+          if (typeof rec.abort === "function") rec.abort();
+          else rec.stop();
+        } catch {
+          // The recognition instance may already be closed.
+        }
+        recognitionRef.current = null;
+      }
+      clearStopTimer();
+      stopIntentRef.current = null;
+      stopRequestedAtRef.current = 0;
+      failedRef.current = false;
+      transcriptRef.current = createTranscriptState();
+      if (resetUi) {
+        setPreviewFinal("");
+        setPreviewInterim("");
+        setLiveElapsed(0);
+        const status = voiceStateRef.current.status;
+        if (status === "listening" || status === "stopping") {
+          transitionVoice({ type: "stopped" });
+        } else if (status === "error") {
+          transitionVoice({ type: "dismiss" });
+        }
+      }
+    },
+    [clearStopTimer, transitionVoice],
+  );
+
+  const finishSegment = useCallback(
+    (intent: "keep" | "discard", questionId: string) => {
+      clearStopTimer();
+      const rec = recognitionRef.current;
+      if (rec) {
+        rec.onresult = null;
+        rec.onerror = null;
+        rec.onend = null;
+        rec.onstart = null;
+        try {
+          if (typeof rec.abort === "function") rec.abort();
+        } catch {
+          // Ignore cleanup failures.
+        }
+      }
+      recognitionRef.current = null;
+
+      const stopAt = stopRequestedAtRef.current > 0 ? stopRequestedAtRef.current : Date.now();
+      const segSeconds = Math.max(0, (stopAt - segmentStartMsRef.current) / 1000);
+      const voiceText = getPreviewTranscript(transcriptRef.current);
+
+      if (intent === "keep") {
+        const existing = answersRef.current[questionId] ?? "";
+        const appended = appendTranscript(existing, voiceText);
+        if (appended !== existing) {
+          onAnswerChangeRef.current(questionId, appended);
+        }
+        const priorMetrics = voiceRef.current[questionId];
+        const priorSpeaking = priorMetrics?.speakingSeconds ?? 0;
+        let log = recordingLogRef.current[questionId];
+        if (!log) {
+          log = { originMs: segmentStartMsRef.current, segments: [] };
+          recordingLogRef.current[questionId] = log;
+        }
+        if (segSeconds > 0) {
+          const start = segmentTimelineStartRef.current;
+          log.segments.push({ startSeconds: start, endSeconds: start + segSeconds });
+        }
+        if (segSeconds >= 0.1 || voiceText.trim().length > 0) {
+          const totalSpeaking = priorSpeaking + segSeconds;
+          const metrics = computeVoiceMetrics({
+            transcript: appended,
+            recordingSeconds: totalSpeaking,
+            segments: log.segments,
+          });
+          onVoiceChangeRef.current(questionId, metrics);
+        }
+      } else {
+        const current = answersRef.current[questionId] ?? "";
+        if (current !== preRecordingTextRef.current) {
+          onAnswerChangeRef.current(questionId, preRecordingTextRef.current);
+        }
+      }
+
+      transcriptRef.current = createTranscriptState();
+      stopIntentRef.current = null;
+      stopRequestedAtRef.current = 0;
+      failedRef.current = false;
+      setPreviewFinal("");
+      setPreviewInterim("");
+      setLiveElapsed(0);
+      transitionVoice({ type: "stopped" });
+    },
+    [clearStopTimer, transitionVoice],
+  );
+
+  const handleStartRecording = useCallback(() => {
+    const status = voiceStateRef.current.status;
+    if (status === "listening" || status === "stopping") return;
+    const rec = createSpeechRecognition(languageRef.current);
+    if (!rec) {
+      transitionVoice({ type: "sync-support", supported: false });
+      return;
+    }
+
+    const questionId = promptRef.current.id;
+    preRecordingTextRef.current = answersRef.current[questionId] ?? "";
+    transcriptRef.current = createTranscriptState();
+    stopIntentRef.current = null;
+    stopRequestedAtRef.current = 0;
+    failedRef.current = false;
+    clearStopTimer();
+    setPreviewFinal("");
+    setPreviewInterim("");
+    setLiveElapsed(0);
+
+    const now = Date.now();
+    const priorSpeaking = voiceRef.current[questionId]?.speakingSeconds ?? 0;
+    let log = recordingLogRef.current[questionId];
+    if (!log) {
+      log =
+        priorSpeaking > 0
+          ? {
+              originMs: now - priorSpeaking * 1000,
+              segments: [{ startSeconds: 0, endSeconds: priorSpeaking }],
+            }
+          : { originMs: now, segments: [] };
+      recordingLogRef.current[questionId] = log;
+    }
+    segmentStartMsRef.current = now;
+    segmentTimelineStartRef.current = Math.max(0, (now - log.originMs) / 1000);
+
+    rec.onresult = (event) => {
+      if (recognitionRef.current !== rec) return;
+      transcriptRef.current = applyTranscriptEvent(transcriptRef.current, event);
+      setPreviewFinal(getFinalTranscript(transcriptRef.current));
+      setPreviewInterim(getInterimTranscript(transcriptRef.current));
+    };
+    rec.onerror = (event) => {
+      if (recognitionRef.current !== rec) return;
+      const code = typeof event?.error === "string" ? event.error : "unknown";
+      if (code === "aborted" && stopIntentRef.current) return;
+      failedRef.current = true;
+      clearStopTimer();
+      rec.onresult = null;
+      rec.onerror = null;
+      rec.onend = null;
+      rec.onstart = null;
+      try {
+        if (typeof rec.abort === "function") rec.abort();
+        else rec.stop();
+      } catch {
+        // Ignore cleanup failures.
+      }
+      recognitionRef.current = null;
+      stopIntentRef.current = null;
+      stopRequestedAtRef.current = 0;
+      transcriptRef.current = createTranscriptState();
+      setPreviewFinal("");
+      setPreviewInterim("");
+      setLiveElapsed(0);
+      transitionVoice({ type: "error", code });
+    };
+    rec.onend = () => {
+      if (recognitionRef.current !== rec) return;
+      if (failedRef.current) return;
+      const intent = stopIntentRef.current === "discard" ? "discard" : "keep";
+      finishSegment(intent, questionId);
+    };
+
+    recognitionRef.current = rec;
+    transitionVoice({ type: "start" });
+    try {
+      rec.start();
+    } catch {
+      rec.onresult = null;
+      rec.onerror = null;
+      rec.onend = null;
+      rec.onstart = null;
+      recognitionRef.current = null;
+      transcriptRef.current = createTranscriptState();
+      setPreviewFinal("");
+      setPreviewInterim("");
+      setLiveElapsed(0);
+      transitionVoice({ type: "error", code: "unknown" });
+    }
+  }, [clearStopTimer, finishSegment, transitionVoice]);
+
+  const handleStopRecording = useCallback(
+    (intent: "keep" | "discard") => {
+      const status = voiceStateRef.current.status;
+      if (status !== "listening" && status !== "stopping") return;
+      if (stopIntentRef.current) return;
+      const questionId = promptRef.current.id;
+      stopIntentRef.current = intent;
+      stopRequestedAtRef.current = Date.now();
+      transitionVoice({ type: "stop" });
+      const rec = recognitionRef.current;
+      if (!rec) {
+        finishSegment(intent, questionId);
+        return;
+      }
+      clearStopTimer();
+      try {
+        rec.stop();
+      } catch {
+        finishSegment(intent, questionId);
+        return;
+      }
+      stopTimerRef.current = window.setTimeout(() => {
+        stopTimerRef.current = null;
+        if (recognitionRef.current === rec) finishSegment(intent, questionId);
+      }, 1500);
+    },
+    [clearStopTimer, finishSegment, transitionVoice],
+  );
+
+  useEffect(() => {
+    const supported = isSpeechRecognitionSupported();
+    setRecognitionSupported(supported);
+    transitionVoice({ type: "sync-support", supported });
+  }, [transitionVoice]);
+
+  useEffect(() => {
+    if (voiceState.status !== "listening" && voiceState.status !== "stopping") return;
+    const tick = () => {
+      const now = Date.now();
+      const end =
+        stopRequestedAtRef.current > 0
+          ? Math.min(now, stopRequestedAtRef.current)
+          : now;
+      setLiveElapsed(Math.max(0, (end - segmentStartMsRef.current) / 1000));
+    };
+    tick();
+    const id = window.setInterval(tick, 200);
+    return () => window.clearInterval(id);
+  }, [voiceState.status]);
+
+  useEffect(() => {
+    if (lastPromptIdRef.current === prompt.id) return;
+    lastPromptIdRef.current = prompt.id;
+    cancelActiveRecognition(true);
+  }, [prompt.id, cancelActiveRecognition]);
+
+  useEffect(() => {
+    return () => {
+      cancelActiveRecognition(false);
+    };
+  }, [cancelActiveRecognition]);
+
+  const isListening = voiceState.status === "listening";
+  const isStopping = voiceState.status === "stopping";
+  const isRecording = isListening || isStopping;
+  const storedVoiceMetrics = voice[prompt.id];
+  const savedVoiceMetrics = storedVoiceMetrics
+    ? recomputeVoiceMetrics(storedVoiceMetrics, notes)
+    : undefined;
 
   const timerIsCritical = expired || remaining <= 10;
   const timerIsWarning = !timerIsCritical && remaining <= 60;
@@ -364,12 +706,154 @@ export function StudioActive({
           </div>
         </div>
 
+        <div
+          role="group"
+          aria-label="Voice dictation"
+          className="mt-3 rounded-xl border border-border/80 bg-background/60 p-3 sm:p-4"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            {!isRecording ? (
+              <button
+                type="button"
+                onClick={handleStartRecording}
+                disabled={recognitionSupported !== true}
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+                Record voice answer
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleStopRecording("keep")}
+                  disabled={isStopping}
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <Square className="h-3.5 w-3.5" aria-hidden="true" />
+                  Stop &amp; keep
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStopRecording("discard")}
+                  disabled={isStopping}
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  Stop &amp; discard
+                </button>
+              </>
+            )}
+
+            <div className="flex min-w-0 items-center gap-1.5">
+              <label
+                htmlFor={`studio-voice-lang-${prompt.id}`}
+                className="text-[11px] font-medium text-muted-foreground"
+              >
+                Language
+              </label>
+              <select
+                id={`studio-voice-lang-${prompt.id}`}
+                aria-label="Dictation language"
+                value={language}
+                onChange={(event) => setLanguage(event.target.value)}
+                disabled={recognitionSupported !== true || isRecording}
+                className="h-10 max-w-[11rem] rounded-lg border border-border bg-background px-2 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {VOICE_LANGUAGES.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {isRecording ? (
+              <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-200">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-rose-500 animate-pulse motion-reduce:animate-none"
+                />
+                <span role="status" aria-live="polite">
+                  {isStopping ? "Finishing…" : "Listening…"}
+                </span>
+                <span
+                  className="font-mono tabular-nums"
+                  aria-label={`Elapsed recording time ${formatVoiceDuration(liveElapsed)}`}
+                >
+                  {formatVoiceDuration(liveElapsed)}
+                </span>
+              </span>
+            ) : null}
+          </div>
+
+          {recognitionSupported === false ? (
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Voice input works in Chrome/Edge/Safari; you can keep typing.
+            </p>
+          ) : null}
+
+          {voiceState.status === "error" && voiceState.message ? (
+            <p
+              role="alert"
+              className="mt-2 rounded-lg border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-700 dark:text-rose-200"
+            >
+              {voiceState.message}
+            </p>
+          ) : null}
+
+          {isRecording || previewFinal || previewInterim ? (
+            <div
+              className="mt-3 rounded-lg border border-border/70 bg-background p-3"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
+                Live transcript preview
+              </p>
+              <p className="mt-1 min-h-[1.25rem] whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
+                {previewFinal || previewInterim ? (
+                  <>
+                    {previewFinal}
+                    {previewFinal && previewInterim ? " " : ""}
+                    {previewInterim ? (
+                      <span className="text-muted-foreground">{previewInterim}</span>
+                    ) : null}
+                  </>
+                ) : (
+                  <span className="text-muted-foreground">
+                    Speak your answer — words appear here as they are recognized.
+                  </span>
+                )}
+              </p>
+            </div>
+          ) : null}
+
+          {!isRecording && savedVoiceMetrics ? (
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Voice take saved:{" "}
+              <span className="font-medium text-foreground">
+                {formatVoiceMetricsSummary(savedVoiceMetrics)}
+              </span>
+              . Record again to add another segment.
+            </p>
+          ) : null}
+
+          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+            Voice input uses your browser&apos;s built-in speech recognition (Chrome/Edge/Safari).
+            CSCosmos does not record, save, or upload audio; your browser&apos;s speech service may
+            process it. Transcript text is added to your answer and saved in this browser&apos;s
+            draft.
+          </p>
+        </div>
+
         <textarea
           id={`studio-answer-${prompt.id}`}
           value={notes}
           onChange={(event) => onAnswerChange(prompt.id, event.target.value)}
           placeholder={answerPlaceholder(prompt.round)}
           aria-describedby="studio-answer-help studio-draft-status"
+          readOnly={isRecording}
           spellCheck
           autoComplete="off"
           className="mt-3 min-h-[240px] w-full resize-y rounded-xl border border-border bg-background p-4 font-mono text-sm leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:min-h-[280px]"

@@ -107,11 +107,39 @@ export default async function ProgressPage() {
             Mastery &amp; daily plan
           </Link>
           <Link
+            href="/arena"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
+          >
+            <Target className="h-3.5 w-3.5 text-sky-700 dark:text-sky-300" aria-hidden="true" />
+            Adaptive Arena
+          </Link>
+          <Link
             href="/assessments"
             className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
           >
             <Award className="h-3.5 w-3.5 text-amber-700 dark:text-amber-300" aria-hidden="true" />
             Verified assessments
+          </Link>
+          <Link
+            href="/revision"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
+          >
+            <FileText className="h-3.5 w-3.5 text-violet-700 dark:text-violet-300" aria-hidden="true" />
+            Revision sheets
+          </Link>
+          <Link
+            href="/rooms"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
+          >
+            <Target className="h-3.5 w-3.5 text-orange-700 dark:text-orange-300" aria-hidden="true" />
+            Live study rooms
+          </Link>
+          <Link
+            href="/portfolio"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
+          >
+            <Award className="h-3.5 w-3.5 text-rose-700 dark:text-rose-300" aria-hidden="true" />
+            Skill portfolio
           </Link>
           <Link
             href="/notes"

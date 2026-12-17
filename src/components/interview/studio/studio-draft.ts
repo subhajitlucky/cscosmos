@@ -12,6 +12,11 @@ import {
   type StudioSession,
   type TrackId,
 } from "@/lib/interview-studio";
+import {
+  MAX_AI_FEEDBACK_LENGTH,
+  sanitizeVoiceMetrics,
+  type VoiceMetrics,
+} from "@/lib/interview-voice";
 
 export const DRAFT_STORAGE_KEY = "cscosmos:interview-studio:draft:v1";
 export const DRAFT_VERSION = 1 as const;
@@ -35,6 +40,10 @@ export interface StudioDraft {
   answers: Record<string, string>;
   scores: Record<string, Partial<Record<string, StudioScore>>>;
   reflections: Record<string, string>;
+  /** Optional per-question voice delivery metrics (additive; old drafts lack it). */
+  voice: Record<string, VoiceMetrics>;
+  /** Optional per-question AI feedback text (additive; old drafts lack it). */
+  aiFeedback: Record<string, string>;
   index: number;
   scoringIndex: number;
   startedAtMs: number;
@@ -149,6 +158,10 @@ export function parseDraft(raw: string | null | undefined): StudioDraft | null {
 
   const answers: Record<string, string> = {};
   const reflections: Record<string, string> = {};
+  const rawVoiceMap = isRecord(value.voice) ? value.voice : null;
+  const rawAiFeedbackMap = isRecord(value.aiFeedback) ? value.aiFeedback : null;
+  const voice: Record<string, VoiceMetrics> = {};
+  const aiFeedback: Record<string, string> = {};
   for (const questionId of questionIds) {
     const rawAnswer =
       isRecord(value.answers) && typeof value.answers[questionId] === "string"
@@ -160,6 +173,18 @@ export function parseDraft(raw: string | null | undefined): StudioDraft | null {
         ? (value.reflections[questionId] as string)
         : "";
     reflections[questionId] = rawReflection.slice(0, MAX_DRAFT_REFLECTION_LENGTH);
+    const rawVoice = rawVoiceMap ? rawVoiceMap[questionId] : undefined;
+    if (rawVoice !== undefined) {
+      const sanitizedVoice = sanitizeVoiceMetrics(rawVoice);
+      if (sanitizedVoice) voice[questionId] = sanitizedVoice;
+    }
+    const rawFeedback = rawAiFeedbackMap ? rawAiFeedbackMap[questionId] : undefined;
+    if (typeof rawFeedback === "string" && rawFeedback.trim().length > 0) {
+      aiFeedback[questionId] = truncateUnicode(
+        rawFeedback.trim(),
+        MAX_AI_FEEDBACK_LENGTH,
+      ).text;
+    }
   }
 
   const rawScores = isRecord(value.scores) ? value.scores : null;
@@ -227,6 +252,8 @@ export function parseDraft(raw: string | null | undefined): StudioDraft | null {
     answers,
     scores,
     reflections,
+    voice,
+    aiFeedback,
     index,
     scoringIndex,
     startedAtMs: value.startedAtMs,

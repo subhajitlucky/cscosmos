@@ -29,11 +29,16 @@ import {
 import { DifficultyBadge, RoundBadge } from "./StudioVisuals";
 import { countNoteWords, scrollPageToTop, STUDIO_EYEBROW_CLASS } from "./studio-helpers";
 import type { DraftStatus, FinishReason } from "./studio-draft";
+import { recomputeVoiceMetrics, type VoiceMetrics } from "@/lib/interview-voice";
+import { VoiceDeliveryCard, PracticeOutLoudCard } from "./VoiceDeliveryCard";
+import { AiFeedbackPanel } from "./AiFeedbackPanel";
 
 interface StudioScoringProps {
   session: StudioSession;
   nickname: string;
   answers: Record<string, string>;
+  voice: Record<string, VoiceMetrics>;
+  aiFeedback: Record<string, string>;
   scores: Record<string, Partial<Record<string, StudioScore>>>;
   reflections: Record<string, string>;
   scoringIndex: number;
@@ -42,6 +47,7 @@ interface StudioScoringProps {
   draftStatus: DraftStatus;
   onScoreChange: (questionId: string, criterionId: string, score: StudioScore) => void;
   onReflectionChange: (questionId: string, value: string) => void;
+  onAiFeedbackChange: (questionId: string, feedback: string | null) => void;
   onScoringIndexChange: (index: number) => void;
   onSave: () => void;
   errorMessage?: string | null;
@@ -56,6 +62,8 @@ export function StudioScoring({
   session,
   nickname,
   answers,
+  voice,
+  aiFeedback,
   scores,
   reflections,
   scoringIndex,
@@ -64,6 +72,7 @@ export function StudioScoring({
   draftStatus,
   onScoreChange,
   onReflectionChange,
+  onAiFeedbackChange,
   onScoringIndexChange,
   onSave,
   errorMessage = null,
@@ -101,6 +110,11 @@ export function StudioScoring({
   const answerText = answers[question.id] ?? "";
   const answerWords = countNoteWords(answerText);
   const reflection = reflections[question.id] ?? "";
+  const storedVoice = voice[question.id];
+  const currentVoice = storedVoice
+    ? recomputeVoiceMetrics(storedVoice, answerText)
+    : undefined;
+  const currentAiFeedback = aiFeedback[question.id];
 
   const draftLabel =
     draftStatus === "saved"
@@ -300,6 +314,14 @@ export function StudioScoring({
           </div>
         </details>
 
+        <div className="mt-4">
+          {currentVoice ? (
+            <VoiceDeliveryCard metrics={currentVoice} />
+          ) : (
+            <PracticeOutLoudCard variant="scoring" />
+          )}
+        </div>
+
         <div className="mt-6">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
@@ -438,6 +460,19 @@ export function StudioScoring({
             {reflection.length}/{MAX_REPORT_REFLECTION_LENGTH}
           </p>
         </div>
+
+        <AiFeedbackPanel
+          questionId={question.id}
+          trackName={track.name}
+          roundLabel={STUDIO_ROUND_LABELS[question.round]}
+          questionTitle={question.title}
+          questionPrompt={question.prompt}
+          rubric={rubric}
+          answer={answerText}
+          metrics={currentVoice ?? null}
+          feedback={currentAiFeedback}
+          onFeedbackChange={onAiFeedbackChange}
+        />
 
         <div className="mt-6 space-y-3 border-t border-border/70 pt-5">
           {errorMessage ? (

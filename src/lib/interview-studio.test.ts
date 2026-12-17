@@ -6,6 +6,7 @@ import {
   MAX_HISTORY_REPORTS,
   MAX_NICKNAME_LENGTH,
   MAX_QUESTIONS,
+  MAX_REPORT_AI_FEEDBACK_LENGTH,
   MAX_REPORT_NOTES_LENGTH,
   MAX_REPORT_REFLECTION_LENGTH,
   MAX_SHARED_REPORT_LENGTH,
@@ -80,6 +81,7 @@ import {
   type StudioRoundChoice,
   type TrackId,
 } from "./interview-studio";
+import { computeVoiceMetrics, type VoiceMetrics } from "./interview-voice";
 
 /* -------------------------------------------------------------------------- */
 /*  Test helpers                                                              */
@@ -111,6 +113,8 @@ interface TestReportOptions {
   durationSeconds?: number;
   notes?: (prompt: StudioPrompt, index: number) => string | undefined;
   reflection?: (prompt: StudioPrompt, index: number) => string | undefined;
+  voice?: (prompt: StudioPrompt, index: number) => VoiceMetrics | undefined;
+  aiFeedback?: (prompt: StudioPrompt, index: number) => string | undefined;
   scores?: (prompt: StudioPrompt, index: number) => Record<string, number>;
 }
 
@@ -125,6 +129,8 @@ function makeTestReport(options: TestReportOptions = {}): StudioReport {
     questionId: prompt.id,
     notes: options.notes ? options.notes(prompt, index) : `Notes for ${prompt.id}`,
     reflection: options.reflection ? options.reflection(prompt, index) : undefined,
+    voice: options.voice ? options.voice(prompt, index) : undefined,
+    aiFeedback: options.aiFeedback ? options.aiFeedback(prompt, index) : undefined,
     scores: options.scores ? options.scores(prompt, index) : uniformScores(prompt.round, 4),
   }));
   return createReport({
@@ -1185,6 +1191,220 @@ describe("shareable report encoding", () => {
     expect(parseSharedReport("#r=abc")).toBeNull();
     expect(parseSharedReport("", "")).toBeNull();
     expect(parseSharedReport(null, null)).toBeNull();
+  });
+});
+
+/* -------------------------------------------------------------------------- */
+/*  Voice metrics & optional AI feedback in reports                           */
+/* -------------------------------------------------------------------------- */
+
+describe("voice delivery metrics and AI feedback in reports", () => {
+  const sampleVoice: VoiceMetrics = {
+    wordCount: 86,
+    speakingSeconds: 42.5,
+    wordsPerMinute: 121,
+    fillerCounts: { um: 2, like: 1, "you know": 1 },
+    fillerTotal: 4,
+    longestSentenceWords: 19,
+    pauseCount: 2,
+  };
+  const sampleFeedback =
+    "Strength: clear structure.\nGrowth area: quantify impact.\nNext step: add one metric per story.";
+
+  it("round-trips optional voice metrics and AI feedback per answer", () => {
+    const report = makeTestReport({
+      trackId: "backend-engineer",
+      round: "mixed",
+      count: 2,
+      seed: 77,
+      voice: (_prompt, index) => (index === 0 ? sampleVoice : undefined),
+      aiFeedback: () => sampleFeedback,
+    });
+    expect(report.answers[0].voice).toEqual(sampleVoice);
+    expect("voice" in report.answers[1]).toBe(false);
+    expect(report.answers[0].aiFeedback).toBe(sampleFeedback);
+    expect(report.answers[1].aiFeedback).toBe(sampleFeedback);
+
+    const token = encodeReport(report);
+    expect(token.length).toBeLessThanOrEqual(MAX_SHARED_REPORT_LENGTH);
+    const decoded = decodeReport(token);
+    expect(decoded).toEqual(report);
+    expect(decoded?.answers[0].voice).toEqual(sampleVoice);
+    expect(decoded?.answers[0].aiFeedback).toBe(sampleFeedback);
+
+    const markdown = reportToMarkdown(report);
+    expect(markdown).toContain("**Voice delivery**");
+    expect(markdown).toContain("121 wpm");
+    expect(markdown).toContain("um ×2");
+    expect(markdown).toContain("**AI feedback (BYO key)**");
+    expect(markdown).toContain("Strength: clear structure.");
+  });
+
+  it("keeps older report links without voice or AI fields unchanged", () => {
+    const legacyReport = makeTestReport({ seed: 13, count: 1 });
+    const legacyRaw = toRawPayload(legacyReport);
+    expect(legacyRaw.voice).toBeUndefined();
+    const legacyToken = encodeRawPayload(legacyRaw);
+    const decoded = decodeReport(legacyToken);
+    expect(decoded).toEqual(legacyReport);
+    expect(decoded?.answers[0]).not.toHaveProperty("voice");
+    expect(decoded?.answers[0]).not.toHaveProperty("aiFeedback");
+    expect(decoded?.answers[0]).not.toHaveProperty("aiFeedbackTruncated");
+
+    const reEncoded = encodeReport(decoded as StudioReport);
+    const rawJson = Buffer.from(reEncoded, "base64url").toString("utf8");
+    expect(rawJson).not.toContain("voice");
+    expect(rawJson).not.toContain("aiFeedback");
+    expect(decodeReport(reEncoded)).toEqual(legacyReport);
+  });
+
+  it("truncates overlong AI feedback and sanitizes voice metrics without carrying PII", () => {
+    const hugeFeedback = `🧭${"x".repeat(MAX_REPORT_AI_FEEDBACK_LENGTH + 50)}`;
+    const report = makeTestReport({
+      seed: 21,
+      count: 1,
+      aiFeedback: () => hugeFeedback,
+      voice: () => sampleVoice,
+    });
+    expect(Array.from(report.answers[0].aiFeedback ?? "").length).toBe(
+      MAX_REPORT_AI_FEEDBACK_LENGTH,
+    );
+    expect(report.answers[0].aiFeedbackTruncated).toBe(true);
+
+    const tampered = {
+      ...report,
+      answers: report.answers.map((answer) => ({
+        ...answer,
+        voice: {
+          ...sampleVoice,
+          transcript: "Private transcript words",
+          email: "person@example.com",
+          fillerCounts: { um: 2, secret: 99 },
+        },
+      })),
+    } as unknown as StudioReport;
+    const token = encodeReport(tampered);
+    const decoded = decodeReport(token);
+    expect(decoded).not.toBeNull();
+    expect(decoded?.answers[0].voice).toEqual({
+      ...sampleVoice,
+      fillerCounts: { um: 2 },
+    });
+    const rawJson = Buffer.from(token, "base64url").toString("utf8");
+    expect(rawJson).not.toContain("Private transcript words");
+    expect(rawJson).not.toContain("person@example.com");
+    expect(rawJson).not.toContain("secret");
+  });
+
+  it("keeps the shared link cap with voice, AI feedback, notes and reflections all populated", () => {
+    const hugeNotes = "🧪".repeat(MAX_REPORT_NOTES_LENGTH);
+    const hugeReflection = "🧭".repeat(MAX_REPORT_REFLECTION_LENGTH);
+    const feedback = "feedback ".repeat(300).slice(0, MAX_REPORT_AI_FEEDBACK_LENGTH);
+    const report = makeTestReport({
+      trackId: "fullstack-engineer",
+      round: "mixed",
+      count: 5,
+      seed: 9,
+      notes: () => hugeNotes,
+      reflection: () => hugeReflection,
+      aiFeedback: () => feedback,
+      voice: () => sampleVoice,
+    });
+    const snapshot = JSON.stringify(report);
+    const token = encodeReport(report);
+    expect(token.length).toBeLessThanOrEqual(MAX_SHARED_REPORT_LENGTH);
+    expect(JSON.stringify(report)).toBe(snapshot);
+    const decoded = decodeReport(token);
+    expect(decoded).not.toBeNull();
+    expect(decoded?.answers).toHaveLength(5);
+    expect(decoded?.overall).toBe(report.overall);
+    expect(decoded?.answers[0].voice).toEqual(sampleVoice);
+    const trimmed = decoded?.answers.some(
+      (answer) =>
+        answer.aiFeedbackTruncated === true ||
+        answer.notesTruncated === true ||
+        answer.reflectionTruncated === true ||
+        answer.aiFeedback !== report.answers[0].aiFeedback,
+    );
+    expect(trimmed).toBe(true);
+    for (const answer of decoded?.answers ?? []) {
+      expect(Array.from(answer.aiFeedback ?? "").length).toBeLessThanOrEqual(
+        MAX_REPORT_AI_FEEDBACK_LENGTH,
+      );
+      expect(Array.from(answer.notes).length).toBeLessThanOrEqual(MAX_REPORT_NOTES_LENGTH);
+    }
+  });
+
+  it("strictly rejects malformed voice or AI feedback fields in shared payloads", () => {
+    const report = makeTestReport({
+      seed: 30,
+      count: 1,
+      voice: () => sampleVoice,
+      aiFeedback: () => sampleFeedback,
+    });
+    const reject = (mutate: (answer: Record<string, unknown>) => void) => {
+      const copy = toRawPayload(report);
+      const answer = (copy.answers as Array<Record<string, unknown>>)[0];
+      mutate(answer);
+      expect(decodeReport(encodeRawPayload(copy))).toBeNull();
+    };
+
+    reject((answer) => {
+      const voice = answer.voice as Record<string, unknown>;
+      voice.unknown = 1;
+    });
+    reject((answer) => {
+      const voice = answer.voice as Record<string, unknown>;
+      (voice.fillerCounts as Record<string, unknown>).secret = 1;
+    });
+    reject((answer) => {
+      const voice = answer.voice as Record<string, unknown>;
+      voice.wordCount = -1;
+    });
+    reject((answer) => {
+      const voice = answer.voice as Record<string, unknown>;
+      voice.wordsPerMinute = 999_999_999;
+    });
+    reject((answer) => {
+      const voice = answer.voice as Record<string, unknown>;
+      voice.speakingSeconds = "42";
+    });
+    reject((answer) => {
+      answer.voice = "not metrics";
+    });
+    reject((answer) => {
+      answer.aiFeedback = "x".repeat(MAX_REPORT_AI_FEEDBACK_LENGTH + 1);
+    });
+    reject((answer) => {
+      answer.aiFeedback = 42;
+    });
+    reject((answer) => {
+      delete answer.aiFeedback;
+      answer.aiFeedbackTruncated = true;
+    });
+    reject((answer) => {
+      answer.aiFeedbackTruncated = "yes";
+    });
+  });
+
+  it("accepts computed metrics with optional fields and omits empty AI feedback", () => {
+    const metrics = computeVoiceMetrics({
+      transcript: "um I would use a queue to smooth bursts.",
+      recordingSeconds: 15,
+      segments: [
+        { startSeconds: 0, endSeconds: 6 },
+        { startSeconds: 8, endSeconds: 15 },
+      ],
+    });
+    const report = makeTestReport({
+      seed: 31,
+      count: 1,
+      voice: () => metrics,
+      aiFeedback: () => "   ",
+    });
+    expect(report.answers[0].voice).toEqual(metrics);
+    expect("aiFeedback" in report.answers[0]).toBe(false);
+    expect(decodeReport(encodeReport(report))?.answers[0].voice).toEqual(metrics);
   });
 });
 

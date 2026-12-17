@@ -35,6 +35,7 @@ import {
   type StudioDraft,
 } from "./studio-draft";
 import { createStudioSeed, scrollPageToTop, STUDIO_EYEBROW_CLASS } from "./studio-helpers";
+import { recomputeVoiceMetrics, type VoiceMetrics } from "@/lib/interview-voice";
 
 type Phase = "setup" | "active" | "scoring" | "report";
 
@@ -42,6 +43,8 @@ interface ActiveState {
   session: StudioSession;
   nickname: string;
   answers: Record<string, string>;
+  voice: Record<string, VoiceMetrics>;
+  aiFeedback: Record<string, string>;
   scores: Record<string, Partial<Record<string, StudioScore>>>;
   reflections: Record<string, string>;
   index: number;
@@ -99,6 +102,8 @@ export function StudioApp() {
         phase: draftPhase,
         questionIds: active.session.questions.map((question) => question.id),
         answers: active.answers,
+        voice: active.voice,
+        aiFeedback: active.aiFeedback,
         scores: active.scores,
         reflections: active.reflections,
         index: active.index,
@@ -144,6 +149,8 @@ export function StudioApp() {
       session,
       nickname: sanitizeNickname(config.nickname) ?? "",
       answers,
+      voice: {},
+      aiFeedback: {},
       scores,
       reflections,
       index: 0,
@@ -203,6 +210,8 @@ export function StudioApp() {
       session,
       nickname: draft.nickname,
       answers: draft.answers,
+      voice: draft.voice,
+      aiFeedback: draft.aiFeedback,
       scores: draft.scores,
       reflections: draft.reflections,
       index: draft.index,
@@ -252,6 +261,32 @@ export function StudioApp() {
         : current,
     );
   }, []);
+
+  const handleVoiceChange = useCallback(
+    (questionId: string, metrics: VoiceMetrics | null) => {
+      setActive((current) => {
+        if (!current) return current;
+        const nextVoice = { ...current.voice };
+        if (metrics) nextVoice[questionId] = metrics;
+        else delete nextVoice[questionId];
+        return { ...current, voice: nextVoice };
+      });
+    },
+    [],
+  );
+
+  const handleAiFeedbackChange = useCallback(
+    (questionId: string, feedback: string | null) => {
+      setActive((current) => {
+        if (!current) return current;
+        const nextFeedback = { ...current.aiFeedback };
+        if (feedback && feedback.trim().length > 0) nextFeedback[questionId] = feedback;
+        else delete nextFeedback[questionId];
+        return { ...current, aiFeedback: nextFeedback };
+      });
+    },
+    [],
+  );
 
   const handleIndexChange = useCallback((index: number) => {
     setActive((current) => (current ? { ...current, index } : current));
@@ -306,12 +341,22 @@ export function StudioApp() {
         round: session.round,
         nickname: current.nickname,
         questions: session.questions,
-        answers: session.questions.map((question) => ({
-          questionId: question.id,
-          notes: current.answers[question.id] ?? "",
-          reflection: current.reflections[question.id],
-          scores: (current.scores[question.id] ?? {}) as Record<string, number>,
-        })),
+        answers: session.questions.map((question) => {
+          const notes = current.answers[question.id] ?? "";
+          const storedVoice = current.voice[question.id];
+          return {
+            questionId: question.id,
+            notes,
+            reflection: current.reflections[question.id],
+            ...(storedVoice
+              ? { voice: recomputeVoiceMetrics(storedVoice, notes) }
+              : {}),
+            ...(current.aiFeedback[question.id]
+              ? { aiFeedback: current.aiFeedback[question.id] }
+              : {}),
+            scores: (current.scores[question.id] ?? {}) as Record<string, number>,
+          };
+        }),
         durationSeconds: current.elapsedSeconds,
       });
       const nextHistory = addHistoryReport(history, nextReport);
@@ -418,6 +463,8 @@ export function StudioApp() {
             session={active.session}
             nickname={active.nickname}
             answers={active.answers}
+            voice={active.voice}
+            aiFeedback={active.aiFeedback}
             scores={active.scores}
             reflections={active.reflections}
             scoringIndex={active.scoringIndex}
@@ -426,6 +473,7 @@ export function StudioApp() {
             draftStatus={draftStatus}
             onScoreChange={handleScoreChange}
             onReflectionChange={handleReflectionChange}
+            onAiFeedbackChange={handleAiFeedbackChange}
             onScoringIndexChange={handleScoringIndexChange}
             onSave={saveReport}
             errorMessage={saveError}
@@ -444,10 +492,12 @@ export function StudioApp() {
             nickname={active.nickname}
             index={active.index}
             answers={active.answers}
+            voice={active.voice}
             deadlineMs={active.deadlineMs}
             draftStatus={draftStatus}
             onIndexChange={handleIndexChange}
             onAnswerChange={handleAnswerChange}
+            onVoiceChange={handleVoiceChange}
             onFinish={finishActive}
           />
         </div>
