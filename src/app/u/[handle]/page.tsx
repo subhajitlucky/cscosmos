@@ -6,17 +6,11 @@ import { notFound } from "next/navigation";
 import {
   AlertTriangle,
   ArrowRight,
-  Award,
   BadgeCheck,
-  BarChart3,
   Download,
   ExternalLink,
-  FileText,
-  Globe,
-  History,
   ServerOff,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { PortfolioActions } from "@/components/portfolio/PortfolioActions";
@@ -172,42 +166,25 @@ export async function generateMetadata({
   };
 }
 
-const DOMAIN_BAR_CLASSES: Record<string, string> = {
-  fullstack: "bg-blue-500",
-  dsa: "bg-green-500",
-  web3: "bg-purple-500",
-  security: "bg-rose-600",
-  ai: "bg-red-500",
-  corecs: "bg-yellow-500",
-  devops: "bg-orange-500",
-  advanced: "bg-indigo-500",
-};
-
 function PortfolioUnavailable() {
   return (
-    <div className="py-12 md:py-16">
-      <div className="page-container max-w-3xl">
-        <section className="glass-card relative min-w-0 overflow-hidden rounded-2xl p-6 md:p-8">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300">
+    <div className="csc-page">
+      <div className="mx-auto w-full max-w-3xl">
+        <section className="min-w-0 rounded-[28px] border border-[var(--csc-line)] bg-[var(--csc-surface)] p-6 md:p-10">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--csc-line)] text-primary">
             <ServerOff className="h-5 w-5" aria-hidden="true" />
           </span>
-          <h1 className="mt-4 break-words text-2xl font-black tracking-tight text-foreground md:text-3xl">
+          <h1 className="mt-5 break-words text-3xl font-extrabold tracking-[-0.04em] text-foreground md:text-4xl">
             This portfolio is temporarily unavailable
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
             We couldn&apos;t load this public portfolio right now. Please try again in a moment.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <Link
-              href="/"
-              className="focus-ring inline-flex h-10 items-center justify-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
-            >
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link href="/" className="csc-btn csc-btn-primary">
               Back to CSCosmos
             </Link>
-            <Link
-              href="/portfolio"
-              className="focus-ring inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/50"
-            >
+            <Link href="/portfolio" className="csc-btn csc-btn-ghost">
               Create your free portfolio
             </Link>
           </div>
@@ -254,471 +231,440 @@ export default async function PublicPortfolioPage({
   }));
 
   return (
-    <div className="min-w-0 py-8 md:py-12 print:py-0">
-      <div className="page-container max-w-5xl space-y-6 md:space-y-8 print:max-w-none print:px-0">
-        {/* Verified banner */}
-        <section
-          aria-label="Portfolio banner"
-          className="relative min-w-0 overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-card via-card to-emerald-500/[0.08] p-5 shadow-sm sm:p-6 print:border-neutral-300 print:bg-white print:bg-none print:shadow-none"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent print:hidden"
-          />
-          <div className="relative flex flex-wrap items-center justify-between gap-3">
-            <p className="flex min-w-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-800 dark:text-emerald-300 print:text-neutral-800">
-              <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Verified Skill Portfolio · CSCosmos
-            </p>
-            <Link
-              href="/portfolio"
-              className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-secondary/60 print:hidden"
-            >
-              Create your free portfolio
-              <ArrowRight className="h-3 w-3" aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
-
-        {/* Hero + actions */}
-        <section className="glass-card relative min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6 md:p-8 print:border-neutral-300 print:bg-white print:shadow-none">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl print:hidden"
-          />
-          <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px]">
-            <div className="min-w-0 space-y-3">
-              <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/40 px-2.5 py-1 font-mono text-[11px] text-muted-foreground print:border-neutral-300 print:text-neutral-700">
-                <Globe className="h-3 w-3" aria-hidden="true" />@{projection.handle}
-              </p>
-              <h1 className="break-words font-display text-3xl font-black leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl print:text-neutral-900">
-                {projection.displayName}
-              </h1>
-              {projection.headline ? (
-                <p className="break-words text-base font-medium leading-relaxed text-foreground/80 sm:text-lg print:text-neutral-800">
-                  {projection.headline}
-                </p>
-              ) : null}
-              {projection.bio ? (
-                <p className="max-w-3xl whitespace-pre-line break-words text-sm leading-relaxed text-muted-foreground print:text-neutral-700">
-                  {projection.bio}
-                </p>
-              ) : null}
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[11px] text-muted-foreground print:text-neutral-600">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck
-                    className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 print:text-neutral-700"
-                    aria-hidden="true"
-                  />
-                  CSCosmos public skill portfolio
-                </span>
-                {updatedLabel ? <span>Updated {updatedLabel}</span> : null}
-              </p>
-            </div>
-
-            <div className="min-w-0 rounded-xl border border-border bg-background/60 p-4 print:hidden">
-              <div className="mb-3 min-w-0">
-                <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                  Share this portfolio
-                </p>
-                <p className="mt-1 break-all font-mono text-[11px] leading-relaxed text-foreground">
-                  {projection.publicUrl}
-                </p>
-              </div>
-              <PortfolioActions
-                publicUrl={projection.publicUrl}
-                handle={projection.handle}
-                displayName={projection.displayName}
-                badges={badges}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Verified credentials */}
-        {hasCredentials ? (
-          <section aria-labelledby="credentials-heading" className="min-w-0 space-y-4">
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Credentials
-                </p>
-                <h2
-                  id="credentials-heading"
-                  className="mt-1 flex items-center gap-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
-                >
-                  <Award
-                    className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
-                    aria-hidden="true"
-                  />
-                  Verified Credentials
-                </h2>
-              </div>
-              <span className="text-xs tabular-nums text-muted-foreground">
-                {projection.certificates.length} featured
-              </span>
-            </div>
-            <ul className="grid gap-4 md:grid-cols-2">
-              {projection.certificates.map((cert) => {
-                const isAssessment = cert.certificateType === "assessment";
-                const scoreLine =
-                  cert.score !== null && cert.maxScore !== null
-                    ? `${cert.score} / ${cert.maxScore}${
-                        cert.scorePercent !== null ? ` (${cert.scorePercent}%)` : ""
-                      }`
-                    : null;
-                return (
-                  <li key={cert.id} className="min-w-0 print:break-inside-avoid">
-                    <article className="glass-card flex h-full min-w-0 flex-col gap-3 rounded-2xl p-5 print:border-neutral-300 print:bg-white print:shadow-none">
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${
-                            isAssessment
-                              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 print:border-neutral-400 print:bg-white print:text-neutral-800"
-                              : "border-border bg-secondary/40 text-muted-foreground print:border-neutral-400 print:bg-white print:text-neutral-700"
-                          }`}
-                        >
-                          <BadgeCheck className="h-3 w-3" aria-hidden="true" />
-                          {isAssessment ? "Verified assessment" : "Completion certificate"}
-                        </span>
-                        <span className="text-[11px] text-muted-foreground print:text-neutral-600">
-                          Issued {formatIsoDate(cert.issuedAt)}
-                        </span>
-                      </div>
-                      <h3 className="break-words text-lg font-bold leading-snug tracking-tight text-foreground print:text-neutral-900">
-                        {cert.title}
-                      </h3>
-                      {isAssessment ? (
-                        <div className="space-y-1.5">
-                          <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300 print:text-neutral-900">
-                            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                            Passed assessment{scoreLine ? ` · ${scoreLine}` : ""}
-                          </p>
-                          <p className="text-xs leading-relaxed text-muted-foreground print:text-neutral-700">
-                            Timed CSCosmos assessment credential recorded in the public
-                            verification registry; not a proctored exam.
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="space-y-1.5">
-                          <p className="text-sm font-semibold text-foreground print:text-neutral-900">
-                            Completed {cert.completedCount} curated topics
-                          </p>
-                          <p className="text-xs leading-relaxed text-muted-foreground print:text-neutral-700">
-                            Completion certificate recorded in the CSCosmos public verification
-                            registry; not a proctored exam.
-                          </p>
-                        </div>
-                      )}
-                      <p className="break-all font-mono text-[10px] text-muted-foreground print:text-neutral-600">
-                        ID {cert.id}
-                      </p>
-                      <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-border pt-3 text-xs print:border-neutral-300">
-                        <Link
-                          href={cert.verifyUrl}
-                          className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-foreground px-3 font-semibold text-background transition-opacity hover:opacity-90 print:hidden"
-                        >
-                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                          Verify credential
-                        </Link>
-                        <Link
-                          href={cert.certificateUrl}
-                          className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 font-semibold text-foreground transition-colors hover:bg-secondary/60 print:hidden"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                          View certificate
-                        </Link>
-                        <a
-                          href={cert.badgeUrl}
-                          download={`cscosmos-badge-${cert.id}.json`}
-                          className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 font-semibold text-foreground transition-colors hover:bg-secondary/60 print:hidden"
-                        >
-                          <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                          Open Badge JSON
-                        </a>
-                        <span className="hidden break-all font-mono text-[10px] text-neutral-600 print:inline">
-                          Verify: {origin}
-                          {cert.verifyUrl}
-                        </span>
-                      </div>
-                    </article>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ) : null}
-
-        {/* Learning snapshot */}
-        {projection.mastery ? (
-          <section aria-labelledby="mastery-heading" className="min-w-0 space-y-4">
-            <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                Learning snapshot
-              </p>
-              <h2
-                id="mastery-heading"
-                className="mt-1 flex items-center gap-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
-              >
-                <BarChart3
-                  className="h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400"
-                  aria-hidden="true"
-                />
-                Mastery Snapshot
-              </h2>
-            </div>
-
-            {projection.mastery.completedCount === 0 ? (
-              <div className="glass-card rounded-2xl border border-dashed p-5 text-sm leading-relaxed text-muted-foreground print:border-neutral-300 print:bg-white print:text-neutral-700">
-                No completed topics are shared yet. Once topics are marked complete, counts and
-                domain coverage appear here.
-              </div>
-            ) : (
-              <div className="glass-card min-w-0 space-y-5 rounded-2xl p-5 sm:p-6 print:border-neutral-300 print:bg-white print:shadow-none">
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="min-w-0 rounded-xl border border-border bg-background/60 p-3.5 print:border-neutral-300 print:bg-white">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground print:text-neutral-600">
-                      Completed
-                    </p>
-                    <p className="mt-1 text-2xl font-black tabular-nums text-foreground print:text-neutral-900">
-                      {projection.mastery.completedCount}
-                      <span className="text-sm font-semibold text-muted-foreground print:text-neutral-700">
-                        {" "}
-                        / {projection.mastery.totalTopics}
-                      </span>
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground print:text-neutral-600">
-                      curated topics
-                    </p>
-                  </div>
-                  <div className="min-w-0 rounded-xl border border-border bg-background/60 p-3.5 print:border-neutral-300 print:bg-white">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground print:text-neutral-600">
-                      Catalog coverage
-                    </p>
-                    <p className="mt-1 text-2xl font-black tabular-nums text-foreground print:text-neutral-900">
-                      {projection.mastery.percent}%
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground print:text-neutral-600">
-                      of the topic registry
-                    </p>
-                  </div>
-                  <div className="min-w-0 rounded-xl border border-border bg-background/60 p-3.5 print:border-neutral-300 print:bg-white">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground print:text-neutral-600">
-                      Active domains
-                    </p>
-                    <p className="mt-1 text-2xl font-black tabular-nums text-foreground print:text-neutral-900">
-                      {
-                        projection.mastery.domains.filter((domain) => domain.completed > 0)
-                          .length
-                      }
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground print:text-neutral-600">
-                      with completed topics
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-                  <div className="min-w-0 space-y-3">
-                    <h3 className="text-sm font-bold text-foreground print:text-neutral-900">
-                      Domain coverage
-                    </h3>
-                    <ul className="space-y-3">
-                      {projection.mastery.domains.map((domain) => (
-                        <li key={domain.domainKey} className="min-w-0">
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span className="min-w-0 break-words font-medium text-foreground print:text-neutral-900">
-                              {domain.name}
-                            </span>
-                            <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground print:text-neutral-700">
-                              {domain.completed}/{domain.total} · {domain.percent}%
-                            </span>
-                          </div>
-                          <div
-                            className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-secondary print:border print:border-neutral-300 print:bg-white"
-                            role="progressbar"
-                            aria-valuemin={0}
-                            aria-valuemax={100}
-                            aria-valuenow={domain.percent}
-                            aria-label={`${domain.name}: ${domain.completed} of ${domain.total} topics completed`}
-                          >
-                            <div
-                              className={`h-full rounded-full ${
-                                DOMAIN_BAR_CLASSES[domain.domainKey] ?? "bg-slate-500"
-                              } print:bg-neutral-700`}
-                              style={{ width: `${domain.percent}%` }}
-                            />
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="min-w-0 space-y-3">
-                    <h3 className="text-sm font-bold text-foreground print:text-neutral-900">
-                      Top completed topics
-                    </h3>
-                    <ul className="flex flex-wrap gap-2">
-                      {projection.mastery.topTopics.map((topic) => (
-                        <li key={topic.slug} className="min-w-0 max-w-full">
-                          <Link
-                            href={topic.canonicalPath}
-                            className="focus-ring inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary/60 print:border-neutral-400 print:bg-white print:text-neutral-900"
-                          >
-                            <span className="min-w-0 break-words">{topic.name}</span>
-                            <ExternalLink
-                              className="h-3 w-3 shrink-0 text-muted-foreground print:hidden"
-                              aria-hidden="true"
-                            />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="text-[11px] leading-relaxed text-muted-foreground print:text-neutral-600">
-                      Showing {projection.mastery.topTopics.length} of{" "}
-                      {projection.mastery.completedCount} completed topics from the public
-                      CSCosmos topic registry.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </section>
-        ) : null}
-
-        {/* Mock interview reports */}
-        {hasReports ? (
-          <section aria-labelledby="reports-heading" className="min-w-0 space-y-4">
-            <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                Practice
-              </p>
-              <h2
-                id="reports-heading"
-                className="mt-1 flex items-center gap-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
-              >
-                <History
-                  className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"
-                  aria-hidden="true"
-                />
-                Mock Interview Reports
-              </h2>
-            </div>
-            <p className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900 dark:text-amber-100 print:border-neutral-400 print:bg-white print:text-neutral-800">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              Self-reported practice links shared by the portfolio owner. Mock interview scores are
-              self-assessed practice and are not verified CSCosmos credentials.
-            </p>
-            <ul className="grid gap-3 md:grid-cols-2">
-              {projection.reports.map((link, index) => (
-                <li
-                  key={`${link.url.slice(0, 64)}-${index}`}
-                  className="min-w-0 print:break-inside-avoid"
-                >
-                  <article className="glass-card flex h-full min-w-0 flex-col gap-2.5 rounded-2xl p-4 print:border-neutral-300 print:bg-white print:shadow-none">
-                    <h3 className="break-words text-base font-bold leading-snug text-foreground print:text-neutral-900">
-                      {link.title}
-                    </h3>
-                    {link.score || link.track || link.date ? (
-                      <div className="flex flex-wrap gap-1.5 text-[11px] text-muted-foreground">
-                        {link.score ? (
-                          <span className="rounded-full border border-border bg-secondary/40 px-2 py-0.5 print:border-neutral-400 print:bg-white print:text-neutral-700">
-                            Score {link.score}
-                          </span>
-                        ) : null}
-                        {link.track ? (
-                          <span className="rounded-full border border-border bg-secondary/40 px-2 py-0.5 print:border-neutral-400 print:bg-white print:text-neutral-700">
-                            {link.track}
-                          </span>
-                        ) : null}
-                        {link.date ? (
-                          <span className="rounded-full border border-border bg-secondary/40 px-2 py-0.5 print:border-neutral-400 print:bg-white print:text-neutral-700">
-                            {link.date}
-                          </span>
-                        ) : null}
-                      </div>
-                    ) : null}
-                    <p className="break-all font-mono text-[10px] leading-relaxed text-muted-foreground print:text-neutral-600">
-                      {describeReportLinkUrl(link.url)}
-                    </p>
-                    <div className="mt-auto pt-1">
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 print:hidden"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        Open report
-                      </a>
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        {/* Notes excerpt */}
-        {notesSnippet ? (
-          <section aria-labelledby="notes-heading" className="min-w-0 space-y-4">
-            <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                From the notebook
-              </p>
-              <h2
-                id="notes-heading"
-                className="mt-1 flex items-center gap-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
-              >
-                <FileText
-                  className="h-5 w-5 shrink-0 text-violet-600 dark:text-violet-400"
-                  aria-hidden="true"
-                />
-                Notes Excerpt
-              </h2>
-            </div>
-            <article className="glass-card relative min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6 print:border-neutral-300 print:bg-white print:shadow-none">
-              <div
+    <div className="min-w-0 print:bg-white">
+      <div className="csc-page print:!px-0 print:!py-0">
+        <div className="mx-auto w-full max-w-5xl space-y-12 md:space-y-16 print:max-w-none print:space-y-8">
+          {/* Verified top bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--csc-line)] pb-5 print:border-neutral-300">
+            <p className="flex min-w-0 items-center gap-2 text-xs font-semibold text-muted-foreground print:text-neutral-700">
+              <BadgeCheck
+                className="h-4 w-4 shrink-0 text-primary print:text-neutral-800"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-violet-500/70 to-emerald-500/50 print:hidden"
               />
-              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/90 print:text-neutral-900">
-                {notesSnippet}
-              </p>
-              <p className="mt-4 border-t border-border pt-3 text-[11px] text-muted-foreground print:border-neutral-300 print:text-neutral-600">
-                Plain-text excerpt shared by the portfolio owner.
-              </p>
-            </article>
-          </section>
-        ) : null}
-
-        {!hasAnySection ? (
-          <section className="glass-card rounded-2xl border border-dashed p-6 text-center print:border-neutral-300 print:bg-white">
-            <Sparkles className="mx-auto h-6 w-6 text-muted-foreground" aria-hidden="true" />
-            <h2 className="mt-3 text-lg font-bold tracking-tight text-foreground">
-              Nothing shared publicly yet
-            </h2>
-            <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
-              This portfolio owner hasn&apos;t enabled any public sections. Check back soon, or
-              create your own free CSCosmos portfolio.
+              Verified skill portfolio · CSCosmos
             </p>
             <Link
               href="/portfolio"
-              className="focus-ring mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90 print:hidden"
+              className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface)] print:hidden"
             >
               Create your free portfolio
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-          </section>
-        ) : null}
+          </div>
 
-        <footer className="flex flex-col gap-2 border-t border-border pt-4 text-[11px] leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between print:border-neutral-300 print:text-neutral-600">
-          <p className="min-w-0 break-words">
-            Verified credentials link to the CSCosmos registry. Mock interview reports and notes
-            are self-reported and unverified.
-          </p>
-          <p className="break-all font-mono">{projection.publicUrl}</p>
-        </footer>
+          {/* Masthead */}
+          <header className="min-w-0">
+            <p className="font-mono text-xs tracking-[0.08em] text-muted-foreground print:text-neutral-600">
+              @{projection.handle}
+            </p>
+            <h1 className="csc-display mt-4 break-words text-[clamp(2.9rem,8vw,5.75rem)] leading-[0.88] text-foreground print:text-neutral-900">
+              {projection.displayName}
+            </h1>
+            {projection.headline ? (
+              <p className="mt-5 max-w-2xl break-words text-lg font-medium leading-snug text-foreground/85 sm:text-xl print:text-neutral-800">
+                {projection.headline}
+              </p>
+            ) : null}
+            {projection.bio ? (
+              <p className="mt-4 max-w-2xl whitespace-pre-line break-words text-sm leading-relaxed text-muted-foreground sm:text-[15px] print:text-neutral-700">
+                {projection.bio}
+              </p>
+            ) : null}
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground print:text-neutral-600">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck
+                  className="h-3.5 w-3.5 text-primary print:text-neutral-700"
+                  aria-hidden="true"
+                />
+                CSCosmos public skill portfolio
+              </span>
+              {updatedLabel ? <span>Updated {updatedLabel}</span> : null}
+            </p>
+          </header>
+
+          {/* Action row */}
+          <section
+            aria-label="Share this portfolio"
+            className="min-w-0 border-y border-[var(--csc-line)] py-6 print:hidden"
+          >
+            <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+              <div className="min-w-0 md:max-w-[38%]">
+                <p className="text-[11px] font-semibold text-muted-foreground">Public link</p>
+                <p className="mt-1 break-all font-mono text-xs leading-relaxed text-foreground">
+                  {projection.publicUrl}
+                </p>
+              </div>
+              <div className="min-w-0 flex-1 md:max-w-2xl">
+                <PortfolioActions
+                  publicUrl={projection.publicUrl}
+                  handle={projection.handle}
+                  displayName={projection.displayName}
+                  badges={badges}
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* Verified credentials */}
+          {hasCredentials ? (
+            <section aria-labelledby="credentials-heading" className="min-w-0 space-y-8">
+              <div className="min-w-0">
+                <p className="csc-kicker print:!text-neutral-600">Credentials</p>
+                <h2
+                  id="credentials-heading"
+                  className="csc-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95] text-foreground print:text-neutral-900"
+                >
+                  Verified Credentials
+                </h2>
+                <p className="mt-2 text-xs text-muted-foreground print:text-neutral-600">
+                  {projection.certificates.length} featured
+                </p>
+              </div>
+              <ul className="grid gap-x-8 gap-y-9 md:grid-cols-2">
+                {projection.certificates.map((cert) => {
+                  const isAssessment = cert.certificateType === "assessment";
+                  const hasScore = cert.score !== null && cert.maxScore !== null;
+                  return (
+                    <li key={cert.id} className="min-w-0 print:break-inside-avoid">
+                      <article className="flex h-full min-w-0 flex-col border-t border-[var(--csc-line-strong)] pt-5 print:border-neutral-400">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground print:text-neutral-800">
+                            <BadgeCheck
+                              className="h-3.5 w-3.5 shrink-0 text-primary print:text-neutral-700"
+                              aria-hidden="true"
+                            />
+                            {isAssessment ? "Verified assessment" : "Completion certificate"}
+                          </span>
+                          <span className="text-[11px] text-muted-foreground print:text-neutral-600">
+                            Issued {formatIsoDate(cert.issuedAt)}
+                          </span>
+                        </div>
+                        <h3 className="mt-4 break-words text-xl font-bold leading-snug tracking-[-0.03em] text-foreground sm:text-2xl print:text-neutral-900">
+                          {cert.title}
+                        </h3>
+                        {isAssessment ? (
+                          <div className="mt-4 space-y-2">
+                            {hasScore ? (
+                              <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                                <span className="font-display text-4xl font-extrabold leading-none tracking-[-0.05em] text-foreground tabular-nums print:text-neutral-900">
+                                  {cert.score}
+                                  <span className="text-xl font-bold text-muted-foreground print:text-neutral-600">
+                                    {" "}
+                                    / {cert.maxScore}
+                                  </span>
+                                </span>
+                                {cert.scorePercent !== null ? (
+                                  <span className="text-xs font-semibold text-primary print:text-neutral-800">
+                                    {cert.scorePercent}%
+                                  </span>
+                                ) : null}
+                              </p>
+                            ) : null}
+                            <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground print:text-neutral-900">
+                              <ShieldCheck
+                                className="h-4 w-4 shrink-0 text-primary print:text-neutral-700"
+                                aria-hidden="true"
+                              />
+                              Passed assessment
+                            </p>
+                            <p className="text-xs leading-relaxed text-muted-foreground print:text-neutral-700">
+                              Recorded in the public verification registry; not a proctored exam.
+                            </p>
+                          </div>
+                        ) : (
+                          <div className="mt-4 space-y-2">
+                            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                              <span className="font-display text-4xl font-extrabold leading-none tracking-[-0.05em] text-foreground tabular-nums print:text-neutral-900">
+                                {cert.completedCount}
+                              </span>
+                              <span className="text-sm font-semibold text-foreground print:text-neutral-900">
+                                curated topics completed
+                              </span>
+                            </p>
+                            <p className="text-xs leading-relaxed text-muted-foreground print:text-neutral-700">
+                              Recorded in the CSCosmos public verification registry; not a
+                              proctored exam.
+                            </p>
+                          </div>
+                        )}
+                        <p className="mt-4 break-all font-mono text-[10px] text-muted-foreground print:text-neutral-600">
+                          ID {cert.id}
+                        </p>
+                        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[var(--csc-line)] pt-4 text-xs print:border-neutral-300">
+                          <Link
+                            href={cert.verifyUrl}
+                            className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-foreground px-3.5 font-semibold text-background transition-opacity hover:opacity-90 print:hidden"
+                          >
+                            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                            Verify credential
+                          </Link>
+                          <Link
+                            href={cert.certificateUrl}
+                            className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] px-3.5 font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] print:hidden"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            View certificate
+                          </Link>
+                          <a
+                            href={cert.badgeUrl}
+                            download={`cscosmos-badge-${cert.id}.json`}
+                            className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] px-3.5 font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] print:hidden"
+                          >
+                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                            Open Badge JSON
+                          </a>
+                          <span className="hidden break-all font-mono text-[10px] text-neutral-600 print:inline">
+                            Verify: {origin}
+                            {cert.verifyUrl}
+                          </span>
+                        </div>
+                      </article>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ) : null}
+
+          {/* Learning snapshot */}
+          {hasMasterySection && projection.mastery ? (
+            <section aria-labelledby="mastery-heading" className="min-w-0 space-y-8">
+              <div className="min-w-0">
+                <p className="csc-kicker print:!text-neutral-600">Learning snapshot</p>
+                <h2
+                  id="mastery-heading"
+                  className="csc-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95] text-foreground print:text-neutral-900"
+                >
+                  Mastery Snapshot
+                </h2>
+              </div>
+
+              {projection.mastery.completedCount === 0 ? (
+                <p className="rounded-2xl border border-dashed border-[var(--csc-line-strong)] px-5 py-6 text-sm leading-relaxed text-muted-foreground print:border-neutral-300 print:text-neutral-700">
+                  No completed topics are shared yet. Once topics are marked complete, counts and
+                  domain coverage appear here.
+                </p>
+              ) : (
+                <div className="min-w-0 space-y-10">
+                  <dl className="grid grid-cols-1 gap-6 border-y border-[var(--csc-line)] py-6 sm:grid-cols-3 sm:divide-x sm:divide-[var(--csc-line)] sm:gap-0 print:border-neutral-300">
+                    <div className="min-w-0 sm:px-6 sm:first:pl-0">
+                      <dt className="text-[11px] font-semibold text-muted-foreground print:text-neutral-600">
+                        Completed
+                      </dt>
+                      <dd className="mt-2 font-display text-4xl font-extrabold leading-none tracking-[-0.05em] text-foreground tabular-nums sm:text-5xl print:text-neutral-900">
+                        {projection.mastery.completedCount}
+                        <span className="text-lg font-bold text-muted-foreground print:text-neutral-600">
+                          {" "}
+                          / {projection.mastery.totalTopics}
+                        </span>
+                      </dd>
+                      <dd className="mt-1.5 text-xs text-muted-foreground print:text-neutral-600">
+                        curated topics
+                      </dd>
+                    </div>
+                    <div className="min-w-0 sm:px-6">
+                      <dt className="text-[11px] font-semibold text-muted-foreground print:text-neutral-600">
+                        Catalog coverage
+                      </dt>
+                      <dd className="mt-2 font-display text-4xl font-extrabold leading-none tracking-[-0.05em] text-foreground tabular-nums sm:text-5xl print:text-neutral-900">
+                        {projection.mastery.percent}%
+                      </dd>
+                      <dd className="mt-1.5 text-xs text-muted-foreground print:text-neutral-600">
+                        of the topic registry
+                      </dd>
+                    </div>
+                    <div className="min-w-0 sm:px-6 sm:last:pr-0">
+                      <dt className="text-[11px] font-semibold text-muted-foreground print:text-neutral-600">
+                        Active domains
+                      </dt>
+                      <dd className="mt-2 font-display text-4xl font-extrabold leading-none tracking-[-0.05em] text-foreground tabular-nums sm:text-5xl print:text-neutral-900">
+                        {
+                          projection.mastery.domains.filter((domain) => domain.completed > 0)
+                            .length
+                        }
+                      </dd>
+                      <dd className="mt-1.5 text-xs text-muted-foreground print:text-neutral-600">
+                        with completed topics
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-foreground print:text-neutral-900">
+                        Domain coverage
+                      </h3>
+                      <ul className="mt-5 space-y-4">
+                        {projection.mastery.domains.map((domain) => (
+                          <li key={domain.domainKey} className="min-w-0">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                              <span className="min-w-0 break-words font-medium text-foreground print:text-neutral-900">
+                                {domain.name}
+                              </span>
+                              <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground print:text-neutral-700">
+                                {domain.completed}/{domain.total} · {domain.percent}%
+                              </span>
+                            </div>
+                            <div
+                              className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--csc-surface-2)] print:border print:border-neutral-300 print:bg-white"
+                              role="progressbar"
+                              aria-valuemin={0}
+                              aria-valuemax={100}
+                              aria-valuenow={domain.percent}
+                              aria-label={`${domain.name}: ${domain.completed} of ${domain.total} topics completed`}
+                            >
+                              <div
+                                className="h-full rounded-full bg-primary print:bg-neutral-700"
+                                style={{ width: `${domain.percent}%` }}
+                              />
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-foreground print:text-neutral-900">
+                        Top completed topics
+                      </h3>
+                      <ul className="mt-4 divide-y divide-[var(--csc-line)] border-y border-[var(--csc-line)] print:border-neutral-300">
+                        {projection.mastery.topTopics.map((topic) => (
+                          <li key={topic.slug} className="min-w-0">
+                            <Link
+                              href={topic.canonicalPath}
+                              className="group flex min-w-0 items-center justify-between gap-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:text-primary print:text-neutral-900"
+                            >
+                              <span className="min-w-0 break-words">{topic.name}</span>
+                              <ExternalLink
+                                className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 print:hidden"
+                                aria-hidden="true"
+                              />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground print:text-neutral-600">
+                        Showing {projection.mastery.topTopics.length} of{" "}
+                        {projection.mastery.completedCount} completed topics from the public
+                        CSCosmos topic registry.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </section>
+          ) : null}
+
+          {/* Mock interview reports */}
+          {hasReports ? (
+            <section aria-labelledby="reports-heading" className="min-w-0 space-y-8">
+              <div className="min-w-0">
+                <p className="csc-kicker print:!text-neutral-600">Practice</p>
+                <h2
+                  id="reports-heading"
+                  className="csc-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95] text-foreground print:text-neutral-900"
+                >
+                  Mock Interview Reports
+                </h2>
+                <p className="mt-4 flex max-w-2xl items-start gap-2 text-xs leading-relaxed text-muted-foreground print:text-neutral-700">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  Self-reported practice links shared by the portfolio owner. Scores are
+                  self-assessed and not verified CSCosmos credentials.
+                </p>
+              </div>
+              <ul className="grid gap-x-8 gap-y-7 md:grid-cols-2">
+                {projection.reports.map((link, index) => (
+                  <li
+                    key={`${link.url.slice(0, 64)}-${index}`}
+                    className="min-w-0 print:break-inside-avoid"
+                  >
+                    <article className="flex h-full min-w-0 flex-col border-t border-[var(--csc-line-strong)] pt-5 print:border-neutral-400">
+                      <h3 className="break-words text-lg font-bold leading-snug tracking-[-0.025em] text-foreground print:text-neutral-900">
+                        {link.title}
+                      </h3>
+                      {link.score || link.track || link.date ? (
+                        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground print:text-neutral-600">
+                          {link.score ? (
+                            <span className="font-semibold text-foreground print:text-neutral-800">
+                              Score {link.score}
+                            </span>
+                          ) : null}
+                          {link.score && (link.track || link.date) ? (
+                            <span aria-hidden="true">·</span>
+                          ) : null}
+                          {link.track ? <span>{link.track}</span> : null}
+                          {link.track && link.date ? <span aria-hidden="true">·</span> : null}
+                          {link.date ? <span>{link.date}</span> : null}
+                        </p>
+                      ) : null}
+                      <p className="mt-3 break-all font-mono text-[10px] leading-relaxed text-muted-foreground print:text-neutral-600">
+                        {describeReportLinkUrl(link.url)}
+                      </p>
+                      <div className="mt-4 pt-1">
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="focus-ring inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-foreground underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-primary print:hidden"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          Open report
+                        </a>
+                      </div>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {/* Notes excerpt */}
+          {notesSnippet ? (
+            <section aria-labelledby="notes-heading" className="min-w-0 space-y-8">
+              <div className="min-w-0">
+                <p className="csc-kicker print:!text-neutral-600">From the notebook</p>
+                <h2
+                  id="notes-heading"
+                  className="csc-display mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95] text-foreground print:text-neutral-900"
+                >
+                  Notes Excerpt
+                </h2>
+              </div>
+              <article className="min-w-0 border-l-2 border-[var(--csc-accent)] pl-5 sm:pl-8 print:border-neutral-400">
+                <p className="whitespace-pre-wrap break-words text-base leading-relaxed text-foreground/90 sm:text-lg print:text-neutral-900">
+                  {notesSnippet}
+                </p>
+                <p className="mt-4 text-[11px] text-muted-foreground print:text-neutral-600">
+                  Plain-text excerpt shared by the portfolio owner.
+                </p>
+              </article>
+            </section>
+          ) : null}
+
+          {!hasAnySection ? (
+            <section className="rounded-[28px] border border-dashed border-[var(--csc-line-strong)] px-6 py-12 text-center print:border-neutral-300">
+              <h2 className="csc-display text-3xl font-extrabold tracking-[-0.04em] text-foreground print:text-neutral-900">
+                Nothing shared publicly yet
+              </h2>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground print:text-neutral-700">
+                This portfolio owner hasn&apos;t enabled any public sections. Check back soon, or
+                create your own free CSCosmos portfolio.
+              </p>
+              <Link href="/portfolio" className="csc-btn csc-btn-primary mt-6 print:hidden">
+                Create your free portfolio
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </section>
+          ) : null}
+
+          <footer className="flex flex-col gap-2 border-t border-[var(--csc-line)] pt-5 text-[11px] leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between print:border-neutral-300 print:text-neutral-600">
+            <p className="min-w-0 break-words">
+              Verified credentials link to the CSCosmos registry. Reports and notes are
+              self-reported and unverified.
+            </p>
+            <p className="break-all font-mono">{projection.publicUrl}</p>
+          </footer>
+        </div>
       </div>
     </div>
   );

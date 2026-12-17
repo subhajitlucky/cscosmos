@@ -116,7 +116,7 @@ export function NotesClient() {
 
   if (!hydrated) {
     return (
-      <div className="glass-card rounded-2xl p-8 text-sm text-muted-foreground">
+      <div className="border-t border-[var(--csc-line)] py-10 text-sm text-muted-foreground">
         Loading your notes…
       </div>
     );
@@ -124,18 +124,16 @@ export function NotesClient() {
 
   if (entries.length === 0) {
     return (
-      <div className="glass-card rounded-2xl p-10 text-center">
-        <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-secondary/50 text-muted-foreground">
-          <NotebookPen className="h-6 w-6" aria-hidden="true" />
-        </span>
-        <p className="mt-4 text-lg font-semibold text-foreground">No notes yet</p>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-          Open any topic and write a summary, gotcha, or question in its Notes panel. Add
-          #tags to organize your notes here.
+      <div className="border-t border-[var(--csc-line)] py-12 sm:py-16">
+        <NotebookPen className="h-5 w-5 text-primary" aria-hidden="true" />
+        <p className="mt-4 text-xl font-bold tracking-[-0.03em] text-foreground">No notes yet</p>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+          Open any topic and write a summary, gotcha, or question in its Notes panel. Add #tags to
+          organize your notes here.
         </p>
         <Link
           href="/topics"
-          className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="csc-btn csc-btn-primary mt-6 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
         >
           Browse topics
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -151,30 +149,25 @@ export function NotesClient() {
   ];
 
   return (
-    <div className="space-y-6">
-      <dl className="grid grid-cols-3 gap-3 sm:gap-4">
+    <div className="space-y-8 sm:space-y-10">
+      <dl className="grid grid-cols-3 gap-5 border-y border-[var(--csc-line)] py-6 sm:gap-10">
         {statItems.map((item) => (
-          <div key={item.label} className="glass-card p-4 sm:p-5">
-            <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              {item.label}
-            </dt>
-            <dd className="mt-1 text-2xl font-extrabold tabular-nums text-foreground sm:text-3xl">
+          <div key={item.label} className="min-w-0">
+            <dt className="text-xs font-medium text-[var(--csc-muted)]">{item.label}</dt>
+            <dd className="csc-display mt-1.5 text-4xl font-bold tabular-nums text-foreground sm:text-5xl">
               {item.value}
             </dd>
           </div>
         ))}
       </dl>
 
-      <section
-        aria-label="Search and filter notes"
-        className="glass-card space-y-4 p-4 sm:p-5"
-      >
+      <section aria-label="Search and filter notes" className="space-y-5">
         <div className="relative">
           <label htmlFor="notes-search" className="sr-only">
             Search notes
           </label>
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <input
@@ -185,14 +178,14 @@ export function NotesClient() {
             placeholder="Search titles, notes, and #tags…"
             autoComplete="off"
             spellCheck={false}
-            className="h-11 w-full rounded-xl border border-border bg-background pl-10 pr-10 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-foreground/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-search-cancel-button]:appearance-none"
+            className="h-12 w-full border-b border-[var(--csc-line-strong)] bg-transparent pl-7 pr-10 text-base text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-[var(--csc-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-search-cancel-button]:appearance-none"
           />
           {query ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="absolute right-0 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[var(--csc-surface-2)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -221,8 +214,8 @@ export function NotesClient() {
                 aria-pressed={selectedTag === tag}
                 className={tagChipClass(selectedTag === tag)}
               >
-                <Hash className="h-3 w-3" aria-hidden="true" />
-                {tag}
+                <Hash className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span className="break-words">{tag}</span>
                 <span className="font-normal tabular-nums opacity-70">{count}</span>
               </button>
             ))}
@@ -233,7 +226,7 @@ export function NotesClient() {
           </p>
         )}
 
-        <div className="flex flex-col gap-3 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-[var(--csc-line)] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground" aria-live="polite">
             Showing <span className="font-semibold text-foreground">{filtered.length}</span> of{" "}
             {entries.length} {entries.length === 1 ? "note" : "notes"} · {stats.wordCount}{" "}
@@ -242,9 +235,9 @@ export function NotesClient() {
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:self-auto"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export notes JSON
           </button>
         </div>
@@ -256,23 +249,28 @@ export function NotesClient() {
       </section>
 
       {filtered.length === 0 ? (
-        <div className="glass-card rounded-2xl p-10 text-center">
-          <p className="text-base font-semibold text-foreground">No notes match your filters</p>
-          <p className="mt-2 text-sm text-muted-foreground">
+        <div className="border-t border-[var(--csc-line)] py-10">
+          <p className="text-lg font-bold tracking-[-0.02em] text-foreground">
+            No notes match your filters
+          </p>
+          <p className="mt-1.5 text-sm text-muted-foreground">
             Try a different search term or clear the active tag.
           </p>
           <button
             type="button"
             onClick={clearFilters}
-            className="mt-5 inline-flex h-10 items-center justify-center rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="mt-5 inline-flex h-10 items-center justify-center rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Clear filters
           </button>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
           {filtered.map((entry) => (
-            <li key={entry.slug} className="h-full">
+            <li
+              key={entry.slug}
+              className="min-w-0 border-t border-[var(--csc-line)] pt-5 transition-colors hover:border-[var(--csc-line-strong)]"
+            >
               <NoteCard
                 entry={entry}
                 related={relatedBySlug.get(entry.slug) ?? []}

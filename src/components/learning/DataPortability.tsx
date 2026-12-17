@@ -165,27 +165,25 @@ export function DataPortability() {
 
   const statusClass =
     status === "success"
-      ? "text-emerald-500"
+      ? "text-emerald-700 dark:text-emerald-400"
       : status === "error"
-        ? "text-red-500"
-        : "text-muted-foreground";
+        ? "text-red-700 dark:text-red-400"
+        : "text-[var(--csc-muted)]";
 
   return (
-    <div className="rounded-xl border border-border bg-card/60 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-            Data portability
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Export your local progress as JSON or import a saved backup on this device.
+    <div className="py-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 max-w-xl">
+          <h3 className="text-sm font-semibold text-foreground">Data portability</h3>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--csc-muted)]">
+            Export local progress as JSON or import a saved backup on this device.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-secondary/40"
+            className="csc-btn csc-btn-ghost focus-ring h-10 min-h-0 shrink-0 px-4 text-xs"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export JSON
@@ -193,7 +191,7 @@ export function DataPortability() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-secondary/40"
+            className="csc-btn csc-btn-ghost focus-ring h-10 min-h-0 shrink-0 px-4 text-xs"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             Import JSON
@@ -214,46 +212,46 @@ export function DataPortability() {
         <div
           role="region"
           aria-label="Import preview"
-          className="mt-3 rounded-lg border border-border bg-background/50 p-3"
+          className="mt-4 rounded-xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_65%,transparent)] p-4"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-xs font-semibold text-foreground">
+            <p className="min-w-0 break-words text-xs font-semibold text-foreground">
               Import preview: {pending.fileName}
             </p>
-            <p className="text-[11px] font-mono text-muted-foreground">
+            <p className="text-[11px] text-[var(--csc-muted)]">
               Exported {formatExportedAt(pending.exportedAt)}
             </p>
           </div>
-          <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-[var(--csc-line)] pt-4 sm:grid-cols-4">
             <PreviewStat label="Bookmarks" value={pending.summary.bookmarks} />
             <PreviewStat label="Completed" value={pending.summary.completed} />
             <PreviewStat label="Visited" value={pending.summary.visited} />
             <PreviewStat label="Notes" value={pending.summary.notes} />
           </dl>
-          <p className="mt-2 text-[11px] text-muted-foreground">
+          <p className="mt-3 text-xs leading-relaxed text-[var(--csc-muted)]">
             Merge keeps your local items and adds imported ones, using the newest visited
             timestamps and letting imported notes overwrite matching notes. Replace discards
             local data before importing.
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={handleMerge}
-              className="inline-flex h-8 items-center rounded-lg bg-foreground px-3 text-[11px] font-semibold text-background hover:opacity-90"
+              className="csc-btn csc-btn-primary focus-ring h-9 min-h-0 px-3.5 text-[11px]"
             >
               Merge with local
             </button>
             <button
               type="button"
               onClick={handleReplace}
-              className="inline-flex h-8 items-center rounded-lg border border-border bg-background px-3 text-[11px] font-semibold text-foreground hover:bg-secondary/40"
+              className="csc-btn csc-btn-ghost focus-ring h-9 min-h-0 px-3.5 text-[11px]"
             >
               Replace local
             </button>
             <button
               type="button"
               onClick={handleCancel}
-              className="inline-flex h-8 items-center rounded-lg border border-border bg-background px-3 text-[11px] font-semibold text-muted-foreground hover:bg-secondary/40 hover:text-foreground"
+              className="focus-ring inline-flex h-9 min-h-0 items-center rounded-full px-3.5 text-[11px] font-semibold text-[var(--csc-muted)] transition-colors hover:text-foreground"
             >
               Cancel
             </button>
@@ -272,11 +270,11 @@ export function DataPortability() {
 
 function PreviewStat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg border border-border bg-card/60 px-2.5 py-2">
-      <dt className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </dt>
-      <dd className="mt-0.5 text-lg font-black text-foreground">{value}</dd>
+    <div className="min-w-0">
+      <dt className="text-xs font-medium text-[var(--csc-muted)]">{label}</dt>
+      <dd className="display mt-1 text-2xl font-extrabold leading-none text-foreground tabular-nums">
+        {value}
+      </dd>
     </div>
   );
 }

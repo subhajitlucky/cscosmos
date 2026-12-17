@@ -1,7 +1,7 @@
 import type { StudioDifficulty, StudioRoundChoice, StudioReport } from "@/lib/interview-studio";
 
 export const STUDIO_EYEBROW_CLASS =
-  "text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground";
+  "text-xs font-medium text-[var(--csc-muted)]";
 
 export const ROUND_BADGE_CLASSES: Record<StudioRoundChoice, string> = {
   coding: "border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300",

@@ -29,13 +29,12 @@ import type {
 } from "./arena-storage";
 import type { ArenaAnswerResponse, ArenaStartSession } from "./types";
 import {
-  CARD,
   DIFFICULTY_LABELS,
   MODE_LABELS,
   PRIMARY_BUTTON,
   cx,
-  difficultyBadgeClass,
-  modeBadgeClass,
+  difficultyDotClass,
+  difficultyTextClass,
   optionLetter,
   percent,
 } from "./ui";
@@ -270,44 +269,49 @@ export default function ArenaSession({
   const scorePercent = answeredCount > 0 ? percent(correctCount, answeredCount) : 0;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6 sm:space-y-8">
       <h1 className="sr-only">Adaptive Problem Arena session</h1>
-      <section className={cx(CARD, "min-w-0 space-y-4 p-4 sm:p-5")} aria-label="Session progress">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span
-              className={cx(
-                "rounded-full border px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.14em]",
-                modeBadgeClass(session.settings.mode)
-              )}
-            >
+
+      <section className="min-w-0 space-y-4" aria-label="Session progress">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[var(--csc-muted)]">
+            <span className="font-semibold text-[var(--csc-ink)]">
               {MODE_LABELS[session.settings.mode]}
             </span>
-            <span
-              className={cx(
-                "rounded-full border px-2.5 py-1 text-[10px] font-semibold",
-                difficultyBadgeClass(question.difficulty)
-              )}
-            >
-              {DIFFICULTY_LABELS[question.difficulty]}
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className={cx(
+                  "h-1.5 w-1.5 shrink-0 rounded-full",
+                  difficultyDotClass(question.difficulty)
+                )}
+                aria-hidden="true"
+              />
+              <span className={cx("font-semibold", difficultyTextClass(question.difficulty))}>
+                {DIFFICULTY_LABELS[question.difficulty]}
+              </span>
             </span>
-            <span className="text-xs font-medium text-muted-foreground">
+            <span aria-hidden="true">·</span>
+            <span className="font-semibold text-[var(--csc-ink)]">
               Question {step + 1} of {session.total}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--csc-muted)]">
+            <span className="inline-flex items-center gap-1.5">
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-              Streak {displayStreak}
+              Streak <span className="font-semibold text-[var(--csc-ink)]">{displayStreak}</span>
             </span>
-            <span className="text-xs font-semibold text-foreground">
-              {correctCount}/{answeredCount} correct
+            <span className="tabular-nums">
+              <span className="font-semibold text-[var(--csc-ink)]">
+                {correctCount}/{answeredCount}
+              </span>{" "}
+              correct
             </span>
             <button
               type="button"
               onClick={onExit}
               disabled={submitting}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--csc-line)] px-3 text-[11px] font-semibold text-[var(--csc-muted)] transition-colors hover:border-[var(--csc-line-strong)] hover:text-[var(--csc-ink)] focus-ring disabled:opacity-50"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Exit
@@ -315,9 +319,9 @@ export default function ArenaSession({
           </div>
         </div>
 
-        <div>
+        <div className="space-y-3">
           <div
-            className="h-1.5 overflow-hidden rounded-full bg-secondary"
+            className="h-1.5 overflow-hidden rounded-full bg-[var(--csc-surface-2)]"
             role="progressbar"
             aria-label="Session completion"
             aria-valuemin={0}
@@ -325,11 +329,11 @@ export default function ArenaSession({
             aria-valuenow={answeredCount}
           >
             <div
-              className="h-full rounded-full bg-foreground transition-all duration-300"
+              className="h-full rounded-full bg-primary transition-all duration-500 ease-out motion-reduce:transition-none"
               style={{ width: `${(answeredCount / session.total) * 100}%` }}
             />
           </div>
-          <ol className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Step dots">
+          <ol className="flex flex-wrap items-center gap-2" aria-label="Step dots">
             {Array.from({ length: session.total }, (_, index) => {
               const record = answers[index];
               const isCurrent = index === step;
@@ -349,14 +353,14 @@ export default function ArenaSession({
                   <span
                     aria-hidden="true"
                     className={cx(
-                      "block h-2.5 w-2.5 rounded-full border transition-colors",
+                      "block h-2 w-2 rounded-full border transition-colors",
                       status === "correct"
                         ? "border-emerald-500 bg-emerald-500"
                         : status === "incorrect"
                           ? "border-rose-500 bg-rose-500"
                           : status === "current"
-                            ? "border-foreground bg-background ring-2 ring-foreground/20"
-                            : "border-border bg-secondary"
+                            ? "border-[var(--csc-ink)] bg-transparent ring-2 ring-[var(--csc-line-strong)]"
+                            : "border-[var(--csc-line-strong)] bg-transparent"
                     )}
                   />
                   <span className="sr-only">
@@ -370,19 +374,17 @@ export default function ArenaSession({
       </section>
 
       <article
-        className={cx(CARD, "min-w-0 space-y-5 p-5 sm:p-6")}
+        className="min-w-0 space-y-6 rounded-3xl border border-[var(--csc-line)] bg-[var(--csc-surface)] p-5 text-[var(--csc-ink)] sm:p-8"
         aria-labelledby="arena-question-heading"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--csc-muted)]">
           <span className="min-w-0 break-words">
-            <span className="font-semibold text-foreground">{question.topicTitle}</span>
+            <span className="font-semibold text-[var(--csc-ink)]">{question.topicTitle}</span>
             {" · "}
             {question.domainName}
           </span>
           {question.category && (
-            <span className="max-w-full truncate rounded-full border border-border bg-secondary/30 px-2.5 py-0.5 text-[10px]">
-              {question.category}
-            </span>
+            <span className="max-w-full truncate text-[11px]">{question.category}</span>
           )}
         </div>
 
@@ -390,24 +392,24 @@ export default function ArenaSession({
           id="arena-question-heading"
           ref={questionHeadingRef}
           tabIndex={-1}
-          className="break-words text-xl font-bold leading-snug tracking-tight text-foreground outline-none sm:text-2xl"
+          className="break-words text-[1.55rem] font-bold leading-[1.15] tracking-[-0.035em] text-[var(--csc-ink)] outline-none sm:text-[2rem]"
         >
           {question.prompt}
         </h2>
 
         {question.context && (
-          <div className="break-words rounded-xl border border-border bg-secondary/40 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+          <div className="break-words rounded-2xl border-l-2 border-[var(--csc-line-strong)] bg-[var(--csc-bg)] px-4 py-3 text-sm leading-relaxed text-[var(--csc-muted)]">
             {question.context}
           </div>
         )}
 
         {question.code && (
-          <pre className="max-w-full overflow-x-auto rounded-xl border border-border bg-secondary/50 p-3 font-mono text-xs leading-relaxed text-foreground">
+          <pre className="max-w-full overflow-x-auto rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-bg)] p-4 font-mono text-xs leading-relaxed text-[var(--csc-ink)]">
             <code>{question.code}</code>
           </pre>
         )}
 
-        <fieldset className="min-w-0 space-y-2.5" disabled={locked}>
+        <fieldset className="min-w-0 space-y-2.5 sm:space-y-3" disabled={locked}>
           <legend className="sr-only">Choose one answer</legend>
           {question.options.map((option, index) => {
             const selected = selectedIndex === index;
@@ -419,16 +421,16 @@ export default function ArenaSession({
                 ? "border-emerald-500/60 bg-emerald-500/10"
                 : isWrongSelected
                   ? "border-rose-500/60 bg-rose-500/10"
-                  : "border-border bg-card opacity-70"
+                  : "border-[var(--csc-line)] bg-transparent"
               : selected
-                ? "border-foreground bg-secondary/60"
-                : "border-border bg-card hover:bg-secondary/30";
+                ? "border-[var(--csc-ink)] bg-[var(--csc-surface-2)]"
+                : "border-[var(--csc-line)] bg-transparent hover:border-[var(--csc-line-strong)] hover:bg-[var(--csc-bg)]";
 
             return (
               <label
                 key={index}
                 className={cx(
-                  "flex min-w-0 items-start gap-3 rounded-xl border p-3.5 transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background",
+                  "flex min-w-0 items-start gap-3 rounded-2xl border px-3.5 py-3.5 transition-colors duration-200 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background sm:px-5 sm:py-4",
                   locked ? "cursor-default" : "cursor-pointer",
                   stateClasses
                 )}
@@ -454,13 +456,13 @@ export default function ArenaSession({
                       : result && isWrongSelected
                         ? "border-rose-600 bg-rose-600 text-white"
                         : selected
-                          ? "border-foreground bg-foreground text-background"
-                          : "border-border bg-secondary/40 text-muted-foreground"
+                          ? "border-transparent bg-[var(--csc-accent)] text-[var(--csc-accent-ink)]"
+                          : "border-[var(--csc-line-strong)] bg-transparent text-[var(--csc-muted)]"
                   )}
                 >
                   {optionLetter(index)}
                 </span>
-                <span className="min-w-0 flex-1 break-words text-sm leading-relaxed text-foreground">
+                <span className="min-w-0 flex-1 break-words text-sm leading-relaxed text-[var(--csc-ink)] sm:text-[0.95rem]">
                   {option}
                 </span>
                 {result && isCorrectOption && (
@@ -484,10 +486,8 @@ export default function ArenaSession({
           <section
             aria-live="polite"
             className={cx(
-              "space-y-4 rounded-2xl border p-4 sm:p-5",
-              result.correct
-                ? "border-emerald-500/40 bg-emerald-500/10"
-                : "border-rose-500/40 bg-rose-500/10"
+              "space-y-4 rounded-2xl border bg-[var(--csc-bg)] p-4 sm:p-5",
+              result.correct ? "border-emerald-500/45" : "border-rose-500/45"
             )}
           >
             <div className="flex items-start gap-3">
@@ -507,7 +507,7 @@ export default function ArenaSession({
                   ref={feedbackHeadingRef}
                   tabIndex={-1}
                   className={cx(
-                    "text-base font-bold outline-none",
+                    "text-lg font-bold outline-none",
                     result.correct
                       ? "text-emerald-800 dark:text-emerald-200"
                       : "text-rose-800 dark:text-rose-200"
@@ -516,7 +516,7 @@ export default function ArenaSession({
                   {result.correct ? "Correct!" : "Not quite"}
                 </h3>
                 {!result.correct && (
-                  <p className="break-words text-sm leading-relaxed text-foreground">
+                  <p className="break-words text-sm leading-relaxed text-[var(--csc-ink)]">
                     Correct answer:{" "}
                     <span className="font-semibold">
                       {optionLetter(result.correctIndex)}.{" "}
@@ -525,7 +525,7 @@ export default function ArenaSession({
                   </p>
                 )}
                 {result.correct && (
-                  <p className="break-words text-sm text-muted-foreground">
+                  <p className="break-words text-sm text-[var(--csc-muted)]">
                     You picked {optionLetter(result.correctIndex)}.{" "}
                     {question.options[result.correctIndex]}
                   </p>
@@ -533,11 +533,9 @@ export default function ArenaSession({
               </div>
             </div>
 
-            <div className="rounded-xl border border-border/70 bg-card/70 p-3.5">
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                Explanation
-              </p>
-              <p className="mt-1.5 break-words text-sm leading-relaxed text-foreground">
+            <div className="border-t border-[var(--csc-line)] pt-4">
+              <p className="text-[11px] font-semibold text-[var(--csc-muted)]">Explanation</p>
+              <p className="mt-1.5 break-words text-sm leading-relaxed text-[var(--csc-ink)]">
                 {result.explanation}
               </p>
             </div>
@@ -545,14 +543,14 @@ export default function ArenaSession({
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
               <Link
                 href={result.topicPath}
-                className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-foreground underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-[var(--csc-ink)] underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:decoration-[var(--csc-ink)] focus-ring"
               >
                 <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">Open {result.topicTitle} lab</span>
               </Link>
-              <span className="text-muted-foreground">{result.domainName}</span>
+              <span className="text-[var(--csc-muted)]">{result.domainName}</span>
               {result.nextDifficulty !== adaptiveDifficulty && (
-                <span className="inline-flex min-w-0 flex-wrap items-center gap-1 text-muted-foreground">
+                <span className="inline-flex min-w-0 flex-wrap items-center gap-1 text-[var(--csc-muted)]">
                   {DIFFICULTY_RANK[result.nextDifficulty] >
                   DIFFICULTY_RANK[adaptiveDifficulty] ? (
                     <TrendingUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -560,7 +558,7 @@ export default function ArenaSession({
                     <TrendingDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   )}
                   Adaptive difficulty:{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-semibold text-[var(--csc-ink)]">
                     {DIFFICULTY_LABELS[adaptiveDifficulty]} →{" "}
                     {DIFFICULTY_LABELS[result.nextDifficulty]}
                   </span>
@@ -569,7 +567,7 @@ export default function ArenaSession({
             </div>
 
             {!result.correct && (
-              <p className="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
+              <p className="flex items-start gap-1.5 text-xs leading-relaxed text-[var(--csc-muted)]">
                 <RotateCcw className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   {reviewNote === "existing"
@@ -586,7 +584,7 @@ export default function ArenaSession({
         {error && !result && (
           <div
             role="alert"
-            className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-3 text-xs leading-relaxed text-rose-700 dark:text-rose-300"
+            className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs leading-relaxed text-rose-700 dark:text-rose-300"
           >
             <div className="flex min-w-0 items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -596,7 +594,7 @@ export default function ArenaSession({
               type="button"
               onClick={submitAnswer}
               disabled={submitting || selectedIndex === null}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-rose-500/40 bg-card px-2.5 text-[11px] font-semibold text-foreground hover:bg-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-rose-500/40 bg-transparent px-3 text-[11px] font-semibold text-[var(--csc-ink)] hover:bg-rose-500/10 focus-ring disabled:opacity-50"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Retry
@@ -604,14 +602,18 @@ export default function ArenaSession({
           </div>
         )}
 
-        <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-[var(--csc-line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
           {result ? (
             <>
-              <button type="button" onClick={goNext} className={PRIMARY_BUTTON}>
+              <button
+                type="button"
+                onClick={goNext}
+                className={cx(PRIMARY_BUTTON, "w-full sm:w-auto")}
+              >
                 {result.done ? "View session summary" : "Next question"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
+              <p className="text-xs leading-relaxed text-[var(--csc-muted)] sm:text-right">
                 {result.done
                   ? "One more step to your results."
                   : "The next question is already prepared on the server."}
@@ -624,7 +626,7 @@ export default function ArenaSession({
                 onClick={submitAnswer}
                 disabled={selectedIndex === null || submitting}
                 aria-busy={submitting}
-                className={PRIMARY_BUTTON}
+                className={cx(PRIMARY_BUTTON, "w-full sm:w-auto")}
               >
                 {submitting ? (
                   <>
@@ -638,7 +640,7 @@ export default function ArenaSession({
                   </>
                 )}
               </button>
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
+              <p className="text-xs leading-relaxed text-[var(--csc-muted)] sm:text-right">
                 {selectedIndex === null
                   ? "Choose an option above, then submit."
                   : `Selected ${optionLetter(selectedIndex)} · answered ${answeredCount} of ${session.total} at ${scorePercent}%`}

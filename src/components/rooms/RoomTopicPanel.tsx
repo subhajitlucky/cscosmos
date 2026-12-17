@@ -12,7 +12,9 @@ import {
 import { getStepLabel, type RoomStateDto } from "@/lib/study-rooms";
 
 const controlButtonClass =
-  "focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 disabled:pointer-events-none disabled:opacity-40";
+  "focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] bg-transparent px-3.5 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] disabled:pointer-events-none disabled:opacity-40";
+const errorClass =
+  "mt-2 rounded-xl border border-red-500/30 bg-red-500/[0.06] px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300";
 
 export function RoomTopicPanel({
   room,
@@ -36,39 +38,31 @@ export function RoomTopicPanel({
   return (
     <section
       aria-labelledby="room-topic-heading"
-      className="glass-card relative min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6"
+      className="relative min-w-0 overflow-hidden rounded-[28px] border border-[var(--csc-line)] bg-[var(--csc-surface)] p-5 sm:p-6"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
-      />
-
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="csc-kicker">
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
             Shared topic &amp; steps
           </p>
           <h2
             id="room-topic-heading"
-            className="mt-2 break-words text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+            className="mt-3 break-words text-2xl font-extrabold leading-[0.98] tracking-[-0.04em] text-foreground sm:text-[1.75rem]"
           >
             {room.topicTitle}
           </h2>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full border border-border bg-secondary/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-              {room.topicDomain ?? "Custom topic"}
-            </span>
-            <span className="min-w-0 break-all font-mono text-[11px] text-muted-foreground">
-              {room.topicPath}
-            </span>
-          </div>
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
+            <span className="font-medium">{room.topicDomain ?? "Custom topic"}</span>
+            <span aria-hidden="true">·</span>
+            <span className="min-w-0 break-all font-mono">{room.topicPath}</span>
+          </p>
         </div>
         <a
           href={room.topicPath}
           target="_blank"
           rel="noopener noreferrer"
-          className="focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60"
+          className="focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] px-3.5 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)]"
         >
           Open topic
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -76,7 +70,7 @@ export function RoomTopicPanel({
         </a>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="text-sm font-semibold text-foreground">
             Step {stepIndex + 1} of {stepCount}
@@ -84,7 +78,9 @@ export function RoomTopicPanel({
               <span className="ml-1.5 font-normal text-muted-foreground">· {stepSuffix}</span>
             ) : null}
           </p>
-          <p className="font-mono text-[11px] text-muted-foreground">{progressPercent}%</p>
+          <p className="font-mono text-[11px] tabular-nums text-muted-foreground">
+            {progressPercent}%
+          </p>
         </div>
         <div
           role="progressbar"
@@ -93,10 +89,10 @@ export function RoomTopicPanel({
           aria-valuemax={stepCount}
           aria-valuenow={stepIndex + 1}
           aria-valuetext={`Step ${stepIndex + 1} of ${stepCount}`}
-          className="mt-2 h-2 w-full overflow-hidden rounded-full bg-secondary"
+          className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--csc-surface-2)]"
         >
           <div
-            className="h-full rounded-full bg-foreground transition-[width] duration-300 motion-reduce:transition-none"
+            className="h-full rounded-full bg-primary transition-[width] duration-300 motion-reduce:transition-none"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -107,7 +103,7 @@ export function RoomTopicPanel({
         <div
           role={isHost ? "group" : undefined}
           aria-label={isHost ? "Jump to a step" : undefined}
-          className="mt-3 flex flex-wrap items-center gap-1.5"
+          className="mt-4 flex flex-wrap items-center gap-1.5"
         >
           {Array.from({ length: stepCount }, (_, index) => {
             const current = index === stepIndex;
@@ -115,8 +111,8 @@ export function RoomTopicPanel({
             const stateClass = current
               ? "border-foreground bg-foreground text-background"
               : completed
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
-                : "border-border bg-background text-muted-foreground";
+                ? "border-primary/40 bg-primary/10 text-primary"
+                : "border-[var(--csc-line-strong)] bg-transparent text-muted-foreground";
             if (isHost) {
               return (
                 <button
@@ -126,7 +122,7 @@ export function RoomTopicPanel({
                   aria-current={current ? "step" : undefined}
                   aria-label={`Go to step ${index + 1}: ${getStepLabel(index, stepCount)}`}
                   onClick={() => onStepAction({ type: "step", stepIndex: index })}
-                  className={`focus-ring flex h-9 w-9 items-center justify-center rounded-lg border font-mono text-xs font-semibold transition-colors hover:bg-secondary/60 disabled:pointer-events-none disabled:opacity-50 ${stateClass}`}
+                  className={`focus-ring flex h-8 w-8 items-center justify-center rounded-full border font-mono text-[11px] font-semibold transition-colors hover:bg-[var(--csc-surface-2)] disabled:pointer-events-none disabled:opacity-50 ${stateClass}`}
                 >
                   {index + 1}
                 </button>
@@ -136,7 +132,7 @@ export function RoomTopicPanel({
               <span
                 key={index}
                 aria-hidden="true"
-                className={`flex h-8 w-8 items-center justify-center rounded-lg border font-mono text-xs font-semibold ${stateClass}`}
+                className={`flex h-8 w-8 items-center justify-center rounded-full border font-mono text-[11px] font-semibold ${stateClass}`}
               >
                 {index + 1}
               </span>
@@ -146,13 +142,10 @@ export function RoomTopicPanel({
       </div>
 
       {isHost ? (
-        <div className="mt-5 rounded-xl border border-border bg-secondary/20 p-3.5">
+        <div className="mt-6 space-y-3 border-t border-[var(--csc-line)] pt-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-              <Crown
-                className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300"
-                aria-hidden="true"
-              />
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+              <Crown className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               Host controls
             </p>
             {pending ? (
@@ -165,7 +158,7 @@ export function RoomTopicPanel({
               </span>
             ) : null}
           </div>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               disabled={pending || stepIndex <= 0}
@@ -194,21 +187,17 @@ export function RoomTopicPanel({
               Reset
             </button>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">
-            Everyone in the room follows the step you pick. Changes sync within a couple of
-            seconds.
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Everyone in the room follows the step you pick. Changes sync within a couple of seconds.
           </p>
           {error ? (
-            <p
-              role="alert"
-              className="mt-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-700 dark:text-red-300"
-            >
+            <p role="alert" className={errorClass}>
               {error}
             </p>
           ) : null}
         </div>
       ) : (
-        <p className="mt-5 rounded-xl border border-border bg-secondary/20 px-3.5 py-2.5 text-xs text-muted-foreground">
+        <p className="mt-6 border-t border-[var(--csc-line)] pt-5 text-xs text-muted-foreground">
           The host controls the shared step. It updates for everyone automatically.
         </p>
       )}

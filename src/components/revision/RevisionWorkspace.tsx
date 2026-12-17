@@ -46,10 +46,14 @@ import {
   type RevisionRatingFeedback,
 } from "./revision-ui";
 
-const PRIMARY_BUTTON_CLASS =
-  "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-ring disabled:cursor-not-allowed disabled:opacity-50";
-const SECONDARY_BUTTON_CLASS =
-  "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-ring disabled:cursor-not-allowed disabled:opacity-50";
+const TOOL_BUTTON_CLASS =
+  "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line)] bg-transparent px-3 py-1.5 text-xs font-semibold text-[var(--csc-ink)] transition-colors hover:border-[var(--csc-line-strong)] hover:bg-[var(--csc-surface-2)] focus-ring disabled:cursor-not-allowed disabled:opacity-45";
+const TOOL_PRIMARY_BUTTON_CLASS =
+  "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-[var(--csc-ink)] px-3.5 py-1.5 text-xs font-semibold text-[var(--csc-bg)] transition-opacity hover:opacity-90 focus-ring disabled:cursor-not-allowed disabled:opacity-45";
+const ADD_BUTTON_CLASS =
+  "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[var(--csc-ink)] px-4 py-2 text-xs font-semibold text-[var(--csc-bg)] transition-opacity hover:opacity-90 focus-ring disabled:cursor-not-allowed disabled:opacity-45";
+const CTA_PRIMARY_CLASS = "csc-btn csc-btn-primary focus-ring";
+const CTA_SECONDARY_CLASS = "csc-btn csc-btn-ghost focus-ring";
 
 interface Notice {
   tone: "success" | "error";
@@ -351,13 +355,12 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
     return <RevisionSkeleton />;
   }
 
-  const starterSelection =
+  const showStarterCallout =
     autoVisible.length > 0 && autoVisible.every((sheet) => sheet.reason === "Starter");
-  const showStarterCallout = starterSelection;
   const actionDisabled = sheets.length === 0;
 
   return (
-    <div className="space-y-6 md:space-y-7">
+    <div className="space-y-6 md:space-y-8">
       <div
         className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 print:hidden"
         data-print-hidden="true"
@@ -368,7 +371,7 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
           aria-atomic="true"
           className={
             notice
-              ? "pointer-events-auto flex max-w-xl items-start gap-2.5 rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground shadow-lg"
+              ? "pointer-events-auto flex max-w-xl items-start gap-2.5 rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-surface)] px-4 py-3 text-sm text-[var(--csc-ink)] shadow-2xl"
               : "sr-only"
           }
         >
@@ -390,7 +393,7 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
                 type="button"
                 onClick={() => setNotice(null)}
                 aria-label="Dismiss notification"
-                className="-mr-1 ml-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-ring"
+                className="-mr-1 ml-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--csc-muted)] transition-colors hover:bg-[var(--csc-surface-2)] hover:text-[var(--csc-ink)] focus-ring"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -401,161 +404,164 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
 
       <section
         aria-label="Revision sheet controls"
-        className="revision-print-hidden glass-card rounded-2xl border border-border p-4 sm:p-5 print:hidden"
+        className="revision-print-hidden border-y border-[var(--csc-line)] py-5 print:hidden"
         data-print-hidden="true"
       >
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-bold text-foreground" aria-live="polite">
-                {sheets.length} of {MAX_REVISION_SHEETS} sheets
-              </p>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    recentlyUpdated ? "bg-emerald-500" : "bg-muted-foreground/50"
-                  }`}
-                  aria-hidden="true"
-                />
-                {recentlyUpdated ? "Updated" : "Live snapshot"}
-              </span>
-              {starterSelection && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/50 px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  Starter set
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p
+                  className="text-sm font-bold text-[var(--csc-ink)]"
+                  aria-live="polite"
+                >
+                  {sheets.length} of {MAX_REVISION_SHEETS} sheets
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--csc-muted)]">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      recentlyUpdated ? "bg-primary" : "bg-[var(--csc-line-strong)]"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span>{recentlyUpdated ? "Updated" : "Live snapshot"}</span>
                 </span>
-              )}
-            </div>
-            <p className="break-all font-mono text-[10px] leading-relaxed text-muted-foreground">
-              Snapshot {snapshot.fingerprint} · Updated{" "}
-              {formatRelativeFreshness(snapshot.updatedAt, snapshot.now)} · local-only
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2 lg:justify-end">
-            <button
-              type="button"
-              onClick={handleRefresh}
-              className={SECONDARY_BUTTON_CLASS}
-            >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              Refresh
-            </button>
-            <button
-              type="button"
-              onClick={handlePrint}
-              disabled={actionDisabled}
-              className={SECONDARY_BUTTON_CLASS}
-            >
-              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-              Print / Save PDF
-            </button>
-            <button
-              type="button"
-              onClick={handleDownloadAll}
-              disabled={actionDisabled}
-              className={PRIMARY_BUTTON_CLASS}
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Download all (.md)
-            </button>
-            <button
-              type="button"
-              onClick={handleCopyAll}
-              disabled={actionDisabled}
-              className={SECONDARY_BUTTON_CLASS}
-            >
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              Copy all
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-3 border-t border-border/70 pt-4 lg:grid-cols-[auto_1fr] lg:items-start lg:gap-6">
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 self-start text-xs font-semibold text-foreground">
-            <input
-              type="checkbox"
-              checked={includeBookmarked}
-              onChange={(event) => setIncludeBookmarked(event.target.checked)}
-              className="h-4 w-4 rounded border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              style={{ accentColor: "hsl(var(--foreground))" }}
-            />
-            Include bookmarked topics
-          </label>
-
-          <form id="revision-adder" onSubmit={handleAddTopic} className="min-w-0 space-y-2">
-            <label
-              htmlFor="revision-add-topic"
-              className="flex items-center gap-1.5 text-xs font-semibold text-foreground"
-            >
-              <Plus className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-              Add a topic
-            </label>
-            <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto]">
-              <div className="relative min-w-0">
-                <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={topicQuery}
-                  onChange={(event) => setTopicQuery(event.target.value)}
-                  placeholder="Filter topics…"
-                  aria-label="Filter topics to add"
-                  className="min-h-10 w-full min-w-0 rounded-lg border border-border bg-background pl-8 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/70 focus-ring"
-                />
               </div>
-              <select
-                id="revision-add-topic"
-                value={selectValue}
-                onChange={(event) => setSelectedSlug(event.target.value)}
-                aria-label="Topic to add"
-                className="min-h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus-ring"
-              >
-                <option value="">
-                  {filteredTopicOptions.length === 0
-                    ? "No matching topics"
-                    : "Choose a topic…"}
-                </option>
-                {filteredTopicOptions.map((option) => {
-                  const alreadyShown = displayedSlugs.has(option.slug);
-                  return (
-                    <option key={option.slug} value={option.slug} disabled={alreadyShown}>
-                      {option.title} · {getRevisionDomainLabel(option.domain)}
-                      {alreadyShown ? " (on sheets)" : ""}
-                    </option>
-                  );
-                })}
-              </select>
+              <p className="break-all font-mono text-[10px] leading-relaxed text-[var(--csc-muted)]">
+                Snapshot {snapshot.fingerprint} · Updated{" "}
+                {formatRelativeFreshness(snapshot.updatedAt, snapshot.now)} · local-only
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 lg:justify-end">
               <button
-                type="submit"
-                disabled={!selectValue || sheets.length >= MAX_REVISION_SHEETS}
-                className={`${PRIMARY_BUTTON_CLASS} w-full sm:w-auto`}
+                type="button"
+                onClick={handleRefresh}
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--csc-muted)] transition-colors hover:bg-[var(--csc-surface-2)] hover:text-[var(--csc-ink)] focus-ring"
               >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                Add sheet
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                Refresh
+              </button>
+              <button
+                type="button"
+                onClick={handlePrint}
+                disabled={actionDisabled}
+                className={TOOL_BUTTON_CLASS}
+              >
+                <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                Print / Save PDF
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyAll}
+                disabled={actionDisabled}
+                className={TOOL_BUTTON_CLASS}
+              >
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                Copy all
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadAll}
+                disabled={actionDisabled}
+                className={TOOL_PRIMARY_BUTTON_CLASS}
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                Download all (.md)
               </button>
             </div>
-            <p className="text-[10px] leading-relaxed text-muted-foreground">
-              {sheets.length >= MAX_REVISION_SHEETS
-                ? `Sheet limit reached (${MAX_REVISION_SHEETS}). Remove a sheet to add another.`
-                : `Pick any active topic to build an instant sheet. Up to ${MAX_REVISION_SHEETS} sheets total.`}
-            </p>
-          </form>
+          </div>
+
+          <div className="flex flex-col gap-4 border-t border-[var(--csc-line)] pt-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+            <form
+              id="revision-adder"
+              onSubmit={handleAddTopic}
+              className="min-w-0 w-full space-y-2 lg:max-w-3xl"
+            >
+              <label
+                htmlFor="revision-add-topic"
+                className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--csc-muted)]"
+              >
+                <Plus className="h-3 w-3" aria-hidden="true" />
+                Add a topic
+              </label>
+              <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto]">
+                <div className="relative min-w-0">
+                  <Search
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--csc-muted)]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={topicQuery}
+                    onChange={(event) => setTopicQuery(event.target.value)}
+                    placeholder="Filter topics…"
+                    aria-label="Filter topics to add"
+                    className="min-h-10 w-full min-w-0 rounded-full border border-[var(--csc-line)] bg-[var(--csc-bg)] pl-9 pr-3.5 py-2 text-xs text-[var(--csc-ink)] placeholder:text-[var(--csc-muted)] focus-ring"
+                  />
+                </div>
+                <select
+                  id="revision-add-topic"
+                  value={selectValue}
+                  onChange={(event) => setSelectedSlug(event.target.value)}
+                  aria-label="Topic to add"
+                  className="min-h-10 w-full min-w-0 rounded-full border border-[var(--csc-line)] bg-[var(--csc-bg)] px-3.5 py-2 text-xs text-[var(--csc-ink)] focus-ring"
+                >
+                  <option value="">
+                    {filteredTopicOptions.length === 0
+                      ? "No matching topics"
+                      : "Choose a topic…"}
+                  </option>
+                  {filteredTopicOptions.map((option) => {
+                    const alreadyShown = displayedSlugs.has(option.slug);
+                    return (
+                      <option key={option.slug} value={option.slug} disabled={alreadyShown}>
+                        {option.title} · {getRevisionDomainLabel(option.domain)}
+                        {alreadyShown ? " (on sheets)" : ""}
+                      </option>
+                    );
+                  })}
+                </select>
+                <button
+                  type="submit"
+                  disabled={!selectValue || sheets.length >= MAX_REVISION_SHEETS}
+                  className={`${ADD_BUTTON_CLASS} w-full sm:w-auto`}
+                >
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  Add sheet
+                </button>
+              </div>
+              <p className="text-[11px] leading-relaxed text-[var(--csc-muted)]">
+                {sheets.length >= MAX_REVISION_SHEETS
+                  ? `Sheet limit reached (${MAX_REVISION_SHEETS}). Remove a sheet to add another.`
+                  : `Pick any active topic. Up to ${MAX_REVISION_SHEETS} sheets total.`}
+              </p>
+            </form>
+
+            <label className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 self-start text-xs font-semibold text-[var(--csc-ink)] lg:self-end">
+              <input
+                type="checkbox"
+                checked={includeBookmarked}
+                onChange={(event) => setIncludeBookmarked(event.target.checked)}
+                className="h-4 w-4 rounded border-[var(--csc-line-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                style={{ accentColor: "hsl(var(--foreground))" }}
+              />
+              Include bookmarked topics
+            </label>
+          </div>
         </div>
       </section>
 
       {showStarterCallout && (
         <section
           aria-labelledby="revision-starter-heading"
-          className="revision-print-hidden relative overflow-hidden rounded-2xl border border-dashed border-border bg-card p-5 sm:p-6 print:hidden"
+          className="revision-print-hidden border-y border-[var(--csc-line)] py-6 print:hidden"
           data-print-hidden="true"
         >
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex min-w-0 items-start gap-3">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 items-start gap-4">
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary/60 text-foreground"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--csc-accent)] text-[var(--csc-accent-ink)]"
                 aria-hidden="true"
               >
                 <Sparkles className="h-4 w-4" />
@@ -563,11 +569,11 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
               <div className="min-w-0">
                 <h2
                   id="revision-starter-heading"
-                  className="text-base font-bold leading-snug text-foreground"
+                  className="font-display text-xl font-bold tracking-[-0.03em] text-[var(--csc-ink)]"
                 >
                   Starting from a curated set
                 </h2>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--csc-muted)]">
                   No eligible progress yet, so these starter sheets cover high-yield
                   fundamentals. Visit topics, bookmark lessons, write notes, or rate your
                   recall to personalize the set automatically.
@@ -575,11 +581,11 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
               </div>
             </div>
             <div className="flex flex-wrap gap-2 lg:shrink-0">
-              <Link href="/topics" className={PRIMARY_BUTTON_CLASS}>
+              <Link href="/topics" className={CTA_PRIMARY_CLASS}>
                 Browse topics
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/mastery" className={SECONDARY_BUTTON_CLASS}>
+              <Link href="/mastery" className={CTA_SECONDARY_CLASS}>
                 Open mastery
               </Link>
             </div>
@@ -588,7 +594,7 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
       )}
 
       {sheets.length > 0 ? (
-        <div className="space-y-5 md:space-y-6">
+        <div className="space-y-6 md:space-y-8">
           {sheets.map((sheet, index) => (
             <RevisionSheetCard
               key={sheet.topicSlug}
@@ -607,31 +613,31 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
       ) : (
         <section
           aria-labelledby="revision-empty-heading"
-          className="glass-card rounded-2xl border border-dashed border-border p-8 text-center"
+          className="border-y border-[var(--csc-line)] px-4 py-14 text-center"
         >
           <span
-            className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-secondary/50 text-muted-foreground"
+            className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--csc-line)] text-[var(--csc-muted)]"
             aria-hidden="true"
           >
-            <FileText className="h-6 w-6" />
+            <FileText className="h-5 w-5" />
           </span>
           <h2
             id="revision-empty-heading"
-            className="mt-4 text-lg font-bold text-foreground"
+            className="csc-display mt-5 text-[clamp(1.9rem,3.4vw,2.6rem)]"
           >
             No revision sheets on display
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[var(--csc-muted)]">
             You removed every suggested sheet. Restore the suggestions, or add any active
             topic with the adder above.
           </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
             <button
               type="button"
               onClick={handleRestore}
-              className={PRIMARY_BUTTON_CLASS}
+              className={CTA_PRIMARY_CLASS}
             >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Restore suggested sheets
             </button>
             <a
@@ -642,14 +648,14 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
                 );
                 field?.focus();
               }}
-              className={SECONDARY_BUTTON_CLASS}
+              className={CTA_SECONDARY_CLASS}
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
               Add a topic
             </a>
             <Link
               href="/topics"
-              className="inline-flex min-h-10 items-center rounded-lg px-2 text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-ring"
+              className="inline-flex min-h-10 items-center rounded-full px-2 text-xs font-semibold text-[var(--csc-muted)] underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-[var(--csc-ink)] hover:decoration-[var(--csc-accent)] focus-ring"
             >
               Browse topics
             </Link>
@@ -657,10 +663,9 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
         </section>
       )}
 
-      <p className="text-[11px] leading-relaxed text-muted-foreground print:hidden">
-        Sheets are built from progress stored only in this browser (mastery reviews,
-        bookmarks, completions, visits, and notes). Confidence ratings update your
-        spaced-repetition schedule immediately and sync across open tabs.
+      <p className="text-[11px] leading-relaxed text-[var(--csc-muted)] print:hidden">
+        Sheets are built from progress stored only in this browser. Confidence ratings
+        update your spaced-repetition schedule immediately and sync across open tabs.
       </p>
     </div>
   );
@@ -668,16 +673,16 @@ export function RevisionWorkspace({ catalog, topicOptions }: RevisionWorkspacePr
 
 function RevisionSkeleton() {
   return (
-    <div role="status" aria-live="polite" className="space-y-4 md:space-y-5">
+    <div role="status" aria-live="polite" className="space-y-5 md:space-y-6">
       <span className="sr-only">Loading your personalized revision sheets…</span>
       <div
-        className="glass-card h-36 animate-pulse rounded-2xl border border-border bg-card motion-reduce:animate-none"
+        className="h-28 animate-pulse rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-surface)] motion-reduce:animate-none"
         aria-hidden="true"
       />
       {[0, 1].map((item) => (
         <div
           key={item}
-          className="glass-card h-80 animate-pulse rounded-2xl border border-border bg-card motion-reduce:animate-none"
+          className="h-80 animate-pulse rounded-[28px] border border-[var(--csc-line)] bg-[var(--csc-surface)] motion-reduce:animate-none"
           aria-hidden="true"
         />
       ))}

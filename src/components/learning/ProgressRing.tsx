@@ -7,7 +7,7 @@ interface ProgressRingProps {
 }
 
 const RADIUS = 52;
-const STROKE_WIDTH = 10;
+const STROKE_WIDTH = 8;
 const NORMALIZED_RADIUS = RADIUS - STROKE_WIDTH / 2;
 const CIRCUMFERENCE = 2 * Math.PI * NORMALIZED_RADIUS;
 
@@ -53,12 +53,10 @@ export function ProgressRing({ percent, completed, total }: ProgressRingProps) {
         className="absolute inset-0 flex flex-col items-center justify-center"
         aria-hidden="true"
       >
-        <span className="text-3xl font-black leading-none tracking-tight text-foreground tabular-nums">
+        <span className="display text-[2.3rem] font-extrabold leading-none text-foreground tabular-nums">
           {safePercent}%
         </span>
-        <span className="mt-1 text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-          complete
-        </span>
+        <span className="mt-1.5 text-xs font-medium text-[var(--csc-muted)]">complete</span>
       </div>
     </div>
   );

@@ -571,7 +571,7 @@ export function TutorDock() {
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         className={cn(
-          "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[90] inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-border bg-background/95 px-0 text-xs font-semibold text-foreground shadow-[0_8px_30px_-8px_rgba(0,0,0,0.45)] backdrop-blur transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-10 sm:w-auto sm:px-4 print:hidden",
+          "fixed bottom-[max(1.1rem,env(safe-area-inset-bottom))] right-[max(1.1rem,env(safe-area-inset-right))] z-[90] inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-transparent bg-[var(--csc-accent)] px-0 text-xs font-bold text-[var(--csc-accent-ink)] shadow-[0_20px_44px_-18px_color-mix(in_srgb,var(--csc-accent)_85%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[color-mix(in_srgb,var(--csc-accent)_86%,white)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-11 sm:w-auto sm:px-5 print:hidden",
           open && "hidden",
         )}
       >

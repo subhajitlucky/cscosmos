@@ -42,14 +42,20 @@ const REPORT_PRINT_STYLES = `
     --primary-foreground: 0 0% 99%;
     --accent: 240 14% 94.5%;
     --accent-foreground: 240 12% 9%;
+    --csc-bg: #ffffff;
+    --csc-surface: #ffffff;
+    --csc-ink: #11140d;
+    --csc-muted: #4b4f44;
+    --csc-line: rgba(17, 20, 13, 0.16);
+    --csc-line-strong: rgba(17, 20, 13, 0.28);
     background: #ffffff !important;
     color: hsl(240 12% 7%) !important;
     max-width: none !important;
     width: 100% !important;
     padding: 0 !important;
   }
-  .studio-report-doc .glass-card,
-  .studio-report-doc .studio-print-card {
+  .studio-report-doc .studio-print-card,
+  .studio-report-doc .glass-card {
     background: #ffffff !important;
     color: hsl(240 12% 7%) !important;
     border-color: #d4d4d8 !important;
@@ -96,27 +102,34 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
     return aggregateVoiceMetrics(metrics);
   }, [report]);
 
+  const roundGridClass =
+    summary.rounds.length === 1
+      ? "grid-cols-1"
+      : summary.rounds.length === 2
+        ? "sm:grid-cols-2"
+        : "sm:grid-cols-2 lg:grid-cols-3";
+
   return (
     <article
-      className="studio-report-doc mx-auto w-full max-w-5xl space-y-5 sm:space-y-6"
+      className="studio-report-doc mx-auto w-full max-w-5xl space-y-10 sm:space-y-12"
       aria-labelledby="report-title"
     >
       <style dangerouslySetInnerHTML={{ __html: REPORT_PRINT_STYLES }} />
 
       {variant === "shared" ? (
-        <div className="studio-no-print flex flex-col gap-4 rounded-2xl border border-sky-500/30 bg-sky-500/[0.07] p-4 sm:p-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex min-w-0 items-start gap-3">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300">
-              <Share2 className="h-5 w-5" aria-hidden="true" />
+        <div className="studio-no-print flex flex-col gap-5 border-y border-[var(--csc-line)] py-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex min-w-0 items-start gap-3.5">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--csc-accent)] text-[var(--csc-accent-ink)]">
+              <Share2 className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground">
+              <p className="text-sm font-bold text-foreground">
                 Shared self-assessed mock report
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted-foreground">
                 Read-only · Scores are the candidate&apos;s own ratings. Report data lives only in
                 this link&apos;s{" "}
-                <code className="rounded bg-background/70 px-1 py-0.5 font-mono text-[11px]">
+                <code className="rounded bg-[var(--csc-surface-2)] px-1 py-0.5 font-mono text-[11px]">
                   #r=
                 </code>{" "}
                 fragment and was never sent to a server.
@@ -125,7 +138,7 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
           </div>
           <Link
             href="/mock-interview/studio"
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="csc-btn csc-btn-primary w-full shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
           >
             Take your own mock interview
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -134,56 +147,50 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
       ) : null}
 
       {/* Hero */}
-      <header className="studio-print-card glass-card relative overflow-hidden rounded-3xl p-5 sm:p-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(hsl(var(--foreground)/0.06)_1px,transparent_1px)] [background-size:22px_22px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"
-        />
+      <header className="studio-print-card relative overflow-hidden border-b border-[var(--csc-line)] pb-8">
         <div className="relative">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div className="min-w-0 space-y-4">
-              <p className={STUDIO_EYEBROW_CLASS}>
+          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-10">
+            <div className="min-w-0">
+              <p className="csc-kicker">
                 {variant === "shared" ? "Shared mock interview report" : "Mock interview report"} ·{" "}
                 {track.style}
               </p>
               <h1
                 id="report-title"
-                className="font-display text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl"
+                className="csc-display mt-5 text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[0.92]"
               >
                 {track.name}
-                <span className="mt-1 block text-lg font-medium text-muted-foreground sm:text-xl">
+                <span className="mt-2 block text-lg font-semibold tracking-[-0.02em] text-muted-foreground sm:text-xl">
                   {STUDIO_ROUND_LABELS[report.round]} round · self-assessment
                 </span>
               </h1>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <span
-                  className="inline-flex items-center rounded-full border border-border bg-background/70 px-2.5 py-1"
-                  title={formatStudioDateTime(report.createdAt)}
-                >
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
+                <span title={formatStudioDateTime(report.createdAt)}>
                   {formatStudioDate(report.createdAt)}
                 </span>
                 {report.nickname ? (
-                  <span className="inline-flex max-w-full items-center truncate rounded-full border border-border bg-background/70 px-2.5 py-1 text-foreground">
-                    Prepared for {report.nickname}
-                  </span>
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="max-w-full break-words text-foreground">
+                      Prepared for {report.nickname}
+                    </span>
+                  </>
                 ) : null}
-                <span className="inline-flex items-center rounded-full border border-border bg-background/70 px-2.5 py-1">
+                <span aria-hidden="true">·</span>
+                <span>
                   {report.questions.length}{" "}
                   {report.questions.length === 1 ? "question" : "questions"}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-border bg-background/70 px-2.5 py-1">
+                <span aria-hidden="true">·</span>
+                <span>
                   Planned {formatDuration(report.totalMinutes * 60)} · spent{" "}
                   {formatDuration(report.durationSeconds)}
                 </span>
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center justify-center gap-4 md:flex-col md:items-end md:gap-2">
+            <div className="flex shrink-0 flex-row items-center gap-5 md:flex-col md:items-end md:gap-2">
               <ScoreRing score={summary.overall} label="Overall self-assessed score" />
               <p className="max-w-[12rem] text-xs leading-relaxed text-muted-foreground md:text-right">
                 Self-assessed practice score — not a hiring prediction.
@@ -192,34 +199,20 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
           </div>
 
           <div
-            className={`mt-6 grid gap-3 border-t border-border/70 pt-5 ${
-              summary.rounds.length === 1
-                ? "grid-cols-1"
-                : summary.rounds.length === 2
-                  ? "sm:grid-cols-2"
-                  : "sm:grid-cols-2 lg:grid-cols-3"
-            }`}
+            className={`mt-8 grid gap-6 border-t border-[var(--csc-line)] pt-6 ${roundGridClass}`}
           >
             {summary.rounds.map((round) => (
-              <div
-                key={round.round}
-                className="studio-print-card rounded-2xl border border-border/80 bg-background/70 p-4"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-foreground">
-                    {round.label} round
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                    {round.count} {round.count === 1 ? "question" : "questions"}
-                  </span>
-                </div>
+              <div key={round.round} className="studio-print-card min-w-0">
+                <p className="text-xs font-medium text-[var(--csc-muted)]">
+                  {round.label} round · {round.count} {round.count === 1 ? "question" : "questions"}
+                </p>
                 <div className="mt-2 flex items-baseline gap-1.5">
-                  <span className="font-display text-2xl font-bold tabular-nums text-foreground">
+                  <span className="csc-display text-4xl font-bold tabular-nums text-foreground">
                     {round.score}
                   </span>
                   <span className="text-xs text-muted-foreground">/ 100 self-scored</span>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary">
+                <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-[var(--csc-line)]">
                   <div
                     className="studio-bar-fill h-full rounded-full bg-foreground"
                     style={{ width: `${round.score}%` }}
@@ -234,61 +227,55 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
       {/* Voice delivery */}
       <section
         aria-labelledby="report-voice-title"
-        className="studio-print-card glass-card rounded-2xl p-5 sm:p-6"
+        className="studio-print-card border-t border-[var(--csc-line)] pt-7"
       >
-        <div className="flex items-start gap-2.5">
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300">
-            <Mic className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <p className={STUDIO_EYEBROW_CLASS}>Delivery</p>
-            <h2
-              id="report-voice-title"
-              className="mt-0.5 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
-            >
-              Voice delivery
-            </h2>
-          </div>
+        <div className="flex items-center gap-2.5">
+          <Mic className="h-4 w-4 text-primary" aria-hidden="true" />
+          <h2
+            id="report-voice-title"
+            className="text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-3xl"
+          >
+            Voice delivery
+          </h2>
         </div>
         {sessionVoice ? (
           <>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground">
               Voice metrics were recorded for {voiceAnswerCount} of {report.answers.length}{" "}
-              {report.answers.length === 1 ? "answer" : "answers"}. Metrics are computed locally
-              from browser speech-to-text transcripts; audio is never stored.
+              {report.answers.length === 1 ? "answer" : "answers"}. Computed locally from browser
+              speech-to-text transcripts; audio is never stored.
             </p>
             <div className="mt-4">
               <VoiceDeliveryCard metrics={sessionVoice} heading="Session voice totals" />
             </div>
           </>
         ) : (
-          <div className="mt-3">
+          <div className="mt-4">
             <PracticeOutLoudCard variant="report" />
           </div>
         )}
       </section>
 
       {/* Strengths & growth */}
-      <section aria-labelledby="report-insights-title" className="grid gap-4 md:grid-cols-2">
+      <section
+        aria-labelledby="report-insights-title"
+        className="grid gap-8 border-t border-[var(--csc-line)] pt-7 md:grid-cols-2 md:gap-12"
+      >
         <h2 id="report-insights-title" className="sr-only">
           Strengths and growth areas
         </h2>
 
-        <div className="studio-print-card glass-card rounded-2xl p-5 sm:p-6">
+        <div className="studio-print-card min-w-0">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-              <TrendingUp className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
-              Strengths
-            </h3>
+            <TrendingUp className="h-4 w-4 text-primary" aria-hidden="true" />
+            <h3 className="text-xl font-bold tracking-[-0.03em] text-foreground">Strengths</h3>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
             Your highest-rated criteria across this session.
           </p>
-          <ul className="mt-4 space-y-3.5">
+          <ul className="mt-4 space-y-4">
             {summary.strengths.map((item) => (
-              <li key={`${item.round}:${item.criterionId}`}>
+              <li key={`${item.round}:${item.criterionId}`} className="studio-print-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                   <span className="font-semibold text-foreground">{item.label}</span>
                   <span className="font-mono text-xs tabular-nums text-muted-foreground">
@@ -296,40 +283,7 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
                     {isMixed ? ` · ${item.roundLabel}` : ""}
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
-                  <div
-                    className="studio-bar-fill h-full rounded-full bg-emerald-500"
-                    style={{ width: `${item.percent}%` }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="studio-print-card glass-card rounded-2xl p-5 sm:p-6">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300">
-              <Target className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
-              Growth areas
-            </h3>
-          </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-            Where your next practice rep will pay off most.
-          </p>
-          <ul className="mt-4 space-y-3.5">
-            {summary.growthAreas.map((item) => (
-              <li key={`${item.round}:${item.criterionId}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-                  <span className="font-semibold text-foreground">{item.label}</span>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                    {item.averageScore.toFixed(1)}/5 · {item.percent}%
-                    {isMixed ? ` · ${item.roundLabel}` : ""}
-                  </span>
-                </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--csc-line)]">
                   <div
                     className="studio-bar-fill h-full rounded-full bg-foreground"
                     style={{ width: `${item.percent}%` }}
@@ -338,7 +292,36 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
               </li>
             ))}
           </ul>
-          <p className="mt-4 rounded-xl border border-border/70 bg-background/60 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        </div>
+
+        <div className="studio-print-card min-w-0">
+          <div className="flex items-center gap-2.5">
+            <Target className="h-4 w-4 text-primary" aria-hidden="true" />
+            <h3 className="text-xl font-bold tracking-[-0.03em] text-foreground">Growth areas</h3>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+            Where your next practice rep will pay off most.
+          </p>
+          <ul className="mt-4 space-y-4">
+            {summary.growthAreas.map((item) => (
+              <li key={`${item.round}:${item.criterionId}`} className="studio-print-avoid">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                  <span className="font-semibold text-foreground">{item.label}</span>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                    {item.averageScore.toFixed(1)}/5 · {item.percent}%
+                    {isMixed ? ` · ${item.roundLabel}` : ""}
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--csc-line)]">
+                  <div
+                    className="studio-bar-fill h-full rounded-full bg-foreground"
+                    style={{ width: `${item.percent}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 border-l-2 border-[var(--csc-accent)] pl-3 text-xs leading-relaxed text-muted-foreground">
             Next rep: retake this {STUDIO_ROUND_LABELS[report.round].toLowerCase()} session and
             focus on{" "}
             <span className="font-semibold text-foreground">
@@ -352,14 +335,14 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
       {/* Criterion breakdown */}
       <section
         aria-labelledby="report-criteria-title"
-        className="studio-print-card glass-card rounded-2xl p-5 sm:p-6"
+        className="studio-print-card border-t border-[var(--csc-line)] pt-7"
       >
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className={STUDIO_EYEBROW_CLASS}>Rubric overview</p>
+            <p className="csc-kicker">Rubric overview</p>
             <h2
               id="report-criteria-title"
-              className="mt-1 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+              className="mt-3 text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-3xl"
             >
               Criterion breakdown
             </h2>
@@ -368,9 +351,9 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
             Average self-rating · mapped 1 → 0%, 5 → 100%
           </p>
         </div>
-        <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        <ul className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2">
           {summary.criteria.map((item) => (
-            <li key={`${item.round}:${item.criterionId}`}>
+            <li key={`${item.round}:${item.criterionId}`} className="studio-print-avoid min-w-0">
               <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                 <span className="font-medium text-foreground">
                   {item.label}
@@ -382,7 +365,7 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
                   {item.averageScore.toFixed(1)}/5 · {item.percent}%
                 </span>
               </div>
-              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-secondary">
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--csc-line)]">
                 <div
                   className="studio-bar-fill h-full rounded-full bg-foreground"
                   style={{ width: `${item.percent}%` }}
@@ -394,12 +377,15 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
       </section>
 
       {/* Per-question review */}
-      <section aria-labelledby="report-transcript-title" className="space-y-4">
+      <section
+        aria-labelledby="report-transcript-title"
+        className="space-y-8 border-t border-[var(--csc-line)] pt-7"
+      >
         <div>
-          <p className={STUDIO_EYEBROW_CLASS}>Transcript</p>
+          <p className="csc-kicker">Transcript</p>
           <h2
             id="report-transcript-title"
-            className="mt-1 font-display text-2xl font-bold tracking-tight text-foreground"
+            className="mt-3 text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-3xl"
           >
             Question-by-question review
           </h2>
@@ -412,44 +398,52 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
           return (
             <article
               key={question.id}
-              className="studio-print-card glass-card rounded-2xl p-5 sm:p-6"
+              className="studio-print-card studio-print-avoid min-w-0 border-t border-[var(--csc-line)] pt-6"
             >
-              <header className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <header className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span className="text-xs font-medium text-[var(--csc-muted)]">
                   Question {index + 1}
                 </span>
+                <span aria-hidden="true" className="text-muted-foreground/50">
+                  ·
+                </span>
                 <RoundBadge round={question.round} />
-                <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold tabular-nums text-foreground">
-                  {questionSummary?.score ?? 0}/100
+                <span className="ml-auto inline-flex items-baseline gap-1 text-sm font-bold tabular-nums text-foreground">
+                  {questionSummary?.score ?? 0}
+                  <span className="text-xs font-normal text-muted-foreground">/100</span>
                 </span>
               </header>
 
-              <h3 className="mt-3 font-display text-xl font-bold leading-snug tracking-tight text-foreground">
+              <h3 className="mt-3 text-[clamp(1.35rem,2.4vw,1.8rem)] font-bold leading-snug tracking-[-0.03em] text-foreground">
                 {question.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{question.prompt}</p>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                {question.prompt}
+              </p>
 
-              <div className="mt-4 grid gap-3">
-                <div className="rounded-xl border border-border/80 bg-background/60 p-4">
+              <div className="mt-5 grid gap-5">
+                <div>
                   <h4 className={STUDIO_EYEBROW_CLASS}>Your notes</h4>
-                  {answer.notes.trim() ? (
-                    <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
-                      {answer.notes}
-                    </p>
-                  ) : (
-                    <p className="mt-2 text-sm italic text-muted-foreground">
-                      No notes were recorded for this question.
-                    </p>
-                  )}
-                  {answer.notesTruncated ? (
-                    <p className="mt-2 text-[11px] text-amber-700 dark:text-amber-300">
-                      Shortened to fit report limits.
-                    </p>
-                  ) : null}
+                  <div className="mt-2 border-l-2 border-[var(--csc-line-strong)] pl-4">
+                    {answer.notes.trim() ? (
+                      <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
+                        {answer.notes}
+                      </p>
+                    ) : (
+                      <p className="text-sm italic text-muted-foreground">
+                        No notes were recorded for this question.
+                      </p>
+                    )}
+                    {answer.notesTruncated ? (
+                      <p className="mt-2 text-[11px] text-amber-700 dark:text-amber-300">
+                        Shortened to fit report limits.
+                      </p>
+                    ) : null}
+                  </div>
                 </div>
 
                 {answer.reflection ? (
-                  <div className="rounded-xl border border-border/80 bg-background/60 p-4">
+                  <div>
                     <h4 className={STUDIO_EYEBROW_CLASS}>Self-assessment reflection</h4>
                     <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
                       {answer.reflection}
@@ -472,8 +466,8 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
                 ) : null}
               </div>
 
-              <div className="mt-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="mt-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--csc-line)] pb-2.5">
                   <h4 className={STUDIO_EYEBROW_CLASS}>Rubric breakdown</h4>
                   <p className="text-[11px] text-muted-foreground">
                     Weighted answer score{" "}
@@ -482,9 +476,9 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
                     </span>
                   </p>
                 </div>
-                <ul className="mt-2 divide-y divide-border/70">
+                <ul className="divide-y divide-[var(--csc-line)]">
                   {(questionSummary?.criteria ?? []).map((row) => (
-                    <li key={row.criterionId} className="py-3">
+                    <li key={row.criterionId} className="py-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                         <span className="font-medium text-foreground">
                           {row.label}{" "}
@@ -499,13 +493,13 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
                           </span>
                         </span>
                       </div>
-                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--csc-line)]">
                         <div
                           className="studio-bar-fill h-full rounded-full bg-foreground"
                           style={{ width: `${row.percent}%` }}
                         />
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                         {row.anchorDescription}
                       </p>
                     </li>
@@ -518,9 +512,9 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
       </section>
 
       {variant === "shared" ? (
-        <div className="studio-no-print flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-card/70 p-5 text-center sm:flex-row sm:text-left">
+        <div className="studio-no-print flex flex-col items-start justify-between gap-4 border-y border-[var(--csc-line)] py-6 sm:flex-row sm:items-center">
           <div className="min-w-0">
-            <p className="font-display text-lg font-bold tracking-tight text-foreground">
+            <p className="text-xl font-bold tracking-[-0.03em] text-foreground">
               Want your own scorecard?
             </p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -529,7 +523,7 @@ export function ReportDocument({ report, variant }: ReportDocumentProps) {
           </div>
           <Link
             href="/mock-interview/studio"
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="csc-btn csc-btn-primary w-full shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             Take your own mock interview

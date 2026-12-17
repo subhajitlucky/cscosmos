@@ -34,7 +34,7 @@ import {
   type FinishReason,
   type StudioDraft,
 } from "./studio-draft";
-import { createStudioSeed, scrollPageToTop, STUDIO_EYEBROW_CLASS } from "./studio-helpers";
+import { createStudioSeed, scrollPageToTop } from "./studio-helpers";
 import { recomputeVoiceMetrics, type VoiceMetrics } from "@/lib/interview-voice";
 
 type Phase = "setup" | "active" | "scoring" | "report";
@@ -56,7 +56,7 @@ interface ActiveState {
 }
 
 const SECONDARY_BUTTON =
-  "inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function StudioApp() {
   const [phase, setPhase] = useState<Phase>("setup");
@@ -255,6 +255,9 @@ export function StudioApp() {
   }, []);
 
   const handleAnswerChange = useCallback((questionId: string, value: string) => {
+    // Mark dirty synchronously so the previous "saved" status can never be
+    // mistaken for the current edit while the debounced autosave is pending.
+    setDraftStatus("saving");
     setActive((current) =>
       current
         ? { ...current, answers: { ...current.answers, [questionId]: value } }
@@ -416,13 +419,13 @@ export function StudioApp() {
 
   if (phase === "report" && report) {
     return (
-      <div className="py-8 sm:py-12">
-        <div className="page-container space-y-5">
-          <div className="studio-no-print mx-auto w-full max-w-5xl rounded-2xl border border-border/80 bg-card/60 p-4 sm:p-5">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <div className="csc-page">
+        <div className="space-y-8 sm:space-y-10">
+          <div className="studio-no-print border-b border-[var(--csc-line)] pb-5">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0">
-                <p className={STUDIO_EYEBROW_CLASS}>Session complete</p>
-                <p className="mt-1 text-sm font-medium leading-relaxed text-foreground">
+                <p className="csc-kicker">Session complete</p>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground">
                   {reportSaved
                     ? "Saved to this browser's history — only you can see it unless you share the link."
                     : "Report ready, but browser storage is unavailable, so it was not saved to history. Download the Markdown to keep a copy."}
@@ -440,7 +443,7 @@ export function StudioApp() {
 
           <ReportDocument report={report} variant="owner" />
 
-          <div className="studio-no-print mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-border/60 pb-4 pt-2">
+          <div className="studio-no-print mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-[var(--csc-line)] pb-4 pt-5">
             <button type="button" onClick={backToHub} className={SECONDARY_BUTTON}>
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to hub
@@ -457,69 +460,63 @@ export function StudioApp() {
 
   if (phase === "scoring" && active) {
     return (
-      <div className="py-8 sm:py-11">
-        <div className="page-container">
-          <StudioScoring
-            session={active.session}
-            nickname={active.nickname}
-            answers={active.answers}
-            voice={active.voice}
-            aiFeedback={active.aiFeedback}
-            scores={active.scores}
-            reflections={active.reflections}
-            scoringIndex={active.scoringIndex}
-            finishReason={active.finishReason ?? "manual"}
-            elapsedSeconds={active.elapsedSeconds}
-            draftStatus={draftStatus}
-            onScoreChange={handleScoreChange}
-            onReflectionChange={handleReflectionChange}
-            onAiFeedbackChange={handleAiFeedbackChange}
-            onScoringIndexChange={handleScoringIndexChange}
-            onSave={saveReport}
-            errorMessage={saveError}
-          />
-        </div>
+      <div className="csc-page">
+        <StudioScoring
+          session={active.session}
+          nickname={active.nickname}
+          answers={active.answers}
+          voice={active.voice}
+          aiFeedback={active.aiFeedback}
+          scores={active.scores}
+          reflections={active.reflections}
+          scoringIndex={active.scoringIndex}
+          finishReason={active.finishReason ?? "manual"}
+          elapsedSeconds={active.elapsedSeconds}
+          draftStatus={draftStatus}
+          onScoreChange={handleScoreChange}
+          onReflectionChange={handleReflectionChange}
+          onAiFeedbackChange={handleAiFeedbackChange}
+          onScoringIndexChange={handleScoringIndexChange}
+          onSave={saveReport}
+          errorMessage={saveError}
+        />
       </div>
     );
   }
 
   if (phase === "active" && active) {
     return (
-      <div className="py-6 sm:py-10">
-        <div className="page-container">
-          <StudioActive
-            session={active.session}
-            nickname={active.nickname}
-            index={active.index}
-            answers={active.answers}
-            voice={active.voice}
-            deadlineMs={active.deadlineMs}
-            draftStatus={draftStatus}
-            onIndexChange={handleIndexChange}
-            onAnswerChange={handleAnswerChange}
-            onVoiceChange={handleVoiceChange}
-            onFinish={finishActive}
-          />
-        </div>
+      <div className="csc-page">
+        <StudioActive
+          session={active.session}
+          nickname={active.nickname}
+          index={active.index}
+          answers={active.answers}
+          voice={active.voice}
+          deadlineMs={active.deadlineMs}
+          draftStatus={draftStatus}
+          onIndexChange={handleIndexChange}
+          onAnswerChange={handleAnswerChange}
+          onVoiceChange={handleVoiceChange}
+          onFinish={finishActive}
+        />
       </div>
     );
   }
 
   return (
-    <div className="py-8 sm:py-12">
-      <div className="page-container">
-        <StudioSetup
-          onStart={startSession}
-          history={history}
-          historyLoaded={historyLoaded}
-          onOpenReport={openReport}
-          onRetakeReport={retakeReport}
-          onDeleteReport={handleDeleteReport}
-          pendingDraft={pendingDraft}
-          onResumeDraft={continueDraft}
-          onDiscardDraft={discardDraft}
-        />
-      </div>
+    <div className="csc-page">
+      <StudioSetup
+        onStart={startSession}
+        history={history}
+        historyLoaded={historyLoaded}
+        onOpenReport={openReport}
+        onRetakeReport={retakeReport}
+        onDeleteReport={handleDeleteReport}
+        pendingDraft={pendingDraft}
+        onResumeDraft={continueDraft}
+        onDiscardDraft={discardDraft}
+      />
     </div>
   );
 }

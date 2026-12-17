@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BadgeCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import AssessmentRunner from "@/components/learning/assessments/AssessmentRunner";
+import { getTrackSummary } from "@/components/learning/assessments/track-copy";
 import {
   ASSESSMENT_TRACKS,
   getAssessmentTrack,
@@ -42,28 +43,28 @@ export default async function AssessmentTrackPage({
   }
 
   const publicTrack = toPublicTrack(track);
+  const trackNumber = ASSESSMENT_TRACKS.findIndex((item) => item.slug === track.slug) + 1;
 
   return (
-    <div className="py-10 md:py-12">
-      <div className="page-container max-w-4xl space-y-6">
-        <div className="space-y-4">
+    <div className="csc-page">
+      <div className="mx-auto w-full max-w-5xl space-y-8">
+        <div className="space-y-5">
           <Link
             href="/assessments"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-1.5 text-sm text-[var(--csc-muted)] transition-colors hover:text-[var(--csc-ink)] focus-ring"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             All assessments
           </Link>
-          <header className="space-y-3">
-            <p className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
-              <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Verified assessment
+          <header className="space-y-4">
+            <p className="csc-kicker">
+              Track {String(trackNumber).padStart(2, "0")} · Verified assessment
             </p>
-            <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+            <h1 className="csc-display max-w-3xl text-[clamp(2.4rem,5.2vw,4.2rem)]">
               {track.title}
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              {track.description}
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--csc-muted)] sm:text-base">
+              {getTrackSummary(track.slug, track.description)}
             </p>
           </header>
         </div>

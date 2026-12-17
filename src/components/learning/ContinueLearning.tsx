@@ -26,24 +26,22 @@ export function ContinueLearning() {
   if (!topic) return null;
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card/80 p-5 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary/40">
+    <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 items-center gap-4">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--csc-line)] bg-[var(--csc-surface)]">
           <History className="h-4 w-4 text-primary" aria-hidden="true" />
         </span>
-        <div>
-          <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-            Continue learning
-          </p>
-          <p className="mt-1 text-sm font-semibold text-foreground">{topic.name}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-[var(--csc-muted)]">Continue learning</p>
+          <p className="mt-0.5 truncate text-sm font-semibold text-foreground">{topic.name}</p>
+          <p className="mt-0.5 text-xs text-[var(--csc-muted)]">
             {topic.domain} · {timestamp ? new Date(timestamp).toLocaleDateString() : "recently viewed"}
           </p>
         </div>
       </div>
       <Link
         href={topic.canonicalPath}
-        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground/30 hover:bg-secondary/40"
+        className="csc-btn csc-btn-ghost h-10 min-h-0 shrink-0 px-4 text-xs"
       >
         Resume topic
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

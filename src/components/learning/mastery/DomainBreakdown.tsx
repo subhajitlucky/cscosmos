@@ -19,26 +19,22 @@ export function DomainBreakdown({
   hasActivity,
 }: DomainBreakdownProps) {
   return (
-    <section aria-labelledby="domain-mastery-heading" className="scroll-mt-24 space-y-4">
+    <section aria-labelledby="domain-mastery-heading" className="scroll-mt-24 space-y-6">
       <div className="min-w-0">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-          Coverage map
-        </p>
         <h2
           id="domain-mastery-heading"
-          className="mt-1 text-2xl font-bold tracking-tight text-foreground"
+          className="display text-[2.1rem] font-extrabold leading-[0.95] text-[var(--csc-ink)] sm:text-[2.6rem]"
         >
           Domain mastery
         </h2>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Average mastery score per domain across active topics — completion, visits, review
-          strength, and recency combined.
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--csc-muted)]">
+          Average mastery across active topics in each discipline.
         </p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
-        <div className="glass-card min-w-0 rounded-2xl border border-border p-5 sm:p-6 lg:col-span-8">
-          <ul className="grid list-none gap-x-8 gap-y-5 p-0 sm:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="min-w-0 rounded-3xl border border-[var(--csc-line)] bg-[var(--csc-surface)] p-5 sm:p-8 lg:col-span-8">
+          <ul className="grid list-none gap-x-10 gap-y-7 p-0 sm:grid-cols-2">
             {domainMastery.map((domain) => {
               const isFocus = hasActivity && weakArea?.domainKey === domain.domainKey;
               const valueText =
@@ -52,7 +48,7 @@ export function DomainBreakdown({
                     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                       <Link
                         href={domainPath(domain.domainKey)}
-                        className="flex min-w-0 items-start gap-2 rounded-sm text-sm font-semibold leading-snug text-foreground hover:underline focus-ring"
+                        className="flex min-w-0 items-start gap-2 rounded-sm text-sm font-semibold leading-snug text-[var(--csc-ink)] hover:underline focus-ring"
                       >
                         <span
                           className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${domain.color}`}
@@ -61,15 +57,19 @@ export function DomainBreakdown({
                         <span className="break-words">{domain.name}</span>
                       </Link>
                       {isFocus && (
-                        <span className="inline-flex shrink-0 items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                        <span className="shrink-0 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
                           Focus
                         </span>
                       )}
                     </div>
-                    <span className="shrink-0 whitespace-nowrap font-mono text-xs leading-5 text-muted-foreground tabular-nums">
-                      <span className="font-semibold text-foreground">
-                        {domain.total === 0 ? "—" : `${domain.percent}%`}
-                      </span>
+                    <span
+                      className={`shrink-0 text-lg font-bold leading-none tabular-nums ${
+                        domain.total === 0
+                          ? "text-[var(--csc-muted)]"
+                          : "text-[var(--csc-ink)]"
+                      }`}
+                    >
+                      {domain.total === 0 ? "—" : `${domain.percent}%`}
                     </span>
                   </div>
 
@@ -80,7 +80,7 @@ export function DomainBreakdown({
                     aria-valuemax={100}
                     aria-valuenow={domain.percent}
                     aria-valuetext={valueText}
-                    className="mt-2.5 h-2 overflow-hidden rounded-full bg-secondary"
+                    className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--csc-surface-2)]"
                   >
                     <div
                       className={`h-full rounded-full ${domain.color} transition-[width] duration-500 ease-out motion-reduce:transition-none`}
@@ -88,7 +88,7 @@ export function DomainBreakdown({
                     />
                   </div>
 
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                  <p className="mt-2.5 text-[11px] leading-relaxed text-[var(--csc-muted)]">
                     {domain.total === 0
                       ? "No active topics in this domain yet."
                       : `${domain.mastered} mastered · ${domain.practicing} practicing · ${domain.learning} learning · ${domain.notStarted} not started`}

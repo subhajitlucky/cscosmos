@@ -32,11 +32,7 @@ import {
   type StudioRound,
 } from "@/lib/interview-studio";
 import { DifficultyBadge, RoundBadge } from "./StudioVisuals";
-import {
-  countNoteWords,
-  scrollPageToTop,
-  STUDIO_EYEBROW_CLASS,
-} from "./studio-helpers";
+import { countNoteWords, scrollPageToTop } from "./studio-helpers";
 import type { DraftStatus, FinishReason } from "./studio-draft";
 import {
   DEFAULT_VOICE_LANGUAGE,
@@ -78,9 +74,9 @@ interface StudioActiveProps {
 }
 
 const PRIMARY_BUTTON =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--csc-accent)] px-5 text-sm font-bold text-[var(--csc-accent-ink)] transition-[transform,filter] hover:-translate-y-px hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 const SECONDARY_BUTTON =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[var(--csc-line-strong)] px-4 text-sm font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40";
 
 function answerPlaceholder(round: StudioRound): string {
   if (round === "coding") {
@@ -462,10 +458,10 @@ export function StudioActive({
       ? "text-amber-600 dark:text-amber-300"
       : "text-foreground";
   const timerBoxClass = timerIsCritical
-    ? "border-rose-500/35 bg-rose-500/10"
+    ? "border-rose-500/40 bg-rose-500/10"
     : timerIsWarning
-      ? "border-amber-500/35 bg-amber-500/10"
-      : "border-border bg-background/70";
+      ? "border-amber-500/40 bg-amber-500/10"
+      : "border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_65%,transparent)]";
 
   const draftLabel =
     draftStatus === "saved"
@@ -490,30 +486,30 @@ export function StudioActive({
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-4 sm:space-y-5">
-      <header className="glass-card rounded-2xl p-4 sm:p-5">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+    <div className="mx-auto w-full max-w-5xl space-y-7 sm:space-y-9">
+      <header className="border-b border-[var(--csc-line)] pb-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="min-w-0">
-            <p className={STUDIO_EYEBROW_CLASS}>Mock Interview Studio · Live session</p>
-            <h1 className="mt-1.5 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-              {track.name}{" "}
-              <span className="font-medium text-muted-foreground">
-                · {STUDIO_ROUND_LABELS[session.round]}
+            <p className="csc-kicker">Live session</p>
+            <h1 className="csc-display mt-4 text-[clamp(2rem,4.6vw,3.2rem)] leading-[0.95]">
+              {track.name}
+              <span className="mt-1.5 block text-base font-semibold tracking-[-0.02em] text-muted-foreground sm:text-lg">
+                {STUDIO_ROUND_LABELS[session.round]} round
               </span>
             </h1>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <span>{session.questions.length} {session.questions.length === 1 ? "question" : "questions"}</span>
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+              <span>
+                {session.questions.length} {session.questions.length === 1 ? "question" : "questions"}
+              </span>
               <span aria-hidden="true">·</span>
               <span>Planned {formatDuration(totalBudgetSeconds)}</span>
               {nickname ? (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="max-w-full truncate rounded-full border border-border bg-background px-2 py-0.5 text-[11px] text-foreground">
-                    {nickname}
-                  </span>
+                  <span className="max-w-full break-words text-foreground">{nickname}</span>
                 </>
               ) : null}
-            </div>
+            </p>
           </div>
 
           <div
@@ -521,28 +517,24 @@ export function StudioActive({
           >
             <Clock3 className={`h-5 w-5 shrink-0 ${timerTextClass}`} aria-hidden="true" />
             <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                Time remaining
-              </p>
+              <p className="text-[11px] font-medium text-muted-foreground">Time remaining</p>
               <p
                 role="timer"
                 aria-live="off"
                 aria-label={`Time remaining: ${formatDuration(remaining)}`}
-                className={`font-mono text-2xl font-bold leading-tight tabular-nums ${timerTextClass}`}
+                className={`font-mono text-3xl font-bold leading-none tabular-nums sm:text-4xl ${timerTextClass}`}
               >
                 {formatDuration(remaining)}
               </p>
             </div>
-            <span className="ml-1 text-[11px] leading-tight text-muted-foreground">
-              of
-              <br />
-              {formatDuration(totalBudgetSeconds)}
+            <span className="ml-1 self-end pb-0.5 text-[11px] leading-tight text-muted-foreground">
+              of {formatDuration(totalBudgetSeconds)}
             </span>
           </div>
         </div>
 
-        <div className="mt-4 border-t border-border/70 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <p className="text-xs font-medium text-muted-foreground" aria-live="polite">
               Question {currentIndex + 1} of {session.questions.length} · {answeredCount}{" "}
               {answeredCount === 1 ? "answer" : "answers"} started
@@ -553,7 +545,7 @@ export function StudioActive({
               aria-valuemin={1}
               aria-valuemax={session.questions.length}
               aria-valuenow={currentIndex + 1}
-              className="h-1.5 w-full overflow-hidden rounded-full bg-secondary sm:w-44"
+              className="h-1 w-full overflow-hidden rounded-full bg-[var(--csc-line)] sm:w-48"
             >
               <div
                 className="h-full rounded-full bg-foreground transition-[width] duration-300 motion-reduce:transition-none"
@@ -565,7 +557,7 @@ export function StudioActive({
           </div>
 
           <nav aria-label="Question navigator" className="mt-3">
-            <ol className="flex flex-wrap gap-2">
+            <ol className="flex flex-wrap gap-1.5">
               {session.questions.map((item, itemIndex) => {
                 const isCurrent = itemIndex === currentIndex;
                 const isAnswered = (answers[item.id] ?? "").trim().length > 0;
@@ -578,16 +570,16 @@ export function StudioActive({
                       aria-label={`Question ${itemIndex + 1}${
                         isCurrent ? ", current" : ""
                       }${isAnswered ? ", answered" : ", not answered yet"}: ${item.title}`}
-                      className={`inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none ${
+                      className={`inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none ${
                         isCurrent
                           ? "border-foreground bg-foreground text-background"
                           : isAnswered
-                            ? "border-emerald-500/40 bg-emerald-500/10 text-foreground hover:bg-emerald-500/15"
-                            : "border-border bg-background text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                            ? "border-[var(--csc-line-strong)] bg-[color-mix(in_srgb,var(--csc-surface)_60%,transparent)] text-foreground hover:bg-[var(--csc-surface-2)]"
+                            : "border-[var(--csc-line)] text-muted-foreground hover:bg-[var(--csc-surface-2)] hover:text-foreground"
                       }`}
                     >
                       {isAnswered && !isCurrent ? (
-                        <Check className="h-3 w-3" aria-hidden="true" />
+                        <Check className="h-3 w-3 text-primary" aria-hidden="true" />
                       ) : null}
                       {itemIndex + 1}
                     </button>
@@ -599,35 +591,43 @@ export function StudioActive({
         </div>
       </header>
 
-      <article className="glass-card rounded-2xl p-5 sm:p-7" aria-labelledby="active-prompt-title">
-        <div className="flex flex-wrap items-center gap-2">
+      <article className="min-w-0" aria-labelledby="active-prompt-title">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <RoundBadge round={prompt.round} />
-          <DifficultyBadge difficulty={prompt.difficulty} />
-          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
-            <Clock3 className="h-3 w-3" aria-hidden="true" />~{prompt.timeMinutes} min budget
+          <span aria-hidden="true" className="text-muted-foreground/50">
+            ·
           </span>
-          <span className="ml-auto font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <DifficultyBadge difficulty={prompt.difficulty} />
+          <span aria-hidden="true" className="text-muted-foreground/50">
+            ·
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--csc-muted)]">
+            <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />~{prompt.timeMinutes} min budget
+          </span>
+          <span className="ml-auto font-mono text-[11px] tabular-nums text-muted-foreground">
             Q{currentIndex + 1} / {session.questions.length}
           </span>
         </div>
 
         <h2
           id="active-prompt-title"
-          className="mt-4 font-display text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl"
+          className="mt-4 text-[clamp(1.65rem,3.2vw,2.4rem)] font-bold leading-[1.08] tracking-[-0.04em] text-foreground"
         >
           {prompt.title}
         </h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+        <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           {prompt.prompt}
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
-          <span className={`${STUDIO_EYEBROW_CLASS} mr-1`}>Focus areas</span>
-          {prompt.focusAreas.map((area) => (
-            <span
-              key={area}
-              className="rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
-            >
+        <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-foreground">Focus areas</span>
+          {prompt.focusAreas.map((area, areaIndex) => (
+            <span key={area} className="inline-flex items-center gap-2.5">
+              {areaIndex > 0 ? (
+                <span aria-hidden="true" className="text-muted-foreground/50">
+                  /
+                </span>
+              ) : null}
               {area}
             </span>
           ))}
@@ -639,7 +639,7 @@ export function StudioActive({
               href={bankReference.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex items-center gap-1.5 rounded-sm font-medium text-foreground underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
               Full walkthrough in the CSCosmos question bank
@@ -648,9 +648,9 @@ export function StudioActive({
           </p>
         ) : null}
 
-        <div className="mt-5 border-t border-border/70 pt-4">
+        <div className="mt-6 border-t border-[var(--csc-line)] pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className={STUDIO_EYEBROW_CLASS}>Hints &amp; tips</p>
+            <p className="text-xs font-medium text-[var(--csc-muted)]">Hints &amp; tips</p>
             <button
               type="button"
               onClick={() =>
@@ -658,9 +658,9 @@ export function StudioActive({
               }
               aria-expanded={isTipsOpen}
               aria-controls={`studio-tips-${prompt.id}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] px-3.5 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
+              <Lightbulb className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               {isTipsOpen ? "Hide tips" : "Show tips"}
               {isTipsOpen ? (
                 <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -670,11 +670,11 @@ export function StudioActive({
             </button>
           </div>
           <div id={`studio-tips-${prompt.id}`} hidden={!isTipsOpen} className="mt-3">
-            <ul className="space-y-2 rounded-xl border border-border/70 bg-background/60 p-4">
+            <ul className="divide-y divide-[var(--csc-line)] border-y border-[var(--csc-line)]">
               {prompt.hints.map((hint, hintIndex) => (
-                <li key={hint} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-secondary font-mono text-[10px] font-bold text-foreground">
-                    {hintIndex + 1}
+                <li key={hint} className="flex gap-3 py-3 text-sm leading-relaxed text-muted-foreground">
+                  <span className="shrink-0 pt-0.5 font-mono text-[11px] font-semibold text-[var(--csc-muted)]">
+                    {String(hintIndex + 1).padStart(2, "0")}
                   </span>
                   <span>{hint}</span>
                 </li>
@@ -683,43 +683,39 @@ export function StudioActive({
           </div>
           {!isTipsOpen ? (
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Try the prompt without tips first; open them when you want a nudge.
+              Try the prompt first; open tips when you want a nudge.
             </p>
           ) : null}
         </div>
       </article>
 
-      <section className="glass-card rounded-2xl p-5 sm:p-7" aria-labelledby="active-answer-label">
+      <section className="min-w-0 border-t border-[var(--csc-line)] pt-6" aria-labelledby="active-answer-label">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <label
               id="active-answer-label"
               htmlFor={`studio-answer-${prompt.id}`}
-              className="text-sm font-semibold text-foreground"
+              className="text-base font-bold tracking-[-0.02em] text-foreground"
             >
               {answerLabelForPlaceholder(prompt.round)}
             </label>
             <p id="studio-answer-help" className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              Plain-text whiteboard. Speak it out loud or type your plan — notes autosave as a
-              draft in this browser. Avoid personal details you would not want in a shared link.
+              Speak it out loud or type your plan — notes autosave here. Avoid personal details
+              in shared links.
             </p>
           </div>
         </div>
 
-        <div
-          role="group"
-          aria-label="Voice dictation"
-          className="mt-3 rounded-xl border border-border/80 bg-background/60 p-3 sm:p-4"
-        >
+        <div role="group" aria-label="Voice dictation" className="mt-4">
           <div className="flex flex-wrap items-center gap-2">
             {!isRecording ? (
               <button
                 type="button"
                 onClick={handleStartRecording}
                 disabled={recognitionSupported !== true}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:border-[var(--csc-accent)] hover:bg-[color-mix(in_srgb,var(--csc-accent)_12%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+                <Mic className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 Record voice answer
               </button>
             ) : (
@@ -728,7 +724,7 @@ export function StudioActive({
                   type="button"
                   onClick={() => handleStopRecording("keep")}
                   disabled={isStopping}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--csc-accent)] px-4 text-xs font-bold text-[var(--csc-accent-ink)] transition-[filter] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Square className="h-3.5 w-3.5" aria-hidden="true" />
                   Stop &amp; keep
@@ -737,7 +733,7 @@ export function StudioActive({
                   type="button"
                   onClick={() => handleStopRecording("discard")}
                   disabled={isStopping}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                   Stop &amp; discard
@@ -745,7 +741,7 @@ export function StudioActive({
               </>
             )}
 
-            <div className="flex min-w-0 items-center gap-1.5">
+            <div className="flex min-w-0 items-center gap-2">
               <label
                 htmlFor={`studio-voice-lang-${prompt.id}`}
                 className="text-[11px] font-medium text-muted-foreground"
@@ -758,7 +754,7 @@ export function StudioActive({
                 value={language}
                 onChange={(event) => setLanguage(event.target.value)}
                 disabled={recognitionSupported !== true || isRecording}
-                className="h-10 max-w-[11rem] rounded-lg border border-border bg-background px-2 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-10 max-w-[10.5rem] rounded-full border border-[var(--csc-line)] bg-transparent px-3 text-xs font-medium text-foreground focus:border-[var(--csc-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {VOICE_LANGUAGES.map((option) => (
                   <option key={option.id} value={option.id}>
@@ -769,10 +765,10 @@ export function StudioActive({
             </div>
 
             {isRecording ? (
-              <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-200">
+              <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-[var(--csc-accent)] bg-[color-mix(in_srgb,var(--csc-accent)_16%,transparent)] px-3 py-1.5 text-xs font-semibold text-foreground">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-rose-500 animate-pulse motion-reduce:animate-none"
+                  className="inline-block h-2 w-2 shrink-0 animate-pulse rounded-full bg-[var(--csc-accent)] motion-reduce:animate-none"
                 />
                 <span role="status" aria-live="polite">
                   {isStopping ? "Finishing…" : "Listening…"}
@@ -796,7 +792,7 @@ export function StudioActive({
           {voiceState.status === "error" && voiceState.message ? (
             <p
               role="alert"
-              className="mt-2 rounded-lg border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-700 dark:text-rose-200"
+              className="mt-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-700 dark:text-rose-200"
             >
               {voiceState.message}
             </p>
@@ -804,11 +800,11 @@ export function StudioActive({
 
           {isRecording || previewFinal || previewInterim ? (
             <div
-              className="mt-3 rounded-lg border border-border/70 bg-background p-3"
+              className="mt-3 border-l-2 border-[var(--csc-accent)] pl-3"
               aria-live="polite"
               aria-atomic="true"
             >
-              <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="text-[11px] font-medium text-[var(--csc-muted)]">
                 Live transcript preview
               </p>
               <p className="mt-1 min-h-[1.25rem] whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
@@ -840,10 +836,8 @@ export function StudioActive({
           ) : null}
 
           <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-            Voice input uses your browser&apos;s built-in speech recognition (Chrome/Edge/Safari).
-            CSCosmos does not record, save, or upload audio; your browser&apos;s speech service may
-            process it. Transcript text is added to your answer and saved in this browser&apos;s
-            draft.
+            Browser speech recognition only — CSCosmos never records, saves, or uploads audio.
+            Transcript text is added to your answer and saved in this browser&apos;s draft.
           </p>
         </div>
 
@@ -856,7 +850,7 @@ export function StudioActive({
           readOnly={isRecording}
           spellCheck
           autoComplete="off"
-          className="mt-3 min-h-[240px] w-full resize-y rounded-xl border border-border bg-background p-4 font-mono text-sm leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:min-h-[280px]"
+          className="mt-4 min-h-[240px] w-full resize-y rounded-2xl border border-[var(--csc-line-strong)] bg-[color-mix(in_srgb,var(--csc-surface)_70%,transparent)] p-4 text-[15px] leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:border-[var(--csc-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:min-h-[300px] sm:p-5"
         />
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -872,7 +866,7 @@ export function StudioActive({
             }`}
           >
             {draftStatus === "saved" ? (
-              <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             ) : null}
             {draftLabel}
           </p>
@@ -883,16 +877,16 @@ export function StudioActive({
         <div
           role="region"
           aria-label="Confirm finish session"
-          className="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 sm:p-5"
+          className="rounded-2xl border border-[var(--csc-line-strong)] bg-[color-mix(in_srgb,var(--csc-surface)_82%,transparent)] p-4 sm:p-5"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <AlertTriangle
-                className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-300"
+                className="mt-0.5 h-5 w-5 shrink-0 text-primary"
                 aria-hidden="true"
               />
-              <div>
-                <p className="text-sm font-semibold text-foreground">
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-foreground">
                   Finish and self-score now?
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -922,7 +916,7 @@ export function StudioActive({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-t border-[var(--csc-line)] pt-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="grid grid-cols-2 gap-2 sm:flex">
           <button
             type="button"
@@ -947,7 +941,7 @@ export function StudioActive({
           type="button"
           onClick={() => setConfirmFinish(true)}
           aria-expanded={confirmFinish}
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
+          className={`${PRIMARY_BUTTON} w-full sm:w-auto`}
         >
           <Flag className="h-4 w-4" aria-hidden="true" />
           Finish session

@@ -14,7 +14,6 @@ import {
   LogOut,
   Power,
   RefreshCw,
-  Users,
   Wifi,
   WifiOff,
 } from "lucide-react";
@@ -63,7 +62,7 @@ type HostErrorScope = "topic" | "timer";
 
 const POLL_INTERVAL_MS = 2000;
 const secondaryButtonClass =
-  "focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 disabled:pointer-events-none disabled:opacity-60";
+  "focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--csc-line-strong)] bg-transparent px-3.5 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] disabled:pointer-events-none disabled:opacity-60";
 
 export function StudyRoomClient({ code }: { code: string }) {
   const router = useRouter();
@@ -641,8 +640,8 @@ export function StudyRoomClient({ code }: { code: string }) {
           ? "This room has ended"
           : "Study rooms are unavailable right now";
     return (
-      <div className="py-10 md:py-12">
-        <div className="page-container max-w-2xl space-y-4">
+      <div className="csc-page">
+        <div className="mx-auto w-full max-w-2xl space-y-6">
           <Link
             href="/rooms"
             className="focus-ring inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -651,12 +650,12 @@ export function StudyRoomClient({ code }: { code: string }) {
             All study rooms
           </Link>
           <RoomStatusCard variant={variant} title={title} description={terminal.message}>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-3">
               {terminal.kind === "unavailable" ? (
                 <button
                   type="button"
                   onClick={retryFromTerminal}
-                  className="focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+                  className="focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   Try again
@@ -666,8 +665,8 @@ export function StudyRoomClient({ code }: { code: string }) {
                 href="/rooms"
                 className={
                   terminal.kind === "unavailable"
-                    ? "focus-ring inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/50"
-                    : "focus-ring inline-flex h-10 items-center justify-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+                    ? "focus-ring inline-flex h-10 items-center justify-center rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)]"
+                    : "focus-ring inline-flex h-10 items-center justify-center rounded-full bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
                 }
               >
                 Back to study rooms
@@ -675,7 +674,7 @@ export function StudyRoomClient({ code }: { code: string }) {
               {terminal.kind === "unavailable" ? (
                 <Link
                   href="/topics"
-                  className="focus-ring inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/50"
+                  className="focus-ring inline-flex h-10 items-center justify-center rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)]"
                 >
                   Browse topics
                 </Link>
@@ -689,8 +688,8 @@ export function StudyRoomClient({ code }: { code: string }) {
 
   if (identity === undefined) {
     return (
-      <div className="py-10 md:py-12">
-        <div className="page-container max-w-xl space-y-4">
+      <div className="csc-page">
+        <div className="mx-auto w-full max-w-xl space-y-6">
           <Link
             href="/rooms"
             className="focus-ring inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -701,7 +700,7 @@ export function StudyRoomClient({ code }: { code: string }) {
           <div
             role="status"
             aria-live="polite"
-            className="glass-card flex min-w-0 items-center gap-3 rounded-2xl p-6"
+            className="flex min-w-0 items-center gap-3 rounded-[28px] border border-[var(--csc-line)] bg-[var(--csc-surface)] p-6"
           >
             <Loader2
               className="h-5 w-5 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none"
@@ -738,8 +737,8 @@ export function StudyRoomClient({ code }: { code: string }) {
   const connectionConnecting = connection === "connecting";
 
   return (
-    <div className="py-6 md:py-10">
-      <div className="page-container max-w-6xl space-y-4 md:space-y-6">
+    <div className="csc-page">
+      <div className="mx-auto w-full max-w-6xl space-y-6 sm:space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/rooms"
@@ -753,31 +752,51 @@ export function StudyRoomClient({ code }: { code: string }) {
           </span>
         </div>
 
-        <header className="glass-card relative min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
-          />
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0 flex-1 space-y-2">
-              <p className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                Live study room
-              </p>
-              <h1 className="break-words text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
-                {room?.name ?? "Study room"}
-              </h1>
+        <header className="min-w-0 border-b border-[var(--csc-line)] pb-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0 flex-1 space-y-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <h1 className="min-w-0 break-words font-display text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[0.94] tracking-[-0.045em] text-foreground">
+                  {room?.name ?? "Study room"}
+                </h1>
+                <span
+                  role="status"
+                  aria-live="polite"
+                  className={`inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold ${
+                    connectionLive
+                      ? "text-primary"
+                      : "text-amber-700 dark:text-amber-300"
+                  }`}
+                >
+                  {connectionLive ? (
+                    <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : connectionConnecting ? (
+                    <Loader2
+                      className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  {connectionLive
+                    ? "Live"
+                    : connectionConnecting
+                      ? "Connecting…"
+                      : "Reconnecting…"}
+                </span>
+              </div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-sm font-semibold tracking-[0.16em] text-foreground">
+                <span className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.16em] text-foreground">
                   <Hash className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
                   {normalizedCode}
                 </span>
-                <button type="button" onClick={() => void handleCopyCode()} className={secondaryButtonClass}>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyCode()}
+                  className={secondaryButtonClass}
+                >
                   {copied === "code" ? (
-                    <Check
-                      className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
-                      aria-hidden="true"
-                    />
+                    <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
@@ -789,47 +808,18 @@ export function StudyRoomClient({ code }: { code: string }) {
                   className={secondaryButtonClass}
                 >
                   {copied === "link" ? (
-                    <Check
-                      className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
-                      aria-hidden="true"
-                    />
+                    <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                   ) : (
                     <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
                   {copied === "link" ? "Invite link copied!" : "Copy invite link"}
                 </button>
               </div>
-              <p className="break-words text-[11px] text-muted-foreground">
-                Invite path:{" "}
-                <span className="whitespace-nowrap font-mono">/rooms/{normalizedCode}</span>
-              </p>
             </div>
 
-            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-col sm:flex-nowrap sm:items-end">
-              <span
-                role="status"
-                aria-live="polite"
-                className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                  connectionLive
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
-                    : "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200"
-                }`}
-              >
-                {connectionLive ? (
-                  <Wifi className="h-3 w-3" aria-hidden="true" />
-                ) : connectionConnecting ? (
-                  <Loader2
-                    className="h-3 w-3 animate-spin motion-reduce:animate-none"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <WifiOff className="h-3 w-3" aria-hidden="true" />
-                )}
-                {connectionLive ? "Live" : connectionConnecting ? "Connecting…" : "Reconnecting…"}
-              </span>
-
+            <div className="flex min-w-0 flex-wrap items-center gap-2 lg:justify-end">
               {isHost ? (
-                <div className="flex flex-wrap items-center gap-2">
+                <>
                   {confirmingEnd ? (
                     <div
                       role="group"
@@ -840,7 +830,7 @@ export function StudyRoomClient({ code }: { code: string }) {
                         type="button"
                         disabled={endPending}
                         onClick={() => void handleEndRoom()}
-                        className="focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-red-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-red-700 disabled:pointer-events-none disabled:opacity-60 dark:bg-red-500 dark:hover:bg-red-400"
+                        className="focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-red-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-red-700 disabled:pointer-events-none disabled:opacity-60 dark:bg-red-500 dark:hover:bg-red-400"
                       >
                         {endPending ? (
                           <Loader2
@@ -871,7 +861,7 @@ export function StudyRoomClient({ code }: { code: string }) {
                         setConfirmingEnd(true);
                         setEndError("");
                       }}
-                      className="focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-red-500/40 bg-red-500/10 px-3 text-xs font-semibold text-red-700 transition-colors hover:bg-red-500/15 dark:text-red-300"
+                      className="focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-red-500/30 px-3.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-500/[0.06] dark:text-red-300"
                     >
                       <Power className="h-3.5 w-3.5" aria-hidden="true" />
                       End room
@@ -880,13 +870,13 @@ export function StudyRoomClient({ code }: { code: string }) {
                   <Link href="/rooms" className={secondaryButtonClass}>
                     Lobby
                   </Link>
-                </div>
+                </>
               ) : (
                 <button
                   type="button"
                   disabled={leaving}
                   onClick={() => void handleLeave()}
-                  className="focus-ring inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 disabled:pointer-events-none disabled:opacity-60"
+                  className={secondaryButtonClass}
                 >
                   {leaving ? (
                     <Loader2
@@ -903,42 +893,45 @@ export function StudyRoomClient({ code }: { code: string }) {
           </div>
 
           {confirmingEnd ? (
-            <p className="mt-2 text-[11px] text-muted-foreground sm:text-right">
+            <p className="mt-3 text-[11px] text-muted-foreground lg:text-right">
               This deletes the room and chat for everyone. It can&apos;t be undone.
             </p>
           ) : null}
           {endError ? (
             <p
               role="alert"
-              className="mt-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-700 dark:text-red-300"
+              className="mt-3 rounded-xl border border-red-500/30 bg-red-500/[0.06] px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300"
             >
               {endError}
             </p>
           ) : null}
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/70 pt-4">
-            <p className="text-xs font-semibold text-foreground">
+          <div className="mt-5 flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="shrink-0 text-xs font-semibold text-foreground">
               {members.length} active {members.length === 1 ? "member" : "members"}
             </p>
             {members.length > 0 ? (
-              <ul className="flex min-w-0 flex-wrap items-center gap-1.5" aria-label="Active members">
+              <ul
+                className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1.5"
+                aria-label="Active members"
+              >
                 {members.map((member) => (
                   <li
                     key={member.memberId}
-                    className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-foreground"
+                    className="inline-flex min-w-0 items-center gap-1.5 text-xs text-foreground"
                   >
                     <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 dark:bg-emerald-400"
+                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
                       aria-hidden="true"
                     />
                     <span className="min-w-0 max-w-[10rem] break-words font-medium leading-snug">
                       {member.displayName}
                     </span>
                     {member.memberId === activeIdentity.memberId ? (
-                      <span className="shrink-0 text-[10px] text-muted-foreground">(you)</span>
+                      <span className="shrink-0 text-muted-foreground">(you)</span>
                     ) : null}
                     {member.isHost ? (
-                      <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-200">
+                      <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-semibold text-muted-foreground">
                         <Crown className="h-2.5 w-2.5" aria-hidden="true" />
                         Host
                       </span>
@@ -962,9 +955,9 @@ export function StudyRoomClient({ code }: { code: string }) {
         {accessNotice ? (
           <div
             role="alert"
-            className="flex min-w-0 items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-100"
+            className="flex min-w-0 items-start gap-2 rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-surface)] px-4 py-3 text-xs text-muted-foreground"
           >
-            <WifiOff className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <WifiOff className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
             <p className="min-w-0 break-words">{accessNotice}</p>
           </div>
         ) : null}
@@ -973,7 +966,7 @@ export function StudyRoomClient({ code }: { code: string }) {
           <div
             role="region"
             aria-label="Connection warning"
-            className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-100"
+            className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/[0.06] px-4 py-3 text-xs text-amber-900 dark:text-amber-100"
           >
             <p className="flex min-w-0 items-start gap-2">
               <WifiOff className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -985,7 +978,7 @@ export function StudyRoomClient({ code }: { code: string }) {
             <button
               type="button"
               onClick={retryNow}
-              className="focus-ring inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-600/40 bg-background px-2.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-secondary/60"
+              className="focus-ring inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border border-amber-600/40 bg-background px-3 text-[11px] font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)]"
             >
               <RefreshCw className="h-3 w-3" aria-hidden="true" />
               Retry now
@@ -994,15 +987,8 @@ export function StudyRoomClient({ code }: { code: string }) {
         ) : null}
 
         {room && timer ? (
-          <>
-            <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-              <RoomTopicPanel
-                room={room}
-                isHost={isHost}
-                pending={pendingHost}
-                error={hostError?.scope === "topic" ? hostError.message : ""}
-                onStepAction={handleStepAction}
-              />
+          <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start xl:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="min-w-0 space-y-5">
               <RoomTimerPanel
                 timer={timer}
                 serverOffsetMs={serverOffsetMs}
@@ -1011,20 +997,29 @@ export function StudyRoomClient({ code }: { code: string }) {
                 error={hostError?.scope === "timer" ? hostError.message : ""}
                 onTimerAction={handleTimerAction}
               />
+              <RoomTopicPanel
+                room={room}
+                isHost={isHost}
+                pending={pendingHost}
+                error={hostError?.scope === "topic" ? hostError.message : ""}
+                onStepAction={handleStepAction}
+              />
             </div>
-            <RoomChatPanel
-              messages={messages}
-              members={members}
-              selfMemberId={activeIdentity.memberId}
-              sending={sendingMessage}
-              onSend={handleSendMessage}
-            />
-          </>
+            <div className="min-w-0 lg:sticky lg:top-24">
+              <RoomChatPanel
+                messages={messages}
+                members={members}
+                selfMemberId={activeIdentity.memberId}
+                sending={sendingMessage}
+                onSend={handleSendMessage}
+              />
+            </div>
+          </div>
         ) : (
           <div
             role="status"
             aria-live="polite"
-            className="glass-card flex min-w-0 items-center gap-3 rounded-2xl p-6"
+            className="flex min-w-0 items-center gap-3 rounded-[28px] border border-[var(--csc-line)] bg-[var(--csc-surface)] p-6"
           >
             <Loader2
               className="h-5 w-5 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none"

@@ -60,14 +60,14 @@ export default function CertificatePanel({
   };
 
   return (
-    <div className="rounded-xl border border-border bg-card/60 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
+    <div className="csc-surface p-5 sm:p-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="flex items-center gap-2 text-xs font-medium text-[var(--csc-muted)]">
             <Award className="h-3.5 w-3.5" aria-hidden="true" />
             Certificate
           </p>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1.5 text-sm leading-relaxed text-[var(--csc-muted)]">
             {eligible
               ? `${completed} topics complete. You can claim a certificate.`
               : `${completed}/10 topics complete to unlock a certificate.`}
@@ -78,7 +78,7 @@ export default function CertificatePanel({
             type="button"
             onClick={claim}
             disabled={status === "loading"}
-            className="inline-flex h-9 items-center rounded-lg bg-foreground px-3.5 text-xs font-semibold text-background disabled:opacity-50"
+            className="csc-btn csc-btn-primary focus-ring h-10 min-h-0 shrink-0 px-4 text-xs disabled:opacity-60"
           >
             {status === "loading" ? "Issuing…" : "Claim certificate"}
           </button>
@@ -86,7 +86,7 @@ export default function CertificatePanel({
       </div>
 
       {certificates.length > 0 && (
-        <div className="mt-3 divide-y divide-border/60 border-t border-border pt-2">
+        <div className="mt-5 divide-y divide-[var(--csc-line)] border-t border-[var(--csc-line)]">
           {certificates.map((certificate) => {
             const isAssessment = certificate.certificate_type === "assessment";
             const score = isAssessment ? parseOptionalInteger(certificate.score) : null;
@@ -99,44 +99,44 @@ export default function CertificatePanel({
             return (
               <div
                 key={certificate.id}
-                className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 py-2 text-xs text-foreground"
+                className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                     <Link
                       href={`/certificate/${certificate.id}`}
-                      className="min-w-0 truncate hover:text-primary"
+                      className="focus-ring min-w-0 break-words rounded-sm text-sm font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
                     >
                       {certificate.title}
                     </Link>
                     {isAssessment && (
-                      <span className="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                      <span className="shrink-0 text-xs font-medium text-[var(--csc-muted)]">
                         Assessment
                       </span>
                     )}
                   </div>
                   {isAssessment && (
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 text-xs text-[var(--csc-muted)]">
                       {scoreLabel ? `Score ${scoreLabel} · Passed` : "Passed assessment"}
                     </p>
                   )}
                 </div>
-                <span className="flex shrink-0 items-center gap-3 text-muted-foreground">
+                <span className="flex shrink-0 items-center gap-5 text-xs font-medium text-[var(--csc-muted)]">
                   <Link
                     href={`/verify/certificate/${certificate.id}`}
-                    className="inline-flex items-center gap-1 hover:text-primary"
+                    className="focus-ring inline-flex min-h-[40px] items-center gap-1 rounded-sm transition-colors hover:text-foreground"
                     aria-label={`Verify ${certificate.title}`}
                   >
                     Verify
-                    <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                   <Link
                     href={`/certificate/${certificate.id}`}
-                    className="inline-flex items-center gap-1 hover:text-primary"
+                    className="focus-ring inline-flex min-h-[40px] items-center gap-1 rounded-sm transition-colors hover:text-foreground"
                     aria-label={`View ${certificate.title}`}
                   >
                     View
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </span>
               </div>
@@ -145,7 +145,11 @@ export default function CertificatePanel({
         </div>
       )}
 
-      {message && <p className="mt-2 text-xs text-red-500">{message}</p>}
+      {message && (
+        <p role="alert" className="mt-3 text-xs text-red-700 dark:text-red-400">
+          {message}
+        </p>
+      )}
     </div>
   );
 }

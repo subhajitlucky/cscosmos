@@ -15,6 +15,11 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+const primaryButtonClass =
+  "focus-ring inline-flex h-10 items-center justify-center rounded-full bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90";
+const ghostButtonClass =
+  "focus-ring inline-flex h-10 items-center justify-center rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)]";
+
 export default async function StudyRoomPage({
   params,
 }: {
@@ -25,8 +30,8 @@ export default async function StudyRoomPage({
 
   if (!isDatabaseConfigured()) {
     return (
-      <div className="py-10 md:py-12">
-        <div className="page-container max-w-2xl space-y-4">
+      <div className="csc-page">
+        <div className="mx-auto w-full max-w-2xl space-y-6">
           <Link
             href="/rooms"
             className="focus-ring inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -39,17 +44,11 @@ export default async function StudyRoomPage({
             title="Study rooms are unavailable right now"
             description="The live room service isn't configured on this deployment, so this room can't be opened. You can still explore the topic catalog and keep learning locally."
           >
-            <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href="/topics"
-                className="focus-ring inline-flex h-10 items-center justify-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
-              >
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/topics" className={primaryButtonClass}>
                 Browse topics
               </Link>
-              <Link
-                href="/"
-                className="focus-ring inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/50"
-              >
+              <Link href="/" className={ghostButtonClass}>
                 Back to CSCosmos
               </Link>
             </div>
@@ -61,8 +60,8 @@ export default async function StudyRoomPage({
 
   if (!code) {
     return (
-      <div className="py-10 md:py-12">
-        <div className="page-container max-w-2xl space-y-4">
+      <div className="csc-page">
+        <div className="mx-auto w-full max-w-2xl space-y-6">
           <Link
             href="/rooms"
             className="focus-ring inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -75,10 +74,7 @@ export default async function StudyRoomPage({
             title="That room code doesn't look right"
             description="Room codes are 8–10 characters using uppercase letters and digits, without the confusing characters I, O, 0, or 1. Check the code or paste the full invite link into the lobby."
           >
-            <Link
-              href="/rooms"
-              className="focus-ring inline-flex h-10 items-center justify-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
-            >
+            <Link href="/rooms" className={primaryButtonClass}>
               Back to study rooms
             </Link>
           </RoomStatusCard>

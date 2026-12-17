@@ -10,14 +10,13 @@ import {
 } from "@/lib/interview-studio";
 import { ReportDocument } from "./ReportDocument";
 import { ReportActions } from "./ReportActions";
-import { STUDIO_EYEBROW_CLASS } from "./studio-helpers";
 
 type LoadState = "loading" | "ready" | "empty" | "invalid";
 
 const PRIMARY_LINK =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "csc-btn csc-btn-primary w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto";
 const SECONDARY_LINK =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "csc-btn csc-btn-ghost w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto";
 
 export function SharedReportClient() {
   const [state, setState] = useState<LoadState>("loading");
@@ -60,25 +59,21 @@ export function SharedReportClient() {
 
   if (state === "loading") {
     return (
-      <div className="py-12 sm:py-16">
-        <div className="page-container">
-          <div
-            className="glass-card mx-auto max-w-2xl rounded-3xl p-8 text-center"
-            aria-busy="true"
-          >
-            <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-secondary/50 text-muted-foreground">
-              <Link2
-                className="h-5 w-5 animate-pulse motion-reduce:animate-none"
-                aria-hidden="true"
-              />
-            </span>
-            <p role="status" className="mt-4 text-sm font-medium text-foreground">
+      <div className="csc-page">
+        <div className="mx-auto max-w-2xl py-10 sm:py-16" aria-busy="true">
+          <p className="csc-kicker">Shared report</p>
+          <div className="mt-6 flex items-center gap-3">
+            <Link2
+              className="h-5 w-5 shrink-0 animate-pulse text-primary motion-reduce:animate-none"
+              aria-hidden="true"
+            />
+            <p role="status" className="text-lg font-bold tracking-[-0.02em] text-foreground">
               Opening shared report…
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Decoding on this device — nothing is sent to a server.
-            </p>
           </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Decoding on this device — nothing is sent to a server.
+          </p>
         </div>
       </div>
     );
@@ -87,66 +82,66 @@ export function SharedReportClient() {
   if (state === "empty" || state === "invalid" || !report) {
     const isEmpty = state === "empty";
     return (
-      <div className="py-12 sm:py-16">
-        <div className="page-container">
-          <div className="glass-card mx-auto max-w-2xl rounded-3xl p-6 text-center sm:p-10">
-            <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300">
-              {isEmpty ? (
-                <Link2 className="h-5 w-5" aria-hidden="true" />
-              ) : (
-                <AlertTriangle className="h-5 w-5" aria-hidden="true" />
-              )}
-            </span>
-            <p className={`${STUDIO_EYEBROW_CLASS} mt-5`}>Shared report</p>
-            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {isEmpty
-                ? "No report attached to this link"
-                : "This shared report couldn't be read"}
-            </h1>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
-              {isEmpty ? (
-                <>
-                  Shared mock interview reports are self-contained in the link&apos;s{" "}
-                  <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">#r=</code>{" "}
-                  fragment, so there is nothing stored on a server to look up. Open the complete
-                  link you were sent, or run your own session.
-                </>
-              ) : (
-                <>
-                  The link may be incomplete, edited, oversized, or created by an older version of
-                  Mock Interview Studio. Chat apps sometimes trim long URLs — copy the whole link,
-                  including everything after{" "}
-                  <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">#r=</code>.
-                  Nothing expired on a server: report data lives entirely in the link.
-                </>
-              )}
-            </p>
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/mock-interview/studio" className={PRIMARY_LINK}>
-                Take your own mock interview
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/mock-interview" className={SECONDARY_LINK}>
-                Classic mock interview
-              </Link>
-            </div>
-            <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              Reports are decoded only in your browser.
-            </p>
+      <div className="csc-page">
+        <div className="mx-auto max-w-2xl py-10 sm:py-16">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--csc-line-strong)] text-primary">
+            {isEmpty ? (
+              <Link2 className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+            )}
+          </span>
+          <p className="csc-kicker mt-6">Shared report</p>
+          <h1 className="csc-display mt-4 text-[clamp(2.3rem,5.5vw,3.6rem)] leading-[0.95]">
+            {isEmpty ? "No report attached to this link" : "This shared report couldn't be read"}
+          </h1>
+          <p className="csc-lede mt-5 text-base">
+            {isEmpty ? (
+              <>
+                Shared reports are self-contained in the link&apos;s{" "}
+                <code className="rounded bg-[var(--csc-surface-2)] px-1 py-0.5 font-mono text-xs">
+                  #r=
+                </code>{" "}
+                fragment, so there is nothing stored on a server. Open the complete link you were
+                sent, or run your own session.
+              </>
+            ) : (
+              <>
+                The link may be incomplete, edited, or created by an older version. Copy the whole
+                link, including everything after{" "}
+                <code className="rounded bg-[var(--csc-surface-2)] px-1 py-0.5 font-mono text-xs">
+                  #r=
+                </code>{" "}
+                — nothing expired on a server.
+              </>
+            )}
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link href="/mock-interview/studio" className={PRIMARY_LINK}>
+              Take your own mock interview
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link href="/mock-interview" className={SECONDARY_LINK}>
+              Classic mock interview
+            </Link>
           </div>
+          <p className="mt-6 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+            Reports are decoded only in your browser.
+          </p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="py-8 sm:py-12">
-      <div className="page-container space-y-5">
-        <div className="studio-no-print mx-auto w-full max-w-5xl rounded-2xl border border-border/80 bg-card/60 p-4 sm:p-5">
+    <div className="csc-page">
+      <div className="space-y-8 sm:space-y-10">
+        <div className="studio-no-print mx-auto w-full max-w-5xl border-b border-[var(--csc-line)] pb-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground">Read-only shared report</p>
+              <p className="csc-kicker">Shared report</p>
+              <p className="mt-2 text-sm font-bold text-foreground">Read-only shared report</p>
               <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                 Decoded in your browser · nothing was sent to a server · noindex preview
               </p>

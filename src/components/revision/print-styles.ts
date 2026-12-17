@@ -62,6 +62,14 @@ export const REVISION_PRINT_CSS = `
     max-width: none !important;
   }
 
+  .revision-page .revision-hero .csc-kicker::before {
+    display: none !important;
+  }
+
+  .revision-page .revision-sheet-body {
+    padding: 10px 12px 12px !important;
+  }
+
   .revision-page .revision-sheet {
     background: #ffffff !important;
     color: #000000 !important;

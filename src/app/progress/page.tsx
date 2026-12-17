@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, FileText, Target } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProgressDashboard } from "@/components/learning/ProgressDashboard";
 import {
   ProgressOverview,
@@ -16,6 +16,16 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
+
+const LEARNING_TOOLS = [
+  { href: "/mastery", label: "Mastery" },
+  { href: "/arena", label: "Arena" },
+  { href: "/assessments", label: "Assessments" },
+  { href: "/revision", label: "Revision" },
+  { href: "/rooms", label: "Rooms" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/notes", label: "Notes" },
+] as const;
 
 export default async function ProgressPage() {
   const user = await getSessionUser();
@@ -62,143 +72,103 @@ export default async function ProgressPage() {
   }
 
   return (
-    <div className="py-10 md:py-12">
-      <div className="page-container space-y-6 md:space-y-8">
-        <header className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 max-w-2xl space-y-3">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-primary/70">
-              My Learning
-            </p>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
-              Progress
-            </h1>
-            <p className="text-muted-foreground">
-              Completed topics, domain mastery, and streaks. Local-first by default; sign in
-              to sync across devices.
-            </p>
+    <div className="csc-page">
+      <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-3xl">
+          <p className="csc-kicker csc-rise">My learning</p>
+          <h1 className="csc-page-title csc-rise csc-rise-1 mt-5">Progress</h1>
+          <p className="csc-lede csc-rise csc-rise-2 mt-5 text-base">
+            Streaks, completed topics, and domain mastery — saved locally, synced when you
+            sign in.
+          </p>
+        </div>
+        {user && (
+          <div className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--csc-muted)] lg:justify-end">
+            <span className="min-w-0 break-words">
+              Signed in as{" "}
+              <span className="font-medium text-foreground">{user.email}</span>
+            </span>
+            <form action="/api/auth/logout" method="post" className="shrink-0">
+              <button
+                type="submit"
+                className="focus-ring inline-flex h-10 items-center rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface)]"
+              >
+                Sign out
+              </button>
+            </form>
           </div>
-          {user && (
-            <div className="flex max-w-full flex-wrap items-center gap-3 rounded-xl border border-border bg-card/60 px-4 py-3">
-              <p className="min-w-0 break-words text-sm text-muted-foreground">
-                Signed in as{" "}
-                <span className="font-medium text-foreground">{user.email}</span>
-              </p>
-              <form action="/api/auth/logout" method="post">
-                <button
-                  type="submit"
-                  className="inline-flex h-9 items-center rounded-lg border border-border px-3.5 text-xs font-semibold text-foreground hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  Sign out
-                </button>
-              </form>
-            </div>
-          )}
-        </header>
+        )}
+      </header>
 
-        <nav
-          aria-label="Learning tools"
-          className="flex flex-wrap items-center gap-2"
-        >
-          <Link
-            href="/mastery"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
-          >
-            <Target className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
-            Mastery &amp; daily plan
-          </Link>
-          <Link
-            href="/arena"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
-          >
-            <Target className="h-3.5 w-3.5 text-sky-700 dark:text-sky-300" aria-hidden="true" />
-            Adaptive Arena
-          </Link>
-          <Link
-            href="/assessments"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
-          >
-            <Award className="h-3.5 w-3.5 text-amber-700 dark:text-amber-300" aria-hidden="true" />
-            Verified assessments
-          </Link>
-          <Link
-            href="/revision"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
-          >
-            <FileText className="h-3.5 w-3.5 text-violet-700 dark:text-violet-300" aria-hidden="true" />
-            Revision sheets
-          </Link>
-          <Link
-            href="/rooms"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
-          >
-            <Target className="h-3.5 w-3.5 text-orange-700 dark:text-orange-300" aria-hidden="true" />
-            Live study rooms
-          </Link>
-          <Link
-            href="/portfolio"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
-          >
-            <Award className="h-3.5 w-3.5 text-rose-700 dark:text-rose-300" aria-hidden="true" />
-            Skill portfolio
-          </Link>
-          <Link
-            href="/notes"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
-          >
-            <FileText className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-            Notes knowledge base
-          </Link>
-        </nav>
+      <nav aria-label="Learning tools" className="mt-8 border-y border-[var(--csc-line)]">
+        <ul className="flex flex-wrap items-center gap-x-6">
+          {LEARNING_TOOLS.map((tool) => (
+            <li key={tool.href}>
+              <Link
+                href={tool.href}
+                className="focus-ring group inline-flex min-h-[48px] items-center gap-1.5 rounded-sm text-sm font-medium text-[var(--csc-muted)] transition-colors hover:text-foreground"
+              >
+                {tool.label}
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-[var(--csc-muted)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
+      <div className="mt-10 space-y-12 md:mt-12 md:space-y-16">
         <ProgressOverview loggedIn={Boolean(user)} />
 
         {!user && (
           <section
             aria-label="Sign in to sync"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card/60 p-4 md:p-5"
+            className="flex flex-col gap-5 border-y border-[var(--csc-line)] py-7 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-foreground">
+            <div className="max-w-xl">
+              <p className="text-base font-semibold text-foreground">
                 Learning locally on this device
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Sign in to back up progress, bookmarks, and notes, sync across devices, appear
-                on the optional leaderboard, and claim certificates when eligible.
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--csc-muted)]">
+                Sign in to sync progress, bookmarks, and notes across devices, appear on the
+                optional leaderboard, and claim certificates.
               </p>
             </div>
             <Link
               href="/login"
-              className="inline-flex h-10 items-center rounded-lg bg-foreground px-4 text-xs font-semibold text-background hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="csc-btn csc-btn-primary focus-ring h-11 min-h-0 shrink-0 px-5 text-xs"
             >
               Sign in
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </section>
         )}
 
-        <section aria-labelledby="progress-breakdown-heading" className="space-y-4">
+        <section aria-labelledby="progress-breakdown-heading" className="space-y-5">
           <div>
+            <p className="text-xs font-medium text-[var(--csc-muted)]">Breakdown</p>
             <h2
               id="progress-breakdown-heading"
-              className="text-xl font-bold text-foreground"
+              className="display mt-1.5 text-[clamp(1.9rem,3vw,2.5rem)] font-extrabold leading-[0.98] text-foreground"
             >
               Progress breakdown
             </h2>
-            <p className="text-sm text-muted-foreground">
-              Visual summary of your local learning state.
-            </p>
           </div>
           <ProgressDashboard loggedIn={Boolean(user)} />
         </section>
 
         {user && (
-          <section aria-labelledby="certificates-heading" className="space-y-4">
+          <section aria-labelledby="certificates-heading" className="space-y-5">
             <div>
-              <h2 id="certificates-heading" className="text-xl font-bold text-foreground">
+              <p className="text-xs font-medium text-[var(--csc-muted)]">Credentials</p>
+              <h2
+                id="certificates-heading"
+                className="display mt-1.5 text-[clamp(1.9rem,3vw,2.5rem)] font-extrabold leading-[0.98] text-foreground"
+              >
                 Certificates
               </h2>
-              <p className="text-sm text-muted-foreground">
-                Claim and manage certificates for completed learning.
-              </p>
             </div>
             <CertificatePanel completed={completed} certificates={certificates} />
           </section>

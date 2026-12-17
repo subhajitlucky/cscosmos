@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { CalendarClock, CheckCircle2, Flame, Target } from "lucide-react";
 import type { MasteryStreak, OverallMastery, ReviewSummary } from "@/lib/mastery";
 import { dailyGoalSummary, formatDayLabel } from "./mastery-ui";
@@ -10,17 +9,6 @@ interface SummaryCardsProps {
   summary: ReviewSummary;
   streak: MasteryStreak;
   now: number;
-}
-
-function IconWrap({ children }: { children: ReactNode }) {
-  return (
-    <span
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary/60 text-foreground"
-      aria-hidden="true"
-    >
-      {children}
-    </span>
-  );
 }
 
 export function SummaryCards({ overall, summary, streak, now }: SummaryCardsProps) {
@@ -49,22 +37,18 @@ export function SummaryCards({ overall, summary, streak, now }: SummaryCardsProp
       <h2 id="mastery-summary-heading" className="sr-only">
         Mastery summary
       </h2>
-      <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        <li className="glass-card min-w-0 rounded-2xl border border-border p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                Overall mastery
-              </h3>
-              <p className="mt-2 flex items-baseline gap-1 font-display text-4xl font-extrabold leading-none tracking-tight text-foreground tabular-nums">
-                {overall.percent}
-                <span className="text-lg font-bold text-muted-foreground">%</span>
-              </p>
-            </div>
-            <IconWrap>
-              <Target className="h-4 w-4" />
-            </IconWrap>
+      <ul className="grid list-none grid-cols-2 gap-px border-y border-[var(--csc-line)] bg-[var(--csc-line)] p-0 xl:grid-cols-4">
+        <li className="min-w-0 bg-[var(--csc-bg)] px-4 py-5 sm:px-6 sm:py-7">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[11px] font-semibold text-[var(--csc-muted)]">Overall mastery</h3>
+            <Target className="h-3.5 w-3.5 shrink-0 text-[var(--csc-muted)]" aria-hidden="true" />
           </div>
+          <p className="mt-3 flex items-baseline gap-1">
+            <span className="display text-4xl font-extrabold leading-none text-[var(--csc-ink)] tabular-nums sm:text-[3.1rem]">
+              {overall.percent}
+            </span>
+            <span className="text-base font-bold text-[var(--csc-muted)]">%</span>
+          </p>
           <div
             role="progressbar"
             aria-label="Overall mastery"
@@ -72,37 +56,36 @@ export function SummaryCards({ overall, summary, streak, now }: SummaryCardsProp
             aria-valuemax={100}
             aria-valuenow={overall.percent}
             aria-valuetext={`${overall.percent}% average mastery across ${overall.total} active topics`}
-            className="mt-4 h-2 overflow-hidden rounded-full bg-secondary"
+            className="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--csc-surface-2)]"
           >
             <div
               className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none"
               style={{ width: `${overall.percent}%` }}
             />
           </div>
-          <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-[11px] leading-relaxed text-[var(--csc-muted)]">
             {overall.total === 0
               ? "No active topics published yet."
               : `${overall.mastered} mastered · ${overall.practicing} practicing · ${overall.learning} learning of ${overall.total}`}
           </p>
         </li>
 
-        <li className="glass-card min-w-0 rounded-2xl border border-border p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                Due reviews
-              </h3>
-              <p className="mt-2 flex items-baseline gap-1.5 font-display text-4xl font-extrabold leading-none tracking-tight text-foreground tabular-nums">
-                {summary.dueCount}
-                <span className="text-xs font-semibold text-muted-foreground">due now</span>
-              </p>
-            </div>
-            <IconWrap>
-              <CalendarClock className="h-4 w-4" />
-            </IconWrap>
+        <li className="min-w-0 bg-[var(--csc-bg)] px-4 py-5 sm:px-6 sm:py-7">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[11px] font-semibold text-[var(--csc-muted)]">Due reviews</h3>
+            <CalendarClock
+              className="h-3.5 w-3.5 shrink-0 text-[var(--csc-muted)]"
+              aria-hidden="true"
+            />
           </div>
-          <div className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-            <span className="truncate">
+          <p className="mt-3 flex items-baseline gap-1.5">
+            <span className="display text-4xl font-extrabold leading-none text-[var(--csc-ink)] tabular-nums sm:text-[3.1rem]">
+              {summary.dueCount}
+            </span>
+            <span className="text-xs font-semibold text-[var(--csc-muted)]">due now</span>
+          </p>
+          <p className="mt-4 flex flex-wrap items-center gap-x-1.5 text-[11px] font-medium text-[var(--csc-muted)]">
+            <span>
               {summary.overdueCount > 0
                 ? `${summary.overdueCount} overdue`
                 : summary.upcomingCount > 0
@@ -110,34 +93,33 @@ export function SummaryCards({ overall, summary, streak, now }: SummaryCardsProp
                   : "Queue clear"}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="truncate">{summary.scheduledCount} in rotation</span>
-          </div>
+            <span>{summary.scheduledCount} in rotation</span>
+          </p>
           <p
-            className={`mt-2 text-xs leading-relaxed ${
+            className={`mt-1.5 text-[11px] leading-relaxed ${
               summary.dueCount > 0 && summary.overdueCount > 0
                 ? "font-medium text-rose-700 dark:text-rose-300"
-                : "text-muted-foreground"
+                : "text-[var(--csc-muted)]"
             }`}
           >
             {dueSub}
           </p>
         </li>
 
-        <li className="glass-card min-w-0 rounded-2xl border border-border p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                Daily goal
-              </h3>
-              <p className="mt-2 flex items-baseline gap-1 font-display text-4xl font-extrabold leading-none tracking-tight text-foreground tabular-nums">
-                {shownCompleted}
-                <span className="text-lg font-bold text-muted-foreground">/{goal.goal}</span>
-              </p>
-            </div>
-            <IconWrap>
-              <CheckCircle2 className="h-4 w-4" />
-            </IconWrap>
+        <li className="min-w-0 bg-[var(--csc-bg)] px-4 py-5 sm:px-6 sm:py-7">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[11px] font-semibold text-[var(--csc-muted)]">Daily goal</h3>
+            <CheckCircle2
+              className="h-3.5 w-3.5 shrink-0 text-[var(--csc-muted)]"
+              aria-hidden="true"
+            />
           </div>
+          <p className="mt-3 flex items-baseline gap-1">
+            <span className="display text-4xl font-extrabold leading-none text-[var(--csc-ink)] tabular-nums sm:text-[3.1rem]">
+              {shownCompleted}
+            </span>
+            <span className="text-base font-bold text-[var(--csc-muted)]">/{goal.goal}</span>
+          </p>
           <div
             role="progressbar"
             aria-label="Daily review goal"
@@ -150,50 +132,40 @@ export function SummaryCards({ overall, summary, streak, now }: SummaryCardsProp
             {goalSegments.map((segment) => (
               <span
                 key={segment}
-                className={`h-2 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none ${
-                  segment < shownCompleted
-                    ? goal.met
-                      ? "bg-emerald-500"
-                      : "bg-primary"
-                    : "bg-secondary"
+                className={`h-1.5 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none ${
+                  segment < shownCompleted ? "bg-primary" : "bg-[var(--csc-surface-2)]"
                 }`}
               />
             ))}
           </div>
           <p
-            className={`mt-2.5 text-xs leading-relaxed ${
+            className={`mt-3 text-[11px] leading-relaxed ${
               goal.met
                 ? "font-medium text-emerald-700 dark:text-emerald-300"
-                : "text-muted-foreground"
+                : "text-[var(--csc-muted)]"
             }`}
           >
             {dailyGoalSummary(goal)}
           </p>
         </li>
 
-        <li className="glass-card min-w-0 rounded-2xl border border-border p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                Current streak
-              </h3>
-              <p className="mt-2 flex items-baseline gap-1.5 font-display text-4xl font-extrabold leading-none tracking-tight text-foreground tabular-nums">
-                {streak.current}
-                <span className="text-xs font-semibold text-muted-foreground">
-                  {streak.current === 1 ? "day" : "days"}
-                </span>
-              </p>
-            </div>
-            <IconWrap>
-              <Flame
-                className={`h-4 w-4 ${streak.current > 0 ? "text-orange-600 dark:text-orange-400" : ""}`}
-              />
-            </IconWrap>
+        <li className="min-w-0 bg-[var(--csc-bg)] px-4 py-5 sm:px-6 sm:py-7">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[11px] font-semibold text-[var(--csc-muted)]">Current streak</h3>
+            <Flame className="h-3.5 w-3.5 shrink-0 text-[var(--csc-muted)]" aria-hidden="true" />
           </div>
-          <p className="mt-4 text-[11px] font-medium text-muted-foreground">
+          <p className="mt-3 flex items-baseline gap-1.5">
+            <span className="display text-4xl font-extrabold leading-none text-[var(--csc-ink)] tabular-nums sm:text-[3.1rem]">
+              {streak.current}
+            </span>
+            <span className="text-xs font-semibold text-[var(--csc-muted)]">
+              {streak.current === 1 ? "day" : "days"}
+            </span>
+          </p>
+          <p className="mt-4 text-[11px] font-medium text-[var(--csc-muted)]">
             {streak.activeDays} active day{streak.activeDays === 1 ? "" : "s"} on record
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{streakSub}</p>
+          <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--csc-muted)]">{streakSub}</p>
         </li>
       </ul>
     </section>

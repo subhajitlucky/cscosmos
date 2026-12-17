@@ -81,7 +81,7 @@ export function PortfolioActions({
   };
 
   const buttonClass =
-    "focus-ring inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60";
+    "focus-ring inline-flex h-9 min-w-0 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] bg-transparent px-3.5 text-xs font-semibold text-foreground transition-colors hover:border-[var(--csc-ink)] hover:bg-[var(--csc-surface)]";
 
   return (
     <div className="min-w-0 space-y-3">
@@ -96,7 +96,7 @@ export function PortfolioActions({
         </button>
         <button type="button" onClick={() => void handleCopy()} className={buttonClass}>
           {copied ? (
-            <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
           ) : (
             <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           )}
@@ -118,26 +118,26 @@ export function PortfolioActions({
       </div>
 
       {qrDataUrl ? (
-        <details className="group rounded-xl border border-border bg-background/60 px-3 py-2.5 print:hidden">
-          <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-2 rounded-md text-xs font-semibold text-foreground">
+        <details className="group border-t border-[var(--csc-line)] pt-3 print:hidden">
+          <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-2 rounded-sm text-xs font-semibold text-foreground">
             <span className="inline-flex items-center gap-1.5">
               <QrCode className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
               Show QR code
             </span>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground group-open:hidden">
-              Open
+            <span className="text-[11px] font-medium text-muted-foreground group-open:hidden">
+              Show
             </span>
-            <span className="hidden text-[10px] font-mono uppercase tracking-wider text-muted-foreground group-open:inline">
+            <span className="hidden text-[11px] font-medium text-muted-foreground group-open:inline">
               Hide
             </span>
           </summary>
-          <div className="mt-3 flex flex-col items-center gap-2">
+          <div className="mt-4 flex flex-col items-center gap-2">
             <img
               src={qrDataUrl}
               alt={`QR code linking to ${publicUrl}`}
               width={176}
               height={176}
-              className="h-44 w-44 rounded-lg border border-border bg-white p-2"
+              className="h-44 w-44 rounded-2xl border border-[var(--csc-line)] bg-white p-2"
             />
             <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
               Scan to open this portfolio on a phone.
@@ -147,36 +147,32 @@ export function PortfolioActions({
       ) : null}
 
       {badges.length > 0 ? (
-        <details className="group rounded-xl border border-border bg-background/60 px-3 py-2.5 print:hidden">
-          <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-2 rounded-md text-xs font-semibold text-foreground">
+        <details className="group border-t border-[var(--csc-line)] pt-3 print:hidden">
+          <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-2 rounded-sm text-xs font-semibold text-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Download className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
               Open Badge JSON
             </span>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-              {badges.length}
-            </span>
+            <span className="font-mono text-[11px] text-muted-foreground">{badges.length}</span>
           </summary>
-          <ul className="mt-2.5 space-y-1.5">
+          <ul className="mt-3 space-y-2">
             {badges.map((badge) => (
               <li key={badge.id} className="min-w-0">
                 <a
                   href={badge.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="focus-ring inline-flex min-w-0 items-center gap-1.5 break-words rounded-md text-xs font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary"
+                  className="focus-ring inline-flex min-w-0 items-center gap-1.5 break-words rounded-sm text-xs font-medium text-foreground underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-primary"
                 >
                   <span className="min-w-0 break-words">{badge.title}</span>
-                  <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
-                    JSON
-                  </span>
+                  <span className="shrink-0 font-mono text-[10px] text-muted-foreground">JSON</span>
                   <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden="true" />
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-            Hosted Open Badges 2.0 assertions. Recipient emails are hashed with SHA-256 and never shown.
+          <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
+            Open Badges 2.0 assertions. Recipient emails are hashed and never shown.
           </p>
         </details>
       ) : null}

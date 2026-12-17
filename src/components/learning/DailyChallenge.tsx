@@ -21,22 +21,20 @@ export function DailyChallenge() {
   const challenge = active[hash(todayKey()) % active.length];
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card/80 p-5 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary/40">
+    <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 items-center gap-4">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--csc-line)] bg-[var(--csc-surface)]">
           <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
         </span>
-        <div>
-          <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-            Daily challenge
-          </p>
-          <p className="mt-1 text-sm font-semibold text-foreground">{challenge.name}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">{challenge.domain}</p>
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-[var(--csc-muted)]">Daily challenge</p>
+          <p className="mt-0.5 truncate text-sm font-semibold text-foreground">{challenge.name}</p>
+          <p className="mt-0.5 text-xs text-[var(--csc-muted)]">{challenge.domain}</p>
         </div>
       </div>
       <Link
         href={challenge.canonicalPath}
-        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-foreground px-3.5 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+        className="csc-btn csc-btn-primary h-10 min-h-0 shrink-0 px-4 text-xs"
       >
         Open challenge
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

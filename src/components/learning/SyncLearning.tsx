@@ -206,24 +206,20 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
 
   if (!loggedIn) {
     return (
-      <div className="rounded-xl border border-border bg-card/60 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-              Account sync
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Sign in to sync progress, bookmarks, and notes across devices and keep an account
-              backup.
-            </p>
-          </div>
-          <Link
-            href="/login"
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-foreground px-3.5 text-xs font-semibold text-background"
-          >
-            Sign in
-          </Link>
+      <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 max-w-xl">
+          <h3 className="text-sm font-semibold text-foreground">Account sync</h3>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--csc-muted)]">
+            Sign in to sync progress, bookmarks, and notes across devices and keep an account
+            backup.
+          </p>
         </div>
+        <Link
+          href="/login"
+          className="csc-btn csc-btn-ghost focus-ring h-10 min-h-0 shrink-0 px-4 text-xs"
+        >
+          Sign in
+        </Link>
       </div>
     );
   }
@@ -240,25 +236,21 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
     : [];
 
   return (
-    <div className="rounded-xl border border-border bg-card/60 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-            Account sync
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
+    <div className="py-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h3 className="text-sm font-semibold text-foreground">Account sync</h3>
+          <p className="mt-1 text-sm text-[var(--csc-muted)]">
             Keep this device and your account in step.
           </p>
-          <p className="mt-1 text-[11px] font-mono text-muted-foreground">
-            {syncStatusLabel}
-          </p>
+          <p className="mt-1 text-xs text-[var(--csc-muted)]">{syncStatusLabel}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => void push()}
             disabled={status === "loading"}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-secondary/40 disabled:opacity-50"
+            className="csc-btn csc-btn-ghost focus-ring h-10 min-h-0 shrink-0 px-4 text-xs disabled:opacity-50"
           >
             <ArrowUpFromLine className="h-3.5 w-3.5" aria-hidden="true" />
             Push local
@@ -267,7 +259,7 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
             type="button"
             onClick={() => void pull()}
             disabled={status === "loading"}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-secondary/40 disabled:opacity-50"
+            className="csc-btn csc-btn-ghost focus-ring h-10 min-h-0 shrink-0 px-4 text-xs disabled:opacity-50"
           >
             <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
             Pull account
@@ -278,38 +270,41 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
       {conflict && (
         <div
           role="alert"
-          className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3"
+          className="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-4"
         >
-          <div className="flex items-start gap-2">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle
+              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400"
+              aria-hidden="true"
+            />
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-foreground">Sync conflict</p>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--csc-muted)]">
                 Your account is at version v{conflict.version}
                 {conflictUpdatedLabel ? ` (${conflictUpdatedLabel})` : ""}, which differs from
                 the version this device last synced. Choose which copy to keep:
               </p>
-              <div className="mt-2 rounded-lg border border-border bg-background/60 p-2.5">
-                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
+              <div className="mt-3 rounded-lg border border-[var(--csc-line)] bg-[var(--csc-bg)] p-3">
+                <p className="text-xs font-medium text-[var(--csc-muted)]">
                   Local → account counts
                 </p>
-                <ul className="mt-1.5 grid gap-1 text-[11px] font-mono sm:grid-cols-2">
+                <ul className="mt-2 grid gap-1 font-mono text-[11px] sm:grid-cols-2">
                   {conflictDiff.map((entry) => (
                     <li
                       key={entry.key}
-                      className={entry.changed ? "text-foreground" : "text-muted-foreground"}
+                      className={entry.changed ? "text-foreground" : "text-[var(--csc-muted)]"}
                     >
                       {formatSyncDiffRow(entry)}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={useServerVersion}
                   disabled={status === "loading"}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-[11px] font-semibold text-foreground hover:bg-secondary/40 disabled:opacity-50"
+                  className="csc-btn csc-btn-ghost focus-ring h-9 min-h-0 px-3.5 text-[11px] disabled:opacity-50"
                 >
                   <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
                   Use server version (Pull)
@@ -318,7 +313,7 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
                   type="button"
                   onClick={keepLocalVersion}
                   disabled={status === "loading"}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-[11px] font-semibold text-foreground hover:bg-secondary/40 disabled:opacity-50"
+                  className="csc-btn csc-btn-ghost focus-ring h-9 min-h-0 px-3.5 text-[11px] disabled:opacity-50"
                 >
                   <ArrowUpFromLine className="h-3.5 w-3.5" aria-hidden="true" />
                   Keep local (force push)
@@ -335,10 +330,10 @@ export function SyncLearning({ loggedIn }: { loggedIn: boolean }) {
           aria-live="polite"
           className={`mt-2 text-xs ${
             conflict
-              ? "text-amber-500"
+              ? "text-amber-700 dark:text-amber-400"
               : status === "success"
-                ? "text-emerald-500"
-                : "text-red-500"
+                ? "text-emerald-700 dark:text-emerald-400"
+                : "text-red-700 dark:text-red-400"
           }`}
         >
           {message}

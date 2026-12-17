@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Sparkles, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, X } from "lucide-react";
 import { domains } from "@/data/domains";
 import { topics } from "@/data/topics";
 import type { LearningState } from "@/lib/local-learning";
@@ -160,7 +160,7 @@ function MasteryDashboardContent({
   }, []);
 
   return (
-    <div className="space-y-6 md:space-y-8">
+    <div className="space-y-12 sm:space-y-16">
       <SummaryCards overall={overall} summary={summary} streak={streak} now={now} />
 
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
@@ -170,7 +170,7 @@ function MasteryDashboardContent({
           aria-atomic="true"
           className={
             feedback
-              ? "pointer-events-auto flex max-w-xl items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-card px-4 py-3 text-sm text-foreground shadow-lg"
+              ? "csc-floating-panel pointer-events-auto flex max-w-xl items-start gap-2.5 px-4 py-3 text-sm text-[var(--csc-ink)]"
               : "sr-only"
           }
         >
@@ -185,7 +185,7 @@ function MasteryDashboardContent({
                 type="button"
                 onClick={() => setFeedback("")}
                 aria-label="Dismiss review update"
-                className="-mr-1 ml-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-ring"
+                className="-mr-1 ml-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--csc-muted)] transition-colors hover:bg-[var(--csc-surface-2)] hover:text-[var(--csc-ink)] focus-ring"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -221,9 +221,8 @@ function MasteryDashboardContent({
         hasActivity={hasActivity}
       />
 
-      <p className="text-[11px] leading-relaxed text-muted-foreground">
-        Mastery scores and review history are stored only in this browser. Progress changes
-        on any topic page update this dashboard immediately and across open tabs.
+      <p className="border-t border-[var(--csc-line)] pt-6 text-[11px] leading-relaxed text-[var(--csc-muted)]">
+        Mastery scores and review history stay in this browser and update across open tabs.
       </p>
     </div>
   );
@@ -233,40 +232,26 @@ function EmptyStateCallout() {
   return (
     <section
       aria-labelledby="mastery-empty-heading"
-      className="glass-card flex min-w-0 flex-col gap-4 rounded-2xl border border-dashed border-border p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between"
+      className="flex min-w-0 flex-col gap-5 border-b border-[var(--csc-line)] pb-8 lg:flex-row lg:items-end lg:justify-between"
     >
-      <div className="flex min-w-0 items-start gap-3">
-        <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary/60 text-foreground"
-          aria-hidden="true"
+      <div className="min-w-0 space-y-2">
+        <h2
+          id="mastery-empty-heading"
+          className="display max-w-xl text-[1.7rem] font-bold leading-[1.05] text-[var(--csc-ink)] sm:text-[2.1rem]"
         >
-          <Sparkles className="h-4 w-4" />
-        </span>
-        <div className="min-w-0">
-          <h2
-            id="mastery-empty-heading"
-            className="text-base font-bold leading-snug text-foreground"
-          >
-            No activity yet — your mastery map starts with one topic.
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Open any topic or start today&apos;s three-topic plan below. Visits, completions,
-            and reviews update your mastery score, weak area, and review queue automatically.
-          </p>
-        </div>
+          No activity yet — your mastery map starts with one topic.
+        </h2>
+        <p className="max-w-2xl text-sm leading-relaxed text-[var(--csc-muted)]">
+          Open any topic or start today&apos;s plan. Visits, completions, and reviews update your
+          score, weak area, and review queue automatically.
+        </p>
       </div>
-      <div className="flex flex-wrap gap-2 lg:shrink-0">
-        <Link
-          href="/topics"
-          className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-ring"
-        >
+      <div className="flex flex-wrap gap-2.5 lg:shrink-0">
+        <Link href="/topics" className="csc-btn csc-btn-primary focus-ring">
           Browse topics
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <a
-          href="#daily-plan"
-          className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/50 focus-ring"
-        >
+        <a href="#daily-plan" className="csc-btn csc-btn-ghost focus-ring">
           Start today&apos;s plan
         </a>
       </div>
@@ -276,29 +261,32 @@ function EmptyStateCallout() {
 
 function MasteryDashboardSkeleton() {
   return (
-    <div role="status" aria-live="polite" className="space-y-4 md:space-y-5">
+    <div role="status" aria-live="polite" className="space-y-12 sm:space-y-16">
       <span className="sr-only">Loading your mastery dashboard…</span>
       <div
-        className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
+        className="grid grid-cols-2 gap-px border-y border-[var(--csc-line)] bg-[var(--csc-line)] xl:grid-cols-4"
         aria-hidden="true"
       >
         {Array.from({ length: 4 }, (_, index) => (
           <div
             key={index}
-            className="glass-card h-[148px] animate-pulse rounded-2xl border border-border bg-card motion-reduce:animate-none"
+            className="h-36 animate-pulse bg-[var(--csc-bg)] motion-reduce:animate-none sm:h-40"
           />
         ))}
       </div>
-      <div className="grid gap-4 md:grid-cols-3" aria-hidden="true">
-        {Array.from({ length: 3 }, (_, index) => (
-          <div
-            key={index}
-            className="glass-card h-72 animate-pulse rounded-2xl border border-border bg-card motion-reduce:animate-none"
-          />
-        ))}
+      <div className="space-y-4" aria-hidden="true">
+        <div className="h-8 w-56 animate-pulse rounded-full bg-[var(--csc-surface-2)] motion-reduce:animate-none" />
+        <div className="grid gap-4 md:grid-cols-3">
+          {Array.from({ length: 3 }, (_, index) => (
+            <div
+              key={index}
+              className="h-72 animate-pulse rounded-3xl bg-[var(--csc-surface-2)] motion-reduce:animate-none"
+            />
+          ))}
+        </div>
       </div>
       <div
-        className="glass-card h-56 animate-pulse rounded-2xl border border-border bg-card motion-reduce:animate-none"
+        className="h-56 animate-pulse rounded-3xl bg-[var(--csc-surface-2)] motion-reduce:animate-none"
         aria-hidden="true"
       />
     </div>

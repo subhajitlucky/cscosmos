@@ -594,19 +594,19 @@ export function PortfolioEditor() {
   if (loading) {
     return (
       <div
-        className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]"
+        className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_340px]"
         role="status"
         aria-live="polite"
       >
-        <div className="min-w-0 space-y-4">
+        <div className="min-w-0 space-y-5">
           {[0, 1, 2].map((index) => (
             <div
               key={index}
-              className="h-40 animate-pulse rounded-2xl border border-border bg-card/60 motion-reduce:animate-none"
+              className="h-36 animate-pulse rounded-2xl bg-[var(--csc-surface)] motion-reduce:animate-none"
             />
           ))}
         </div>
-        <div className="h-72 animate-pulse rounded-2xl border border-border bg-card/60 motion-reduce:animate-none lg:sticky lg:top-24" />
+        <div className="h-80 animate-pulse rounded-[28px] border border-[var(--csc-line)] bg-[var(--csc-surface)] motion-reduce:animate-none lg:sticky lg:top-24" />
         <span className="sr-only">Loading your portfolio…</span>
       </div>
     );
@@ -616,25 +616,25 @@ export function PortfolioEditor() {
     return (
       <section
         role="alert"
-        className="glass-card relative min-w-0 overflow-hidden rounded-2xl p-6 md:p-8"
+        className="min-w-0 rounded-[28px] border border-[var(--csc-line)] bg-[var(--csc-surface)] p-6 md:p-10"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
-        />
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300">
+        <span
+          className={`flex h-11 w-11 items-center justify-center rounded-full border border-[var(--csc-line)] ${
+            loadError.unavailable ? "text-primary" : "text-red-700 dark:text-red-300"
+          }`}
+        >
           {loadError.unavailable ? (
             <ServerOff className="h-5 w-5" aria-hidden="true" />
           ) : (
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           )}
         </span>
-        <h2 className="mt-4 break-words text-2xl font-black tracking-tight text-foreground md:text-3xl">
+        <h2 className="mt-5 break-words text-3xl font-extrabold tracking-[-0.04em] md:text-4xl">
           {loadError.unavailable
             ? "Portfolio editor is temporarily unavailable"
             : "Could not load your portfolio"}
         </h2>
-        <p className="mt-2 max-w-2xl break-words text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 max-w-2xl break-words text-sm leading-relaxed text-muted-foreground">
           {loadError.message}
         </p>
         {loadError.unavailable ? (
@@ -642,24 +642,24 @@ export function PortfolioEditor() {
             Your local learning progress and notes are still saved on this device.
           </p>
         ) : null}
-        <div className="mt-5 flex flex-wrap items-center gap-2">
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => setLoadNonce((value) => value + 1)}
-            className="focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+            className="focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Try again
           </button>
           <Link
             href="/progress"
-            className="focus-ring inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/50"
+            className="focus-ring inline-flex h-10 items-center justify-center rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)]"
           >
             Open progress
           </Link>
           <Link
             href="/login"
-            className="focus-ring inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/50"
+            className="focus-ring inline-flex h-10 items-center justify-center rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)]"
           >
             Sign in
           </Link>
@@ -668,19 +668,27 @@ export function PortfolioEditor() {
     );
   }
 
-  const sectionClass = "glass-card min-w-0 space-y-4 rounded-2xl p-5 sm:p-6";
-  const sectionHeadingClass = "text-lg font-bold tracking-tight text-foreground";
-  const sectionIconClass =
-    "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary/40 text-foreground";
-  const labelClass = "text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground";
+  const formSectionClass =
+    "min-w-0 space-y-6 border-t border-[var(--csc-line)] py-8 first:border-t-0 first:pt-0 sm:py-10";
+  const sectionHeadingClass =
+    "flex items-center gap-2.5 text-2xl font-extrabold tracking-[-0.04em] text-foreground";
+  const sectionIconClass = "h-5 w-5 shrink-0 text-primary";
+  const labelClass = "block text-xs font-semibold text-muted-foreground";
   const inputClass =
-    "mt-2 h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[invalid=true]:border-red-500/60";
+    "mt-2 h-11 w-full rounded-xl border border-[var(--csc-line-strong)] bg-[var(--csc-surface)] px-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-[var(--csc-line-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[invalid=true]:border-red-500/70";
   const textareaClass =
-    "mt-2 w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-foreground/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[invalid=true]:border-red-500/60";
+    "mt-2 w-full resize-y rounded-xl border border-[var(--csc-line-strong)] bg-[var(--csc-surface)] px-3.5 py-2.5 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-[var(--csc-line-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[invalid=true]:border-red-500/70";
   const helperClass = "mt-1.5 text-xs leading-relaxed text-muted-foreground";
   const errorClass = "mt-1.5 text-xs font-medium text-red-700 dark:text-red-300";
-  const secondaryButtonClass =
-    "focus-ring inline-flex h-9 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 disabled:cursor-not-allowed disabled:opacity-45";
+  const primaryButtonClass =
+    "focus-ring inline-flex h-11 min-w-0 items-center justify-center gap-2 rounded-full bg-[var(--csc-accent)] px-5 text-sm font-bold text-[var(--csc-accent-ink)] transition-[filter,transform] hover:-translate-y-px hover:brightness-95 disabled:pointer-events-none disabled:opacity-50";
+  const solidButtonClass =
+    "focus-ring inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
+  const secondaryButtonBaseClass =
+    "focus-ring inline-flex min-w-0 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] bg-transparent px-3.5 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] disabled:cursor-not-allowed disabled:opacity-45";
+  const secondaryButtonClass = `${secondaryButtonBaseClass} h-9`;
+  const iconButtonClass =
+    "focus-ring inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--csc-line)] bg-transparent text-muted-foreground transition-colors hover:bg-[var(--csc-surface-2)] hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40";
 
   const visibilityOptions: Array<{
     id: string;
@@ -699,14 +707,14 @@ export function PortfolioEditor() {
     {
       id: "visibility-certificates",
       label: "Verified credentials",
-      description: "Your featured completion and assessment certificates, with verify links.",
+      description: "Featured completion and assessment certificates, with verify links.",
       checked: showCertificates,
       onChange: setShowCertificates,
     },
     {
       id: "visibility-reports",
       label: "Mock interview reports",
-      description: "Self-reported practice links (clearly labelled as self-reported).",
+      description: "Self-reported practice links, clearly labelled as self-reported.",
       checked: showReports,
       onChange: setShowReports,
     },
@@ -724,39 +732,29 @@ export function PortfolioEditor() {
   const insertableNotes = localNotes.slice(0, 24);
 
   return (
-    <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
       <form
         id="portfolio-form"
         onSubmit={handleSave}
         noValidate
-        className="min-w-0 space-y-6"
+        className="min-w-0 border-b border-[var(--csc-line)]"
       >
         {/* Identity */}
-        <section aria-labelledby="identity-heading" className={sectionClass}>
-          <div className="flex items-start gap-3">
-            <span className={sectionIconClass}>
-              <User className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <h2 id="identity-heading" className={sectionHeadingClass}>
-                Identity
-              </h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                Your handle sets your public URL. Headline and bio appear at the top of your
-                portfolio.
-              </p>
-            </div>
-          </div>
+        <section aria-labelledby="identity-heading" className={formSectionClass}>
+          <h2 id="identity-heading" className={sectionHeadingClass}>
+            <User className={sectionIconClass} aria-hidden="true" />
+            Identity
+          </h2>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="min-w-0 sm:col-span-2">
+          <div className="space-y-5">
+            <div className="min-w-0">
               <label htmlFor="portfolio-handle" className={labelClass}>
                 Handle
               </label>
               <div className="relative">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-sm text-muted-foreground"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-muted-foreground"
                 >
                   @
                 </span>
@@ -774,7 +772,7 @@ export function PortfolioEditor() {
                   spellCheck={false}
                   aria-invalid={Boolean(handleErrorText)}
                   aria-describedby="portfolio-handle-help portfolio-handle-error"
-                  className={`${inputClass} pl-7 font-mono`}
+                  className={`${inputClass} pl-8 font-mono`}
                 />
               </div>
               <p id="portfolio-handle-help" className={helperClass}>
@@ -782,8 +780,7 @@ export function PortfolioEditor() {
                 Reserved site routes are unavailable.
               </p>
               <p className="mt-1.5 break-all font-mono text-[11px] leading-relaxed text-muted-foreground">
-                Public URL preview:{" "}
-                <span className="text-foreground">{livePreviewUrl}</span>
+                Public URL preview: <span className="text-foreground">{livePreviewUrl}</span>
               </p>
               {handleErrorText ? (
                 <p id="portfolio-handle-error" className={errorClass}>
@@ -794,7 +791,7 @@ export function PortfolioEditor() {
               )}
             </div>
 
-            <div className="min-w-0 sm:col-span-2">
+            <div className="min-w-0">
               <label htmlFor="portfolio-display-name" className={labelClass}>
                 Display name
               </label>
@@ -824,12 +821,12 @@ export function PortfolioEditor() {
               )}
             </div>
 
-            <div className="min-w-0 sm:col-span-2">
+            <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor="portfolio-headline" className={labelClass}>
-                  Headline <span className="normal-case tracking-normal">(optional)</span>
+                  Headline <span className="font-normal">(optional)</span>
                 </label>
-                <span className="text-[10px] tabular-nums text-muted-foreground">
+                <span className="text-[11px] tabular-nums text-muted-foreground">
                   {headline.length}/{HEADLINE_MAX_LENGTH}
                 </span>
               </div>
@@ -858,12 +855,12 @@ export function PortfolioEditor() {
               )}
             </div>
 
-            <div className="min-w-0 sm:col-span-2">
+            <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor="portfolio-bio" className={labelClass}>
-                  Bio <span className="normal-case tracking-normal">(optional)</span>
+                  Bio <span className="font-normal">(optional)</span>
                 </label>
-                <span className="text-[10px] tabular-nums text-muted-foreground">
+                <span className="text-[11px] tabular-nums text-muted-foreground">
                   {bio.length}/{BIO_MAX_LENGTH}
                 </span>
               </div>
@@ -895,21 +892,20 @@ export function PortfolioEditor() {
         </section>
 
         {/* Visibility */}
-        <section aria-labelledby="visibility-heading" className={sectionClass}>
-          <div>
-            <h2 id="visibility-heading" className={sectionHeadingClass}>
-              What appears publicly
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              Turn sections on or off. Your email and private account details are never shown.
-            </p>
-          </div>
-          <div className="grid gap-2.5 sm:grid-cols-2">
+        <section aria-labelledby="visibility-heading" className={formSectionClass}>
+          <h2 id="visibility-heading" className={sectionHeadingClass}>
+            <Globe className={sectionIconClass} aria-hidden="true" />
+            What appears publicly
+          </h2>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Turn sections on or off. Your email and private account details are never shown.
+          </p>
+          <div className="divide-y divide-[var(--csc-line)] rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-surface)] px-4 sm:px-5">
             {visibilityOptions.map((option) => (
               <label
                 key={option.id}
                 htmlFor={option.id}
-                className="flex min-w-0 cursor-pointer items-start justify-between gap-3 rounded-xl border border-border bg-background/60 p-3.5 transition-colors hover:bg-secondary/30"
+                className="flex min-w-0 cursor-pointer items-center justify-between gap-4 py-4"
               >
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-foreground">
@@ -922,7 +918,7 @@ export function PortfolioEditor() {
                     {option.description}
                   </span>
                 </span>
-                <span className="relative mt-0.5 inline-flex shrink-0">
+                <span className="relative inline-flex shrink-0">
                   <input
                     id={option.id}
                     type="checkbox"
@@ -937,7 +933,7 @@ export function PortfolioEditor() {
                   />
                   <span
                     aria-hidden="true"
-                    className="relative block h-6 w-11 rounded-full border border-border bg-secondary transition-colors after:absolute after:left-[3px] after:top-[3px] after:h-4 after:w-4 after:rounded-full after:bg-background after:shadow-sm after:transition-transform after:content-[''] peer-checked:border-emerald-500/50 peer-checked:bg-emerald-500 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
+                    className="relative block h-6 w-11 rounded-full border border-[var(--csc-line-strong)] bg-[var(--csc-surface-2)] transition-colors after:absolute after:left-[3px] after:top-[3px] after:h-4 after:w-4 after:rounded-full after:bg-[var(--csc-muted)] after:transition-transform after:content-[''] peer-checked:border-primary peer-checked:bg-primary peer-checked:after:translate-x-5 peer-checked:after:bg-background peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
                   />
                 </span>
               </label>
@@ -946,43 +942,36 @@ export function PortfolioEditor() {
         </section>
 
         {/* Featured certificates */}
-        <section aria-labelledby="certificates-heading" className={sectionClass}>
-          <div className="flex items-start gap-3">
-            <span className={sectionIconClass}>
-              <Award className="h-4 w-4" aria-hidden="true" />
+        <section aria-labelledby="certificates-heading" className={formSectionClass}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="certificates-heading" className={sectionHeadingClass}>
+              <Award className={sectionIconClass} aria-hidden="true" />
+              Featured credentials
+            </h2>
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+              {featuredIds.length} / {MAX_FEATURED_CERTIFICATES}
             </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 id="certificates-heading" className={sectionHeadingClass}>
-                  Featured credentials
-                </h2>
-                <span className="inline-flex rounded-full border border-border bg-secondary/40 px-2 py-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-                  {featuredIds.length} / {MAX_FEATURED_CERTIFICATES}
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                Pick up to {MAX_FEATURED_CERTIFICATES} certificates and order how they appear on
-                your public page. Only featured certificates are shown or exposed as badge
-                assertions.
-              </p>
-            </div>
           </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Pick up to {MAX_FEATURED_CERTIFICATES} certificates. The order below is how they appear
+            publicly; only featured certificates are shown or exposed as badge assertions.
+          </p>
 
           {!showCertificates ? (
-            <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
+            <p className="rounded-xl border border-[var(--csc-line)] bg-[var(--csc-surface)] px-4 py-3 text-xs leading-relaxed text-muted-foreground">
               Verified credentials are currently hidden. Turn on “Verified credentials” above to
               show your featured certificates.
             </p>
           ) : null}
 
           {availableCertificates.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border bg-background/40 p-5">
+            <div className="rounded-2xl border border-dashed border-[var(--csc-line-strong)] p-5">
               <p className="text-sm font-semibold text-foreground">No certificates yet</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 Complete 10 topics from your progress page, or pass a timed assessment, to earn a
                 verified certificate you can feature here.
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 <Link href="/progress" className={secondaryButtonClass}>
                   Open progress
                 </Link>
@@ -992,25 +981,23 @@ export function PortfolioEditor() {
               </div>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-5">
               {selectedCertificates.length > 0 ? (
-                <div className="rounded-xl border border-border bg-secondary/20 p-3">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                    Featured order
-                  </p>
-                  <ol className="mt-2 space-y-1.5">
+                <div className="rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-surface)] p-4">
+                  <p className="text-xs font-semibold text-foreground">Featured order</p>
+                  <ol className="mt-2 divide-y divide-[var(--csc-line)]">
                     {featuredIds.map((id, index) => {
                       const cert = availableCertificates.find((item) => item.id === id);
                       if (!cert) return null;
                       return (
                         <li
                           key={id}
-                          className="flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border bg-background/80 px-2.5 py-2 text-xs"
+                          className="flex min-w-0 flex-wrap items-center gap-2 py-2.5 first:pt-1 last:pb-0"
                         >
-                          <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
-                            {index + 1}.
+                          <span className="w-5 shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+                            {index + 1}
                           </span>
-                          <span className="min-w-0 flex-1 break-words font-medium text-foreground">
+                          <span className="min-w-0 flex-1 break-words text-sm font-medium text-foreground">
                             {cert.title}
                           </span>
                           <span className="flex shrink-0 items-center gap-1">
@@ -1020,7 +1007,7 @@ export function PortfolioEditor() {
                               disabled={index === 0}
                               aria-label={`Move ${cert.title} up`}
                               title="Move up"
-                              className="focus-ring inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-secondary/60 disabled:cursor-not-allowed disabled:opacity-40"
+                              className={iconButtonClass}
                             >
                               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -1030,7 +1017,7 @@ export function PortfolioEditor() {
                               disabled={index === featuredIds.length - 1}
                               aria-label={`Move ${cert.title} down`}
                               title="Move down"
-                              className="focus-ring inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-secondary/60 disabled:cursor-not-allowed disabled:opacity-40"
+                              className={iconButtonClass}
                             >
                               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -1039,7 +1026,7 @@ export function PortfolioEditor() {
                               onClick={() => toggleFeatured(id)}
                               aria-label={`Remove ${cert.title} from featured`}
                               title="Remove"
-                              className="focus-ring inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-secondary/60"
+                              className={iconButtonClass}
                             >
                               <X className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -1051,7 +1038,7 @@ export function PortfolioEditor() {
                 </div>
               ) : null}
 
-              <ul className="space-y-2">
+              <ul className="divide-y divide-[var(--csc-line)] border-y border-[var(--csc-line)]">
                 {availableCertificates.map((cert) => {
                   const selected = featuredIds.includes(cert.id);
                   const disabled = !selected && featuredAtLimit;
@@ -1060,11 +1047,9 @@ export function PortfolioEditor() {
                     <li key={cert.id} className="min-w-0">
                       <label
                         htmlFor={inputId}
-                        className={`flex min-w-0 items-start gap-3 rounded-xl border p-3 transition-colors ${
-                          selected
-                            ? "border-emerald-500/40 bg-emerald-500/[0.06]"
-                            : "border-border bg-background/60 hover:bg-secondary/30"
-                        } ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+                        className={`flex min-w-0 items-start gap-3 py-4 transition-colors ${
+                          disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+                        }`}
                       >
                         <input
                           id={inputId}
@@ -1073,21 +1058,21 @@ export function PortfolioEditor() {
                           disabled={disabled}
                           onChange={() => toggleFeatured(cert.id)}
                           aria-describedby="featured-cert-limit"
-                          className="mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[var(--csc-line-strong)] accent-[var(--csc-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="flex flex-wrap items-center gap-1.5">
+                          <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                             <span className="break-words text-sm font-semibold text-foreground">
                               {cert.title}
                             </span>
-                            <span className="inline-flex rounded-full border border-border bg-secondary/50 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                            <span className="text-[11px] text-muted-foreground">
                               {cert.certificateType === "assessment" ? "Assessment" : "Completion"}
                             </span>
                           </span>
                           <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
                             <span>Issued {formatIsoDate(cert.issuedAt)}</span>
                             {cert.certificateType === "assessment" ? (
-                              <span className="font-medium text-emerald-700 dark:text-emerald-300">
+                              <span className="font-medium text-foreground">
                                 {cert.score !== null && cert.maxScore !== null
                                   ? `Score ${cert.score} / ${cert.maxScore}${
                                       cert.scorePercent !== null ? ` (${cert.scorePercent}%)` : ""
@@ -1097,7 +1082,7 @@ export function PortfolioEditor() {
                             ) : (
                               <span>{cert.completedCount} topics completed</span>
                             )}
-                            <span className="break-all font-mono text-[10px] text-muted-foreground/80">
+                            <span className="break-all font-mono text-[10px] text-muted-foreground">
                               {cert.id}
                             </span>
                           </span>
@@ -1117,42 +1102,36 @@ export function PortfolioEditor() {
         </section>
 
         {/* Report links */}
-        <section aria-labelledby="reports-heading" className={sectionClass}>
-          <div className="flex items-start gap-3">
-            <span className={sectionIconClass}>
-              <History className="h-4 w-4" aria-hidden="true" />
+        <section aria-labelledby="reports-heading" className={formSectionClass}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="reports-heading" className={sectionHeadingClass}>
+              <History className={sectionIconClass} aria-hidden="true" />
+              Mock interview reports
+            </h2>
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+              {reportLinks.length} / {MAX_REPORT_LINKS}
             </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 id="reports-heading" className={sectionHeadingClass}>
-                  Mock interview reports
-                </h2>
-                <span className="inline-flex rounded-full border border-border bg-secondary/40 px-2 py-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-                  {reportLinks.length} / {MAX_REPORT_LINKS}
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                Add up to {MAX_REPORT_LINKS} self-reported practice links. These are clearly
-                labelled as self-reported and are never treated as verified credentials.
-              </p>
-            </div>
           </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Add up to {MAX_REPORT_LINKS} self-reported practice links. They are clearly labelled as
+            self-reported and never treated as verified credentials.
+          </p>
 
           {!showReports ? (
-            <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
+            <p className="rounded-xl border border-[var(--csc-line)] bg-[var(--csc-surface)] px-4 py-3 text-xs leading-relaxed text-muted-foreground">
               Mock interview reports are currently hidden on your public page.
             </p>
           ) : null}
 
           {/* Local history */}
-          <div className="rounded-xl border border-border bg-secondary/20 p-3.5">
+          <div className="rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-surface)] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="text-xs font-semibold text-foreground">
                 From this device&apos;s Mock Interview Studio history
               </p>
               <Link
                 href="/mock-interview/studio"
-                className="focus-ring inline-flex items-center gap-1 rounded text-[11px] font-semibold text-foreground underline decoration-border underline-offset-4 hover:text-primary"
+                className="focus-ring inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-foreground underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-primary"
               >
                 Open studio
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -1172,14 +1151,14 @@ export function PortfolioEditor() {
                 session and save it to history, or paste a report link manually below.
               </p>
             ) : (
-              <ul className="mt-3 space-y-2">
+              <ul className="mt-3 divide-y divide-[var(--csc-line)] border-t border-[var(--csc-line)]">
                 {historyItems.map((item) => {
                   const added = reportLinks.some((link) => link.url === item.url);
                   const disabled = added || reportsAtLimit;
                   return (
                     <li
                       key={item.id}
-                      className="flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border bg-background/80 px-3 py-2.5"
+                      className="flex min-w-0 flex-wrap items-center gap-2 py-3 last:pb-0"
                     >
                       <div className="min-w-0 flex-1">
                         <p className="break-words text-xs font-semibold text-foreground">
@@ -1219,24 +1198,22 @@ export function PortfolioEditor() {
           </div>
 
           {/* Selected report links */}
-          <div className="space-y-2">
-            <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-              Report links to publish
-            </p>
+          <div className="space-y-2.5">
+            <p className="text-xs font-semibold text-foreground">Report links to publish</p>
             {reportLinks.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-border bg-background/40 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
+              <p className="rounded-2xl border border-dashed border-[var(--csc-line-strong)] px-4 py-3.5 text-xs leading-relaxed text-muted-foreground">
                 No report links added yet. Add one from your local history above or paste a URL
                 below.
               </p>
             ) : (
-              <ol className="space-y-2">
+              <ol className="divide-y divide-[var(--csc-line)] border-y border-[var(--csc-line)]">
                 {reportLinks.map((link, index) => (
                   <li
                     key={`${link.url.slice(0, 96)}-${index}`}
-                    className="flex min-w-0 items-start gap-2.5 rounded-xl border border-border bg-background/70 p-3"
+                    className="flex min-w-0 items-start gap-3 py-3.5"
                   >
-                    <span className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-                      {index + 1}.
+                    <span className="mt-0.5 w-4 shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+                      {index + 1}
                     </span>
                     <div className="min-w-0 flex-1 space-y-1">
                       <p className="break-words text-sm font-semibold text-foreground">
@@ -1260,7 +1237,7 @@ export function PortfolioEditor() {
                       onClick={() => removeReportLink(index)}
                       aria-label={`Remove report link ${link.title}`}
                       title="Remove report link"
-                      className="focus-ring inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                      className="focus-ring inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--csc-line)] bg-transparent text-muted-foreground transition-colors hover:bg-[var(--csc-surface-2)] hover:text-foreground"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -1271,12 +1248,12 @@ export function PortfolioEditor() {
           </div>
 
           {/* Manual link add */}
-          <div className="rounded-xl border border-border bg-background/50 p-3.5">
-            <p className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-              <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="space-y-4 border-t border-[var(--csc-line)] pt-6">
+            <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Link2 className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               Add a report link manually
             </p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)]">
+            <div className="grid gap-4">
               <div className="min-w-0">
                 <label htmlFor="report-link-title" className={labelClass}>
                   Title
@@ -1292,7 +1269,7 @@ export function PortfolioEditor() {
                   onKeyDown={handleManualKeyDown}
                   maxLength={REPORT_LINK_TITLE_MAX_LENGTH}
                   placeholder="Backend mock interview — system design"
-                  className={`${inputClass} h-9`}
+                  className={inputClass}
                 />
               </div>
               <div className="min-w-0">
@@ -1317,11 +1294,11 @@ export function PortfolioEditor() {
                   (/mock-interview/studio/report#r=…) or https:// URLs are accepted.
                 </p>
               </div>
-              <details className="group rounded-lg border border-border bg-background/60 px-3 py-2">
-                <summary className="focus-ring cursor-pointer list-none text-[11px] font-semibold text-foreground">
+              <details className="group rounded-xl border border-[var(--csc-line)] bg-[var(--csc-surface)] px-4 py-3">
+                <summary className="focus-ring cursor-pointer list-none rounded-sm text-xs font-semibold text-foreground">
                   Optional score, track, and date
                 </summary>
-                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid gap-4 sm:grid-cols-3">
                   <div className="min-w-0">
                     <label htmlFor="report-link-score" className={labelClass}>
                       Score
@@ -1337,7 +1314,7 @@ export function PortfolioEditor() {
                       onKeyDown={handleManualKeyDown}
                       maxLength={REPORT_LINK_SCORE_MAX_LENGTH}
                       placeholder="82/100"
-                      className={`${inputClass} h-9`}
+                      className={inputClass}
                     />
                   </div>
                   <div className="min-w-0">
@@ -1355,7 +1332,7 @@ export function PortfolioEditor() {
                       onKeyDown={handleManualKeyDown}
                       maxLength={REPORT_LINK_TRACK_MAX_LENGTH}
                       placeholder="Backend Engineer"
-                      className={`${inputClass} h-9`}
+                      className={inputClass}
                     />
                   </div>
                   <div className="min-w-0">
@@ -1373,7 +1350,7 @@ export function PortfolioEditor() {
                       onKeyDown={handleManualKeyDown}
                       maxLength={REPORT_LINK_DATE_MAX_LENGTH}
                       placeholder="2026-12-16"
-                      className={`${inputClass} h-9`}
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -1384,13 +1361,13 @@ export function PortfolioEditor() {
                 {manualError}
               </p>
             ) : null}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={addManualLink}
                 disabled={reportsAtLimit}
                 title={reportsAtLimit ? "Remove a report link before adding another" : undefined}
-                className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-foreground px-3.5 text-xs font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+                className={solidButtonClass}
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 Add report link
@@ -1405,24 +1382,18 @@ export function PortfolioEditor() {
         </section>
 
         {/* Notes excerpt */}
-        <section aria-labelledby="notes-heading" className={sectionClass}>
-          <div className="flex items-start gap-3">
-            <span className={sectionIconClass}>
-              <FileText className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <h2 id="notes-heading" className={sectionHeadingClass}>
-                Notes excerpt
-              </h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                Optionally share a short plain-text excerpt from your topic notes. It appears
-                exactly as written, with line breaks preserved.
-              </p>
-            </div>
-          </div>
+        <section aria-labelledby="notes-heading" className={formSectionClass}>
+          <h2 id="notes-heading" className={sectionHeadingClass}>
+            <FileText className={sectionIconClass} aria-hidden="true" />
+            Notes excerpt
+          </h2>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Optional plain-text excerpt from your topic notes. It appears exactly as written, with
+            line breaks preserved.
+          </p>
 
           {!showNotes ? (
-            <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
+            <p className="rounded-xl border border-[var(--csc-line)] bg-[var(--csc-surface)] px-4 py-3 text-xs leading-relaxed text-muted-foreground">
               The notes excerpt is currently hidden. Turn on “Notes excerpt” above to show it.
             </p>
           ) : null}
@@ -1430,7 +1401,7 @@ export function PortfolioEditor() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="notes-snippet" className={labelClass}>
-                Excerpt <span className="normal-case tracking-normal">(optional)</span>
+                Excerpt <span className="font-normal">(optional)</span>
               </label>
               <button
                 type="button"
@@ -1478,11 +1449,9 @@ export function PortfolioEditor() {
           {notesPickerOpen ? (
             <div
               id="notes-picker"
-              className="rounded-xl border border-border bg-secondary/20 p-3.5"
+              className="rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-surface)] p-4"
             >
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                Notes saved in this browser
-              </p>
+              <p className="text-xs font-semibold text-foreground">Notes saved in this browser</p>
               {!storageReady ? (
                 <p className="mt-2 text-xs text-muted-foreground" role="status">
                   Looking for notes saved in this browser…
@@ -1494,11 +1463,11 @@ export function PortfolioEditor() {
                 </p>
               ) : (
                 <>
-                  <ul className="mt-2.5 max-h-72 space-y-2 overflow-y-auto pr-1">
+                  <ul className="mt-3 max-h-72 divide-y divide-[var(--csc-line)] overflow-y-auto pr-1">
                     {insertableNotes.map((entry) => (
                       <li
                         key={entry.slug}
-                        className="flex min-w-0 flex-wrap items-start gap-2 rounded-lg border border-border bg-background/80 px-3 py-2.5"
+                        className="flex min-w-0 flex-wrap items-start gap-2 py-3 first:pt-0"
                       >
                         <div className="min-w-0 flex-1">
                           <p className="break-words text-xs font-semibold text-foreground">
@@ -1530,9 +1499,7 @@ export function PortfolioEditor() {
                 role="status"
                 aria-live="polite"
                 className={
-                  notesPickerMessage
-                    ? "mt-2 text-[11px] text-muted-foreground"
-                    : "sr-only"
+                  notesPickerMessage ? "mt-2 text-[11px] text-muted-foreground" : "sr-only"
                 }
               >
                 {notesPickerMessage}
@@ -1544,45 +1511,45 @@ export function PortfolioEditor() {
 
       {/* Sidebar */}
       <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-        <div className="glass-card min-w-0 space-y-4 rounded-2xl p-5">
-          <div className="flex items-start justify-between gap-2">
+        <div className="csc-floating-panel min-w-0 space-y-5 p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                Your public link
-              </p>
-              <h2 className="mt-1 text-lg font-bold tracking-tight text-foreground">
+              <p className="text-[11px] font-semibold text-muted-foreground">Your public link</p>
+              <h2 className="mt-1 text-xl font-extrabold tracking-[-0.03em] text-foreground">
                 Portfolio status
               </h2>
             </div>
             <span
-              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${
-                saved
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
-                  : "border-border bg-secondary/40 text-muted-foreground"
+              className={`inline-flex shrink-0 items-center gap-1.5 pt-1 text-[11px] font-semibold ${
+                saved ? "text-primary" : "text-muted-foreground"
               }`}
             >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${
+                  saved ? "bg-primary" : "bg-[var(--csc-line-strong)]"
+                }`}
+              />
               {saved ? "Published" : "Not published"}
             </span>
           </div>
 
-          <div className="rounded-xl border border-border bg-secondary/20 p-3">
-            <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-              Live URL preview
-            </p>
+          <div className="rounded-2xl border border-[var(--csc-line)] bg-[var(--csc-bg)] p-3.5">
+            <p className="text-[11px] font-semibold text-muted-foreground">Live URL preview</p>
             <p className="mt-1.5 flex items-start gap-2 break-all font-mono text-xs leading-relaxed text-foreground">
               <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
               <span>{livePreviewUrl}</span>
             </p>
             {saved && saved.handle !== normalizedHandle ? (
-              <p className="mt-1.5 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+              <p className="mt-2 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
                 Your draft handle differs from your published handle (@{saved.handle}). Save changes
                 to update the live URL.
               </p>
             ) : null}
           </div>
 
-          <div className="space-y-2">
-            <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-semibold text-muted-foreground">
               Published portfolio{saved ? ` (@${saved.handle})` : ""}
             </p>
             <div className="grid gap-2">
@@ -1591,7 +1558,7 @@ export function PortfolioEditor() {
                   href={savedPath}
                   target="_blank"
                   rel="noreferrer"
-                  className="focus-ring inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+                  className={`${solidButtonClass} w-full`}
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   View public portfolio
@@ -1600,7 +1567,7 @@ export function PortfolioEditor() {
                 <button
                   type="button"
                   disabled
-                  className="inline-flex h-10 w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-semibold text-background opacity-40"
+                  className={`${solidButtonClass} w-full`}
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   View public portfolio
@@ -1611,7 +1578,7 @@ export function PortfolioEditor() {
                   type="button"
                   onClick={() => void copySavedLink()}
                   disabled={!savedUrl}
-                  className={secondaryButtonClass}
+                  className={`${secondaryButtonBaseClass} h-10`}
                 >
                   <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">Copy link</span>
@@ -1620,7 +1587,7 @@ export function PortfolioEditor() {
                   type="button"
                   onClick={downloadQr}
                   disabled={!savedUrl || !saved}
-                  className={secondaryButtonClass}
+                  className={`${secondaryButtonBaseClass} h-10`}
                 >
                   <QrCode className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">QR SVG</span>
@@ -1631,7 +1598,7 @@ export function PortfolioEditor() {
                   href={badgePreviewPath}
                   target="_blank"
                   rel="noreferrer"
-                  className={`${secondaryButtonClass} h-10 w-full`}
+                  className={`${secondaryButtonBaseClass} h-10 w-full`}
                 >
                   <BadgeCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   Preview badge JSON
@@ -1645,7 +1612,7 @@ export function PortfolioEditor() {
                       ? "Feature at least one certificate with Verified credentials enabled, then update."
                       : "Publish your portfolio with a featured certificate to enable."
                   }
-                  className={`${secondaryButtonClass} h-10 w-full`}
+                  className={`${secondaryButtonBaseClass} h-10 w-full`}
                 >
                   <BadgeCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   Preview badge JSON
@@ -1663,18 +1630,18 @@ export function PortfolioEditor() {
             aria-live="polite"
             className={
               actionStatus
-                ? "rounded-lg border border-border bg-secondary/30 px-3 py-2 text-xs text-muted-foreground"
+                ? "rounded-xl border border-[var(--csc-line)] bg-[var(--csc-bg)] px-3 py-2 text-xs text-muted-foreground"
                 : "sr-only"
             }
           >
             {actionStatus}
           </div>
 
-          <div className="space-y-2 border-t border-border pt-4">
+          <div className="space-y-2.5 border-t border-[var(--csc-line)] pt-5">
             {formError ? (
               <p
                 role="alert"
-                className="break-words rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-700 dark:text-red-300"
+                className="break-words rounded-xl border border-red-500/30 bg-red-500/[0.06] px-3 py-2 text-xs font-medium text-red-700 dark:text-red-300"
               >
                 {formError}
               </p>
@@ -1684,7 +1651,7 @@ export function PortfolioEditor() {
               aria-live="polite"
               className={
                 saveStatus
-                  ? "break-words rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-800 dark:text-emerald-200"
+                  ? "break-words rounded-xl border border-[var(--csc-line)] bg-[var(--csc-bg)] px-3 py-2 text-xs text-foreground"
                   : "sr-only"
               }
             >
@@ -1695,7 +1662,7 @@ export function PortfolioEditor() {
               form="portfolio-form"
               disabled={saving || loading}
               aria-busy={saving}
-              className="focus-ring inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className={`${primaryButtonClass} w-full`}
             >
               {saving ? (
                 <Loader2
@@ -1715,7 +1682,7 @@ export function PortfolioEditor() {
                 <div
                   role="group"
                   aria-label="Confirm unpublish"
-                  className="space-y-2 rounded-xl border border-red-500/30 bg-red-500/5 p-3"
+                  className="space-y-2.5 rounded-2xl border border-red-500/30 bg-red-500/[0.04] p-3.5"
                 >
                   <p className="text-xs font-semibold text-foreground">
                     Unpublish your public portfolio?
@@ -1731,7 +1698,7 @@ export function PortfolioEditor() {
                       onClick={() => void handleUnpublish()}
                       disabled={deleting}
                       aria-busy={deleting}
-                      className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-red-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50 dark:bg-red-500 dark:hover:bg-red-400"
+                      className="focus-ring inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-red-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50 dark:bg-red-500 dark:hover:bg-red-400"
                     >
                       {deleting ? (
                         <Loader2
@@ -1745,7 +1712,7 @@ export function PortfolioEditor() {
                       type="button"
                       onClick={cancelUnpublish}
                       disabled={deleting}
-                      className="focus-ring inline-flex h-9 items-center justify-center rounded-lg border border-border bg-background px-3.5 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 disabled:opacity-50"
+                      className={secondaryButtonClass}
                     >
                       Cancel
                     </button>
@@ -1757,7 +1724,7 @@ export function PortfolioEditor() {
                   type="button"
                   onClick={() => setConfirmingUnpublish(true)}
                   disabled={deleting}
-                  className="focus-ring inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/5 px-3 text-xs font-semibold text-red-700 transition-colors hover:bg-red-500/10 disabled:opacity-50 dark:text-red-300"
+                  className="focus-ring inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-red-500/30 bg-transparent px-3.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-500/[0.06] disabled:opacity-50 dark:text-red-300"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Unpublish portfolio
@@ -1766,8 +1733,7 @@ export function PortfolioEditor() {
             ) : null}
 
             <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
-              Free forever — no billing or paywall. Only the sections you enable are public, and
-              your email is never shown.
+              Free forever — only the sections you enable are public, and your email is never shown.
             </p>
           </div>
         </div>

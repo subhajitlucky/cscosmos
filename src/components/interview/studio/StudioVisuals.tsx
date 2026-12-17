@@ -18,12 +18,7 @@ import {
   type StudioRoundChoice,
   type TrackId,
 } from "@/lib/interview-studio";
-import {
-  DIFFICULTY_BADGE_CLASSES,
-  ROUND_BADGE_CLASSES,
-  scoreToneClass,
-  scoreToneStrokeClass,
-} from "./studio-helpers";
+import { scoreToneClass, scoreToneStrokeClass } from "./studio-helpers";
 
 export const TRACK_ICONS: Record<TrackId, LucideIcon> = {
   "frontend-engineer": Monitor,
@@ -61,9 +56,9 @@ export function RoundBadge({
   const Icon = ROUND_ICONS[round];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${ROUND_BADGE_CLASSES[round]} ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-medium text-[var(--csc-muted)] ${className}`}
     >
-      <Icon className="h-3 w-3" aria-hidden="true" />
+      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       {STUDIO_ROUND_LABELS[round]}
     </span>
   );
@@ -78,8 +73,9 @@ export function DifficultyBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${DIFFICULTY_BADGE_CLASSES[difficulty]} ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-medium text-[var(--csc-muted)] ${className}`}
     >
+      <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--csc-accent)]" />
       {STUDIO_DIFFICULTY_LABELS[difficulty]}
     </span>
   );
@@ -105,18 +101,25 @@ export function ScoreRing({
       aria-label={`${label}: ${clamped} out of 100`}
       className={
         isLarge
-          ? "relative h-36 w-36 shrink-0 sm:h-40 sm:w-40"
+          ? "relative h-40 w-40 shrink-0 sm:h-48 sm:w-48"
           : "relative h-16 w-16 shrink-0"
       }
     >
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="60" cy="60" r={radius} fill="none" strokeWidth="8" className="stroke-secondary" />
         <circle
           cx="60"
           cy="60"
           r={radius}
           fill="none"
-          strokeWidth="8"
+          strokeWidth={isLarge ? 5 : 8}
+          className="stroke-[var(--csc-line)]"
+        />
+        <circle
+          cx="60"
+          cy="60"
+          r={radius}
+          fill="none"
+          strokeWidth={isLarge ? 5 : 8}
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
@@ -125,14 +128,12 @@ export function ScoreRing({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className={`font-display font-bold tabular-nums ${scoreToneClass(clamped)} ${
-            isLarge ? "text-3xl sm:text-4xl" : "text-base"
-          }`}
+          className={`${isLarge ? "csc-display text-4xl sm:text-5xl" : "font-display text-base font-bold"} tabular-nums ${scoreToneClass(clamped)}`}
         >
           {clamped}%
         </span>
         {isLarge ? (
-          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <span className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--csc-muted)]">
             Readiness
           </span>
         ) : null}

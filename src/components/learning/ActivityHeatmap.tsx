@@ -8,7 +8,7 @@ import {
 } from "@/lib/progress-dashboard";
 
 const LEVEL_CLASSES: Record<ActivityLevel, string> = {
-  0: "bg-secondary",
+  0: "bg-[var(--csc-surface-2)]",
   1: "bg-primary/20",
   2: "bg-primary/40",
   3: "bg-primary/60",
@@ -88,23 +88,19 @@ export function ActivityHeatmap({
   return (
     <section
       aria-labelledby="activity-heatmap-heading"
-      className="glass-card flex h-full flex-col rounded-2xl border border-border p-5 sm:p-6"
+      className="csc-surface flex h-full flex-col p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
-          <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
-            Consistency
-          </p>
+          <p className="text-xs font-medium text-[var(--csc-muted)]">Consistency</p>
           <h3
             id="activity-heatmap-heading"
-            className="mt-1 text-base font-bold text-foreground"
+            className="display mt-1 text-[1.35rem] font-bold leading-tight text-foreground"
           >
             Activity
           </h3>
         </div>
-        <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-          {rangeLabel}
-        </p>
+        <p className="text-xs text-[var(--csc-muted)]">{rangeLabel}</p>
       </div>
 
       <p className="sr-only">
@@ -118,7 +114,7 @@ export function ActivityHeatmap({
               .join(", ")}.`}
       </p>
 
-      <div className="mt-5 flex flex-1 flex-col justify-center gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-1 flex-col justify-center gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="img"
           aria-label={heatmapSummary}
@@ -132,7 +128,7 @@ export function ActivityHeatmap({
               {WEEKDAY_LABELS.map((label, index) => (
                 <span
                   key={index}
-                  className="flex h-4 items-center text-[9px] leading-none text-muted-foreground"
+                  className="flex h-4 items-center text-[9px] leading-none text-[var(--csc-muted)]"
                 >
                   {label}
                 </span>
@@ -165,23 +161,19 @@ export function ActivityHeatmap({
           </div>
         </div>
 
-        <dl className="grid w-full grid-cols-2 gap-3 sm:w-36 sm:grid-cols-1">
-          <div className="rounded-xl border border-border/70 bg-background/40 px-3.5 py-2.5">
-            <dt className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-              Active days
-            </dt>
-            <dd className="mt-1 flex items-baseline gap-1 text-xl font-black leading-none text-foreground tabular-nums">
+        <dl className="grid w-full grid-cols-2 gap-4 border-t border-[var(--csc-line)] pt-4 sm:w-40 sm:grid-cols-1 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+          <div className="min-w-0">
+            <dt className="text-xs font-medium text-[var(--csc-muted)]">Active days</dt>
+            <dd className="display mt-1.5 flex items-baseline gap-1.5 text-[1.9rem] font-extrabold leading-none text-foreground tabular-nums">
               {heatmap.activeDays}
-              <span className="text-[11px] font-medium text-muted-foreground">
+              <span className="text-xs font-medium tracking-normal text-[var(--csc-muted)]">
                 / {elapsedDays}
               </span>
             </dd>
           </div>
-          <div className="rounded-xl border border-border/70 bg-background/40 px-3.5 py-2.5">
-            <dt className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-              Visits
-            </dt>
-            <dd className="mt-1 text-xl font-black leading-none text-foreground tabular-nums">
+          <div className="min-w-0">
+            <dt className="text-xs font-medium text-[var(--csc-muted)]">Visits</dt>
+            <dd className="display mt-1.5 text-[1.9rem] font-extrabold leading-none text-foreground tabular-nums">
               {heatmap.totalVisits}
             </dd>
           </div>
@@ -189,18 +181,16 @@ export function ActivityHeatmap({
       </div>
 
       {!heatmap.hasActivity && (
-        <p className="mt-4 rounded-xl border border-dashed border-border bg-background/40 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-xs leading-relaxed text-[var(--csc-muted)]">
           No visits in the last {ACTIVITY_HEATMAP_WEEKS} weeks yet. Open any topic and it
           will start filling in this calendar.
         </p>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3">
-        <span className="text-[11px] text-muted-foreground">
-          Each square is one day
-        </span>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--csc-line)] pt-3.5">
+        <span className="text-xs text-[var(--csc-muted)]">Each square is one day</span>
         <span
-          className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-muted-foreground"
+          className="inline-flex items-center gap-1.5 text-xs text-[var(--csc-muted)]"
           aria-hidden="true"
         >
           Less

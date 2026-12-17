@@ -11,10 +11,10 @@ import {
 import { STUDIO_EYEBROW_CLASS } from "./studio-helpers";
 
 const PACING_TONE_CLASSES: Record<PacingTone, string> = {
-  steady: "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  slow: "border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  brisk: "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  unknown: "border-border bg-secondary/50 text-muted-foreground",
+  steady: "text-primary",
+  slow: "text-muted-foreground",
+  brisk: "text-amber-600 dark:text-amber-300",
+  unknown: "text-muted-foreground",
 };
 
 interface VoiceDeliveryCardProps {
@@ -30,53 +30,43 @@ export function VoiceDeliveryCard({
   const topFillers = getTopFillers(metrics.fillerCounts, 3);
 
   return (
-    <div className="rounded-xl border border-border/80 bg-background/60 p-4">
+    <div className="min-w-0 border-t border-[var(--csc-line)] pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className={STUDIO_EYEBROW_CLASS}>{heading}</h4>
-        <span
-          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${PACING_TONE_CLASSES[pacing.tone]}`}
-        >
+        <span className={`text-xs font-semibold ${PACING_TONE_CLASSES[pacing.tone]}`}>
           {pacing.label}
         </span>
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div>
-          <dt className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-            Words
-          </dt>
-          <dd className="mt-0.5 font-display text-lg font-bold tabular-nums text-foreground">
+      <dl className="mt-3 grid grid-cols-2 gap-y-4 sm:grid-cols-4 sm:divide-x sm:divide-[var(--csc-line)]">
+        <div className="min-w-0 sm:pr-4">
+          <dt className="text-[11px] text-muted-foreground">Words</dt>
+          <dd className="csc-display mt-1 text-2xl font-bold tabular-nums text-foreground">
             {metrics.wordCount}
           </dd>
         </div>
-        <div>
-          <dt className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-            Pace
-          </dt>
-          <dd className="mt-0.5 font-display text-lg font-bold tabular-nums text-foreground">
+        <div className="min-w-0 sm:px-4">
+          <dt className="text-[11px] text-muted-foreground">Pace</dt>
+          <dd className="csc-display mt-1 text-2xl font-bold tabular-nums text-foreground">
             {metrics.wordsPerMinute > 0 ? `${metrics.wordsPerMinute}` : "—"}
             <span className="ml-1 text-[11px] font-medium text-muted-foreground">wpm</span>
           </dd>
         </div>
-        <div>
-          <dt className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-            Speaking time
-          </dt>
-          <dd className="mt-0.5 font-display text-lg font-bold tabular-nums text-foreground">
+        <div className="min-w-0 sm:px-4">
+          <dt className="text-[11px] text-muted-foreground">Speaking time</dt>
+          <dd className="csc-display mt-1 text-2xl font-bold tabular-nums text-foreground">
             {formatVoiceDuration(metrics.speakingSeconds)}
           </dd>
         </div>
-        <div>
-          <dt className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-            Fillers
-          </dt>
-          <dd className="mt-0.5 font-display text-lg font-bold tabular-nums text-foreground">
+        <div className="min-w-0 sm:pl-4">
+          <dt className="text-[11px] text-muted-foreground">Fillers</dt>
+          <dd className="csc-display mt-1 text-2xl font-bold tabular-nums text-foreground">
             {metrics.fillerTotal}
           </dd>
         </div>
       </dl>
 
-      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
         {topFillers.length > 0 ? (
           <>
             Top fillers:{" "}
@@ -113,12 +103,10 @@ export function VoiceDeliveryCard({
 
 export function PracticeOutLoudCard({ variant = "scoring" }: { variant?: "scoring" | "report" }) {
   return (
-    <div className="rounded-xl border border-dashed border-border bg-background/50 p-4">
+    <div className="rounded-2xl border border-dashed border-[var(--csc-line-strong)] p-4">
       <div className="flex items-center gap-2">
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-background text-foreground">
-          <Mic className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
-        <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
+        <Mic className="h-4 w-4 text-primary" aria-hidden="true" />
+        <h4 className="text-xs font-bold uppercase tracking-[0.08em] text-foreground">
           Practice out loud
         </h4>
       </div>
@@ -151,12 +139,10 @@ export function AiFeedbackCard({
   truncated?: boolean;
 }) {
   return (
-    <div className="rounded-xl border border-border/80 bg-background/60 p-4">
+    <div className="rounded-2xl border border-[var(--csc-line)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className={STUDIO_EYEBROW_CLASS}>AI feedback (BYO key)</h4>
-        <span className="rounded-full border border-border bg-background px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-          Provider-generated
-        </span>
+        <span className="text-[11px] text-muted-foreground">Provider-generated</span>
       </div>
       <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
         {feedback}

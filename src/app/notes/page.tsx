@@ -10,39 +10,38 @@ export const metadata: Metadata = {
 
 export default function NotesPage() {
   return (
-    <div className="py-12">
-      <div className="page-container space-y-8">
-        <div className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.18em] text-primary/70">
-            Personal Knowledge Base
-          </p>
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
-            Your notes
-          </h1>
-          <p className="max-w-2xl text-muted-foreground">
-            Everything you write in topic Notes panels, gathered in one place. Search by keyword,
-            filter with #tags, jump back to the topic, or export a JSON backup. Notes stay in this
-            browser and are never uploaded.
-          </p>
-        </div>
+    <main className="csc-page">
+      <div className="space-y-10 sm:space-y-14">
+        <header className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-16">
+          <div className="min-w-0">
+            <p className="csc-kicker csc-rise">Personal knowledge base</p>
+            <h1 className="csc-display csc-rise csc-rise-1 mt-6 text-[clamp(2.8rem,7vw,5.8rem)] leading-[0.88]">
+              Your <span className="text-primary">notes</span>
+            </h1>
+            <p className="csc-lede csc-rise csc-rise-2 mt-7">
+              Everything you write in topic Notes panels, gathered here. Notes stay in this browser
+              and are never uploaded.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/topics"
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/50"
-          >
-            Browse all topics
-          </Link>
-          <Link
-            href="/bookmarks"
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/50"
-          >
-            View bookmarks
-          </Link>
-        </div>
+          <div className="csc-rise csc-rise-3 flex flex-col gap-2 sm:flex-row lg:justify-end">
+            <Link
+              href="/topics"
+              className="csc-btn csc-btn-primary w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
+            >
+              Browse all topics
+            </Link>
+            <Link
+              href="/bookmarks"
+              className="csc-btn csc-btn-ghost w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
+            >
+              View bookmarks
+            </Link>
+          </div>
+        </header>
 
         <NotesClient />
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,16 +1,16 @@
 import type { ArenaDifficulty, ArenaMode } from "@/lib/arena";
 
 export const PRIMARY_BUTTON =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
+  "csc-btn csc-btn-primary focus-ring disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none";
 
 export const SECONDARY_BUTTON =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
+  "csc-btn csc-btn-ghost focus-ring disabled:pointer-events-none disabled:opacity-50";
 
 export const SMALL_BUTTON =
-  "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-[var(--csc-ink)] transition-colors duration-200 hover:border-[var(--csc-ink)] hover:bg-[var(--csc-surface)] focus-ring disabled:pointer-events-none disabled:opacity-50";
 
 export const CARD =
-  "rounded-2xl border border-border bg-card text-card-foreground shadow-sm";
+  "rounded-3xl border border-[var(--csc-line)] bg-[var(--csc-surface)] text-[var(--csc-ink)]";
 
 export const MODE_LABELS: Record<ArenaMode, string> = {
   adaptive: "Adaptive",
@@ -24,24 +24,16 @@ export const DIFFICULTY_LABELS: Record<ArenaDifficulty, string> = {
   hard: "Hard",
 };
 
-export function difficultyBadgeClass(difficulty: ArenaDifficulty): string {
-  if (difficulty === "easy") {
-    return "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
-  }
-  if (difficulty === "medium") {
-    return "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300";
-  }
-  return "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300";
+export function difficultyDotClass(difficulty: ArenaDifficulty): string {
+  if (difficulty === "easy") return "bg-emerald-500";
+  if (difficulty === "medium") return "bg-amber-500";
+  return "bg-rose-500";
 }
 
-export function modeBadgeClass(mode: ArenaMode): string {
-  if (mode === "adaptive") {
-    return "border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300";
-  }
-  if (mode === "weak") {
-    return "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300";
-  }
-  return "border-border bg-secondary/50 text-muted-foreground";
+export function difficultyTextClass(difficulty: ArenaDifficulty): string {
+  if (difficulty === "easy") return "text-emerald-700 dark:text-emerald-300";
+  if (difficulty === "medium") return "text-amber-800 dark:text-amber-300";
+  return "text-rose-700 dark:text-rose-300";
 }
 
 export function formatCount(value: number): string {

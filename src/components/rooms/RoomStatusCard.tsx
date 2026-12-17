@@ -15,20 +15,19 @@ const VARIANT_STYLES: Record<
 > = {
   unavailable: {
     icon: ServerOff,
-    iconClass:
-      "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    iconClass: "text-primary",
   },
   "not-found": {
     icon: SearchX,
-    iconClass: "border-border bg-secondary/50 text-muted-foreground",
+    iconClass: "text-muted-foreground",
   },
   ended: {
     icon: Clock,
-    iconClass: "border-border bg-secondary/50 text-muted-foreground",
+    iconClass: "text-muted-foreground",
   },
   error: {
     icon: AlertTriangle,
-    iconClass: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
+    iconClass: "text-red-700 dark:text-red-300",
   },
 };
 
@@ -45,23 +44,19 @@ export function RoomStatusCard({
 }) {
   const { icon: Icon, iconClass } = VARIANT_STYLES[variant];
   return (
-    <section className="glass-card relative min-w-0 overflow-hidden rounded-2xl border p-6 md:p-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
-      />
+    <section className="min-w-0 rounded-[28px] border border-[var(--csc-line)] bg-[var(--csc-surface)] p-6 md:p-9">
       <span
-        className={`flex h-11 w-11 items-center justify-center rounded-xl border ${iconClass}`}
+        className={`flex h-11 w-11 items-center justify-center rounded-full border border-[var(--csc-line)] ${iconClass}`}
       >
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
-      <h2 className="mt-4 break-words text-2xl font-black tracking-tight text-foreground md:text-3xl">
+      <h2 className="mt-5 break-words font-display text-3xl font-extrabold leading-[0.95] tracking-[-0.04em] text-foreground md:text-4xl">
         {title}
       </h2>
-      <p className="mt-2 max-w-2xl break-words text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-3 max-w-2xl break-words text-sm leading-relaxed text-muted-foreground">
         {description}
       </p>
-      {children ? <div className="mt-5 space-y-4">{children}</div> : null}
+      {children ? <div className="mt-7 space-y-4">{children}</div> : null}
     </section>
   );
 }

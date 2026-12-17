@@ -30,11 +30,11 @@ interface AiFeedbackPanelProps {
 }
 
 const SMALL_PRIMARY_BUTTON =
-  "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-foreground px-3 text-xs font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[var(--csc-accent)] px-4 text-xs font-bold text-[var(--csc-accent-ink)] transition-[filter] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40";
 const SMALL_SECONDARY_BUTTON =
-  "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] px-3.5 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--csc-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40";
 const FIELD_CLASS =
-  "mt-1 h-10 w-full min-w-0 rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-foreground/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "mt-1 h-10 w-full min-w-0 rounded-xl border border-[var(--csc-line-strong)] bg-transparent px-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-[var(--csc-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function AiFeedbackPanel({
   questionId,
@@ -184,22 +184,20 @@ export function AiFeedbackPanel({
   return (
     <section
       aria-labelledby={`${baseId}-title`}
-      className="mt-5 rounded-2xl border border-border/80 bg-card/70 p-4 sm:p-5"
+      className="mt-8 min-w-0 border-t border-[var(--csc-line)] pt-6"
       aria-busy={loading}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 items-start gap-2.5">
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-violet-500/25 bg-violet-500/10 text-violet-700 dark:text-violet-300">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-          </span>
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <div className="min-w-0">
             <h3
               id={`${baseId}-title`}
-              className="font-display text-base font-bold tracking-tight text-foreground"
+              className="text-base font-bold tracking-[-0.02em] text-foreground"
             >
               AI feedback (BYO key)
             </h3>
-            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
               Optional. Bring your own OpenAI-compatible key; requests go directly from your
               browser to your provider. Local scoring and reports work without a key.
             </p>
@@ -222,11 +220,11 @@ export function AiFeedbackPanel({
       ) : null}
 
       {settingsLoaded && settings && !showForm ? (
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-          <span className="max-w-full truncate rounded-full border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+          <span className="max-w-full break-all font-mono text-[11px] text-muted-foreground">
             Provider: {settings.baseUrl}
           </span>
-          <span className="max-w-full truncate rounded-full border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+          <span className="max-w-full break-all font-mono text-[11px] text-muted-foreground">
             Model: {settings.model}
           </span>
           <button type="button" onClick={openSettingsForm} className={SMALL_SECONDARY_BUTTON}>
@@ -240,7 +238,7 @@ export function AiFeedbackPanel({
         <form
           onSubmit={handleSaveSettings}
           aria-label="AI feedback provider settings"
-          className="mt-3 space-y-3 rounded-xl border border-border/80 bg-background/60 p-4"
+          className="mt-3 space-y-3 rounded-2xl border border-[var(--csc-line)] p-4"
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="min-w-0">
@@ -416,10 +414,8 @@ export function AiFeedbackPanel({
       ) : null}
 
       {feedback ? (
-        <div className="mt-3 rounded-xl border border-border/80 bg-background/60 p-4">
-          <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-            Feedback
-          </p>
+        <div className="mt-3 border-l-2 border-[var(--csc-line-strong)] pl-3.5">
+          <p className="text-[11px] font-medium text-[var(--csc-muted)]">Feedback</p>
           <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">
             {feedback}
           </p>

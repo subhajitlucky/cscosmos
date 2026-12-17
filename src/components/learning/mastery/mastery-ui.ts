@@ -9,18 +9,15 @@ import {
 
 export const DOMAIN_BY_KEY = new Map(domains.map((domain) => [domain.domainKey, domain]));
 
-const LEVEL_BADGE_BASE =
-  "inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide";
-
-export const LEVEL_BADGE_CLASSES: Record<MasteryLevel, string> = {
-  "not-started": "border-border bg-secondary/60 text-muted-foreground",
-  learning: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  practicing: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  mastered: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+const LEVEL_TEXT_CLASSES: Record<MasteryLevel, string> = {
+  "not-started": "text-[var(--csc-muted)]",
+  learning: "text-amber-800 dark:text-amber-300",
+  practicing: "text-sky-700 dark:text-sky-300",
+  mastered: "text-emerald-700 dark:text-emerald-300",
 };
 
-export function levelBadgeClass(level: MasteryLevel): string {
-  return `${LEVEL_BADGE_BASE} ${LEVEL_BADGE_CLASSES[level]}`;
+export function levelTextClass(level: MasteryLevel): string {
+  return LEVEL_TEXT_CLASSES[level];
 }
 
 export const RATING_CONFIG: Record<
@@ -30,25 +27,25 @@ export const RATING_CONFIG: Record<
   again: {
     label: "Again",
     buttonClass:
-      "border-rose-500/30 bg-rose-500/[0.06] text-rose-700 hover:bg-rose-500/15 dark:text-rose-300",
+      "border-rose-500/30 bg-transparent text-rose-700 hover:border-rose-500/50 hover:bg-rose-500/10 dark:text-rose-300",
     description: "Reset to 1 day and review sooner",
   },
   hard: {
     label: "Hard",
     buttonClass:
-      "border-amber-500/30 bg-amber-500/[0.06] text-amber-700 hover:bg-amber-500/15 dark:text-amber-300",
+      "border-amber-500/35 bg-transparent text-amber-800 hover:border-amber-500/55 hover:bg-amber-500/10 dark:text-amber-300",
     description: "Keep the current interval",
   },
   good: {
     label: "Good",
     buttonClass:
-      "border-sky-500/30 bg-sky-500/[0.06] text-sky-700 hover:bg-sky-500/15 dark:text-sky-300",
+      "border-sky-500/35 bg-transparent text-sky-700 hover:border-sky-500/55 hover:bg-sky-500/10 dark:text-sky-300",
     description: "Advance one step on the ladder",
   },
   easy: {
     label: "Easy",
     buttonClass:
-      "border-emerald-500/30 bg-emerald-500/[0.06] text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300",
+      "border-emerald-500/35 bg-transparent text-emerald-700 hover:border-emerald-500/55 hover:bg-emerald-500/10 dark:text-emerald-300",
     description: "Advance two steps on the ladder",
   },
 };

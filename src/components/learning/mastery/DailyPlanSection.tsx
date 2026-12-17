@@ -11,7 +11,7 @@ import {
 import {
   DOMAIN_BY_KEY,
   describeNextReview,
-  levelBadgeClass,
+  levelTextClass,
 } from "./mastery-ui";
 
 interface DailyPlanSectionProps {
@@ -35,48 +35,38 @@ export function DailyPlanSection({
     <section
       id="daily-plan"
       aria-labelledby="daily-plan-heading"
-      className="scroll-mt-24 space-y-4"
+      className="scroll-mt-24 space-y-6"
     >
-      <div className="flex min-w-0 flex-wrap items-end justify-between gap-3">
+      <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            Today&apos;s focus
-          </p>
           <h2
             id="daily-plan-heading"
-            className="mt-1 text-2xl font-bold tracking-tight text-foreground"
+            className="display text-[2.1rem] font-extrabold leading-[0.95] text-[var(--csc-ink)] sm:text-[2.6rem]"
           >
             Daily plan
           </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Three deterministic picks: continue what you started, move your active domain
-            forward, then broaden with a balanced new topic. Prerequisites are respected.
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--csc-muted)]">
+            Three deterministic picks for today: continue, advance, and broaden.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {plan.length} focus topic{plan.length === 1 ? "" : "s"}
-          </span>
-          {plan.length > 0 && (
-            <span className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              ~{totalMinutes} min
-            </span>
-          )}
-        </div>
+        <p className="text-xs font-medium text-[var(--csc-muted)] tabular-nums">
+          {plan.length} focus topic{plan.length === 1 ? "" : "s"}
+          {plan.length > 0 && ` · ~${totalMinutes} min`}
+        </p>
       </div>
 
       {plan.length === 0 ? (
-        <div className="glass-card rounded-2xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+        <div className="rounded-2xl border border-dashed border-[var(--csc-line)] p-6 text-sm text-[var(--csc-muted)]">
           No active topics are available to plan yet.{" "}
           <Link
             href="/topics"
-            className="rounded-sm font-semibold text-foreground underline underline-offset-4 focus-ring"
+            className="rounded-sm font-semibold text-[var(--csc-ink)] underline underline-offset-4 focus-ring"
           >
             Browse topics
           </Link>
         </div>
       ) : (
-        <ol className="grid list-none gap-4 p-0 md:grid-cols-3">
+        <ol className="grid list-none grid-cols-1 border-y border-[var(--csc-line)] p-0 md:grid-cols-3">
           {plan.map((item, index) => {
             const { topic } = item;
             const domain = DOMAIN_BY_KEY.get(topic.domain);
@@ -90,16 +80,23 @@ export function DailyPlanSection({
             }
 
             return (
-              <li key={topic.slug} className="min-w-0">
-                <article className="glass-card flex h-full min-w-0 flex-col rounded-2xl border border-border p-5 transition-colors duration-200 hover:border-foreground/25">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                      Focus {String(index + 1).padStart(2, "0")}
+              <li
+                key={topic.slug}
+                className="min-w-0 border-b border-[var(--csc-line)] py-6 last:border-b-0 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
+              >
+                <article className="flex h-full min-w-0 flex-col">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-mono text-[11px] text-[var(--csc-muted)]">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className={levelBadgeClass(mastery.level)}>{mastery.levelLabel}</span>
+                    <span
+                      className={`text-[11px] font-semibold ${levelTextClass(mastery.level)}`}
+                    >
+                      {mastery.levelLabel}
+                    </span>
                   </div>
 
-                  <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-muted-foreground">
+                  <div className="mt-4 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-[var(--csc-muted)]">
                     <span
                       className={`h-2 w-2 shrink-0 rounded-full ${domain?.color ?? "bg-primary"}`}
                       aria-hidden="true"
@@ -111,37 +108,35 @@ export function DailyPlanSection({
                     <span>{topic.estimatedMinutes} min</span>
                   </div>
 
-                  <h3 className="mt-2 text-lg font-bold leading-snug text-foreground">
+                  <h3 className="display mt-2.5 break-words text-[1.55rem] font-bold leading-[1.02] text-[var(--csc-ink)] sm:text-[1.7rem]">
                     <Link
                       href={topic.canonicalPath}
-                      className="rounded-sm hover:underline focus-ring"
+                      className="rounded-sm underline-offset-4 hover:underline focus-ring"
                     >
                       {topic.name}
                     </Link>
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[var(--csc-muted)]">
                     {topic.shortDescription}
                   </p>
 
-                  <div className="mt-4 rounded-xl border border-border/70 bg-background/50 px-3 py-2.5">
-                    <p className="break-words font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  <div className="mt-4 border-l border-[var(--csc-line-strong)] pl-3">
+                    <p className="text-[11px] font-semibold text-[var(--csc-muted)]">
                       {item.reasonLabel}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-foreground/90">
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--csc-ink)]">
                       {item.reasonText}
                     </p>
                   </div>
 
-                  <div className="mt-auto space-y-2 pt-4">
+                  <div className="mt-auto space-y-2.5 pt-6">
                     {reviewNote && (
-                      <p className="text-[11px] font-medium text-muted-foreground">
-                        {reviewNote}
-                      </p>
+                      <p className="text-[11px] font-medium text-[var(--csc-muted)]">{reviewNote}</p>
                     )}
                     <div className="flex flex-col gap-2">
                       <Link
                         href={topic.canonicalPath}
-                        className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-ring"
+                        className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[var(--csc-ink)] px-4 text-xs font-semibold text-[var(--csc-bg)] transition-transform duration-200 hover:-translate-y-0.5 focus-ring"
                       >
                         {item.ctaLabel}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -156,7 +151,7 @@ export function DailyPlanSection({
                             ? "Complete the prerequisite first"
                             : "Log a Good review and schedule the next one"
                         }
-                        className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-background/40 px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-ring disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--csc-line-strong)] px-4 text-xs font-semibold text-[var(--csc-ink)] transition-colors duration-200 hover:bg-[var(--csc-bg)] focus-ring disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         Mark reviewed

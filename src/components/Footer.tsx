@@ -17,9 +17,6 @@ const COLUMNS: {
             { href: "/revision", label: "Revision Sheets" },
             { href: "/notes", label: "Notes" },
             { href: "/interview", label: "Interview" },
-            { href: "/roadmap", label: "Roadmap" },
-            { href: "/review", label: "Review" },
-            { href: "/exercises", label: "Exercises" },
         ],
     },
     {
@@ -29,15 +26,16 @@ const COLUMNS: {
             { href: "/mock-interview", label: "Mock interview" },
             { href: "/tutor", label: "AI tutor" },
             { href: "/rooms", label: "Study Rooms" },
+            { href: "/workspaces", label: "Workspaces" },
             { href: "/leaderboard", label: "Leaderboard" },
         ],
     },
     {
-        title: "Account",
+        title: "You",
         links: [
             { href: "/progress", label: "Progress" },
-            { href: "/workspaces", label: "Workspaces" },
             { href: "/portfolio", label: "Skill Portfolio" },
+            { href: "/roadmap", label: "Roadmap" },
             { href: "/bookmarks", label: "Bookmarks" },
             { href: "/login", label: "Sign in" },
         ],
@@ -55,44 +53,34 @@ const COLUMNS: {
 
 export function Footer() {
     return (
-        <footer className="site-footer relative mt-auto border-t border-border/70">
-            <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent"
-                aria-hidden="true"
-            />
-            <div className="page-container py-14 sm:py-16">
-                <div className="grid gap-12 lg:grid-cols-[1.15fr_2fr] lg:gap-16">
-                    <div className="max-w-sm space-y-5">
+        <footer className="relative mt-16 overflow-hidden border-t border-[var(--csc-line)]">
+            <div className="mx-auto w-full max-w-[1400px] px-5 pt-14 sm:px-8 sm:pt-16">
+                <div className="grid gap-12 lg:grid-cols-[1.05fr_1.8fr] lg:gap-16">
+                    <div className="max-w-sm">
                         <Link
                             href="/"
-                            className="inline-flex rounded-xl focus-ring"
+                            aria-label="CSCosmos home"
+                            className="inline-flex rounded-full focus-ring"
                         >
-                            <Logo markClassName="h-8 w-8" />
+                            <Logo markClassName="h-9 w-9" wordmarkClassName="text-[19px] tracking-[-0.05em]" />
                         </Link>
-                        <p className="text-sm leading-relaxed text-muted-foreground">
-                            {siteConfig.description}
+                        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                            Visual, interactive deep-dives into the core of computing — for
+                            engineers who want to see how the machine actually works.
                         </p>
-                        <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-800 dark:text-emerald-300">
-                                <span
-                                    className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                                    aria-hidden="true"
-                                />
-                                Free &amp; open source
-                            </span>
-                            <span className="inline-flex items-center rounded-full border border-border/70 bg-secondary/40 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                                MIT licensed
-                            </span>
-                        </div>
+                        <p className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--csc-accent)]" aria-hidden="true" />
+                            Free &amp; open source · No paywalls
+                        </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4">
                         {COLUMNS.map((column) => (
                             <div key={column.title}>
-                                <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                                <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                                     {column.title}
                                 </h2>
-                                <ul className="mt-4 space-y-1.5">
+                                <ul className="mt-3.5 space-y-0.5">
                                     {column.links.map((link) =>
                                         link.external ? (
                                             <li key={link.href}>
@@ -100,21 +88,15 @@ export function Footer() {
                                                     href={link.href}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="inline-flex min-h-[32px] items-center gap-1 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-ring"
+                                                    className="csc-footer-link gap-1 focus-ring"
                                                 >
                                                     {link.label}
-                                                    <ArrowUpRight
-                                                        className="h-3 w-3 opacity-70"
-                                                        aria-hidden="true"
-                                                    />
+                                                    <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
                                                 </a>
                                             </li>
                                         ) : (
                                             <li key={link.href}>
-                                                <Link
-                                                    href={link.href}
-                                                    className="inline-flex min-h-[32px] items-center rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-ring"
-                                                >
+                                                <Link href={link.href} className="csc-footer-link focus-ring">
                                                     {link.label}
                                                 </Link>
                                             </li>
@@ -126,13 +108,10 @@ export function Footer() {
                     </div>
                 </div>
 
-                <div className="mt-14 flex flex-col gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-12 flex flex-col gap-3 border-t border-[var(--csc-line)] py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
                     <p className="flex items-center gap-1.5">
                         Built with
-                        <Heart
-                            className="h-3 w-3 fill-red-500 text-red-500"
-                            aria-hidden="true"
-                        />
+                        <Heart className="h-3 w-3 fill-[var(--csc-accent)] text-[var(--csc-accent)]" aria-hidden="true" />
                         <span className="sr-only">love</span>
                         for curious CS explorers.
                     </p>
@@ -141,20 +120,16 @@ export function Footer() {
                             href={siteConfig.links.github}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-md text-muted-foreground transition-colors hover:text-foreground focus-ring"
+                            className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground focus-ring"
                         >
                             <Github className="h-3.5 w-3.5" aria-hidden="true" />
                             GitHub
-                            <ArrowUpRight
-                                className="h-3 w-3 opacity-70"
-                                aria-hidden="true"
-                            />
                         </a>
                         <a
                             href={`${siteConfig.links.github}/blob/main/LICENSE`}
                             target="_blank"
                             rel="noreferrer"
-                            className="rounded-md text-muted-foreground transition-colors hover:text-foreground focus-ring"
+                            className="transition-colors hover:text-foreground focus-ring"
                         >
                             MIT License
                         </a>
@@ -163,6 +138,12 @@ export function Footer() {
                         </span>
                     </div>
                 </div>
+            </div>
+
+            <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden leading-[0.68]">
+                <p className="display -mb-[0.18em] whitespace-nowrap text-center text-[19vw] font-extrabold tracking-[-0.09em] text-[color-mix(in_srgb,var(--csc-ink)_5%,transparent)]">
+                    CSCosmos
+                </p>
             </div>
         </footer>
     )

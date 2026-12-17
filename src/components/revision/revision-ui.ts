@@ -15,26 +15,22 @@ export const RATING_CONFIG: Record<
   again: {
     label: "Again",
     hint: "Forgot it",
-    className:
-      "border-red-500/35 text-red-700 hover:bg-red-500/10 dark:border-red-400/35 dark:text-red-300",
+    className: "text-red-700 dark:text-red-300",
   },
   hard: {
     label: "Hard",
     hint: "Shaky",
-    className:
-      "border-amber-500/35 text-amber-800 hover:bg-amber-500/10 dark:border-amber-400/35 dark:text-amber-300",
+    className: "text-amber-800 dark:text-amber-300",
   },
   good: {
     label: "Good",
     hint: "Got it",
-    className:
-      "border-sky-500/35 text-sky-800 hover:bg-sky-500/10 dark:border-sky-400/35 dark:text-sky-300",
+    className: "text-sky-800 dark:text-sky-300",
   },
   easy: {
     label: "Easy",
     hint: "Instant",
-    className:
-      "border-emerald-500/35 text-emerald-800 hover:bg-emerald-500/10 dark:border-emerald-400/35 dark:text-emerald-300",
+    className: "text-emerald-800 dark:text-emerald-300",
   },
 };
 

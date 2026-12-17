@@ -28,7 +28,7 @@ export function BookmarksClient() {
 
   if (!mounted) {
     return (
-      <div className="glass-card rounded-2xl p-8 text-sm text-muted-foreground">
+      <div role="status" className="csc-surface p-8 text-sm text-[var(--csc-muted)]">
         Loading bookmarks…
       </div>
     );
@@ -36,14 +36,17 @@ export function BookmarksClient() {
 
   if (savedTopics.length === 0) {
     return (
-      <div className="glass-card rounded-2xl p-10 text-center">
-        <p className="text-lg font-semibold text-foreground">No bookmarks yet</p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Open any topic and press <strong>Bookmark</strong> to save it here.
+      <div className="csc-surface flex flex-col items-center px-6 py-14 text-center">
+        <p className="display text-2xl font-extrabold tracking-[-0.04em] text-foreground">
+          No bookmarks yet
+        </p>
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-[var(--csc-muted)]">
+          Open any topic and press <strong className="font-semibold text-foreground">Bookmark</strong>{" "}
+          to save it here.
         </p>
         <Link
           href="/topics"
-          className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+          className="csc-btn csc-btn-primary focus-ring mt-6 h-11 min-h-0 px-5 text-xs"
         >
           Browse topics
         </Link>
@@ -52,10 +55,11 @@ export function BookmarksClient() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">
-          {savedTopics.length} saved {savedTopics.length === 1 ? "topic" : "topics"} · stored on this device
+        <p className="text-sm text-[var(--csc-muted)]">
+          <span className="font-semibold text-foreground tabular-nums">{savedTopics.length}</span>{" "}
+          saved {savedTopics.length === 1 ? "topic" : "topics"} · stored on this device
         </p>
         <button
           type="button"
@@ -63,7 +67,7 @@ export function BookmarksClient() {
             const state = readLearningState();
             writeLearningState({ ...state, bookmarks: [] });
           }}
-          className="text-xs font-semibold text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          className="focus-ring min-h-[40px] rounded-md text-xs font-semibold text-[var(--csc-muted)] underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-foreground hover:decoration-[var(--csc-accent)]"
         >
           Clear bookmarks
         </button>
@@ -76,7 +80,7 @@ export function BookmarksClient() {
             <button
               type="button"
               onClick={() => toggleBookmark(topic.slug)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
+              className="focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-md text-xs font-semibold text-[var(--csc-muted)] transition-colors hover:text-foreground"
             >
               <BookmarkX className="h-3.5 w-3.5" aria-hidden="true" />
               Remove

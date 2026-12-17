@@ -12,10 +12,8 @@ export default function ArenaPage() {
   const meta = getArenaCatalogMeta();
 
   return (
-    <div className="py-10 md:py-14">
-      <div className="page-container">
-        <ArenaExperience meta={meta} />
-      </div>
+    <div className="csc-page">
+      <ArenaExperience meta={meta} />
     </div>
   );
 }

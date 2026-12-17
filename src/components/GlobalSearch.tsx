@@ -256,14 +256,14 @@ export function GlobalSearchTrigger({ onOpen }: { onOpen?: () => void }) {
     <button
       type="button"
       onClick={handleClick}
-      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-background px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-3"
+      className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_55%,transparent)] px-3 text-sm font-medium text-[var(--csc-muted)] transition-all duration-200 hover:border-[var(--csc-line-strong)] hover:bg-[var(--csc-surface)] hover:text-[var(--csc-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-4"
       aria-haspopup="dialog"
       aria-keyshortcuts="Control+K Meta+K"
     >
       <Search className="h-4 w-4" aria-hidden="true" />
       <span className="sr-only sm:hidden">Search CSCosmos</span>
       <span className="hidden sm:inline">Search</span>
-      <kbd className="hidden items-center rounded border border-border bg-secondary/60 px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground xl:inline-flex">
+      <kbd className="hidden items-center rounded-full border border-[var(--csc-line)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--csc-muted)] xl:inline-flex">
         {shortcutLabel}
       </kbd>
     </button>
