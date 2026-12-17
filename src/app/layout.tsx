@@ -31,14 +31,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f6ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#0d1512' },
+    { media: '(prefers-color-scheme: light)', color: '#f3f4fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#060711' },
   ],
 };
 
 // Runs before first paint so the stored theme is applied without a flash.
 // Keep in sync with src/context/ThemeContext.tsx.
-const THEME_INIT_SCRIPT = `(function(){try{var k='cscosmos-ui-theme';var t=localStorage.getItem(k);if(t!=='light'&&t!=='dark'&&t!=='system'){t='light';}if(t==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(t);d.setAttribute('data-theme',t);d.setAttribute('data-mode',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var k='cscosmos-ui-theme';var t=localStorage.getItem(k);if(t!=='light'&&t!=='dark'&&t!=='system'){t='dark';}if(t==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(t);d.setAttribute('data-theme',t);d.setAttribute('data-mode',t);}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -51,7 +51,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <EmbedFlag />
         <PwaRegister />
-        <ThemeProvider defaultTheme="light" storageKey="cscosmos-ui-theme">
+        <ThemeProvider defaultTheme="dark" storageKey="cscosmos-ui-theme">
           <LayoutWrapper>{children}</LayoutWrapper>
         </ThemeProvider>
         <Analytics />

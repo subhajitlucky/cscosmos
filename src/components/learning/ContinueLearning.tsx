@@ -38,7 +38,7 @@ export function ContinueLearning() {
   return (
     <article className="csc-surface flex h-full flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-4">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--csc-edge)] bg-[var(--csc-yellow)] text-[#18231c] shadow-[0_3px_0_var(--csc-edge)]">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--csc-accent)_35%,transparent)] bg-[color-mix(in_srgb,var(--csc-accent)_14%,transparent)] text-[var(--csc-accent)] shadow-[0_10px_28px_-14px_var(--csc-accent)]">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">

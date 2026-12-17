@@ -1000,95 +1000,113 @@ html:not([data-embed="true"]) main[data-engine-wayfinder="true"] .overflow-y-aut
 }
 
 /* ==========================================================================
-   CSCosmos — "Cosmos Club" learning design system
-   Warm paper, ink, playful colour covers, tactile controls, Fraunces display.
+   CSCosmos — "Lumen" 2027 learning OS design system
+   Deep-space glass, iridescent accents, expressive type, kinetic motion.
    ========================================================================== */
 
 :root {
-  --background: 40 40% 96%;
-  --foreground: 152 20% 11%;
-  --card: 40 45% 98%;
-  --card-foreground: 152 20% 11%;
-  --popover: 40 45% 98%;
-  --popover-foreground: 152 20% 11%;
-  --primary: 158 76% 25%;
-  --primary-foreground: 42 40% 97%;
-  --primary-dim: hsl(158 76% 25% / 0.24);
-  --secondary: 42 28% 91%;
-  --secondary-foreground: 152 20% 11%;
-  --muted: 42 28% 91%;
-  --muted-foreground: 152 8% 34%;
-  --accent: 158 76% 25%;
-  --accent-foreground: 42 40% 97%;
-  --border: 42 22% 82%;
-  --input: 42 22% 78%;
-  --ring: 152 65% 35%;
+  --background: 230 33% 97%;
+  --foreground: 230 44% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 230 44% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 230 44% 8%;
+  --primary: 244 75% 57%;
+  --primary-foreground: 0 0% 100%;
+  --primary-dim: hsl(244 75% 57% / 0.22);
+  --secondary: 230 26% 92%;
+  --secondary-foreground: 230 44% 8%;
+  --muted: 230 24% 92%;
+  --muted-foreground: 228 12% 34%;
+  --accent: 187 92% 42%;
+  --accent-foreground: 0 0% 100%;
+  --border: 230 22% 87%;
+  --input: 230 22% 82%;
+  --ring: 187 92% 45%;
 
-  --csc-bg: #faf6ec;
-  --csc-surface: #fffdf7;
-  --csc-surface-2: #f2ebdc;
-  --csc-ink: #18231c;
-  --csc-muted: #58645b;
-  --csc-line: rgba(24, 35, 28, 0.13);
-  --csc-line-strong: rgba(24, 35, 28, 0.24);
-  --csc-edge: #18231c;
-  --csc-dot: rgba(24, 35, 28, 0.07);
-  --csc-accent: #0f7a58;
-  --csc-accent-2: #1d9e76;
-  --csc-accent-soft: #dff3e9;
-  --csc-accent-ink: #fffdf7;
-  --csc-green: #2bc177;
-  --csc-green-ink: #0b2116;
-  --csc-highlight: #e99a10;
-  --csc-coral: #ff6b4a;
-  --csc-yellow: #ffd166;
-  --csc-cobalt: #3d5afe;
-  --csc-lilac: #b9a3ff;
-  --csc-nav-bg: rgba(250, 246, 236, 0.9);
+  --csc-bg: #f3f4fb;
+  --csc-surface-solid: #ffffff;
+  --csc-surface: rgba(255, 255, 255, 0.74);
+  --csc-surface-2: rgba(11, 16, 36, 0.05);
+  --csc-ink: #0b1024;
+  --csc-muted: #4b5570;
+  --csc-line: rgba(11, 16, 36, 0.1);
+  --csc-line-strong: rgba(11, 16, 36, 0.18);
+  --csc-accent: #4f46e5;
+  --csc-accent-2: #0e7490;
+  --csc-highlight: #b9f24b;
+  --csc-coral: #ff6b7f;
+  --csc-gold: #f5b31b;
+  --csc-lime: #b9f24b;
+  --csc-accent-soft: rgba(79, 70, 229, 0.1);
+  --csc-accent-ink: #ffffff;
+  --csc-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.56));
+  --csc-glass-border: rgba(255, 255, 255, 0.9);
+  --csc-glass-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 24px 60px -36px rgba(37, 45, 98, 0.35);
+  --csc-glass-hover: rgba(255, 255, 255, 0.72);
+  --csc-btn-ghost-bg: rgba(255, 255, 255, 0.56);
+  --csc-btn-ghost-border: rgba(11, 16, 36, 0.14);
+  --csc-nav-bg: rgba(243, 244, 251, 0.72);
+  --csc-grad-text: linear-gradient(100deg, #4f46e5 0%, #0e7490 52%, #3f6212 100%);
+  --csc-aurora-1: rgba(124, 58, 237, 0.14);
+  --csc-aurora-2: rgba(6, 182, 212, 0.12);
+  --csc-aurora-3: rgba(163, 230, 53, 0.1);
+  --csc-noise-opacity: 0.025;
   color-scheme: light;
 }
 
 .dark {
-  --background: 155 14% 8%;
-  --foreground: 42 30% 92%;
-  --card: 155 12% 11%;
-  --card-foreground: 42 30% 92%;
-  --popover: 155 12% 12%;
-  --popover-foreground: 42 30% 92%;
-  --primary: 152 66% 66%;
-  --primary-foreground: 155 30% 7%;
-  --primary-dim: hsl(152 66% 66% / 0.24);
-  --secondary: 155 12% 15%;
-  --secondary-foreground: 42 30% 92%;
-  --muted: 155 12% 15%;
-  --muted-foreground: 150 8% 67%;
-  --accent: 152 66% 66%;
-  --accent-foreground: 155 30% 7%;
-  --border: 155 10% 20%;
-  --input: 155 10% 24%;
-  --ring: 152 66% 66%;
+  --background: 230 45% 4%;
+  --foreground: 228 37% 96%;
+  --card: 230 32% 8%;
+  --card-foreground: 228 37% 96%;
+  --popover: 230 32% 9%;
+  --popover-foreground: 228 37% 96%;
+  --primary: 252 96% 79%;
+  --primary-foreground: 230 45% 6%;
+  --primary-dim: hsl(252 96% 79% / 0.25);
+  --secondary: 230 22% 14%;
+  --secondary-foreground: 228 37% 96%;
+  --muted: 230 20% 15%;
+  --muted-foreground: 226 18% 70%;
+  --accent: 187 90% 67%;
+  --accent-foreground: 230 45% 5%;
+  --border: 230 25% 18%;
+  --input: 230 25% 22%;
+  --ring: 187 90% 67%;
 
-  --csc-bg: #121916;
-  --csc-surface: #1a221e;
-  --csc-surface-2: #222c26;
-  --csc-ink: #f4eee1;
-  --csc-muted: #a6b3a9;
-  --csc-line: rgba(244, 238, 225, 0.12);
-  --csc-line-strong: rgba(244, 238, 225, 0.24);
-  --csc-edge: #070c0a;
-  --csc-dot: rgba(244, 238, 225, 0.06);
-  --csc-accent: #6ee0ab;
-  --csc-accent-2: #3dc98f;
-  --csc-accent-soft: rgba(110, 224, 171, 0.14);
-  --csc-accent-ink: #062016;
-  --csc-green: #49d897;
-  --csc-green-ink: #062016;
-  --csc-highlight: #f2b84b;
-  --csc-coral: #ff8b6d;
-  --csc-yellow: #ffda7d;
-  --csc-cobalt: #7c93ff;
-  --csc-lilac: #cbbaff;
-  --csc-nav-bg: rgba(18, 25, 22, 0.88);
+  --csc-bg: #060711;
+  --csc-surface-solid: #0d1126;
+  --csc-surface: rgba(17, 22, 46, 0.62);
+  --csc-surface-2: rgba(255, 255, 255, 0.06);
+  --csc-ink: #f2f5ff;
+  --csc-muted: #9aa6c4;
+  --csc-line: rgba(255, 255, 255, 0.1);
+  --csc-line-strong: rgba(255, 255, 255, 0.2);
+  --csc-accent: #b6a6ff;
+  --csc-accent-2: #5ee7f2;
+  --csc-highlight: #c7ff5a;
+  --csc-coral: #ff7e9d;
+  --csc-gold: #ffd166;
+  --csc-lime: #c7ff5a;
+  --csc-accent-soft: rgba(139, 124, 255, 0.16);
+  --csc-accent-ink: #06080f;
+  --csc-glass-bg: linear-gradient(150deg, rgba(26, 32, 64, 0.72), rgba(10, 13, 30, 0.62));
+  --csc-glass-border: rgba(255, 255, 255, 0.11);
+  --csc-glass-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 30px 80px -42px rgba(0, 0, 0, 0.85);
+  --csc-glass-hover: rgba(255, 255, 255, 0.07);
+  --csc-btn-ghost-bg: rgba(255, 255, 255, 0.06);
+  --csc-btn-ghost-border: rgba(255, 255, 255, 0.16);
+  --csc-nav-bg: rgba(6, 7, 17, 0.68);
+  --csc-grad-text: linear-gradient(100deg, #d8ccff 0%, #67e8f9 52%, #d9ff7a 100%);
+  --csc-aurora-1: rgba(139, 92, 246, 0.2);
+  --csc-aurora-2: rgba(34, 211, 238, 0.14);
+  --csc-aurora-3: rgba(199, 255, 90, 0.07);
+  --csc-noise-opacity: 0.035;
   color-scheme: dark;
 }
 
@@ -1097,37 +1115,48 @@ body {
   letter-spacing: -0.008em;
   background-color: var(--csc-bg);
   background-image:
-    radial-gradient(var(--csc-dot) 0.9px, transparent 0.9px),
+    radial-gradient(64rem 44rem at 88% -14%, var(--csc-aurora-1), transparent 62%),
+    radial-gradient(52rem 38rem at -10% 22%, var(--csc-aurora-2), transparent 62%),
+    radial-gradient(44rem 32rem at 74% 96%, var(--csc-aurora-3), transparent 62%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  background-size: 26px 26px, auto;
   background-attachment: fixed;
 }
 
-h1, h2 {
-  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+h1, h2, h3, h4 {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
   font-weight: 650;
-  letter-spacing: -0.022em;
-  line-height: 1.06;
+  font-stretch: 96%;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   font-optical-sizing: auto;
-}
-
-h3, h4 {
-  font-family: 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.025em;
 }
 
 .display,
 .font-display {
-  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
   font-weight: 650;
-  letter-spacing: -0.022em;
-  line-height: 1.05;
+  font-stretch: 96%;
+  letter-spacing: -0.04em;
+  line-height: 1;
   font-optical-sizing: auto;
 }
 
+.font-serif-accent {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.csc-gradient-text {
+  background: var(--csc-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 ::selection {
-  background: color-mix(in srgb, var(--csc-yellow) 78%, transparent);
+  background: color-mix(in srgb, var(--csc-accent-2) 32%, transparent);
   color: var(--csc-ink);
 }
 
@@ -1135,9 +1164,9 @@ h3, h4 {
 
 .csc-page {
   width: 100%;
-  max-width: 1220px;
+  max-width: 1240px;
   margin-inline: auto;
-  padding: 2.25rem clamp(1.25rem, 4vw, 2.5rem) 4.5rem;
+  padding: 2.25rem clamp(1.25rem, 4vw, 2.5rem) 4.75rem;
 }
 
 .csc-kicker {
@@ -1147,143 +1176,158 @@ h3, h4 {
   font-family: 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
   font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--csc-muted);
+  color: var(--csc-accent-2);
 }
 
 .csc-kicker::before {
   content: '';
   display: inline-block;
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 2px;
-  background: var(--csc-coral);
-  transform: rotate(45deg);
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--csc-highlight);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--csc-highlight) 75%, transparent);
 }
 
 .csc-display {
-  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
   font-weight: 650;
-  line-height: 1.04;
-  letter-spacing: -0.022em;
+  font-stretch: 96%;
+  line-height: 1;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
 .csc-page-title {
-  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
   font-weight: 650;
-  font-size: clamp(2.15rem, 4.6vw, 3.65rem);
-  line-height: 1.04;
-  letter-spacing: -0.024em;
+  font-stretch: 96%;
+  font-size: clamp(2.35rem, 5vw, 4.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 .csc-lede {
-  max-width: 40rem;
+  max-width: 41rem;
   font-size: clamp(0.98rem, 1.15vw, 1.06rem);
   line-height: 1.72;
   color: var(--csc-muted);
   text-wrap: pretty;
 }
 
-/* Tactile buttons — chunky edge + pressable shadow */
+/* Liquid-glass buttons */
 .csc-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.8rem;
-  padding-inline: 1.2rem;
-  border-radius: 14px;
-  border: 2px solid var(--csc-edge);
-  background: var(--csc-surface);
-  color: var(--csc-ink);
+  min-height: 2.95rem;
+  padding-inline: 1.35rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
   font-family: 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 800;
   letter-spacing: -0.005em;
   line-height: 1;
   white-space: nowrap;
-  box-shadow: 0 4px 0 var(--csc-edge);
   transition:
-    transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 130ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 160ms ease,
-    color 160ms ease;
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms ease;
 }
 
 .csc-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 var(--csc-edge);
+  transform: translateY(-2px) scale(1.01);
 }
 
 .csc-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--csc-edge);
+  transform: translateY(0) scale(0.99);
 }
 
 .csc-btn-primary {
-  background: var(--csc-green);
-  color: var(--csc-green-ink);
+  background: var(--csc-highlight);
+  color: #080d18;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 14px 34px -14px color-mix(in srgb, var(--csc-highlight) 65%, transparent);
 }
 
 .csc-btn-primary:hover {
-  background: color-mix(in srgb, var(--csc-green) 88%, white);
+  background: color-mix(in srgb, var(--csc-highlight) 86%, white);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 18px 38px -14px color-mix(in srgb, var(--csc-highlight) 75%, transparent);
 }
 
 .csc-btn-ghost {
-  background: var(--csc-surface);
+  border-color: var(--csc-btn-ghost-border);
+  background: var(--csc-btn-ghost-bg);
   color: var(--csc-ink);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
 }
 
 .csc-btn-ghost:hover {
-  background: color-mix(in srgb, var(--csc-yellow) 34%, var(--csc-surface));
+  border-color: color-mix(in srgb, var(--csc-accent-2) 45%, var(--csc-btn-ghost-border));
+  background: var(--csc-glass-hover);
 }
 
-.csc-surface {
-  background: var(--csc-surface);
-  border: 1.5px solid var(--csc-line);
-  border-radius: 22px;
-  box-shadow:
-    0 1px 0 rgba(24, 35, 28, 0.04),
-    0 18px 36px -28px rgba(24, 35, 28, 0.3);
-}
-
-.dark .csc-surface {
-  box-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.25),
-    0 18px 36px -28px rgba(0, 0, 0, 0.65);
-}
-
-/* Chunky playable card used for lesson decks and subject covers */
-.csc-play-card {
-  background: var(--csc-surface);
-  border: 2px solid var(--csc-edge);
+/* Liquid-glass surfaces (used across every page) */
+.csc-surface,
+.csc-glass {
+  background: var(--csc-glass-bg);
+  border: 1px solid var(--csc-glass-border);
   border-radius: 24px;
-  box-shadow: 0 8px 0 var(--csc-edge);
-  transition:
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--csc-glass-shadow);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
 }
 
-.csc-play-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 0 var(--csc-edge);
+.dark .csc-surface,
+.dark .csc-glass {
+  border-color: var(--csc-glass-border);
 }
 
-.csc-play-card-hover:active {
-  transform: translateY(1px);
-  box-shadow: 0 5px 0 var(--csc-edge);
+/* Iridescent gradient border */
+.csc-glow-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--csc-surface-solid), var(--csc-surface-solid)) padding-box,
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--csc-accent) 78%, transparent),
+        color-mix(in srgb, var(--csc-accent-2) 72%, transparent) 48%,
+        color-mix(in srgb, var(--csc-highlight) 70%, transparent)
+      )
+      border-box;
+}
+
+/* Dark-glass variant for hero panels */
+.csc-glass-strong {
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--csc-surface-solid) 88%, transparent), color-mix(in srgb, var(--csc-bg) 82%, transparent));
+  border: 1px solid var(--csc-glass-border);
+  border-radius: 26px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 36px 90px -40px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
 }
 
 .csc-floating-panel {
-  background: var(--csc-surface);
-  border: 1.5px solid var(--csc-line);
-  border-radius: 22px;
-  box-shadow:
-    0 1px 0 rgba(24, 35, 28, 0.04),
-    0 24px 50px -30px rgba(24, 35, 28, 0.4);
+  background: var(--csc-glass-bg);
+  border: 1px solid var(--csc-glass-border);
+  border-radius: 24px;
+  box-shadow: var(--csc-glass-shadow);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
 }
 
 .csc-hairline {
@@ -1293,11 +1337,11 @@ h3, h4 {
 }
 
 .csc-link-underline {
-  background-image: linear-gradient(var(--csc-accent), var(--csc-accent));
+  background-image: linear-gradient(90deg, var(--csc-accent-2), var(--csc-highlight));
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 2px;
-  transition: background-size 220ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms ease;
+  transition: background-size 240ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
 }
 
 .csc-link-underline:hover {
@@ -1307,14 +1351,14 @@ h3, h4 {
 .csc-dot-grid {
   background-image: radial-gradient(var(--csc-line-strong) 1px, transparent 1px);
   background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse at center, black 18%, transparent 74%);
+  mask-image: radial-gradient(ellipse at center, black 16%, transparent 74%);
 }
 
 /* ---------- Motion ---------- */
 
 @keyframes csc-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 @keyframes csc-fade {
@@ -1328,9 +1372,23 @@ h3, h4 {
   100% { transform: scale(1); }
 }
 
-@keyframes csc-wiggle {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
+@keyframes csc-scan {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(240%); }
+}
+
+@keyframes csc-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes csc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes csc-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.75); }
 }
 
 @keyframes csc-marquee {
@@ -1338,12 +1396,29 @@ h3, h4 {
   to { transform: translateX(-50%); }
 }
 
-.csc-rise { animation: csc-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-.csc-rise-1 { animation-delay: 60ms; }
-.csc-rise-2 { animation-delay: 130ms; }
-.csc-rise-3 { animation-delay: 200ms; }
-.csc-rise-4 { animation-delay: 280ms; }
-.csc-pop { animation: csc-pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.csc-rise { animation: csc-rise 620ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.csc-rise-1 { animation-delay: 70ms; }
+.csc-rise-2 { animation-delay: 140ms; }
+.csc-rise-3 { animation-delay: 220ms; }
+.csc-rise-4 { animation-delay: 310ms; }
+.csc-pop { animation: csc-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.csc-float { animation: csc-float 7s ease-in-out infinite; }
+.csc-pulse-dot { animation: csc-pulse-dot 2.4s ease-in-out infinite; }
+.csc-orbit { animation: csc-orbit 26s linear infinite; }
+
+.csc-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.csc-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: csc-scan 1.2s ease-in-out infinite;
+}
 
 .csc-marquee-track {
   display: flex;
@@ -1363,12 +1438,12 @@ h3, h4 {
   align-items: center;
   gap: 0.35rem;
   height: 2.25rem;
-  padding-inline: 0.68rem;
-  border-radius: 8px;
+  padding-inline: 0.78rem;
+  border-radius: 999px;
   font-size: 0.83rem;
   font-weight: 700;
   color: var(--csc-muted);
-  transition: color 160ms ease, background-color 160ms ease;
+  transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 .csc-nav-link:hover {
@@ -1378,18 +1453,24 @@ h3, h4 {
 
 .csc-nav-link[aria-current='page'] {
   color: var(--csc-ink);
-  background: linear-gradient(
-    to bottom,
-    transparent 54%,
-    color-mix(in srgb, var(--csc-yellow) 78%, transparent) 54%
-  );
-  border-radius: 5px;
+  background: var(--csc-surface-2);
+  box-shadow: inset 0 0 0 1px var(--csc-line);
+}
+
+.csc-nav-link[aria-current='page']::after {
+  content: '';
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: var(--csc-highlight);
+  box-shadow: 0 0 10px var(--csc-highlight);
 }
 
 .site-navbar {
   background: var(--csc-nav-bg) !important;
-  border-bottom: 1.5px solid var(--csc-line) !important;
-  backdrop-filter: blur(16px) saturate(130%);
+  border-bottom: 1px solid var(--csc-line) !important;
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
 }
 
 .csc-footer-link {
@@ -1400,34 +1481,36 @@ h3, h4 {
   color: var(--csc-muted);
   font-size: 0.875rem;
   font-weight: 500;
-  transition: color 160ms ease, transform 160ms ease;
+  transition: color 160ms ease;
 }
 
 .csc-footer-link:hover {
-  color: var(--csc-accent);
-  transform: translateX(2px);
+  color: var(--csc-accent-2);
 }
 
-/* Interactive lesson demo cells */
 .csc-demo-cell {
   transition:
     background-color 220ms ease,
     color 220ms ease,
     border-color 220ms ease,
     opacity 220ms ease,
-    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .csc-rise,
   .csc-pop,
+  .csc-float,
+  .csc-pulse-dot,
+  .csc-orbit,
   .csc-marquee-track,
+  .csc-shimmer::after,
   .csc-demo-cell {
     animation: none !important;
     transition: none !important;
   }
-  .csc-btn:hover,
-  .csc-play-card-hover:hover {
+  .csc-btn:hover {
     transform: none !important;
   }
 }

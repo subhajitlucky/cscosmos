@@ -35,10 +35,10 @@ export function HeroSearch({ totalTopics, indexedItems }: HeroSearchProps) {
         onClick={() => openGlobalSearch()}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
-        className="group flex h-14 w-full min-w-0 items-center gap-3.5 rounded-2xl border-2 border-[var(--csc-edge)] bg-[var(--csc-surface)] px-4 text-left shadow-[0_5px_0_var(--csc-edge)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_7px_0_var(--csc-edge)] focus-ring sm:px-5"
+        className="group flex h-14 w-full min-w-0 items-center gap-3.5 rounded-2xl border border-[var(--csc-line-strong)] bg-[var(--csc-glass-bg)] px-4 text-left shadow-[var(--csc-glass-shadow)] backdrop-blur-xl transition-all duration-200 hover:border-[color-mix(in_srgb,var(--csc-accent-2)_55%,var(--csc-line))] hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--csc-accent-2)_30%,transparent),0_18px_44px_-24px_color-mix(in_srgb,var(--csc-accent-2)_50%,transparent)] focus-ring sm:px-5"
       >
         <Search
-          className="h-5 w-5 shrink-0 text-[var(--csc-muted)] transition-colors group-hover:text-[var(--csc-ink)]"
+          className="h-5 w-5 shrink-0 text-[var(--csc-accent-2)] transition-transform duration-200 group-hover:scale-110"
           aria-hidden="true"
         />
         <span className="sr-only">
@@ -47,20 +47,20 @@ export function HeroSearch({ totalTopics, indexedItems }: HeroSearchProps) {
         <span className="min-w-0 flex-1 truncate text-[15px] text-[var(--csc-muted)] transition-colors group-hover:text-[var(--csc-ink)]">
           Search topics, lessons, problems…
         </span>
-        <kbd className="hidden shrink-0 items-center rounded-lg border border-[var(--csc-line)] bg-[var(--csc-surface-2)] px-2 py-1 font-mono text-[10px] font-bold text-[var(--csc-muted)] sm:inline-flex">
+        <kbd className="hidden shrink-0 items-center rounded-lg border border-[var(--csc-line-strong)] bg-[var(--csc-surface-2)] px-2 py-1 font-mono text-[10px] font-bold text-[var(--csc-muted)] sm:inline-flex">
           {shortcutLabel}
         </kbd>
       </button>
 
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-1 text-xs text-[var(--csc-muted)]">
-        <span>Try</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1 text-xs text-[var(--csc-muted)]">
+        <span className="font-semibold">Try</span>
         {HERO_SEARCH_SUGGESTIONS.map((suggestion) => (
           <button
             key={suggestion}
             type="button"
             onClick={() => openGlobalSearch(suggestion)}
             aria-label={`Search for ${suggestion}`}
-            className="rounded-sm text-[var(--csc-muted)] underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-[var(--csc-accent)] hover:decoration-[var(--csc-accent)] focus-ring"
+            className="rounded-sm font-semibold text-[var(--csc-ink)] underline decoration-[var(--csc-line-strong)] underline-offset-4 transition-colors hover:text-[var(--csc-accent-2)] hover:decoration-[var(--csc-accent-2)] focus-ring"
           >
             {suggestion}
           </button>
