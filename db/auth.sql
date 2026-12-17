@@ -55,6 +55,21 @@ CREATE TABLE IF NOT EXISTS cscosmos_certificates (
 CREATE INDEX IF NOT EXISTS cscosmos_certificates_user_idx
   ON cscosmos_certificates (user_id);
 
+-- Verified assessment credentials share cscosmos_certificates with completion
+-- certificates. Existing completion inserts keep working because the new
+-- columns are nullable or defaulted.
+ALTER TABLE cscosmos_certificates
+  ADD COLUMN IF NOT EXISTS certificate_type TEXT NOT NULL DEFAULT 'completion';
+
+ALTER TABLE cscosmos_certificates
+  ADD COLUMN IF NOT EXISTS score INTEGER;
+
+ALTER TABLE cscosmos_certificates
+  ADD COLUMN IF NOT EXISTS max_score INTEGER;
+
+ALTER TABLE cscosmos_certificates
+  ADD COLUMN IF NOT EXISTS assessment_slug TEXT;
+
 CREATE TABLE IF NOT EXISTS cscosmos_comments (
   id UUID PRIMARY KEY,
   topic_slug TEXT NOT NULL,
@@ -112,6 +127,67 @@ BEGIN
         EXECUTE format('REVOKE ALL PRIVILEGES ON SEQUENCE %I FROM %I', seq_name, role_name);
       END IF;
     END LOOP;
+  END LOOP;
+END
+$$;
+
+-- Classroom / Team Workspaces. Free and auth-gated at the application layer;
+-- browser-facing roles have no table privileges (see RLS/revoke block below).
+CREATE TABLE IF NOT EXISTS cscosmos_workspaces (
+  id UUID PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT,
+  invite_code TEXT NOT NULL UNIQUE,
+  owner_user_id BIGINT NOT NULL REFERENCES cscosmos_users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS cscosmos_workspaces_owner_idx
+  ON cscosmos_workspaces (owner_user_id);
+
+CREATE TABLE IF NOT EXISTS cscosmos_workspace_members (
+  workspace_id UUID NOT NULL REFERENCES cscosmos_workspaces(id) ON DELETE CASCADE,
+  user_id BIGINT NOT NULL REFERENCES cscosmos_users(id) ON DELETE CASCADE,
+  role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('owner', 'admin', 'member')),
+  joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (workspace_id, user_id)
+);
+
+CREATE INDEX IF NOT EXISTS cscosmos_workspace_members_user_idx
+  ON cscosmos_workspace_members (user_id);
+
+CREATE INDEX IF NOT EXISTS cscosmos_workspace_members_workspace_idx
+  ON cscosmos_workspace_members (workspace_id);
+
+CREATE TABLE IF NOT EXISTS cscosmos_workspace_assignments (
+  id UUID PRIMARY KEY,
+  workspace_id UUID NOT NULL REFERENCES cscosmos_workspaces(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  description TEXT,
+  topic_slugs TEXT[] NOT NULL DEFAULT '{}',
+  due_at TIMESTAMPTZ,
+  created_by BIGINT REFERENCES cscosmos_users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS cscosmos_workspace_assignments_workspace_idx
+  ON cscosmos_workspace_assignments (workspace_id);
+
+ALTER TABLE cscosmos_workspaces ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_workspace_members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cscosmos_workspace_assignments ENABLE ROW LEVEL SECURITY;
+
+DO $$
+DECLARE
+  role_name TEXT;
+BEGIN
+  FOR role_name IN
+    SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')
+  LOOP
+    EXECUTE format(
+      'REVOKE ALL PRIVILEGES ON TABLE cscosmos_workspaces, cscosmos_workspace_members, cscosmos_workspace_assignments FROM %I',
+      role_name
+    );
   END LOOP;
 END
 $$;

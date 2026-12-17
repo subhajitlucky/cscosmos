@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BrainCircuit, Binary, Layers, Network, ShieldAlert } from 'lucide-react';
+import { ArrowRight, BrainCircuit, Binary, Layers, Network, ShieldAlert, Sparkles } from 'lucide-react';
 import { categories, getCategoryFacets } from '@/data/interview';
 
 export const metadata: Metadata = {
@@ -23,6 +23,20 @@ export default function InterviewHubPage() {
           Pick a track. Every question is broken into steps, and every step has its own animation
           showing what happens behind the scenes — from first principles to senior-level depth.
         </p>
+        <div className="mt-6 flex justify-center">
+          <Link
+            href="/mock-interview/studio"
+            className="group inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            Open Mock Interview Studio
+            <span className="font-normal text-muted-foreground">— timed mock rounds &amp; scorecards</span>
+            <ArrowRight
+              className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
       </div>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

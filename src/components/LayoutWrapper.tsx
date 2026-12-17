@@ -6,6 +6,7 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { GlobalSearch } from './GlobalSearch';
 import { EngineWayfinder } from './EngineWayfinder';
+import { TutorDock } from './TutorDock';
 import { cn } from '../lib/utils';
 
 // Sub-sites that manage their own autonomous navigation and footer
@@ -71,6 +72,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   );
   const isEmbed =
     pathname === '/embed' || (pathname?.startsWith('/embed/') ?? false);
+  const isTutorPage =
+    pathname === '/tutor' || (pathname?.startsWith('/tutor/') ?? false);
   const showEngineWayfinder = isSelfContained && !isEmbed;
 
   return (
@@ -92,6 +95,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       {!isSelfContained && <Footer />}
+      {!isEmbed && !isTutorPage && <TutorDock />}
     </>
   );
 }

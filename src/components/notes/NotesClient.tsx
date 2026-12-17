@@ -1,0 +1,288 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import {
+  ArrowRight,
+  Download,
+  Hash,
+  NotebookPen,
+  Search,
+  X,
+} from "lucide-react";
+import {
+  NOTES_EVENT,
+  NOTES_STORAGE_KEY,
+  buildNotesExport,
+  collectTags,
+  deriveNoteEntries,
+  filterNoteEntries,
+  findRelatedEntries,
+  getNotesStats,
+  parseNotes,
+  type TopicNoteEntry,
+} from "@/lib/notes";
+import { NoteCard, tagChipClass } from "@/components/notes/NoteCard";
+
+function subscribeNotes(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(NOTES_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(NOTES_EVENT, callback);
+  };
+}
+
+function getNotesSnapshot(): string {
+  try {
+    return window.localStorage.getItem(NOTES_STORAGE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function getNotesServerSnapshot(): string {
+  return "";
+}
+
+const subscribeHydration = () => () => {};
+const getHydratedSnapshot = () => true;
+const getHydratedServerSnapshot = () => false;
+
+export function NotesClient() {
+  const hydrated = useSyncExternalStore(
+    subscribeHydration,
+    getHydratedSnapshot,
+    getHydratedServerSnapshot,
+  );
+  const raw = useSyncExternalStore(subscribeNotes, getNotesSnapshot, getNotesServerSnapshot);
+  const [query, setQuery] = useState("");
+  const [activeTag, setActiveTag] = useState<string | null>(null);
+  const [exportMessage, setExportMessage] = useState<string | null>(null);
+
+  const notes = useMemo(() => parseNotes(raw), [raw]);
+  const entries = useMemo(() => deriveNoteEntries(notes), [notes]);
+  const tags = useMemo(() => collectTags(entries), [entries]);
+  const stats = useMemo(() => getNotesStats(entries), [entries]);
+
+  const selectedTag =
+    activeTag && tags.some((item) => item.tag === activeTag) ? activeTag : null;
+  const filtered = useMemo(
+    () => filterNoteEntries(entries, { query, tag: selectedTag }),
+    [entries, query, selectedTag],
+  );
+
+  const relatedBySlug = useMemo(() => {
+    const map = new Map<string, TopicNoteEntry[]>();
+    for (const entry of filtered) {
+      map.set(entry.slug, findRelatedEntries(entry, entries));
+    }
+    return map;
+  }, [entries, filtered]);
+
+  const handleTagSelect = (tag: string) => {
+    const normalized = tag.toLowerCase();
+    setActiveTag((current) => (current === normalized ? null : normalized));
+  };
+
+  const clearFilters = () => {
+    setQuery("");
+    setActiveTag(null);
+  };
+
+  const handleExport = () => {
+    try {
+      const exportNotes: Record<string, string> = {};
+      for (const entry of entries) exportNotes[entry.slug] = entry.text;
+      const payload = buildNotesExport(exportNotes);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `cscosmos-notes-${payload.exportedAt.slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setExportMessage(
+        `Exported ${entries.length} ${entries.length === 1 ? "note" : "notes"} as JSON.`,
+      );
+    } catch {
+      setExportMessage("Could not export notes in this browser.");
+    }
+  };
+
+  if (!hydrated) {
+    return (
+      <div className="glass-card rounded-2xl p-8 text-sm text-muted-foreground">
+        Loading your notes…
+      </div>
+    );
+  }
+
+  if (entries.length === 0) {
+    return (
+      <div className="glass-card rounded-2xl p-10 text-center">
+        <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-secondary/50 text-muted-foreground">
+          <NotebookPen className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <p className="mt-4 text-lg font-semibold text-foreground">No notes yet</p>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+          Open any topic and write a summary, gotcha, or question in its Notes panel. Add
+          #tags to organize your notes here.
+        </p>
+        <Link
+          href="/topics"
+          className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          Browse topics
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    );
+  }
+
+  const statItems = [
+    { label: "Notes", value: stats.noteCount },
+    { label: "Topics", value: stats.topicCount },
+    { label: "Tags", value: stats.tagCount },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <dl className="grid grid-cols-3 gap-3 sm:gap-4">
+        {statItems.map((item) => (
+          <div key={item.label} className="glass-card p-4 sm:p-5">
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              {item.label}
+            </dt>
+            <dd className="mt-1 text-2xl font-extrabold tabular-nums text-foreground sm:text-3xl">
+              {item.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <section
+        aria-label="Search and filter notes"
+        className="glass-card space-y-4 p-4 sm:p-5"
+      >
+        <div className="relative">
+          <label htmlFor="notes-search" className="sr-only">
+            Search notes
+          </label>
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <input
+            id="notes-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search titles, notes, and #tags…"
+            autoComplete="off"
+            spellCheck={false}
+            className="h-11 w-full rounded-xl border border-border bg-background pl-10 pr-10 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-foreground/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&::-webkit-search-cancel-button]:appearance-none"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          ) : null}
+        </div>
+
+        {tags.length > 0 ? (
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Filter notes by tag"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveTag(null)}
+              aria-pressed={selectedTag === null}
+              className={tagChipClass(selectedTag === null)}
+            >
+              All
+            </button>
+            {tags.map(({ tag, count }) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => handleTagSelect(tag)}
+                aria-pressed={selectedTag === tag}
+                className={tagChipClass(selectedTag === tag)}
+              >
+                <Hash className="h-3 w-3" aria-hidden="true" />
+                {tag}
+                <span className="font-normal tabular-nums opacity-70">{count}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="text-xs text-muted-foreground">
+            Add #tags inside your notes to filter them here.
+          </p>
+        )}
+
+        <div className="flex flex-col gap-3 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground" aria-live="polite">
+            Showing <span className="font-semibold text-foreground">{filtered.length}</span> of{" "}
+            {entries.length} {entries.length === 1 ? "note" : "notes"} · {stats.wordCount}{" "}
+            {stats.wordCount === 1 ? "word" : "words"}
+          </p>
+          <button
+            type="button"
+            onClick={handleExport}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Export notes JSON
+          </button>
+        </div>
+        {exportMessage ? (
+          <p role="status" className="text-xs text-muted-foreground">
+            {exportMessage}
+          </p>
+        ) : null}
+      </section>
+
+      {filtered.length === 0 ? (
+        <div className="glass-card rounded-2xl p-10 text-center">
+          <p className="text-base font-semibold text-foreground">No notes match your filters</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Try a different search term or clear the active tag.
+          </p>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="mt-5 inline-flex h-10 items-center justify-center rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {filtered.map((entry) => (
+            <li key={entry.slug} className="h-full">
+              <NoteCard
+                entry={entry}
+                related={relatedBySlug.get(entry.slug) ?? []}
+                activeTag={selectedTag}
+                onTagSelect={handleTagSelect}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

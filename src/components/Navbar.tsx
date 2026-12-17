@@ -7,14 +7,14 @@ import { ThemeToggle } from "./ThemeToggle";
 import { GlobalSearchTrigger } from "./GlobalSearch";
 import { Logo } from "./Logo";
 import {
+    Award,
     BookOpen,
+    FileText,
     Github,
-    HeartHandshake,
-    Info,
     LineChart,
     Map,
     Menu,
-    MessageSquare,
+    Target,
     X,
     type LucideIcon,
 } from "lucide-react";
@@ -29,11 +29,11 @@ type PrimaryLink = {
 
 const PRIMARY_LINKS: PrimaryLink[] = [
     { href: "/topics", label: "Topics", icon: BookOpen },
-    { href: "/interview", label: "Interview", icon: MessageSquare },
     { href: "/roadmap", label: "Roadmap", icon: Map },
+    { href: "/mastery", label: "Mastery", icon: Target },
+    { href: "/assessments", label: "Assessments", icon: Award },
+    { href: "/notes", label: "Notes", icon: FileText },
     { href: "/progress", label: "Progress", icon: LineChart },
-    { href: "/about", label: "About", icon: Info },
-    { href: "/support", label: "Support", icon: HeartHandshake },
 ];
 
 export function Navbar() {

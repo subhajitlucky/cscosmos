@@ -10,20 +10,44 @@ export function isValidCertificateId(value: string): boolean {
   return UUID_REGEX.test(value);
 }
 
+export type PublicCertificateType = "completion" | "assessment";
+
 export interface PublicCertificate {
   id: string;
   title: string;
   completedCount: number;
   issuedAt: string;
   verified: true;
+  certificateType: PublicCertificateType;
+  score: number | null;
+  maxScore: number | null;
+  assessmentSlug: string | null;
 }
 
-export function toPublicCertificate(row: {
+export interface CertificateRowInput {
   id: string;
   title: string;
   completed_count: number | string;
   issued_at: Date | string;
-}): PublicCertificate | null {
+  certificate_type?: string | null;
+  score?: number | string | null;
+  max_score?: number | string | null;
+  assessment_slug?: string | null;
+}
+
+function parseOptionalInteger(value: unknown): number | null {
+  if (value === null || value === undefined) return null;
+  const parsed =
+    typeof value === "number"
+      ? value
+      : typeof value === "string" && value.trim() !== ""
+        ? Number(value)
+        : Number.NaN;
+  if (!Number.isFinite(parsed) || !Number.isInteger(parsed) || parsed < 0) return null;
+  return parsed;
+}
+
+export function toPublicCertificate(row: CertificateRowInput): PublicCertificate | null {
   const issued = row.issued_at instanceof Date ? row.issued_at : new Date(row.issued_at);
   if (Number.isNaN(issued.getTime())) return null;
 
@@ -31,12 +55,28 @@ export function toPublicCertificate(row: {
     typeof row.completed_count === "number" ? row.completed_count : Number(row.completed_count);
   if (!Number.isFinite(completedCount) || completedCount < 0) return null;
 
+  const certificateType: PublicCertificateType =
+    row.certificate_type === "assessment" ? "assessment" : "completion";
+
+  const score = certificateType === "assessment" ? parseOptionalInteger(row.score) : null;
+  const maxScore = certificateType === "assessment" ? parseOptionalInteger(row.max_score) : null;
+  const assessmentSlug =
+    certificateType === "assessment" &&
+    typeof row.assessment_slug === "string" &&
+    row.assessment_slug.trim().length > 0
+      ? row.assessment_slug.trim()
+      : null;
+
   return {
     id: row.id,
     title: row.title,
     completedCount,
     issuedAt: issued.toISOString(),
     verified: true,
+    certificateType,
+    score,
+    maxScore,
+    assessmentSlug,
   };
 }
 
@@ -68,13 +108,9 @@ export async function GET(
   }
 
   try {
-    const result = await getPool().query<{
-      id: string;
-      title: string;
-      completed_count: number;
-      issued_at: Date | string;
-    }>(
-      `SELECT id, title, completed_count, issued_at
+    const result = await getPool().query<CertificateRowInput>(
+      `SELECT id, title, completed_count, issued_at,
+              certificate_type, score, max_score, assessment_slug
        FROM cscosmos_certificates
        WHERE id = $1`,
       [id]

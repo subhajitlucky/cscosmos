@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Award, FileText, Target } from "lucide-react";
 import { ProgressDashboard } from "@/components/learning/ProgressDashboard";
 import {
   ProgressOverview,
@@ -20,7 +21,15 @@ export default async function ProgressPage() {
   const user = await getSessionUser();
   let leaderboardOptIn = false;
   let completed = 0;
-  let certificates: Array<{ id: string; title: string; issued_at: string }> = [];
+  let certificates: Array<{
+    id: string;
+    title: string;
+    issued_at: string;
+    certificate_type?: string | null;
+    score?: number | null;
+    max_score?: number | null;
+    assessment_slug?: string | null;
+  }> = [];
 
   if (user && isDatabaseConfigured()) {
     const [userResult, learningResult, certificateResult] = await Promise.all([
@@ -32,8 +41,17 @@ export default async function ProgressPage() {
         "SELECT completed FROM cscosmos_learning WHERE user_id = $1",
         [user.id]
       ),
-      getPool().query<{ id: string; title: string; issued_at: string }>(
-        `SELECT id, title, issued_at FROM cscosmos_certificates
+      getPool().query<{
+        id: string;
+        title: string;
+        issued_at: string;
+        certificate_type: string | null;
+        score: number | null;
+        max_score: number | null;
+        assessment_slug: string | null;
+      }>(
+        `SELECT id, title, issued_at, certificate_type, score, max_score, assessment_slug
+         FROM cscosmos_certificates
          WHERE user_id = $1 ORDER BY issued_at DESC`,
         [user.id]
       ),
@@ -76,6 +94,33 @@ export default async function ProgressPage() {
             </div>
           )}
         </header>
+
+        <nav
+          aria-label="Learning tools"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <Link
+            href="/mastery"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
+          >
+            <Target className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
+            Mastery &amp; daily plan
+          </Link>
+          <Link
+            href="/assessments"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
+          >
+            <Award className="h-3.5 w-3.5 text-amber-700 dark:text-amber-300" aria-hidden="true" />
+            Verified assessments
+          </Link>
+          <Link
+            href="/notes"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card/60 px-4 text-xs font-semibold text-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/50 focus-ring"
+          >
+            <FileText className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            Notes knowledge base
+          </Link>
+        </nav>
 
         <ProgressOverview loggedIn={Boolean(user)} />
 

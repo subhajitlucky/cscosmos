@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { TimerReset } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Sparkles, TimerReset } from "lucide-react";
 import { MockInterview } from "@/components/learning/MockInterview";
 
 export const metadata: Metadata = {
@@ -25,6 +26,37 @@ export default function MockInterviewPage() {
             mental model and score yourself honestly.
           </p>
         </header>
+
+        <Link
+          href="/mock-interview/studio"
+          className="glass-card card-hover group flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <div className="flex min-w-0 items-start gap-3">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
+                New · Free · Local-first
+              </p>
+              <h2 className="mt-1 text-lg font-semibold text-foreground">
+                Mock Interview Studio
+              </h2>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                Role-based tracks, coding / system design / behavioral rounds, a real countdown,
+                anchored self-scoring rubrics and shareable reports — stored in your browser, no
+                account needed.
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-foreground px-4 text-xs font-semibold text-background transition-opacity group-hover:opacity-90">
+            Open Mock Interview Studio
+            <ArrowRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+          </span>
+        </Link>
 
         <MockInterview />
       </div>
