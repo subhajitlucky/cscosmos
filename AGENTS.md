@@ -11,6 +11,14 @@ Welcome agent! This file defines the guidelines, architecture conventions, and v
 
 ---
 
+## 🎨 Admin & Design Preferences
+- **"Admin" means the human owner of this repository (the user)** — not a user role, account type, or dashboard.
+- Admin explicitly loves the current dark/night theme UI/UX and called it their favourite night theme. Preserve the current Lumen dark-first design and keep building on it; do not replace or regress it unless Admin explicitly asks.
+- Keep the light theme supported, and keep the solid-accent, no-color-gradient visual direction.
+- For future database-backed work, Admin has authorized using their Neon database connected to this Vercel project (via `DATABASE_URL` / `DATABASE_SSL`). Prefer the existing `src/lib/db.ts` pool; local-first features should still degrade gracefully when the database is not configured.
+
+---
+
 ## 📂 Key File Locations
 
 | Path | Purpose |
