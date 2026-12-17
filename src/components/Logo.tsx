@@ -45,7 +45,7 @@ export function LogoMark({ className }: { className?: string }) {
         strokeLinecap="round"
         opacity="0.55"
       />
-      <circle cx="16" cy="16" r="2.15" style={{ fill: "var(--csc-accent)" }} />
+      <circle cx="16" cy="16" r="2.15" style={{ fill: "var(--csc-coral)" }} />
       <circle cx="24.2" cy="10.1" r="1.3" className="fill-background" />
     </svg>
   );

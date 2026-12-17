@@ -70,19 +70,19 @@ export function MiniLessonDemo() {
   return (
     <section
       aria-label="Interactive binary search demo"
-      className="csc-surface relative w-full p-5 sm:p-6"
+      className="csc-play-card relative w-full p-5 sm:p-6"
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 text-xs font-bold text-[var(--csc-accent)]">
-          <span className="h-2 w-2 rounded-full bg-[var(--csc-accent)]" aria-hidden="true" />
-          Interactive preview
+        <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[var(--csc-accent)]">
+          <span className="h-2 w-2 rounded-sm bg-[var(--csc-coral)]" aria-hidden="true" />
+          Try it now
         </span>
         <span className="font-mono text-[11px] text-[var(--csc-muted)]">
           Binary search · {state.comparisons}/3 comparisons
         </span>
       </div>
 
-      <h2 className="mt-3 text-[1.35rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--csc-ink)] sm:text-[1.5rem]">
+      <h2 className="display mt-3 text-[1.5rem] leading-[1.12] text-[var(--csc-ink)] sm:text-[1.7rem]">
         Can you find <span className="text-primary">23</span> in three checks?
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-[var(--csc-muted)]">
@@ -103,19 +103,19 @@ export function MiniLessonDemo() {
               <span
                 aria-label={`Index ${index}, value ${value}`}
                 className={cn(
-                  'csc-demo-cell flex h-10 w-full items-center justify-center rounded-xl border text-[13px] font-bold tabular-nums sm:h-11 sm:text-sm',
+                  'csc-demo-cell flex h-10 w-full items-center justify-center rounded-lg border-2 text-[13px] font-extrabold tabular-nums sm:h-11 sm:text-sm',
                   isFound &&
-                    'csc-pop border-transparent bg-[var(--csc-accent)] text-[var(--csc-accent-ink)] shadow-[0_8px_18px_-8px_var(--csc-accent)]',
+                    'csc-pop border-[var(--csc-edge)] bg-[var(--csc-green)] text-[var(--csc-green-ink)] shadow-[0_3px_0_var(--csc-edge)]',
                   isLastMid &&
-                    'border-[var(--csc-accent)] bg-[var(--csc-accent-soft)] text-[var(--csc-accent)]',
+                    'border-[var(--csc-edge)] bg-[var(--csc-yellow)] text-[#18231c] shadow-[0_3px_0_var(--csc-edge)]',
                   !isFound &&
                     !isLastMid &&
                     inRange &&
-                    'border-[var(--csc-line)] bg-[var(--csc-surface)] text-[var(--csc-ink)]',
+                    'border-[var(--csc-line-strong)] bg-[var(--csc-surface)] text-[var(--csc-ink)]',
                   !isFound &&
                     !isLastMid &&
                     !inRange &&
-                    'border-transparent bg-[var(--csc-surface-2)] text-[var(--csc-muted)] opacity-45'
+                    'border-transparent bg-[var(--csc-surface-2)] text-[var(--csc-muted)] opacity-50'
                 )}
               >
                 {value}
@@ -132,10 +132,10 @@ export function MiniLessonDemo() {
         role="status"
         aria-live="polite"
         className={cn(
-          'mt-4 flex min-h-[3.25rem] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13px] leading-relaxed',
+          'mt-4 flex min-h-[3.25rem] items-center gap-2.5 rounded-xl border-2 px-3.5 py-2.5 text-[13px] font-medium leading-relaxed',
           state.found
-            ? 'border-[color-mix(in_srgb,var(--csc-accent)_30%,transparent)] bg-[var(--csc-accent-soft)] text-[var(--csc-ink)]'
-            : 'border-[var(--csc-line)] bg-[var(--csc-surface-2)] text-[var(--csc-muted)]'
+            ? 'border-[color-mix(in_srgb,var(--csc-green)_55%,transparent)] bg-[color-mix(in_srgb,var(--csc-green)_18%,var(--csc-surface))] text-[var(--csc-ink)]'
+            : 'border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-yellow)_24%,var(--csc-surface))] text-[var(--csc-ink)]'
         )}
       >
         {state.found ? (
@@ -151,7 +151,7 @@ export function MiniLessonDemo() {
           type="button"
           onClick={() => setState(INITIAL_STATE)}
           disabled={state.comparisons === 0}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold text-[var(--csc-muted)] transition-colors hover:bg-[var(--csc-surface-2)] hover:text-[var(--csc-ink)] disabled:cursor-not-allowed disabled:opacity-40 focus-ring"
+          className="csc-btn csc-btn-ghost h-10 min-h-0 px-3.5 text-xs disabled:cursor-not-allowed disabled:opacity-40"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           Reset

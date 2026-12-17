@@ -38,12 +38,12 @@ export function ContinueLearning() {
   return (
     <article className="csc-surface flex h-full flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-4">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--csc-accent-soft)] text-[var(--csc-accent)]">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--csc-edge)] bg-[var(--csc-yellow)] text-[#18231c] shadow-[0_3px_0_var(--csc-edge)]">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
           <p className="text-xs font-bold text-[var(--csc-muted)]">
-            {isContinue ? "Continue learning" : "Pick up a first lesson"}
+            {isContinue ? "Continue learning" : "Start your first lesson"}
           </p>
           <p className="mt-1 line-clamp-2 text-sm font-extrabold leading-snug text-foreground">
             {topic.name}

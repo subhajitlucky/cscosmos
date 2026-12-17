@@ -35,7 +35,7 @@ export function HeroSearch({ totalTopics, indexedItems }: HeroSearchProps) {
         onClick={() => openGlobalSearch()}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
-        className="group flex h-14 w-full min-w-0 items-center gap-3.5 rounded-2xl border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface)_78%,transparent)] px-4 text-left shadow-[0_18px_44px_-32px_rgba(2,6,23,0.65)] backdrop-blur-xl transition-all duration-300 hover:border-[color-mix(in_srgb,var(--csc-accent)_45%,var(--csc-line))] hover:shadow-[0_18px_46px_-26px_var(--csc-glow)] focus-ring sm:px-5"
+        className="group flex h-14 w-full min-w-0 items-center gap-3.5 rounded-2xl border-2 border-[var(--csc-edge)] bg-[var(--csc-surface)] px-4 text-left shadow-[0_5px_0_var(--csc-edge)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_7px_0_var(--csc-edge)] focus-ring sm:px-5"
       >
         <Search
           className="h-5 w-5 shrink-0 text-[var(--csc-muted)] transition-colors group-hover:text-[var(--csc-ink)]"
@@ -47,12 +47,12 @@ export function HeroSearch({ totalTopics, indexedItems }: HeroSearchProps) {
         <span className="min-w-0 flex-1 truncate text-[15px] text-[var(--csc-muted)] transition-colors group-hover:text-[var(--csc-ink)]">
           Search topics, lessons, problems…
         </span>
-        <kbd className="hidden shrink-0 items-center rounded-lg border border-[var(--csc-line)] bg-[color-mix(in_srgb,var(--csc-surface-2)_70%,transparent)] px-2 py-1 font-mono text-[10px] font-medium text-[var(--csc-muted)] sm:inline-flex">
+        <kbd className="hidden shrink-0 items-center rounded-lg border border-[var(--csc-line)] bg-[var(--csc-surface-2)] px-2 py-1 font-mono text-[10px] font-bold text-[var(--csc-muted)] sm:inline-flex">
           {shortcutLabel}
         </kbd>
       </button>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1 text-xs text-[var(--csc-muted)]">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-1 text-xs text-[var(--csc-muted)]">
         <span>Try</span>
         {HERO_SEARCH_SUGGESTIONS.map((suggestion) => (
           <button
