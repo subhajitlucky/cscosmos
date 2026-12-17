@@ -31,7 +31,7 @@ const TOPIC_OVERRIDES: Record<string, Partial<TopicMeta>> = {
   'html-cosmos': {
     difficulty: 'beginner',
     estimatedMinutes: 30,
-    tags: ['html', 'accessibility', 'semantics'],
+    tags: ['html', 'accessibility', 'semantics', 'forms', 'validation'],
     related: ['css-cosmos', 'browseruniverse', 'webprotocols'],
   },
   'css-cosmos': {
@@ -78,7 +78,7 @@ const TOPIC_OVERRIDES: Record<string, Partial<TopicMeta>> = {
   reactcosmos: {
     difficulty: 'intermediate',
     estimatedMinutes: 55,
-    tags: ['react', 'fiber', 'hooks'],
+    tags: ['react', 'fiber', 'hooks', 'state-management', 'redux', 'tanstack-query'],
     prerequisites: ['jsviz'],
     related: ['nextjscosmos', 'sveltecosmos', 'vuecosmos'],
   },
@@ -165,7 +165,7 @@ const TOPIC_OVERRIDES: Record<string, Partial<TopicMeta>> = {
   mqviz: {
     difficulty: 'advanced',
     estimatedMinutes: 55,
-    tags: ['kafka', 'queues', 'streaming'],
+    tags: ['kafka', 'queues', 'streaming', 'background-jobs', 'cron', 'scheduling'],
     related: ['microservicesviz', 'systemdesignviz', 'synccosmos'],
   },
   authviz: {

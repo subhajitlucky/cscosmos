@@ -13586,11 +13586,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/fullstack/ai-integration</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://cscosmos.vercel.app/fullstack/apiviz</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -13684,11 +13679,6 @@
     <loc>https://cscosmos.vercel.app/fullstack/apiviz/playground</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/fullstack/background-jobs</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/browseruniverse</loc>
@@ -14769,16 +14759,6 @@
     <loc>https://cscosmos.vercel.app/fullstack/fastapicosmos/learn/pydantic-v2-rust-core</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/fullstack/forms-validation</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/fullstack/fullstack-architecture</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/golangviz</loc>
@@ -18446,11 +18426,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/fullstack/product-integrations</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://cscosmos.vercel.app/fullstack/reactcosmos</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -20629,11 +20604,6 @@
     <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/fullstack/state-management-data-fetching</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/sveltecosmos</loc>

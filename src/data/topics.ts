@@ -71,8 +71,6 @@ export const topics: Topic[] = [
     // Core: Frontend Engineering
     createTopic("React Visualizer (Hooks, Reconciliation)", "fullstack", { status: 'active', slug: 'reactcosmos', curriculumTags: ['core', 'frontend'] }),
     createTopic("Next.js Visualizer (Routing, SSR, RSC)", "fullstack", { status: 'active', slug: 'nextjscosmos', curriculumTags: ['core', 'frontend'] }),
-    createTopic("State Management & Data Fetching (Redux, TanStack Query)", "fullstack", { slug: 'state-management-data-fetching', curriculumTags: ['core', 'frontend'] }),
-    createTopic("Forms & Validation (React Hook Form, Zod)", "fullstack", { slug: 'forms-validation', curriculumTags: ['core', 'frontend'] }),
     createTopic("Performance & Core Web Vitals (LCP, INP, CLS)", "fullstack", { slug: 'web-performance', curriculumTags: ['core', 'frontend'] }),
     createTopic("Build Tools & Monorepos (Vite, Turbopack, pnpm)", "fullstack", { slug: 'build-tools-monorepos', curriculumTags: ['core', 'frontend'] }),
     createTopic("Testing & Quality Engineering (TDD, BDD, Property-Based)", "fullstack", { slug: 'testing', curriculumTags: ['core', 'frontend'] }),
@@ -84,13 +82,7 @@ export const topics: Topic[] = [
     createTopic("MongoDB Visualizer (Documents, Aggregation)", "fullstack", { status: 'active', slug: 'mongocosmos', curriculumTags: ['core', 'backend'] }),
     createTopic("Redis Visualizer (Caching, Data Structures)", "fullstack", { status: 'active', slug: 'redisviz', curriculumTags: ['core', 'backend'] }),
     createTopic("ORM & Database Migrations (Prisma, Drizzle)", "fullstack", { slug: 'orm-migrations', curriculumTags: ['core', 'backend'] }),
-    createTopic("Background Jobs & Scheduling (Queues, Cron)", "fullstack", { slug: 'background-jobs', curriculumTags: ['core', 'backend'] }),
     createTopic("Real-Time Web (WebSockets, SSE, Presence)", "fullstack", { slug: 'real-time-web', curriculumTags: ['core', 'backend'] }),
-
-    // Core: Architecture & Product
-    createTopic("Fullstack Architecture (Monolith, API Gateway, Caching)", "fullstack", { slug: 'fullstack-architecture', curriculumTags: ['core', 'architecture'] }),
-    createTopic("Product Integrations (Payments, Email, Uploads, Search)", "fullstack", { slug: 'product-integrations', curriculumTags: ['core', 'architecture'] }),
-    createTopic("AI Integration for Web Apps (LLM APIs, RAG, Guardrails)", "fullstack", { slug: 'ai-integration', curriculumTags: ['core', 'architecture'] }),
 
     // Electives
     createTopic("Vue Visualizer (Reactivity, Templates)", "fullstack", { status: 'active', slug: 'vuecosmos', curriculumTags: ['elective', 'frontend'] }),

@@ -136,7 +136,7 @@ export const ROLE_ROADMAPS: RoleRoadmap[] = [
         level: 'Advanced',
         name: 'Full-Stack Web, State & Performance',
         summary: 'Master server-side rendering, streaming, client-server data synchronization, and security.',
-        slugs: ['nextjscosmos', 'state-management-data-fetching', 'forms-validation', 'websecurity', 'testing', 'apiviz'],
+        slugs: ['nextjscosmos', 'web-performance', 'websecurity', 'testing', 'apiviz'],
       },
       {
         stageIndex: 4,

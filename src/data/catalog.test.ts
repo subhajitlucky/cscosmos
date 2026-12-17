@@ -72,9 +72,23 @@ describe('fullstack curriculum split', () => {
     )
   })
 
-  it('keeps 24 core topics and 6 electives', () => {
-    expect(owned.filter((topic) => topic.curriculumTags?.includes('core'))).toHaveLength(24)
+  it('keeps 18 core topics and 6 electives', () => {
+    expect(owned.filter((topic) => topic.curriculumTags?.includes('core'))).toHaveLength(18)
     expect(owned.filter((topic) => topic.curriculumTags?.includes('elective'))).toHaveLength(6)
+  })
+
+  it('retires merged and removed fullstack entries', () => {
+    const retired = [
+      'state-management-data-fetching',
+      'forms-validation',
+      'background-jobs',
+      'fullstack-architecture',
+      'product-integrations',
+      'ai-integration',
+    ]
+    for (const slug of retired) {
+      expect(topics.some((topic) => topic.slug === slug)).toBe(false)
+    }
   })
 
   it('tags every owned topic as exactly one of core or elective', () => {

@@ -6,7 +6,7 @@ import { getCatalog } from '@/lib/catalog-server';
 export const metadata: Metadata = {
   title: 'Skill Atlas - CSCosmos',
   description:
-    'Explore the CSCosmos curriculum as an interactive knowledge graph: 258 computer science modules across 8 disciplines with prerequisites, connected live lessons, progress rings, and generated paths.',
+    'Explore the CSCosmos curriculum as an interactive knowledge graph: 252 computer science modules across 8 disciplines with prerequisites, connected live lessons, progress rings, and generated paths.',
   alternates: { canonical: '/atlas' },
 };
 

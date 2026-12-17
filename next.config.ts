@@ -107,6 +107,22 @@ canonicalRedirects.push({
   permanent: true,
 });
 
+// Fullstack catalog cleanup (2026-12-17): retired coming-soon entries redirect
+// to the topic/domain that now owns their scope.
+const fullstackLegacyRedirects = [
+  ['state-management-data-fetching', '/fullstack/reactcosmos'],
+  ['forms-validation', '/fullstack/html-cosmos'],
+  ['background-jobs', '/advanced/mqviz'],
+  ['fullstack-architecture', '/advanced/systemdesignviz'],
+  ['ai-integration', '/ai/aicosmos'],
+  ['product-integrations', '/fullstack'],
+].flatMap(([oldSlug, destination]) => [
+  { source: `/fullstack/${oldSlug}`, destination, permanent: true },
+  { source: `/fullstack/${oldSlug}/:path*`, destination, permanent: true },
+]);
+
+canonicalRedirects.push(...fullstackLegacyRedirects);
+
 const seenEnginePaths = new Set<string>();
 
 for (const route of engineRoutes) {

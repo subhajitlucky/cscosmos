@@ -66,8 +66,8 @@ test.describe('advanced learning flows', () => {
       'href',
       '/dsa/red-black-tree-balancing-rules',
     );
-    await page.getByRole('button', { name: /All 258/i }).click();
-    await expect(page.getByText(/258 nodes · 8 disciplines/i)).toBeVisible();
+    await page.getByRole('button', { name: /All 252/i }).click();
+    await expect(page.getByText(/252 nodes · 8 disciplines/i)).toBeVisible();
   });
 
   test('planned topic blueprint exposes a live fast-track', async ({ page }) => {
@@ -82,5 +82,23 @@ test.describe('advanced learning flows', () => {
       /\/tutor\?topic=red-black-tree-balancing-rules/,
     );
     await expect(page.getByRole('heading', { name: 'How this module will teach it.' })).toBeVisible();
+  });
+
+  test('retired fullstack slugs redirect to their merged parents', async ({ page }) => {
+    const redirects: [string, string][] = [
+      ['/fullstack/state-management-data-fetching', '/fullstack/reactcosmos'],
+      ['/fullstack/forms-validation', '/fullstack/html-cosmos'],
+      ['/fullstack/background-jobs', '/advanced/mqviz'],
+      ['/fullstack/fullstack-architecture', '/advanced/systemdesignviz'],
+      ['/fullstack/ai-integration', '/ai/aicosmos'],
+      ['/fullstack/product-integrations', '/fullstack'],
+    ];
+    for (const [source, destination] of redirects) {
+      const response = await page.request.get(source, { maxRedirects: 0 });
+      expect(response.status(), source).toBe(308);
+      expect(response.headers().location, source).toContain(destination);
+    }
+    const missing = await page.request.get('/fullstack/not-a-topic', { maxRedirects: 0 });
+    expect(missing.status()).toBe(404);
   });
 });
