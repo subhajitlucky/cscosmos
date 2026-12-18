@@ -176,7 +176,7 @@ export function Lab() {
                 </p>
               </div>
               <Link
-                href="/rustviz/concepts/016-the-stack-and-heap"
+                href="/rustviz/concepts/stack-vs-heap-memory"
                 className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
                 Lesson 16: Stack &amp; Heap →
@@ -198,10 +198,10 @@ export function Lab() {
                 </p>
               </div>
               <Link
-                href="/rustviz/concepts/019-aliasing-xor-mutability"
+                href="/rustviz/concepts/aliasing-xor-mutability"
                 className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
-                Lesson 19: Aliasing Law →
+                Lesson 23: Aliasing Law →
               </Link>
             </div>
             <BorrowCheckerVisualizer />
@@ -242,10 +242,10 @@ export function Lab() {
                 </p>
               </div>
               <Link
-                href="/rustviz/concepts/079-box-unique-heap-allocation"
+                href="/rustviz/concepts/box-heap-allocation"
                 className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
-                Lesson 79: Box Pointers →
+                Lesson 80: Box Pointers →
               </Link>
             </div>
             <SmartPointerVisualizer />
@@ -264,7 +264,7 @@ export function Lab() {
                 </p>
               </div>
               <Link
-                href="/rustviz/concepts/089-fearless-concurrency-threads"
+                href="/rustviz/concepts/os-threads-and-thread-spawn"
                 className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
                 Lesson 89: Threads &amp; Concurrency →

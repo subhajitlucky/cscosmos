@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, Server, Layers, Activity, BookOpen, Menu, X, GitFork, Cpu } from 'lucide-react';
+import { ArrowLeft, Server, Layers, Activity, BookOpen, Menu, X, GitFork, Cpu, TrainFront, BookMarked } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Navbar() {
@@ -14,6 +14,8 @@ export function Navbar() {
     { label: 'Concept Map', href: '/fastapicosmos/learn', icon: BookOpen },
     { label: 'DI Graph Lab', href: '/fastapicosmos/di-graph', icon: GitFork },
     { label: 'AsyncIO Lab', href: '/fastapicosmos/async-lab', icon: Activity },
+    { label: 'Drills', href: '/fastapicosmos/problems', icon: TrainFront },
+    { label: 'Cheatsheet', href: '/fastapicosmos/cheatsheet', icon: BookMarked },
     { label: 'Architecture', href: '/fastapicosmos/about', icon: Layers },
   ];
 
@@ -45,7 +47,7 @@ export function Navbar() {
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden md:flex items-center gap-0.5 lg:gap-1">
           {navLinks.map((item) => {
             const isActive = pathname === item.href || (item.href !== '/fastapicosmos' && pathname?.startsWith(item.href));
             const Icon = item.icon;
@@ -53,7 +55,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all ${
+                className={`flex items-center gap-1.5 px-2.5 lg:px-3.5 py-1.5 rounded-md text-[11px] lg:text-xs font-medium whitespace-nowrap transition-all ${
                   isActive
                     ? 'bg-[var(--fastapi-teal-10)] text-[var(--fastapi-teal-text)] border border-[var(--fastapi-border)]'
                     : 'text-[var(--fastapi-muted)] hover:text-[var(--fastapi-text)] hover:bg-[var(--fastapi-surface)]'

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme as useCSCosmosTheme } from '@/context/useTheme';
-import { Atom, Map, FlaskConical, Info, Moon, Sun, ArrowLeft } from 'lucide-react';
+import { Atom, Map, FlaskConical, Info, Moon, Sun, ArrowLeft, Stethoscope } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 const Navbar = () => {
@@ -20,6 +20,7 @@ const Navbar = () => {
     { path: '/reactcosmos', label: 'Nexus', icon: Atom },
     { path: '/reactcosmos/learn', label: 'Pathway', icon: Map },
     { path: '/reactcosmos/playground', label: 'Lab', icon: FlaskConical },
+    { path: '/reactcosmos/problems', label: 'Clinic', icon: Stethoscope },
     { path: '/reactcosmos/about', label: 'About', icon: Info },
   ];
 
@@ -53,6 +54,7 @@ const Navbar = () => {
                 <Link
                   key={item.path}
                   href={item.path}
+                  aria-label={item.label}
                   className={cn(
                     "flex items-center gap-2 px-3 py-1.5 rounded-md text-[13px] font-medium transition-all",
                     isActive

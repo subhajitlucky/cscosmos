@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { MainLayout } from '@/components/visualizers/tsviz/layouts/MainLayout';
 import { Home } from '@/components/visualizers/tsviz/pages/Home';
 import { Concepts } from '@/components/visualizers/tsviz/pages/Concepts';
+import { Learn } from '@/components/visualizers/tsviz/pages/Learn';
 import { Topic } from '@/components/visualizers/tsviz/pages/Topic';
 import { Problems } from '@/components/visualizers/tsviz/pages/Problems';
 import { ProblemDetail } from '@/components/visualizers/tsviz/pages/ProblemDetail';
@@ -49,6 +50,7 @@ function generateAllStaticParams() {
 
     return [
         { slug: [] },
+        { slug: ['learn'] },
         { slug: ['concepts'] },
         ...conceptParams,
         { slug: ['problems'] },
@@ -69,6 +71,14 @@ export async function generateMetadata({
 
     if (segments.length === 0) {
         return pageMetadata(TOPIC_NAME, TOPIC_DESCRIPTION, '');
+    }
+
+    if (first === 'learn' && segments.length === 1) {
+        return pageMetadata(
+            `TypeScript Blueprint Learning Path (${concepts.length} Annotated Lessons) - CSCosmos`,
+            'Follow a three-phase TypeScript drafting curriculum with review progress and phase-gate checks.',
+            '/learn',
+        );
     }
 
     if (first === 'concepts' && segments.length === 1) {
@@ -132,6 +142,9 @@ export default async function TsVizAppPage({
 
     if (segments.length === 0) {
         content = <Home />;
+    } else if (first === 'learn') {
+        if (segments.length !== 1) notFound();
+        content = <Learn />;
     } else if (first === 'concepts') {
         if (segments.length > 2) notFound();
         if (segments.length === 2) {

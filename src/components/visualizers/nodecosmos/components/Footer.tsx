@@ -20,6 +20,9 @@ export function Footer() {
           <Link href="/nodecosmos/concepts" className="hover:text-foreground transition-colors">
             Concepts
           </Link>
+          <Link href="/nodecosmos/learn" className="hover:text-foreground transition-colors">
+            Learn
+          </Link>
           <Link href="/nodecosmos/lab" className="hover:text-foreground transition-colors">
             Lab
           </Link>

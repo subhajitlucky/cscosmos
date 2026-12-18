@@ -11,7 +11,8 @@ import {
   Menu, 
   X,
   ArrowLeft,
-  Flame
+  Flame,
+  Route as RouteIcon
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
@@ -25,6 +26,12 @@ export function Navbar() {
       href: '/rustviz/concepts', 
       icon: BookOpen,
       badge: '100 Lessons'
+    },
+    { 
+      name: 'Path', 
+      href: '/rustviz/learn', 
+      icon: RouteIcon,
+      badge: '4 Stages'
     },
     { 
       name: 'Lab', 
@@ -49,6 +56,9 @@ export function Navbar() {
   const isLinkActive = (href: string) => {
     if (href === '/rustviz/concepts') {
       return pathname.startsWith('/rustviz/concepts');
+    }
+    if (href === '/rustviz/learn') {
+      return pathname.startsWith('/rustviz/learn');
     }
     if (href === '/rustviz/lab') {
       return (
@@ -111,7 +121,7 @@ export function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`flex items-center space-x-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
+                className={`flex items-center space-x-1.5 rounded-xl px-2.5 lg:px-3 py-2 text-[11px] lg:text-xs font-semibold whitespace-nowrap transition-all ${
                   active
                     ? 'bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] border border-[var(--rust-primary-border)] shadow-sm'
                     : 'text-[var(--rust-muted)] hover:bg-[var(--rust-surface-2)] hover:text-[var(--rust-text)]'

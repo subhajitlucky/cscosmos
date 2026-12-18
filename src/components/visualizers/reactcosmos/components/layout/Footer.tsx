@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Atom, Github, Twitter, ExternalLink } from 'lucide-react';
+import { Atom, Github, Twitter } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -34,23 +34,19 @@ const Footer = () => {
             <li><Link href="/reactcosmos" className="hover:text-foreground transition-colors">The Nexus</Link></li>
             <li><Link href="/reactcosmos/learn" className="hover:text-foreground transition-colors">Star Map</Link></li>
             <li><Link href="/reactcosmos/playground" className="hover:text-foreground transition-colors">The Lab</Link></li>
+            <li><Link href="/reactcosmos/problems" className="hover:text-foreground transition-colors">Render Clinic</Link></li>
             <li><Link href="/reactcosmos/about" className="hover:text-foreground transition-colors">Project Log</Link></li>
             <li><Link href="/topics" className="hover:text-foreground transition-colors text-primary font-semibold">← CSCosmos Catalog</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-foreground font-semibold mb-4 text-[11px] uppercase tracking-widest">Documentation</h4>
+          <h4 className="text-foreground font-semibold mb-4 text-[11px] uppercase tracking-widest">Practice</h4>
           <ul className="space-y-2 text-[13px] text-muted-foreground">
-            <li className="flex items-center gap-1 hover:text-foreground transition-colors cursor-pointer">
-              React Fiber <ExternalLink className="w-3 h-3" />
-            </li>
-            <li className="flex items-center gap-1 hover:text-foreground transition-colors cursor-pointer">
-              Concurrent Mode <ExternalLink className="w-3 h-3" />
-            </li>
-            <li className="flex items-center gap-1 hover:text-foreground transition-colors cursor-pointer">
-              Work-loop <ExternalLink className="w-3 h-3" />
-            </li>
+            <li><Link href="/reactcosmos/problems" className="hover:text-foreground transition-colors">Render Clinic: 12 cases</Link></li>
+            <li><Link href="/reactcosmos/topic/what-is-react" className="hover:text-foreground transition-colors">Start with What is React?</Link></li>
+            <li><Link href="/reactcosmos/topic/reconciliation-algorithm" className="hover:text-foreground transition-colors">Reconciliation Algorithm</Link></li>
+            <li><Link href="/reactcosmos/topic/server-components" className="hover:text-foreground transition-colors">Server Components</Link></li>
           </ul>
         </div>
       </div>

@@ -281,11 +281,19 @@ export default function Problems() {
               </span>
             </div>
 
-            {currentAnswer?.isCorrect && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                <CheckCircle2 className="w-4 h-4" /> Solved
-              </span>
-            )}
+            <div className="flex items-center gap-3">
+              {currentAnswer?.isCorrect && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                  <CheckCircle2 className="w-4 h-4" /> Solved
+                </span>
+              )}
+              <Link
+                href={`/nodecosmos/problems/${activeProblem.id}`}
+                className="text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              >
+                Standalone page ↗
+              </Link>
+            </div>
           </div>
 
           <h2 className="text-xl sm:text-2xl font-extrabold text-foreground leading-snug">

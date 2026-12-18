@@ -29,7 +29,7 @@ export function SSRVisualizer() {
           <Button onClick={startSimulation} disabled={status !== 'idle'} size="sm" className="gap-2 rounded-full shadow-lg">
             <Play className="h-4 w-4 fill-current" /> Run Request
           </Button>
-          <Button variant="outline" size="sm" onClick={() => setStatus('idle')} className="rounded-full">
+          <Button variant="outline" size="sm" onClick={() => setStatus('idle')} aria-label="Reset simulation" className="rounded-full">
             <RotateCcw className="h-4 w-4" />
           </Button>
         </div>
@@ -131,20 +131,16 @@ export function SSRVisualizer() {
         </div>
 
         <div className="bg-background border border-border p-4 rounded-2xl max-w-md w-full shadow-sm">
-           <AnimatePresence mode="wait">
-             <motion.div
-               key={status}
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               className="text-xs text-center text-muted-foreground leading-relaxed"
-             >
-               {status === 'idle' && "Click 'Run Request' to see what happens when a user visits an SSR page."}
-               {status === 'requesting' && "The user's browser sends a request to the Next.js server."}
-               {status === 'rendering' && "Next.js executes your Server Components and fetches the latest data for this specific user."}
-               {status === 'streaming' && "The server streams the generated HTML back to the browser immediately."}
-               {status === 'complete' && "The user sees fresh content. If they refresh, this whole process happens again."}
-             </motion.div>
-           </AnimatePresence>
+           <div
+             key={status}
+             className="text-xs text-center text-muted-foreground leading-relaxed"
+           >
+             {status === 'idle' && "Click 'Run Request' to see what happens when a user visits an SSR page."}
+             {status === 'requesting' && "The user's browser sends a request to the Next.js server."}
+             {status === 'rendering' && "Next.js executes your Server Components and fetches the latest data for this specific user."}
+             {status === 'streaming' && "The server streams the generated HTML back to the browser immediately."}
+             {status === 'complete' && "The user sees fresh content. If they refresh, this whole process happens again."}
+           </div>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   AlertCircle,
   CheckCircle2,
@@ -190,6 +191,12 @@ export default function Problems() {
               <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-muted/60 text-muted-foreground">
                 {activeProblem.category}
               </span>
+              <Link
+                href={`/redisviz/problems/${activeProblem.id}`}
+                className="ml-auto text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              >
+                Standalone page ↗
+              </Link>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">{activeProblem.description}</p>
             <div className="text-xs font-mono text-foreground bg-muted/30 border border-border rounded-lg px-3 py-2">

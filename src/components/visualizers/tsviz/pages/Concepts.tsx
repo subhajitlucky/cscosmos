@@ -19,7 +19,7 @@ export function Concepts() {
                     animate={{ opacity: 1, y: 0 }}
                     className="text-4xl font-bold tracking-tight lg:text-5xl"
                 >
-                    Learning Path
+                    TypeScript Concept Catalog
                 </motion.h1>
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
@@ -27,7 +27,7 @@ export function Concepts() {
                     transition={{ delay: 0.1 }}
                     className="text-xl text-muted-foreground"
                 >
-                    A step-by-step journey to TypeScript mastery.
+                    Browse every annotated concept by phase, or follow the guided Blueprint path at /tsviz/learn.
                 </motion.p>
             </div>
 

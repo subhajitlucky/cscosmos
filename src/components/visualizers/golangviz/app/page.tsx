@@ -73,6 +73,12 @@ export default function Home() {
             >
               View concepts
             </a>
+            <a
+              href="/golangviz/problems"
+              className="rounded-full border border-[var(--panel-border)] bg-[var(--panel)] px-5 py-3 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--accent)]"
+            >
+              Harbor drills
+            </a>
           </div>
         </Section>
       </main>

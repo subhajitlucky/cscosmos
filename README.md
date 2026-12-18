@@ -8,6 +8,7 @@ CSCosmos is an interactive computer science learning platform that combines a cu
 - Portfolio case study: https://subhajitpradhan.vercel.app/projects/cscosmos
 - Architecture: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 - Naming: [docs/NAMING.md](./docs/NAMING.md)
+- Theme registry: [docs/TOPIC_THEME_REGISTRY.md](./docs/TOPIC_THEME_REGISTRY.md)
 - Status: Live platform
 
 ## Proof

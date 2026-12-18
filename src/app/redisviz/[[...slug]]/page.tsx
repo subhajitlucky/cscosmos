@@ -1,5 +1,6 @@
 import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
+import '@/components/visualizers/redisviz/styles.css';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/visualizers/redisviz/components/Navbar';
@@ -14,6 +15,9 @@ import TtlLab from '@/components/visualizers/redisviz/pages/TtlLab';
 import CacheLab from '@/components/visualizers/redisviz/pages/CacheLab';
 import Flashcards from '@/components/visualizers/redisviz/pages/Flashcards';
 import CheatSheet from '@/components/visualizers/redisviz/pages/CheatSheet';
+import Learn from '@/components/visualizers/redisviz/pages/Learn';
+import ProblemDetail from '@/components/visualizers/redisviz/pages/ProblemDetail';
+import { REDIS_PROBLEMS } from '@/components/visualizers/redisviz/data/problems';
 import { REDIS_TOPICS } from '@/components/visualizers/redisviz/data/topics';
 
 const CANONICAL_BASE = 'https://cscosmos.vercel.app/fullstack/redisviz';
@@ -22,6 +26,7 @@ function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
+    { slug: ['learn'] },
     { slug: ['playground'] },
     { slug: ['problems'] },
     { slug: ['structure-lab'] },
@@ -33,6 +38,10 @@ function generateAllStaticParams() {
 
   REDIS_TOPICS.forEach((topic) => {
     params.push({ slug: ['concepts', topic.id] });
+  });
+
+  REDIS_PROBLEMS.forEach((problem) => {
+    params.push({ slug: ['problems', problem.id] });
   });
 
   return params;
@@ -74,6 +83,36 @@ export async function generateMetadata({
         url: `${CANONICAL_BASE}/concepts`,
       },
     };
+  }
+
+  if (first === 'learn' && !second) {
+    return {
+      title: 'Redis Signal Engine Learning Path (15 Lessons) | RedisCosmos - CSCosmos',
+      description:
+        'Follow three tracks across the single-threaded engine loop, TTL sampling, data-structure encodings, eviction, cache patterns, and cluster sharding.',
+      alternates: { canonical: `${CANONICAL_BASE}/learn` },
+      openGraph: {
+        title: 'Redis Signal Engine Learning Path | RedisCosmos',
+        description: 'A three-track Redis curriculum with labs and 18 command challenges.',
+        url: `${CANONICAL_BASE}/learn`,
+      },
+    };
+  }
+
+  if (first === 'problems' && second) {
+    const problem = REDIS_PROBLEMS.find((item) => item.id === second);
+    if (problem) {
+      return {
+        title: `${problem.title} | Redis Command Practice | RedisCosmos - CSCosmos`,
+        description: `${problem.description} Practice ${problem.difficulty.toLowerCase()} Redis commands with live in-memory validation.`,
+        alternates: { canonical: `${CANONICAL_BASE}/problems/${problem.id}` },
+        openGraph: {
+          title: `${problem.title} | RedisCosmos Practice`,
+          description: problem.description,
+          url: `${CANONICAL_BASE}/problems/${problem.id}`,
+        },
+      };
+    }
   }
 
   const routeMeta: Record<string, { title: string; desc: string }> = {
@@ -142,35 +181,51 @@ export default async function RedisCosmosPage({
   const { slug } = await params;
   const first = slug && slug.length > 0 ? slug[0] : '';
   const second = slug && slug.length > 1 ? slug[1] : '';
+  if (slug && slug.length > 2) notFound();
 
   let content = <Home />;
 
   if (first === 'concepts') {
     if (second) {
+      if (!REDIS_TOPICS.some((topic) => topic.id === second)) notFound();
       content = <ConceptDetail topicId={second} />;
     } else {
       content = <Concepts />;
     }
+  } else if (first === 'learn') {
+    if (second) notFound();
+    content = <Learn />;
   } else if (first === 'playground') {
+    if (second) notFound();
     content = <Playground />;
   } else if (first === 'problems') {
-    content = <Problems />;
+    if (second) {
+      if (!REDIS_PROBLEMS.some((problem) => problem.id === second)) notFound();
+      content = <ProblemDetail problemId={second} />;
+    } else {
+      content = <Problems />;
+    }
   } else if (first === 'structure-lab') {
+    if (second) notFound();
     content = <StructureLab />;
   } else if (first === 'ttl-lab') {
+    if (second) notFound();
     content = <TtlLab />;
   } else if (first === 'cache-lab') {
+    if (second) notFound();
     content = <CacheLab />;
   } else if (first === 'flashcards') {
+    if (second) notFound();
     content = <Flashcards />;
   } else if (first === 'cheatsheet') {
+    if (second) notFound();
     content = <CheatSheet />;
   } else if (first !== '') {
     notFound();
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors selection:bg-rose-600/20 selection:text-rose-700 dark:selection:text-rose-300">
+    <div className="redisviz-root min-h-screen flex flex-col bg-background text-foreground transition-colors selection:bg-rose-600/20 selection:text-rose-700 dark:selection:text-rose-300">
       <Navbar />
       <main className="flex-1 w-full">{content}</main>
       <Footer />

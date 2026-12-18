@@ -16,6 +16,7 @@ import {
   Layers,
   Timer,
   Zap,
+  BookMarked,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
@@ -26,6 +27,7 @@ export function Navbar() {
 
   const navLinks = [
     { label: 'Concepts', href: '/redisviz/concepts', icon: BookOpen },
+    { label: 'Learn', href: '/redisviz/learn', icon: BookMarked },
     { label: 'Playground', href: '/redisviz/playground', icon: Terminal },
     { label: 'Problems', href: '/redisviz/problems', icon: CheckCircle2 },
     { label: 'Interview Questions', href: '/redisviz/flashcards', icon: HelpCircle },

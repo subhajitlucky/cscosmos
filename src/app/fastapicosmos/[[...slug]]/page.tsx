@@ -12,6 +12,8 @@ import { TopicDetail } from '@/components/visualizers/fastapicosmos/pages/TopicD
 import { DiGraph } from '@/components/visualizers/fastapicosmos/pages/DiGraph';
 import { AsyncLab } from '@/components/visualizers/fastapicosmos/pages/AsyncLab';
 import { About } from '@/components/visualizers/fastapicosmos/pages/About';
+import { Problems } from '@/components/visualizers/fastapicosmos/pages/Problems';
+import { CheatSheet } from '@/components/visualizers/fastapicosmos/pages/CheatSheet';
 import { fastApiTopics } from '@/components/visualizers/fastapicosmos/data/topics';
 
 function generateAllStaticParams() {
@@ -20,6 +22,8 @@ function generateAllStaticParams() {
     { slug: ['learn'] },
     { slug: ['di-graph'] },
     { slug: ['async-lab'] },
+    { slug: ['problems'] },
+    { slug: ['cheatsheet'] },
     { slug: ['about'] },
   ];
 
@@ -49,17 +53,29 @@ export default async function FastApiCosmosPage({
 
   let content = <Home />;
 
+  if (slug && slug.length > 2) notFound();
+
   if (first === 'learn') {
     if (second) {
+      if (!fastApiTopics.some((topic) => topic.id === second)) notFound();
       content = <TopicDetail topicId={second} />;
     } else {
       content = <Learn />;
     }
   } else if (first === 'di-graph') {
+    if (second) notFound();
     content = <DiGraph />;
   } else if (first === 'async-lab') {
+    if (second) notFound();
     content = <AsyncLab />;
+  } else if (first === 'problems') {
+    if (second) notFound();
+    content = <Problems />;
+  } else if (first === 'cheatsheet') {
+    if (second) notFound();
+    content = <CheatSheet />;
   } else if (first === 'about') {
+    if (second) notFound();
     content = <About />;
   } else if (first !== '') {
     notFound();

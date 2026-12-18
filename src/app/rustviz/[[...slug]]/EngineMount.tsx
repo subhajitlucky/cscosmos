@@ -8,6 +8,7 @@ import { Footer } from '@/components/visualizers/rustviz/components/Footer';
 import { Home } from '@/components/visualizers/rustviz/pages/Home';
 import { Concepts } from '@/components/visualizers/rustviz/pages/Concepts';
 import { ConceptDetail } from '@/components/visualizers/rustviz/pages/ConceptDetail';
+import { Learn } from '@/components/visualizers/rustviz/pages/Learn';
 import { Lab } from '@/components/visualizers/rustviz/pages/Lab';
 import { Problems } from '@/components/visualizers/rustviz/pages/Problems';
 import { ProblemDetail } from '@/components/visualizers/rustviz/pages/ProblemDetail';
@@ -31,12 +32,16 @@ export default function EngineMount({ slug }: { slug: string[] }) {
   if (first === '') {
     View = <Home />;
   } else if (first === 'concepts') {
-    if (second) {
-      View = <ConceptDetail slug={second} />;
-    } else {
+    if (!second) {
       View = <Concepts />;
+    } else {
+      View = <ConceptDetail slug={second} />;
     }
+  } else if (first === 'learn') {
+    if (second) notFound();
+    View = <Learn />;
   } else if (first === 'lab') {
+    if (second) notFound();
     View = <Lab />;
   } else if (first === 'problems') {
     if (second) {

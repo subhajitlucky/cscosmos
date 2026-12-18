@@ -188,8 +188,10 @@ export function Playground() {
                   MONITOR_STATE::{status.toUpperCase()}
                 </span>
               </div>
-              <button 
+              <button
+                type="button"
                 onClick={reset}
+                aria-label="Reset protocol simulator"
                 className="p-2 border border-cyan-400/20 hover:border-cyan-400 text-cyan-400 transition-all"
               >
                 <RefreshCw className="w-3.5 h-3.5" />

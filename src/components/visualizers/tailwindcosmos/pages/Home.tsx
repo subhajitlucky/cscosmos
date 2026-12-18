@@ -92,6 +92,12 @@ export function Home() {
                 <Palette className="w-4 h-4 text-[var(--twc-indigo)]" />
                 Token Scale
               </Link>
+              <Link
+                href="/tailwindcosmos/problems"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--twc-border)] bg-[var(--twc-surface)] text-[var(--twc-primary)] font-mono text-sm hover:border-[var(--twc-primary)] transition-all"
+              >
+                Shelf Puzzles
+              </Link>
             </div>
           </div>
 

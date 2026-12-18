@@ -160,3 +160,13 @@ html[data-theme='dark'] .rustviz-root,
     linear-gradient(to bottom, rgba(241, 90, 36, 0.035) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+
+
+/* Keep amber/emerald lab chips readable in light mode. */
+.rustviz-root .bg-emerald-950\/40 {
+  background-color: #064e3b;
+}
+html.light .rustviz-root .text-amber-500,
+html[data-theme='light'] .rustviz-root .text-amber-500 {
+  color: #92400e;
+}

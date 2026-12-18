@@ -12,6 +12,7 @@ import { TopicDetail } from '@/components/visualizers/sveltecosmos/pages/TopicDe
 import { RunesSandbox } from '@/components/visualizers/sveltecosmos/pages/RunesSandbox';
 import { CompilerLab } from '@/components/visualizers/sveltecosmos/pages/CompilerLab';
 import { About } from '@/components/visualizers/sveltecosmos/pages/About';
+import { Problems } from '@/components/visualizers/sveltecosmos/pages/Problems';
 import { svelteTopics } from '@/components/visualizers/sveltecosmos/data/topics';
 
 function generateAllStaticParams() {
@@ -20,6 +21,7 @@ function generateAllStaticParams() {
     { slug: ['learn'] },
     { slug: ['runes'] },
     { slug: ['compiler'] },
+    { slug: ['problems'] },
     { slug: ['about'] },
   ];
 
@@ -51,15 +53,22 @@ export default async function SvelteCosmosPage({
 
   if (first === 'learn') {
     if (second) {
+      if (!svelteTopics.some((topic) => topic.id === second)) notFound();
       content = <TopicDetail topicId={second} />;
     } else {
       content = <Learn />;
     }
   } else if (first === 'runes') {
+    if (second) notFound();
     content = <RunesSandbox />;
   } else if (first === 'compiler') {
+    if (second) notFound();
     content = <CompilerLab />;
+  } else if (first === 'problems') {
+    if (second) notFound();
+    content = <Problems />;
   } else if (first === 'about') {
+    if (second) notFound();
     content = <About />;
   } else if (first !== '') {
     notFound();

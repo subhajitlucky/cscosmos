@@ -37,7 +37,7 @@ export function SSGVisualizer() {
               <Zap className="h-4 w-4 fill-current" /> Instant Request
             </Button>
           )}
-          <Button variant="outline" size="sm" onClick={() => setStatus('idle')} className="rounded-full">
+          <Button variant="outline" size="sm" onClick={() => setStatus('idle')} aria-label="Reset simulation" className="rounded-full">
             <RotateCcw className="h-4 w-4" />
           </Button>
         </div>

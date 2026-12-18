@@ -32,6 +32,9 @@ export function Footer() {
           <Link href="/tailwindcosmos/token-matrix" className="hover:text-[var(--twc-primary)] transition-colors">
             Tokens
           </Link>
+          <Link href="/tailwindcosmos/problems" className="hover:text-[var(--twc-primary)] transition-colors">
+            Shelf Puzzles
+          </Link>
           <Link href="/tailwindcosmos/about" className="hover:text-[var(--twc-primary)] transition-colors">
             Architecture
           </Link>

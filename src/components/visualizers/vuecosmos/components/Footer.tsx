@@ -20,6 +20,7 @@ export function Footer() {
       </div>
       <div className="footer-links">
         <Link href="/vuecosmos/learn">Learn map</Link>
+        <Link href="/vuecosmos/problems">Reactive clinics</Link>
         <Link href="/vuecosmos/playground">Playground</Link>
         <Link href="/vuecosmos/about">About</Link>
         <span className="footer-note">

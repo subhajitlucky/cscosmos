@@ -20,6 +20,9 @@ export function Footer() {
           <Link href="/redisviz/concepts" className="hover:text-foreground transition-colors">
             Concepts
           </Link>
+          <Link href="/redisviz/learn" className="hover:text-foreground transition-colors">
+            Learn
+          </Link>
           <Link href="/redisviz/playground" className="hover:text-foreground transition-colors">
             Playground
           </Link>

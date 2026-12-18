@@ -1,0 +1,123 @@
+/* ==========================================================================
+   MongoCosmos — Document Atlas / BSON field notebook
+   Scoped tokens only; leaf green, warm ivory, slate ink, bone.
+   ========================================================================== */
+
+.mongocosmos-root {
+  --background: 77 30% 95%;
+  --foreground: 210 24% 16%;
+  --card: 75 50% 98%;
+  --card-foreground: 210 24% 16%;
+  --popover: 75 50% 98%;
+  --popover-foreground: 210 24% 16%;
+  --primary: 145 78% 27%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 83 28% 91%;
+  --secondary-foreground: 210 24% 16%;
+  --muted: 83 28% 91%;
+  --muted-foreground: 136 10% 30%;
+  --accent: 83 28% 91%;
+  --accent-foreground: 210 24% 16%;
+  --destructive: 4 72% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 99 18% 81%;
+  --input: 99 18% 81%;
+  --ring: 145 78% 27%;
+
+  --atlas-leaf: #13aa52;
+  --atlas-leaf-deep: #0f7a3b;
+  --atlas-leaf-tint: rgba(19, 170, 82, 0.09);
+  --atlas-leaf-line: rgba(19, 170, 82, 0.28);
+  --atlas-paper: #f5f7f0;
+  --atlas-card: #fcfdf9;
+  --atlas-ink: #1f2933;
+  --atlas-slate: #46554a;
+  --atlas-bone: #e9eee1;
+  --atlas-line: rgba(70, 85, 74, 0.16);
+  --atlas-display: 'Fraunces', Georgia, serif;
+  --atlas-mono: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+html.dark .mongocosmos-root,
+html[data-theme='dark'] .mongocosmos-root,
+.dark .mongocosmos-root,
+.mongocosmos-root.dark {
+  --background: 147 27% 8%;
+  --foreground: 113 29% 95%;
+  --card: 148 26% 11%;
+  --card-foreground: 113 29% 95%;
+  --popover: 148 26% 11%;
+  --popover-foreground: 113 29% 95%;
+  --primary: 142 69% 58%;
+  --primary-foreground: 147 30% 8%;
+  --secondary: 145 25% 15%;
+  --secondary-foreground: 113 29% 95%;
+  --muted: 145 25% 15%;
+  --muted-foreground: 138 13% 70%;
+  --accent: 145 25% 15%;
+  --accent-foreground: 113 29% 95%;
+  --destructive: 4 78% 62%;
+  --destructive-foreground: 147 30% 8%;
+  --border: 145 24% 22%;
+  --input: 145 24% 22%;
+  --ring: 142 69% 58%;
+
+  --atlas-leaf: #4ade80;
+  --atlas-leaf-deep: #4ade80;
+  --atlas-leaf-tint: rgba(74, 222, 128, 0.12);
+  --atlas-leaf-line: rgba(74, 222, 128, 0.32);
+  --atlas-paper: #0f1a14;
+  --atlas-card: #15241c;
+  --atlas-ink: #eef5ed;
+  --atlas-slate: #a8bcae;
+  --atlas-bone: #eef5ed;
+  --atlas-line: rgba(168, 188, 174, 0.14);
+}
+
+.mongocosmos-root h1,
+.mongocosmos-root h2,
+.mongocosmos-root h3 {
+  font-family: var(--atlas-display);
+  letter-spacing: -0.015em;
+}
+
+.mongocosmos-root code,
+.mongocosmos-root pre,
+.mongocosmos-root .font-mono {
+  font-family: var(--atlas-mono);
+}
+
+.mongocosmos-root .atlas-sheet {
+  background-color: var(--atlas-card);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 0 0 var(--atlas-line), 0 14px 34px -30px var(--atlas-leaf-line);
+}
+
+.mongocosmos-root .atlas-grid-paper {
+  background-image:
+    linear-gradient(var(--atlas-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--atlas-line) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.mongocosmos-root .atlas-leaf-chip {
+  border: 1px solid var(--atlas-leaf-line);
+  background-color: var(--atlas-leaf-tint);
+  color: var(--atlas-leaf-deep);
+  font-family: var(--atlas-mono);
+}
+
+.mongocosmos-root .atlas-code {
+  background-color: var(--atlas-paper);
+  border: 1px solid hsl(var(--border));
+  font-family: var(--atlas-mono);
+}
+
+.mongocosmos-root .atlas-tab {
+  border: 1px solid hsl(var(--border));
+  background-color: var(--atlas-card);
+}

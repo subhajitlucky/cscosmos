@@ -12,6 +12,7 @@ import { TopicDetail } from '@/components/visualizers/tailwindcosmos/pages/Topic
 import { Playground } from '@/components/visualizers/tailwindcosmos/pages/Playground';
 import { TokenMatrix } from '@/components/visualizers/tailwindcosmos/pages/TokenMatrix';
 import { About } from '@/components/visualizers/tailwindcosmos/pages/About';
+import { Problems } from '@/components/visualizers/tailwindcosmos/pages/Problems';
 import { tailwindTopics } from '@/components/visualizers/tailwindcosmos/data/topics';
 
 function generateAllStaticParams() {
@@ -20,6 +21,7 @@ function generateAllStaticParams() {
     { slug: ['learn'] },
     { slug: ['playground'] },
     { slug: ['token-matrix'] },
+    { slug: ['problems'] },
     { slug: ['about'] },
   ];
 
@@ -51,15 +53,22 @@ export default async function TailwindCosmosPage({
 
   if (first === 'learn') {
     if (second) {
+      if (!tailwindTopics.some((topic) => topic.id === second)) notFound();
       content = <TopicDetail topicId={second} />;
     } else {
       content = <Learn />;
     }
   } else if (first === 'playground') {
+    if (second) notFound();
     content = <Playground />;
   } else if (first === 'token-matrix') {
+    if (second) notFound();
     content = <TokenMatrix />;
+  } else if (first === 'problems') {
+    if (second) notFound();
+    content = <Problems />;
   } else if (first === 'about') {
+    if (second) notFound();
     content = <About />;
   } else if (first !== '') {
     notFound();

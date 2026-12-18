@@ -135,9 +135,14 @@ export function Home() {
         <div className="cta-ring" />
         <div className="section-index">04 / GO DEEPER</div>
         <h2>Ready to see<br /><em>the signal?</em></h2>
-        <Link href="/vuecosmos/playground" className="button button-light">
-          Enter the playground <ArrowUpRight size={16} />
-        </Link>
+        <div className="hero-actions" style={{ justifyContent: 'center' }}>
+          <Link href="/vuecosmos/problems" className="button button-light">
+            Open reactive clinics <ArrowUpRight size={16} />
+          </Link>
+          <Link href="/vuecosmos/playground" className="text-link" style={{ color: 'inherit' }}>
+            Enter the playground <ChevronRight size={15} />
+          </Link>
+        </div>
       </section>
     </>
   );

@@ -8,6 +8,7 @@ import { useTheme } from '@/context/useTheme';
 
 const navItems = [
   ['Learn', '/vuecosmos/learn'],
+  ['Clinics', '/vuecosmos/problems'],
   ['Playground', '/vuecosmos/playground'],
   ['About', '/vuecosmos/about'],
 ];

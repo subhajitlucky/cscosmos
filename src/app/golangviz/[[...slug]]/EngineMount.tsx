@@ -11,6 +11,8 @@ import FlashcardsPage from '@/components/visualizers/golangviz/app/flashcards/pa
 import PitfallsPage from '@/components/visualizers/golangviz/app/pitfalls/page';
 import { ConceptPageRenderer } from '@/components/visualizers/golangviz/components/ConceptPageRenderer';
 import { conceptsMap } from '@/components/visualizers/golangviz/data/concepts-data';
+import ProblemsPage from '@/components/visualizers/golangviz/app/problems/page';
+import '@/components/visualizers/golangviz/styles.css';
 
 export default function EngineMount({ slug }: { slug: string[] }) {
   const first = slug[0] || '';
@@ -27,7 +29,11 @@ export default function EngineMount({ slug }: { slug: string[] }) {
   } else if (first === 'cheatsheet') {
     View = <CheatSheetPage />;
   } else if (first === 'labs') {
+    if (second) notFound();
     View = <LabsPage />;
+  } else if (first === 'problems') {
+    if (second) notFound();
+    View = <ProblemsPage />;
   } else if (first === 'flashcards') {
     View = <FlashcardsPage />;
   } else if (first === 'pitfalls') {

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   SQLCosmos — Relational Ledger / table archive
+   Scoped tokens only; archival paper, espresso ink, vermilion stamp, brass.
+   ========================================================================== */
+
+.sqlcosmos-root {
+  --background: 39 45% 89%;
+  --foreground: 23 27% 10%;
+  --card: 40 56% 94%;
+  --card-foreground: 23 27% 10%;
+  --popover: 40 56% 94%;
+  --popover-foreground: 23 27% 10%;
+  --primary: 357 66% 34%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 38 38% 83%;
+  --secondary-foreground: 23 27% 10%;
+  --muted: 38 38% 83%;
+  --muted-foreground: 29 18% 29%;
+  --accent: 38 38% 83%;
+  --accent-foreground: 23 27% 10%;
+  --destructive: 0 74% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 37 29% 71%;
+  --input: 37 29% 71%;
+  --ring: 357 66% 34%;
+
+  --sql-paper: #efe6d5;
+  --sql-card: #f8f2e6;
+  --sql-ink: #1f1712;
+  --sql-muted: #57493c;
+  --sql-stamp: #9f1d24;
+  --sql-stamp-bright: #b4232f;
+  --sql-stamp-soft: rgba(159, 29, 36, 0.08);
+  --sql-stamp-line: rgba(159, 29, 36, 0.28);
+  --sql-brass: #6b4208;
+  --sql-brass-soft: rgba(201, 154, 74, 0.18);
+  --sql-ledger-line: rgba(87, 73, 60, 0.14);
+  --sql-display: 'Fraunces', Georgia, serif;
+  --sql-mono: 'DM Mono', 'Fira Code', ui-monospace, monospace;
+
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+html.dark .sqlcosmos-root,
+html[data-theme='dark'] .sqlcosmos-root,
+.dark .sqlcosmos-root,
+.sqlcosmos-root.dark {
+  --background: 30 18% 7%;
+  --foreground: 39 52% 90%;
+  --card: 27 19% 9%;
+  --card-foreground: 39 52% 90%;
+  --popover: 27 19% 9%;
+  --popover-foreground: 39 52% 90%;
+  --primary: 35 68% 62%;
+  --primary-foreground: 30 24% 8%;
+  --secondary: 26 20% 14%;
+  --secondary-foreground: 39 52% 90%;
+  --muted: 26 20% 14%;
+  --muted-foreground: 34 24% 67%;
+  --accent: 26 20% 14%;
+  --accent-foreground: 39 52% 90%;
+  --destructive: 4 78% 62%;
+  --destructive-foreground: 30 24% 8%;
+  --border: 28 20% 19%;
+  --input: 28 20% 19%;
+  --ring: 35 68% 62%;
+
+  --sql-paper: #14110e;
+  --sql-card: #1c1713;
+  --sql-ink: #f3ead9;
+  --sql-muted: #bfae97;
+  --sql-stamp: #f08080;
+  --sql-stamp-bright: #fca5a5;
+  --sql-stamp-soft: rgba(240, 128, 128, 0.12);
+  --sql-stamp-line: rgba(240, 128, 128, 0.34);
+  --sql-brass: #e0a85c;
+  --sql-brass-soft: rgba(224, 168, 92, 0.14);
+  --sql-ledger-line: rgba(191, 174, 151, 0.12);
+}
+
+.sqlcosmos-root h1,
+.sqlcosmos-root h2,
+.sqlcosmos-root h3 {
+  font-family: var(--sql-display);
+  letter-spacing: -0.015em;
+}
+
+.sqlcosmos-root code,
+.sqlcosmos-root pre,
+.sqlcosmos-root .font-mono {
+  font-family: var(--sql-mono);
+}
+
+.sqlcosmos-root .sql-ledger-shell {
+  background-color: var(--sql-card);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 3px 3px 0 0 var(--sql-ledger-line);
+}
+
+.sqlcosmos-root .sql-ledger-ruled {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 31px,
+    var(--sql-ledger-line) 31px,
+    var(--sql-ledger-line) 32px
+  );
+}
+
+.sqlcosmos-root .sql-stamp-chip {
+  border: 1px solid var(--sql-stamp-line);
+  background-color: var(--sql-stamp-soft);
+  color: var(--sql-stamp);
+  font-family: var(--sql-mono);
+}
+
+.sqlcosmos-root .sql-brass-chip {
+  border: 1px solid color-mix(in srgb, var(--sql-brass) 40%, transparent);
+  background-color: var(--sql-brass-soft);
+  color: var(--sql-brass);
+  font-family: var(--sql-mono);
+}
+
+.sqlcosmos-root .sql-query-panel {
+  background-color: var(--sql-paper);
+  border: 1px solid hsl(var(--border));
+  font-family: var(--sql-mono);
+}
+
+.sqlcosmos-root .sql-archive-stamp {
+  border: 1px solid var(--sql-stamp-line);
+  color: var(--sql-stamp);
+  font-family: var(--sql-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+}

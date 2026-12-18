@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, Wind, Layers, Activity, BookOpen, Menu, X, Palette, Sliders } from 'lucide-react';
+import { ArrowLeft, Wind, Layers, Activity, BookOpen, Menu, X, Palette, Sliders, Puzzle } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Navbar() {
@@ -14,6 +14,7 @@ export function Navbar() {
     { label: 'Concept Map', href: '/tailwindcosmos/learn', icon: BookOpen },
     { label: 'Utility Sandbox', href: '/tailwindcosmos/playground', icon: Activity },
     { label: 'Design Tokens', href: '/tailwindcosmos/token-matrix', icon: Palette },
+    { label: 'Shelf Puzzles', href: '/tailwindcosmos/problems', icon: Puzzle },
     { label: 'Architecture', href: '/tailwindcosmos/about', icon: Layers },
   ];
 

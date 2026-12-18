@@ -1,11 +1,13 @@
 'use client';
 
 import React from 'react';
+import { notFound } from 'next/navigation';
 import HomePage from '@/components/visualizers/nextjscosmos/app/page';
 import ConceptsCatalogPage from '@/components/visualizers/nextjscosmos/app/concepts/page';
 import ErrorsCatalogPage from '@/components/visualizers/nextjscosmos/app/errors/page';
 import ErrorDetailPage from '@/components/visualizers/nextjscosmos/app/errors/[slug]/page';
 import PlaygroundPage from '@/components/visualizers/nextjscosmos/app/playground/page';
+import ProblemsPage from '@/components/visualizers/nextjscosmos/app/problems/page';
 import { Navbar } from '@/components/visualizers/nextjscosmos/components/navbar';
 import { Footer } from '@/components/visualizers/nextjscosmos/components/footer';
 import '@/components/visualizers/nextjscosmos/styles.css';
@@ -112,7 +114,13 @@ export default function EngineMount({ slug }: { slug: string[] }) {
       return <ErrorDetailPage params={Promise.resolve({ slug: subRoute })} />;
     }
 
+    if (mainRoute === 'problems') {
+      if (subRoute) notFound();
+      return <ProblemsPage />;
+    }
+
     if (mainRoute === 'playground') {
+      if (subRoute) notFound();
       return <PlaygroundPage />;
     }
 

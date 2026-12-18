@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, Flame, Sparkles, Binary, Cpu, BookOpen, Menu, X } from 'lucide-react';
+import { ArrowLeft, Flame, Sparkles, Binary, Cpu, BookOpen, Menu, X, Hammer } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Navbar() {
@@ -14,6 +14,7 @@ export function Navbar() {
     { label: 'Concept Map', href: '/sveltecosmos/learn', icon: BookOpen },
     { label: 'Runes Sandbox', href: '/sveltecosmos/runes', icon: Sparkles },
     { label: 'Compiler AST Lab', href: '/sveltecosmos/compiler', icon: Cpu },
+    { label: 'Forge Trials', href: '/sveltecosmos/problems', icon: Hammer },
     { label: 'Architecture', href: '/sveltecosmos/about', icon: Binary },
   ];
 

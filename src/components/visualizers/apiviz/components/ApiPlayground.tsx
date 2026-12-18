@@ -62,6 +62,7 @@ export function ApiPlayground() {
       {/* URL Bar */}
       <div className="flex flex-wrap gap-2 font-mono text-xs">
         <select
+          aria-label="HTTP method"
           value={method}
           onChange={(e) => setMethod(e.target.value)}
           className="px-4 py-3 rounded-2xl bg-card border border-border text-foreground font-bold outline-none"
@@ -72,6 +73,7 @@ export function ApiPlayground() {
 
         <input
           type="text"
+          aria-label="Request endpoint path"
           value={endpoint}
           onChange={(e) => setEndpoint(e.target.value)}
           className="flex-1 px-4 py-3 rounded-2xl bg-card border border-border text-foreground outline-none font-bold"

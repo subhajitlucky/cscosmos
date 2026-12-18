@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, BookOpen, CheckCircle2, Database, HelpCircle, Menu, Terminal, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, Database, HelpCircle, Menu, Terminal, X, BookMarked } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Navbar() {
@@ -12,6 +12,7 @@ export function Navbar() {
 
   const navLinks = [
     { label: 'Concepts', href: '/sqlcosmos/concepts', icon: BookOpen },
+    { label: 'Learn', href: '/sqlcosmos/learn', icon: BookMarked },
     { label: 'Playground', href: '/sqlcosmos/playground', icon: Terminal },
     { label: 'Problems', href: '/sqlcosmos/problems', icon: CheckCircle2 },
     { label: 'Interview Questions', href: '/sqlcosmos/flashcards', icon: HelpCircle },

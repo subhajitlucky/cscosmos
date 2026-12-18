@@ -13596,6 +13596,136 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/cheatsheet</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/api-error-handling-rfc-7807</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/api-gateway-bff-pattern</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/api-pagination-cursor-vs-offset</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/api-versioning-url-header-graphql</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/apollo-federation-v2-supergraphs</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/content-negotiation-accept-headers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/graphql-ast-parsing-validation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/graphql-caching-normalized-vs-document</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/graphql-directives-custom-execution</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/graphql-query-complexity-rate-limiting</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/graphql-subscriptions-sse-websockets</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/grpc-bidirectional-streaming</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/grpc-protocol-buffers-http2</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/idempotency-keys-stripe-retries</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/n-plus-one-dataloader-batching</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/openapi-swagger-contract-first</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/rest-hateoas-richardson-maturity</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/rest-vs-graphql-vs-grpc-vs-trpc</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/webhook-architecture-signatures-retries</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/concepts/zero-overhead-trpc-typescript-rpc</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/dataloader-lab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/flashcards</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/graphql-lab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/idempotency-lab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/apiviz/learn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -13681,12 +13811,32 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/problems</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/apiviz/protocols-lab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/browseruniverse</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/browseruniverse/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/browseruniverse/learn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/browseruniverse/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -14726,6 +14876,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/fastapicosmos/cheatsheet</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/fastapicosmos/di-graph</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -14759,6 +14914,11 @@
     <loc>https://cscosmos.vercel.app/fullstack/fastapicosmos/learn/pydantic-v2-rust-core</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/fastapicosmos/problems</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/golangviz</loc>
@@ -15142,6 +15302,11 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/golangviz/playground</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/golangviz/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -16746,6 +16911,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/learn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/playground</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -16754,6 +16924,256 @@
     <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-1</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-10</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-11</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-12</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-13</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-14</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-15</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-16</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-17</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-18</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-19</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-2</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-20</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-21</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-22</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-23</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-24</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-25</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-26</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-27</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-28</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-29</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-3</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-30</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-31</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-32</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-33</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-34</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-35</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-36</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-37</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-38</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-39</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-4</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-40</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-41</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-42</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-43</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-44</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-45</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-46</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-47</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-48</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-49</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-5</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-50</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-6</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-7</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-8</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/problems/mp-9</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/mongocosmos/replica-lab</loc>
@@ -16962,6 +17382,11 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/nextjscosmos/playground</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nextjscosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18396,6 +18821,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/learn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/memory-lab</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -18409,6 +18839,81 @@
     <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/1</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/10</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/11</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/12</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/13</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/14</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/15</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/2</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/3</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/4</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/5</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/6</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/7</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/8</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/problems/9</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/nodecosmos/streams-lab</loc>
@@ -18442,6 +18947,11 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/reactcosmos/playground</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/reactcosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18726,6 +19236,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/learn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/redisviz/playground</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -18734,6 +19249,96 @@
     <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-1</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-10</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-11</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-12</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-13</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-14</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-15</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-16</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-17</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-18</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-2</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-3</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-4</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-5</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-6</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-7</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-8</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/redisviz/problems/rp-9</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/redisviz/structure-lab</loc>
@@ -19786,6 +20391,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/rustviz/learn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/rustviz/lifetimes-lab</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -20596,6 +21206,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/learn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/playground</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -20604,6 +21219,506 @@
     <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-1</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-10</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-100</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-11</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-12</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-13</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-14</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-15</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-16</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-17</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-18</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-19</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-2</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-20</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-21</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-22</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-23</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-24</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-25</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-26</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-27</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-28</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-29</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-3</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-30</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-31</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-32</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-33</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-34</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-35</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-36</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-37</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-38</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-39</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-4</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-40</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-41</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-42</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-43</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-44</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-45</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-46</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-47</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-48</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-49</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-5</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-50</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-51</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-52</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-53</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-54</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-55</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-56</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-57</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-58</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-59</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-6</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-60</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-61</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-62</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-63</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-64</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-65</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-66</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-67</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-68</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-69</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-7</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-70</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-71</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-72</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-73</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-74</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-75</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-76</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-77</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-78</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-79</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-8</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-80</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-81</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-82</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-83</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-84</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-85</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-86</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-87</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-88</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-89</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-9</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-90</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-91</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-92</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-93</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-94</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-95</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-96</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-97</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-98</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sqlcosmos/problems/ch-99</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/sveltecosmos</loc>
@@ -20681,6 +21796,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/fullstack/sveltecosmos/problems</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/fullstack/sveltecosmos/runes</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -20747,6 +21867,11 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/tailwindcosmos/playground</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/tailwindcosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20874,6 +21999,11 @@
     <loc>https://cscosmos.vercel.app/fullstack/tsviz/concepts/utility-types</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/tsviz/learn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/tsviz/playground</loc>
@@ -21152,6 +22282,11 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/fullstack/vuecosmos/playground</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/fullstack/vuecosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

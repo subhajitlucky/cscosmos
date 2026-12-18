@@ -19,6 +19,7 @@ import {
   Cpu
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { BookMarked } from 'lucide-react';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -27,6 +28,7 @@ export function Navbar() {
 
   const navLinks = [
     { label: 'Concepts', href: '/mongocosmos/concepts', icon: BookOpen },
+    { label: 'Learn', href: '/mongocosmos/learn', icon: BookMarked },
     { label: 'Playground', href: '/mongocosmos/playground', icon: Terminal },
     { label: 'Problems', href: '/mongocosmos/problems', icon: CheckCircle2 },
     { label: 'Interview Questions', href: '/mongocosmos/flashcards', icon: HelpCircle },

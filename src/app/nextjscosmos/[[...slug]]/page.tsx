@@ -9,6 +9,7 @@ function generateAllStaticParams() {
     { slug: [] },
     { slug: ['concepts'] },
     { slug: ['errors'] },
+    { slug: ['problems'] },
     { slug: ['playground'] },
     ...allConceptsFlat.map(concept => ({
       slug: ['concepts', concept.slug],

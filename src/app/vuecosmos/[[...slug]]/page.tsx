@@ -11,6 +11,7 @@ import { Learn } from '@/components/visualizers/vuecosmos/pages/Learn';
 import { Topic } from '@/components/visualizers/vuecosmos/pages/Topic';
 import { Playground } from '@/components/visualizers/vuecosmos/pages/Playground';
 import { About } from '@/components/visualizers/vuecosmos/pages/About';
+import { Problems } from '@/components/visualizers/vuecosmos/pages/Problems';
 import { allTopics, slugify } from '@/components/visualizers/vuecosmos/data/topics';
 
 function generateAllStaticParams() {
@@ -18,6 +19,7 @@ function generateAllStaticParams() {
     { slug: [] },
     { slug: ['learn'] },
     { slug: ['playground'] },
+    { slug: ['problems'] },
     { slug: ['about'] },
   ];
 
@@ -48,13 +50,19 @@ export default async function VueCosmosPage({
   let content = <Home />;
 
   if (first === 'learn') {
+    if (second) notFound();
     content = <Learn />;
   } else if (first === 'topic') {
-    if (!second) notFound();
+    if (!second || (slug && slug.length > 2)) notFound();
     content = <Topic slug={second} />;
   } else if (first === 'playground') {
+    if (second) notFound();
     content = <Playground />;
+  } else if (first === 'problems') {
+    if (second) notFound();
+    content = <Problems />;
   } else if (first === 'about') {
+    if (second) notFound();
     content = <About />;
   } else if (first !== '') {
     notFound();

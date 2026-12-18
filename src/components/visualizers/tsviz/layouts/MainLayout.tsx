@@ -29,27 +29,35 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                                 TSViz
                             </span>
                         </Link>
-                        <nav className="flex gap-4 sm:gap-6 text-sm font-medium">
+                        <nav className="flex items-center gap-3 text-xs font-medium sm:gap-6 sm:text-sm">
+                            <Link
+                                href="/tsviz/learn"
+                                className={`transition-colors hover:text-foreground ${
+                                    pathname.startsWith('/tsviz/learn') ? 'text-foreground' : 'text-muted-foreground'
+                                }`}
+                            >
+                                Blueprint
+                            </Link>
                             <Link
                                 href="/tsviz/concepts"
-                                className={`transition-colors hover:text-foreground/80 ${
-                                    pathname.startsWith('/tsviz/concepts') ? 'text-foreground' : 'text-foreground/60'
+                                className={`transition-colors hover:text-foreground ${
+                                    pathname.startsWith('/tsviz/concepts') ? 'text-foreground' : 'text-muted-foreground'
                                 }`}
                             >
                                 Concepts
                             </Link>
                             <Link
                                 href="/tsviz/problems"
-                                className={`transition-colors hover:text-foreground/80 ${
-                                    pathname.startsWith('/tsviz/problems') ? 'text-foreground' : 'text-foreground/60'
+                                className={`transition-colors hover:text-foreground ${
+                                    pathname.startsWith('/tsviz/problems') ? 'text-foreground' : 'text-muted-foreground'
                                 }`}
                             >
                                 Problems
                             </Link>
                             <Link
                                 href="/tsviz/playground"
-                                className={`transition-colors hover:text-foreground/80 ${
-                                    pathname.startsWith('/tsviz/playground') ? 'text-foreground' : 'text-foreground/60'
+                                className={`transition-colors hover:text-foreground ${
+                                    pathname.startsWith('/tsviz/playground') ? 'text-foreground' : 'text-muted-foreground'
                                 }`}
                             >
                                 Playground

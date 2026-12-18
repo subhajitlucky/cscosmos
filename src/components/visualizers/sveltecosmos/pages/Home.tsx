@@ -58,6 +58,12 @@ export function Home() {
                 <Cpu className="w-4 h-4" />
                 AST Compiler
               </Link>
+              <Link
+                href="/sveltecosmos/problems"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--svelte-border)] bg-[var(--svelte-surface)] text-[var(--svelte-primary)] font-mono text-sm hover:border-[var(--svelte-primary)] transition-all"
+              >
+                Forge Trials
+              </Link>
             </div>
           </div>
 

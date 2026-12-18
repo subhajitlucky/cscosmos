@@ -20,7 +20,7 @@
      every theme; brand-coloured TEXT points at this token instead. Dark mode
      keeps it byte-identical to --fastapi-teal, so the dark palette is
      untouched - only the light block re-tunes it. */
-  --fastapi-teal-text: #10b981;
+  --fastapi-teal-text: #34d399;
   --fastapi-sky: #38bdf8;
   /* Text-safe companion to --fastapi-sky, same split as --fastapi-teal /
      --fastapi-teal-text. --fastapi-sky keeps the brand value: it is a brand
@@ -44,13 +44,13 @@
      one byte-identical to --fastapi-rose too. */
   --fastapi-rose-text: #f43f5e;
   
-  --fastapi-bg: #070c18;
-  --fastapi-surface: #0f172a;
-  --fastapi-surface-2: #1e293b;
+  --fastapi-bg: #072a2e;
+  --fastapi-surface: #0b3438;
+  --fastapi-surface-2: #104246;
   --fastapi-border: rgba(16, 185, 129, 0.25);
   --fastapi-border-subtle: rgba(255, 255, 255, 0.08);
   --fastapi-text: #f8fafc;
-  --fastapi-muted: #94a3b8;
+  --fastapi-muted: #a7bccf;
   
   /* Pre-mixed translucent tokens. Tailwind v3 cannot apply an opacity
      modifier to an arbitrary var() colour: `bg-[var(--fastapi-bg)]/80` is not
@@ -64,9 +64,9 @@
   --fastapi-teal-40: rgba(16, 185, 129, 0.4);
   --fastapi-sky-10: rgba(56, 189, 248, 0.1);
   --fastapi-sky-30: rgba(56, 189, 248, 0.3);
-  --fastapi-bg-80: rgba(7, 12, 24, 0.8);
+  --fastapi-bg-80: rgba(7, 42, 46, 0.82);
   
-  --fastapi-display: 'Syne', sans-serif;
+  --fastapi-display: 'Bricolage Grotesque', 'Syne', sans-serif;
   --fastapi-sans: 'Inter', sans-serif;
   --fastapi-mono: 'DM Mono', monospace;
 
@@ -81,10 +81,10 @@ html[data-theme='light'] .fastapicosmos-root,
 html:not(.dark) .fastapicosmos-root,
 .fastapicosmos-root[data-theme='light'],
 .fastapicosmos-root.light-mode {
-  --fastapi-bg: #f8fafc;
+  --fastapi-bg: #fffdf8;
   --fastapi-surface: #ffffff;
-  --fastapi-surface-2: #f1f5f9;
-  --fastapi-border: rgba(16, 185, 129, 0.28);
+  --fastapi-surface-2: #f3f5ef;
+  --fastapi-border: rgba(0, 150, 136, 0.3);
   --fastapi-border-subtle: rgba(0, 0, 0, 0.08);
   --fastapi-text: #0f172a;
   /* Was #64748b, which measured 4.34:1 on --fastapi-surface-2 - below AA for the
@@ -139,25 +139,25 @@ html:not(.dark) .fastapicosmos-root,
   --fastapi-rose-text: #be123c;
   /* --fastapi-bg flips to a near-white surface in light mode, so its pre-mixed
      translucent twin has to flip with it. */
-  --fastapi-bg-80: rgba(248, 250, 252, 0.8);
+  --fastapi-bg-80: rgba(255, 253, 248, 0.86);
 }
 
 html.dark .fastapicosmos-root,
 html[data-theme='dark'] .fastapicosmos-root,
 .fastapicosmos-root[data-theme='dark'],
 .fastapicosmos-root.dark-mode {
-  --fastapi-bg: #070c18;
-  --fastapi-surface: #0f172a;
-  --fastapi-surface-2: #1e293b;
+  --fastapi-bg: #072a2e;
+  --fastapi-surface: #0b3438;
+  --fastapi-surface-2: #104246;
   --fastapi-border: rgba(16, 185, 129, 0.25);
   --fastapi-border-subtle: rgba(255, 255, 255, 0.08);
   --fastapi-text: #f8fafc;
-  --fastapi-muted: #94a3b8;
+  --fastapi-muted: #a7bccf;
   /* Pinned so dark mode is identical wherever the light block also matches.
      --fastapi-sky-text / --fastapi-purple-text / --fastapi-rose-text are the
      brand values here, so every site that moved to a *-text token renders
      byte-identically to before in dark mode. */
-  --fastapi-teal-text: #10b981;
+  --fastapi-teal-text: #34d399;
   --fastapi-sky-text: #38bdf8;
   --fastapi-purple-text: #a855f7;
   --fastapi-rose-text: #f43f5e;
@@ -192,4 +192,155 @@ html[data-theme='dark'] .fastapicosmos-root,
     linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
   background-size: 38px 38px;
+}
+
+/* ==========================================================================
+   ASGI Transit drills + production cheat sheet
+   ========================================================================== */
+
+.fastapicosmos-root .fastapi-transit-page {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.fastapicosmos-root .fastapi-transit-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(270px, 0.6fr);
+  gap: 2rem;
+  align-items: end;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--fastapi-border-subtle);
+}
+
+.fastapicosmos-root .fastapi-transit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--fastapi-teal-30);
+  background: var(--fastapi-teal-10);
+  color: var(--fastapi-teal-text);
+  font: 500 11px var(--fastapi-mono);
+}
+
+.fastapicosmos-root .fastapi-transit-hero h1,
+.fastapicosmos-root .fastapi-cheat-hero h1 {
+  margin: 1.1rem 0 1rem;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: var(--fastapi-text);
+}
+
+.fastapicosmos-root .fastapi-transit-hero h1 span,
+.fastapicosmos-root .fastapi-cheat-hero h1 span { color: var(--fastapi-teal-text); }
+.fastapicosmos-root .fastapi-transit-hero p,
+.fastapicosmos-root .fastapi-cheat-hero p { max-width: 640px; color: var(--fastapi-muted); font-size: 14px; line-height: 1.75; }
+.fastapicosmos-root .fastapi-transit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.35rem; }
+
+.fastapicosmos-root .fastapi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--fastapi-border-subtle);
+  background: var(--fastapi-surface);
+  color: var(--fastapi-text);
+  font: 600 12px var(--fastapi-mono);
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.fastapicosmos-root .fastapi-btn:hover { border-color: var(--fastapi-border); }
+.fastapicosmos-root .fastapi-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.fastapicosmos-root .fastapi-btn-accent { background: var(--fastapi-primary-solid); border-color: var(--fastapi-primary-solid); color: var(--fastapi-on-accent); }
+.fastapicosmos-root .fastapi-btn-accent:hover { background: var(--fastapi-primary-solid-hover); border-color: var(--fastapi-primary-solid-hover); }
+
+.fastapicosmos-root .fastapi-transit-progress {
+  padding: 1.1rem;
+  border-radius: 16px;
+  border: 1px solid var(--fastapi-border-subtle);
+  background: var(--fastapi-surface);
+}
+
+.fastapicosmos-root .fastapi-transit-progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; color: var(--fastapi-muted); font: 500 11px var(--fastapi-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.fastapicosmos-root .fastapi-transit-progress-top strong { color: var(--fastapi-text); font-size: 14px; }
+.fastapicosmos-root .fastapi-transit-line { position: relative; height: 8px; margin: 16px 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--fastapi-text) 12%, transparent); }
+.fastapicosmos-root .fastapi-transit-line span { display: block; height: 100%; border-radius: inherit; background: var(--fastapi-primary-solid); transition: width 0.3s ease; }
+.fastapicosmos-root .fastapi-transit-line i { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 999px; background: var(--fastapi-teal); border: 2px solid var(--fastapi-surface); transform: translate(-50%, -50%); transition: left 0.3s ease; }
+.fastapicosmos-root .fastapi-transit-stations { display: flex; justify-content: space-between; gap: 4px; color: var(--fastapi-muted); font: 500 9px var(--fastapi-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.fastapicosmos-root .fastapi-transit-progress p { margin-top: 12px; color: var(--fastapi-muted); font-size: 11px; line-height: 1.6; }
+.fastapicosmos-root .fastapi-reset { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--fastapi-muted); font: 500 11px var(--fastapi-mono); text-decoration: underline; text-underline-offset: 4px; }
+.fastapicosmos-root .fastapi-reset:hover { color: var(--fastapi-text); }
+
+.fastapicosmos-root .fastapi-transit-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.fastapicosmos-root .fastapi-transit-filters button { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--fastapi-border-subtle); background: var(--fastapi-surface); color: var(--fastapi-muted); font: 500 11px var(--fastapi-mono); transition: all 0.2s; }
+.fastapicosmos-root .fastapi-transit-filters button:hover { color: var(--fastapi-text); border-color: var(--fastapi-border); }
+.fastapicosmos-root .fastapi-transit-filters button.is-active { background: var(--fastapi-primary-solid); border-color: var(--fastapi-primary-solid); color: var(--fastapi-on-accent); font-weight: 700; }
+
+.fastapicosmos-root .fastapi-transit-layout { display: grid; grid-template-columns: minmax(230px, 310px) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.fastapicosmos-root .fastapi-transit-list { display: flex; flex-direction: column; gap: 8px; }
+.fastapicosmos-root .fastapi-transit-stop { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 13px; text-align: left; border-radius: 12px; border: 1px solid var(--fastapi-border-subtle); background: var(--fastapi-surface); transition: border-color 0.2s, background 0.2s; }
+.fastapicosmos-root .fastapi-transit-stop:hover { border-color: var(--fastapi-border); }
+.fastapicosmos-root .fastapi-transit-stop.is-active { border-color: var(--fastapi-teal-text); background: var(--fastapi-teal-10); }
+.fastapicosmos-root .fastapi-transit-stop-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--fastapi-teal-text); font: 500 10px var(--fastapi-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.fastapicosmos-root .fastapi-transit-stop strong { color: var(--fastapi-text); font-family: var(--fastapi-display); font-size: 14px; line-height: 1.25; }
+.fastapicosmos-root .fastapi-transit-stop small { color: var(--fastapi-muted); font: 400 10px var(--fastapi-mono); }
+
+.fastapicosmos-root .fastapi-transit-stage { min-width: 0; padding: 1.5rem; border-radius: 18px; border: 1px solid var(--fastapi-border-subtle); background: var(--fastapi-surface); display: flex; flex-direction: column; gap: 1.15rem; }
+.fastapicosmos-root .fastapi-transit-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fastapicosmos-root .fastapi-transit-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--fastapi-teal-30); background: var(--fastapi-teal-10); color: var(--fastapi-teal-text); font: 500 10px var(--fastapi-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.fastapicosmos-root .fastapi-transit-arrived { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--fastapi-teal-text); font: 600 11px var(--fastapi-mono); }
+.fastapicosmos-root .fastapi-transit-stage h2 { margin: 12px 0 8px; color: var(--fastapi-text); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+.fastapicosmos-root .fastapi-transit-symptom { color: var(--fastapi-muted); font-size: 13px; line-height: 1.7; }
+
+.fastapicosmos-root .fastapi-transit-code { border-radius: 12px; border: 1px solid var(--fastapi-border-subtle); background: var(--fastapi-bg); overflow: hidden; }
+.fastapicosmos-root .fastapi-code-head { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--fastapi-border-subtle); color: var(--fastapi-muted); font: 500 10px var(--fastapi-mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.fastapicosmos-root .fastapi-transit-code pre { margin: 0; padding: 14px; overflow-x: auto; color: var(--fastapi-text); font: 400 12px/1.7 var(--fastapi-mono); }
+
+.fastapicosmos-root .fastapi-transit-options { display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; border: 0; }
+.fastapicosmos-root .fastapi-transit-options legend { margin-bottom: 3px; color: var(--fastapi-text); font-size: 13px; font-weight: 600; }
+.fastapicosmos-root .fastapi-transit-option { display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; border-radius: 10px; border: 1px solid var(--fastapi-border-subtle); background: var(--fastapi-bg); color: var(--fastapi-text); font-size: 12px; line-height: 1.65; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.fastapicosmos-root .fastapi-transit-option:hover { border-color: var(--fastapi-border); }
+.fastapicosmos-root .fastapi-transit-option input { margin-top: 3px; accent-color: #0f766e; }
+.fastapicosmos-root .fastapi-transit-option.is-chosen { border-color: var(--fastapi-teal-text); background: var(--fastapi-teal-10); }
+.fastapicosmos-root .fastapi-transit-option.is-correct { border-color: #059669; background: rgba(5, 150, 105, 0.12); }
+.fastapicosmos-root .fastapi-transit-option.is-wrong { border-color: #b91c1c; background: rgba(185, 28, 28, 0.1); }
+
+.fastapicosmos-root .fastapi-transit-feedback { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 12px; border: 1px solid var(--fastapi-border-subtle); color: var(--fastapi-text); font-size: 13px; line-height: 1.7; }
+.fastapicosmos-root .fastapi-transit-feedback strong { display: block; margin-bottom: 3px; font-family: var(--fastapi-display); font-size: 15px; }
+.fastapicosmos-root .fastapi-transit-feedback p { color: var(--fastapi-muted); }
+.fastapicosmos-root .fastapi-transit-feedback.is-correct { border-color: rgba(16, 185, 129, 0.45); background: var(--fastapi-teal-10); }
+.fastapicosmos-root .fastapi-transit-feedback.is-correct > svg { color: var(--fastapi-teal-text); flex-shrink: 0; margin-top: 3px; }
+.fastapicosmos-root .fastapi-transit-feedback.is-wrong { border-color: rgba(220, 38, 38, 0.45); background: rgba(220, 38, 38, 0.08); }
+.fastapicosmos-root .fastapi-transit-feedback.is-wrong > svg { color: #b91c1c; flex-shrink: 0; margin-top: 3px; }
+html.dark .fastapicosmos-root .fastapi-transit-feedback.is-wrong > svg { color: #fca5a5; }
+.fastapicosmos-root .fastapi-reroute { margin: 6px 0 0; padding: 12px; border-radius: 9px; border: 1px solid var(--fastapi-border-subtle); background: var(--fastapi-bg); overflow-x: auto; color: var(--fastapi-text); font: 400 11px/1.7 var(--fastapi-mono); }
+
+/* Cheat sheet */
+.fastapicosmos-root .fastapi-cheat-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 2rem; align-items: end; padding-bottom: 1.75rem; border-bottom: 1px solid var(--fastapi-border-subtle); }
+.fastapicosmos-root .fastapi-cheat-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.fastapicosmos-root .fastapi-cheat-search { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--fastapi-border-subtle); background: var(--fastapi-surface); color: var(--fastapi-muted); }
+.fastapicosmos-root .fastapi-cheat-search input { width: 100%; background: transparent; border: 0; outline: 0; color: var(--fastapi-text); font: 400 13px var(--fastapi-sans); }
+.fastapicosmos-root .fastapi-cheat-search input::placeholder { color: var(--fastapi-muted); }
+.fastapicosmos-root .fastapi-cheat-section { display: flex; flex-direction: column; gap: 0; }
+
+@media (max-width: 900px) {
+  .fastapicosmos-root .fastapi-transit-hero,
+  .fastapicosmos-root .fastapi-cheat-hero { grid-template-columns: 1fr; }
+  .fastapicosmos-root .fastapi-transit-layout { grid-template-columns: 1fr; }
+  .fastapicosmos-root .fastapi-transit-list { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .fastapicosmos-root .fastapi-transit-page { padding: 1.5rem 1rem 4rem; }
+  .fastapicosmos-root .fastapi-transit-list { grid-template-columns: 1fr; }
+  .fastapicosmos-root .fastapi-transit-stage { padding: 1.1rem; }
 }

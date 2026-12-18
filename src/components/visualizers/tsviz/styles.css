@@ -1,53 +1,93 @@
+/* ==========================================================================
+   TSViz — Type Blueprint / compiler drafting desk
+   Scoped tokens only; never leaks into the Lumen shell.
+   ========================================================================== */
+
 .tsviz-root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 240 5.9% 10%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 240 10% 3.9%;
+  --background: 45 35% 93%;
+  --foreground: 220 46% 12%;
+  --card: 45 50% 97%;
+  --card-foreground: 220 46% 12%;
+  --popover: 45 50% 97%;
+  --popover-foreground: 220 46% 12%;
+  --primary: 212 71% 39%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 42 30% 87%;
+  --secondary-foreground: 220 46% 12%;
+  --muted: 42 30% 87%;
+  --muted-foreground: 215 14% 34%;
+  --accent: 42 30% 87%;
+  --accent-foreground: 220 46% 12%;
+  --destructive: 4 76% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 40 22% 76%;
+  --input: 40 22% 76%;
+  --ring: 212 71% 39%;
   --radius: 0.5rem;
+
+  --tsviz-cobalt: #3178c6;
+  --tsviz-cobalt-deep: #1d5fa8;
+  --tsviz-paper: #f4f1e8;
+  --tsviz-card: #fbf9f3;
+  --tsviz-ink: #10192b;
+  --tsviz-redline: #b42318;
+  --tsviz-grid: rgba(29, 95, 168, 0.09);
+  --tsviz-annotation: rgba(16, 25, 43, 0.08);
+  --tsviz-display: 'Bricolage Grotesque', 'Syne', sans-serif;
+  --tsviz-mono: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
+  font-family: 'Inter', sans-serif;
 }
 
 html.dark .tsviz-root,
 html[data-theme='dark'] .tsviz-root,
 .dark .tsviz-root,
 .tsviz-root.dark {
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 0 0% 98%;
-  --primary-foreground: 240 5.9% 10%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 240 4.9% 83.9%;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  --background: 218 53% 9%;
+  --foreground: 217 75% 95%;
+  --card: 218 52% 13%;
+  --card-foreground: 217 75% 95%;
+  --popover: 218 52% 13%;
+  --popover-foreground: 217 75% 95%;
+  --primary: 207 100% 74%;
+  --primary-foreground: 218 55% 10%;
+  --secondary: 216 39% 20%;
+  --secondary-foreground: 217 75% 95%;
+  --muted: 216 39% 20%;
+  --muted-foreground: 216 32% 71%;
+  --accent: 216 39% 20%;
+  --accent-foreground: 217 75% 95%;
+  --destructive: 4 75% 58%;
+  --destructive-foreground: 218 55% 10%;
+  --border: 216 39% 25%;
+  --input: 216 39% 25%;
+  --ring: 207 100% 74%;
+
+  --tsviz-cobalt: #7cc4ff;
+  --tsviz-cobalt-deep: #7cc4ff;
+  --tsviz-paper: #0b1424;
+  --tsviz-card: #101d33;
+  --tsviz-ink: #eaf1fc;
+  --tsviz-redline: #ff8a7a;
+  --tsviz-grid: rgba(124, 196, 255, 0.08);
+  --tsviz-annotation: rgba(234, 241, 252, 0.08);
+}
+
+.tsviz-root h1,
+.tsviz-root h2,
+.tsviz-root h3,
+.tsviz-root h4 {
+  font-family: var(--tsviz-display);
+  letter-spacing: -0.02em;
+}
+
+.tsviz-root code,
+.tsviz-root pre,
+.tsviz-root kbd,
+.tsviz-root .font-mono {
+  font-family: var(--tsviz-mono);
 }
 
 .tsviz-root .container {
@@ -70,4 +110,59 @@ html[data-theme='dark'] .tsviz-root,
     padding-left: 2rem;
     padding-right: 2rem;
   }
+}
+
+/* Drafting-sheet grid and annotation rail used on the learning blueprint. */
+.tsviz-root .tsviz-blueprint-grid {
+  background-image:
+    linear-gradient(var(--tsviz-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tsviz-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.tsviz-root .tsviz-drafting-sheet {
+  background-color: var(--tsviz-card);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 4px 4px 0 0 var(--tsviz-annotation);
+}
+
+.tsviz-root .tsviz-sheet-label {
+  font-family: var(--tsviz-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tsviz-redline);
+}
+
+.tsviz-root .tsviz-redline-note {
+  border-left: 2px solid var(--tsviz-redline);
+  padding-left: 0.75rem;
+  font-family: var(--tsviz-mono);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  color: hsl(var(--muted-foreground));
+}
+
+.tsviz-root .tsviz-rule {
+  height: 1px;
+  background-color: hsl(var(--border));
+}
+
+.tsviz-root .tsviz-rule-dashed {
+  height: 1px;
+  background-image: linear-gradient(90deg, hsl(var(--border)) 55%, transparent 0);
+  background-size: 8px 1px;
+}
+
+.tsviz-root .tsviz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  font-family: var(--tsviz-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  padding: 0.25rem 0.5rem;
 }

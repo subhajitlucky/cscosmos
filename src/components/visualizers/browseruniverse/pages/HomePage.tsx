@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import Hero from '../components/Hero';
 import TopicCard from '../components/TopicCard';
 import { topics } from '../data/topics';
@@ -123,6 +124,40 @@ export default function HomePage() {
               <p className="text-xs text-slate-300">RAIL, profiling, GPU budgets, CSP, sandboxing, COOP/COEP.</p>
             </li>
           </ul>
+        </div>
+        <div className="rounded-3xl border border-border bg-card/70 p-6 shadow-glow lg:col-span-2">
+          <p className="text-xs uppercase tracking-[0.3rem] text-[var(--bu-accent-soft)]">Guided learning</p>
+          <h2 className="section-title">Orbital flight plan + forensics lab</h2>
+          <p className="mt-1 text-sm text-slate-300">
+            Follow four orbits from parsing to platform boundaries, log each beacon you explore, and
+            then diagnose twelve realistic browser incidents with evidence-first explanations.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Link
+              href="/browseruniverse/learn"
+              className="group rounded-2xl border border-border bg-[var(--bu-base-70)] p-4 transition-colors hover:border-[var(--bu-accent-blue)]"
+            >
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--bu-accent-blue)]">
+                Flight plan · 4 orbits
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-white">
+                Open the observatory path
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </p>
+            </Link>
+            <Link
+              href="/browseruniverse/problems"
+              className="group rounded-2xl border border-border bg-[var(--bu-base-70)] p-4 transition-colors hover:border-[var(--bu-accent)]"
+            >
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--bu-accent-soft)]">
+                Forensics lab · 12 traces
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-white">
+                Diagnose a broken pipeline
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </p>
+            </Link>
+          </div>
         </div>
       </section>
     </div>

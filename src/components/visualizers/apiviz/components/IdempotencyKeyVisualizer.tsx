@@ -57,6 +57,7 @@ export function IdempotencyKeyVisualizer() {
           </div>
           <input
             type="text"
+            aria-label="Idempotency key"
             value={key}
             onChange={(e) => setKey(e.target.value)}
             className="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 text-pink-300 font-mono text-xs border border-border outline-none shadow-inner"
@@ -71,7 +72,7 @@ export function IdempotencyKeyVisualizer() {
           <span className="text-pink-400 font-bold block">Redis Idempotency Store (24h TTL):</span>
           <div className="space-y-1">
             {cachedKeys.size === 0 ? (
-              <span className="text-slate-600">[ No cached keys yet ]</span>
+              <span className="text-slate-300">[ No cached keys yet ]</span>
             ) : (
               Array.from(cachedKeys.entries()).map(([k, v]) => (
                 <div key={k} className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-[10px]">

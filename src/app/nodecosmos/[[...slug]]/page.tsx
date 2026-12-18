@@ -2,6 +2,7 @@ import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import type { Metadata } from 'next';
 import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
+import '@/components/visualizers/nodecosmos/styles.css';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/visualizers/nodecosmos/components/Navbar';
 import { Footer } from '@/components/visualizers/nodecosmos/components/Footer';
@@ -17,12 +18,16 @@ import CheatSheet from '@/components/visualizers/nodecosmos/pages/CheatSheet';
 import MemoryLab from '@/components/visualizers/nodecosmos/pages/MemoryLab';
 import Lab from '@/components/visualizers/nodecosmos/pages/Lab';
 import Problems from '@/components/visualizers/nodecosmos/pages/Problems';
+import ProblemDetail from '@/components/visualizers/nodecosmos/pages/ProblemDetail';
+import Learn from '@/components/visualizers/nodecosmos/pages/Learn';
 import { NODE_TOPICS } from '@/components/visualizers/nodecosmos/data/topics';
+import { NODE_PROBLEMS } from '@/components/visualizers/nodecosmos/data/problems';
 
 function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
     { slug: ['concepts'] },
+    { slug: ['learn'] },
     { slug: ['lab'] },
     { slug: ['problems'] },
     { slug: ['event-loop'] },
@@ -36,6 +41,10 @@ function generateAllStaticParams() {
 
   NODE_TOPICS.forEach((topic) => {
     params.push({ slug: ['concepts', topic.id] });
+  });
+
+  NODE_PROBLEMS.forEach((problem) => {
+    params.push({ slug: ['problems', String(problem.id)] });
   });
 
   return params;
@@ -57,6 +66,7 @@ export default async function NodeCosmosPage({
   const { slug } = await params;
   const first = slug && slug.length > 0 ? slug[0] : '';
   const second = slug && slug.length > 1 ? slug[1] : '';
+  if (slug && slug.length > 2) notFound();
 
   let content = <Home />;
 
@@ -66,10 +76,19 @@ export default async function NodeCosmosPage({
     } else {
       content = <Concepts />;
     }
+  } else if (first === 'learn') {
+    if (second) notFound();
+    content = <Learn />;
   } else if (first === 'lab') {
+    if (second) notFound();
     content = <Lab />;
   } else if (first === 'problems') {
-    content = <Problems />;
+    if (second) {
+      if (!NODE_PROBLEMS.some((problem) => String(problem.id) === second)) notFound();
+      content = <ProblemDetail problemId={second} />;
+    } else {
+      content = <Problems />;
+    }
   } else if (first === 'event-loop') {
     content = <EventLoopLab />;
   } else if (first === 'streams-lab') {
@@ -88,8 +107,18 @@ export default async function NodeCosmosPage({
     notFound();
   }
 
+  if (
+    first &&
+    first !== 'concepts' &&
+    first !== 'problems' &&
+    ['lab', 'learn', 'event-loop', 'streams-lab', 'thread-pool', 'playground', 'flashcards', 'cheatsheet', 'memory-lab'].includes(first) &&
+    second
+  ) {
+    notFound();
+  }
+
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
+    <div className="nodecosmos-root min-h-screen flex flex-col bg-background text-foreground transition-colors">
       <Navbar />
       <main className="flex-1 w-full">{content}</main>
       <Footer />

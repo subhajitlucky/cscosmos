@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import Link from 'next/link';
 import {
   CheckSquare,
   Search,
@@ -184,6 +185,12 @@ export default function Problems() {
               <h2 className="text-base font-bold text-foreground">
                 {activeProblem.title}
               </h2>
+              <Link
+                href={`/mongocosmos/problems/${activeProblem.id}`}
+                className="text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              >
+                Standalone page ↗
+              </Link>
             </div>
 
             {solvedIds.has(activeProblem.id) && (

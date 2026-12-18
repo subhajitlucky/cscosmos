@@ -56,6 +56,14 @@ export default function Home() {
           </Link>
 
           <Link
+            href="/redisviz/learn"
+            className="px-5 py-2.5 rounded-lg border border-border bg-card hover:bg-muted/40 text-foreground font-semibold text-xs transition-colors shadow-xs flex items-center gap-2"
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>Operator Path</span>
+          </Link>
+
+          <Link
             href="/redisviz/playground"
             className="px-5 py-2.5 rounded-lg border border-border bg-card hover:bg-muted/40 text-foreground font-semibold text-xs transition-colors shadow-xs flex items-center gap-2"
           >

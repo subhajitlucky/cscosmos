@@ -1,90 +1,154 @@
+/* ==========================================================================
+   Next.js Cosmos — Edge Cockpit / route-tree flight deck
+   Scoped tokens only. HSL triples so Tailwind color utilities resolve.
+   ========================================================================== */
+
 .nextjscosmos-root {
-  --background: #ffffff;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --primary: #18181b;
-  --primary-foreground: #ffffff;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --border: #e4e4e7;
-  --ring: #18181b;
-  background-color: var(--background);
-  color: var(--foreground);
-  font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  --background: 135 29% 97%;
+  --foreground: 156 33% 6%;
+  --card: 0 0% 100%;
+  --card-foreground: 156 33% 6%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 156 33% 6%;
+  --primary: 163 94% 24%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 142 27% 94%;
+  --secondary-foreground: 156 33% 6%;
+  --muted: 142 27% 94%;
+  --muted-foreground: 159 13% 31%;
+  --accent: 147 45% 91%;
+  --accent-foreground: 156 33% 6%;
+  --destructive: 0 74% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 148 22% 82%;
+  --input: 148 22% 82%;
+  --ring: 163 94% 24%;
+
+  --edge-panel: #ffffff;
+  --edge-panel-2: #eef6f1;
+  --edge-line: #cfe0d7;
+  --edge-ink: #0a1410;
+  --edge-muted: #445851;
+  --edge-accent: #047857;
+  --edge-accent-soft: rgba(4, 120, 87, 0.08);
+  --edge-accent-line: rgba(4, 120, 87, 0.28);
+  --edge-amber: #b45309;
+  --edge-display: 'Space Grotesk', 'Inter', sans-serif;
+  --edge-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
 }
 
-.nextjscosmos-root.dark,
-.dark .nextjscosmos-root,
 html.dark .nextjscosmos-root,
+html[data-theme='dark'] .nextjscosmos-root,
+.dark .nextjscosmos-root,
 [data-theme='dark'] .nextjscosmos-root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
-  --card: #121215;
-  --card-foreground: #f4f4f5;
-  --primary: #f4f4f5;
-  --primary-foreground: #09090b;
-  --muted: #1e1e24;
-  --muted-foreground: #a1a1aa;
-  --accent: #27272a;
-  --accent-foreground: #f4f4f5;
-  --border: rgba(255, 255, 255, 0.1);
-  --ring: #f4f4f5;
-  background-color: var(--background);
-  color: var(--foreground);
+  --background: 150 22% 4%;
+  --foreground: 152 81% 96%;
+  --card: 158 24% 7%;
+  --card-foreground: 152 81% 96%;
+  --popover: 158 24% 7%;
+  --popover-foreground: 152 81% 96%;
+  --primary: 158 64% 52%;
+  --primary-foreground: 152 80% 10%;
+  --secondary: 155 23% 12%;
+  --secondary-foreground: 152 81% 96%;
+  --muted: 155 23% 10%;
+  --muted-foreground: 154 14% 65%;
+  --accent: 155 23% 14%;
+  --accent-foreground: 152 81% 96%;
+  --destructive: 0 91% 71%;
+  --destructive-foreground: 0 0% 10%;
+  --border: 152 20% 17%;
+  --input: 152 20% 17%;
+  --ring: 158 64% 52%;
+
+  --edge-panel: #0d1512;
+  --edge-panel-2: #12201a;
+  --edge-line: #22332b;
+  --edge-ink: #ecfdf5;
+  --edge-muted: #9ab3a8;
+  --edge-accent: #34d399;
+  --edge-accent-soft: rgba(52, 211, 153, 0.1);
+  --edge-accent-line: rgba(52, 211, 153, 0.32);
+  --edge-amber: #fbbf24;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.nextjscosmos-root h1,
+.nextjscosmos-root h2,
+.nextjscosmos-root h3 {
+  font-family: var(--edge-display);
+  letter-spacing: -0.025em;
+}
+
+.nextjscosmos-root code,
+.nextjscosmos-root pre,
+.nextjscosmos-root kbd {
+  font-family: var(--edge-mono);
 }
 
 .nextjscosmos-root .bg-primary {
-  background-color: var(--primary) !important;
+  background-color: hsl(var(--primary)) !important;
 }
 
 .nextjscosmos-root .text-primary {
-  color: var(--primary) !important;
+  color: hsl(var(--primary)) !important;
 }
 
 .nextjscosmos-root .text-primary-foreground {
-  color: var(--primary-foreground) !important;
+  color: hsl(var(--primary-foreground)) !important;
 }
 
 .nextjscosmos-root .bg-background {
-  background-color: var(--background) !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 .nextjscosmos-root .text-foreground {
-  color: var(--foreground) !important;
+  color: hsl(var(--foreground)) !important;
 }
 
 .nextjscosmos-root .bg-card {
-  background-color: var(--card) !important;
+  background-color: hsl(var(--card)) !important;
 }
 
 .nextjscosmos-root .text-card-foreground {
-  color: var(--card-foreground) !important;
+  color: hsl(var(--card-foreground)) !important;
+}
+
+.nextjscosmos-root .bg-muted {
+  background-color: hsl(var(--muted)) !important;
+}
+
+.nextjscosmos-root .text-muted-foreground {
+  color: hsl(var(--muted-foreground)) !important;
 }
 
 .nextjscosmos-root .border-border {
-  border-color: var(--border) !important;
+  border-color: hsl(var(--border)) !important;
 }
 
 .nextjscosmos-root .bg-grid-premium {
-  background-image: radial-gradient(circle at 1px 1px, var(--border) 1.5px, transparent 0);
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.32) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.32) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .nextjscosmos-root .text-gradient {
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-image: linear-gradient(to bottom right, var(--foreground), var(--muted-foreground));
+  background-image: none;
+  color: hsl(var(--foreground));
 }
 
 .nextjscosmos-root .glass {
-  background-color: var(--background);
+  background-color: hsl(var(--background) / 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid hsl(var(--border));
 }
 
 .nextjscosmos-root .container-custom {
@@ -94,4 +158,45 @@ html.dark .nextjscosmos-root,
   margin-right: auto;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
+}
+
+/* Cockpit instruments */
+.nextjscosmos-root .edge-shell {
+  background-color: var(--edge-panel);
+  border: 1px solid var(--edge-line);
+}
+
+.nextjscosmos-root .edge-chip {
+  border: 1px solid var(--edge-accent-line);
+  background-color: var(--edge-accent-soft);
+  color: var(--edge-accent);
+  font-family: var(--edge-mono);
+}
+
+.nextjscosmos-root .edge-readout {
+  background-color: var(--edge-panel-2);
+  border: 1px solid var(--edge-line);
+  font-family: var(--edge-mono);
+}
+
+.nextjscosmos-root .edge-console-code {
+  background-color: var(--edge-panel-2);
+  border: 1px solid var(--edge-line);
+  font-family: var(--edge-mono);
+}
+
+.nextjscosmos-root .edge-grid-field {
+  background-image:
+    linear-gradient(var(--edge-accent-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--edge-accent-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 85%);
+}
+
+.nextjscosmos-root .edge-glow-dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--edge-accent) 18%, transparent);
+}
+
+.nextjscosmos-root .edge-amber-text {
+  color: var(--edge-amber);
 }

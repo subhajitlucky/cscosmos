@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTheme as useCSCosmosTheme } from "@/context/useTheme"
-import { LayoutDashboard, Moon, Sun, Trophy, Menu, BookOpen, FlaskConical, ChevronRight, AlertOctagon, ArrowLeft } from "lucide-react"
+import { LayoutDashboard, Moon, Sun, Trophy, Menu, BookOpen, FlaskConical, ChevronRight, AlertOctagon, ArrowLeft, ShieldAlert } from "lucide-react"
 import { TopicSearch } from "./topic-search"
 import { useProgress } from "../lib/progress-store"
 import { masteryPath } from "../lib/concepts-data"
@@ -85,6 +85,14 @@ export function Navbar() {
               }`}
             >
               Errors
+            </Link>
+            <Link
+              href="/nextjscosmos/problems"
+              className={`transition-colors hover:text-primary ${
+                pathname.includes('/problems') ? 'text-primary font-bold' : 'text-muted-foreground'
+              }`}
+            >
+              Problems
             </Link>
             <Link
               href="/nextjscosmos/playground"
@@ -173,6 +181,20 @@ export function Navbar() {
                       <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </Link>
 
+                    <Link
+                      href="/nextjscosmos/problems"
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center justify-between p-3 rounded-xl hover:bg-muted transition-all"
+                    >
+                      <div className="flex items-center gap-3">
+                        <ShieldAlert className="h-5 w-5 text-primary" />
+                        <div>
+                          <p className="font-bold text-sm">Problems</p>
+                          <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Incident Console</p>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                    </Link>
                     <Link
                       href="/nextjscosmos/playground"
                       onClick={() => setIsOpen(false)}

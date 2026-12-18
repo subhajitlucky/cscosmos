@@ -23,6 +23,7 @@ function generateAllStaticParams() {
   return [
     { slug: [] },
     { slug: ['concepts'] },
+    { slug: ['learn'] },
     { slug: ['lab'] },
     { slug: ['problems'] },
     { slug: ['interview'] },

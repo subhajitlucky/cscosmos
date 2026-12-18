@@ -72,7 +72,7 @@ export function PlaygroundLab() {
                   <s.icon className="h-4 w-4" />
                   {s.label}
                 </div>
-                <span className={`text-[8px] font-bold uppercase tracking-tighter opacity-50 group-hover:opacity-100 ${scenario === s.id ? 'text-primary-foreground' : 'text-muted-foreground'}`}>
+                <span className={`text-[10px] font-bold uppercase tracking-tight ${scenario === s.id ? 'text-primary-foreground' : 'text-muted-foreground'}`}>
                    {s.cat}
                 </span>
               </button>
@@ -108,23 +108,24 @@ export function PlaygroundLab() {
                   </div>
                 </div>
                 <div className="space-y-4">
-                   <div className="bg-zinc-950 rounded-xl p-4 font-mono text-[10px] text-zinc-500 space-y-1 overflow-hidden border border-white/5">
-                      <p><span className="text-emerald-500/50">RUN</span> Mounting {scenario}...</p>
-                      <p><span className="text-blue-500/50">LOG</span> {scenario === 'ssr' ? 'Cache: BYPASS' : 'Cache: ENABLED'}</p>
-                      <p><span className="text-zinc-700">SYS</span> Memory: 124mb</p>
+                   <div className="bg-zinc-950 rounded-xl p-4 font-mono text-[10px] text-zinc-300 space-y-1 overflow-hidden border border-white/5">
+                      <p><span className="text-emerald-400">RUN</span> Mounting {scenario}...</p>
+                      <p><span className="text-blue-400">LOG</span> {scenario === 'ssr' ? 'Cache: BYPASS' : 'Cache: ENABLED'}</p>
+                      <p><span className="text-zinc-400">SYS</span> Memory: 124mb</p>
                    </div>
                    <div className="space-y-2">
                       <div className="flex justify-between items-center text-[10px] font-bold uppercase text-muted-foreground">
                          <span>Simulate Latency</span>
                          <span className="text-primary">{latency}ms</span>
                       </div>
-                      <input 
-                        type="range" 
-                        min="20" 
-                        max="2000" 
-                        value={latency} 
+                      <input
+                        type="range"
+                        aria-label="Simulate latency in milliseconds"
+                        min="20"
+                        max="2000"
+                        value={latency}
                         onChange={(e) => setLatency(parseInt(e.target.value))}
-                        className="w-full h-1 bg-muted rounded-lg appearance-none cursor-pointer accent-primary" 
+                        className="w-full h-1 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
                       />
                    </div>
                 </div>
@@ -144,17 +145,17 @@ export function PlaygroundLab() {
             <div className="hidden sm:flex items-center gap-3">
                <span className="text-xs font-mono text-muted-foreground">RTT: {latency}ms</span>
                <div className="h-4 w-px bg-border" />
-               <span className="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded">LIVE RUNTIME</span>
+               <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-1 rounded">LIVE RUNTIME</span>
             </div>
           </div>
           
           <div className="flex-1 relative overflow-hidden">
             <AnimatePresence mode="wait">
-              <motion.div 
+              <motion.div
                 key={scenario}
-                initial={{ opacity: 0, y: 10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                exit={{ opacity: 0, y: -4 }}
                 className="h-full"
               >
                 <TabsContent value="visualizer" className="m-0 h-full">

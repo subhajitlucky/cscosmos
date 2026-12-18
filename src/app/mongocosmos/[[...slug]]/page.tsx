@@ -1,5 +1,6 @@
 import { selectEngineStaticParams } from '@/lib/build-static-routes';
 import React from 'react';
+import '@/components/visualizers/mongocosmos/styles.css';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/visualizers/mongocosmos/components/Navbar';
@@ -15,6 +16,9 @@ import Playground from '@/components/visualizers/mongocosmos/pages/Playground';
 import Problems from '@/components/visualizers/mongocosmos/pages/Problems';
 import Flashcards from '@/components/visualizers/mongocosmos/pages/Flashcards';
 import CheatSheet from '@/components/visualizers/mongocosmos/pages/CheatSheet';
+import Learn from '@/components/visualizers/mongocosmos/pages/Learn';
+import ProblemDetail from '@/components/visualizers/mongocosmos/pages/ProblemDetail';
+import { MONGO_PROBLEMS } from '@/components/visualizers/mongocosmos/data/problems';
 import { MONGO_TOPICS } from '@/components/visualizers/mongocosmos/data/topics';
 
 const CANONICAL_BASE = 'https://cscosmos.vercel.app/fullstack/mongocosmos';
@@ -22,6 +26,7 @@ const CANONICAL_BASE = 'https://cscosmos.vercel.app/fullstack/mongocosmos';
 function generateAllStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
+    { slug: ['learn'] },
     { slug: ['concepts'] },
     { slug: ['wiredtiger-lab'] },
     { slug: ['agg-lab'] },
@@ -35,6 +40,10 @@ function generateAllStaticParams() {
 
   MONGO_TOPICS.forEach((topic) => {
     params.push({ slug: ['concepts', topic.id] });
+  });
+
+  MONGO_PROBLEMS.forEach((problem) => {
+    params.push({ slug: ['problems', problem.id] });
   });
 
   return params;
@@ -75,6 +84,36 @@ export async function generateMetadata({
         url: `${CANONICAL_BASE}/concepts`,
       },
     };
+  }
+
+  if (first === 'learn' && !second) {
+    return {
+      title: 'MongoDB Document Atlas Learning Path (50 Field Notes) | MongoCosmos - CSCosmos',
+      description:
+        'Follow five atlas sections from BSON wire format and WiredTiger cache internals to indexes, aggregation pipelines, replica sets, and sharding.',
+      alternates: { canonical: `${CANONICAL_BASE}/learn` },
+      openGraph: {
+        title: 'MongoDB Document Atlas Learning Path | MongoCosmos',
+        description: 'A five-section document database curriculum with labs and 50 MQL problems.',
+        url: `${CANONICAL_BASE}/learn`,
+      },
+    };
+  }
+
+  if (first === 'problems' && second) {
+    const problem = MONGO_PROBLEMS.find((item) => item.id === second);
+    if (problem) {
+      return {
+        title: `${problem.title} | MQL Practice | MongoCosmos - CSCosmos`,
+        description: `${problem.description} Practice ${problem.difficulty.toLowerCase()} MQL with live in-memory evaluation.`,
+        alternates: { canonical: `${CANONICAL_BASE}/problems/${problem.id}` },
+        openGraph: {
+          title: `${problem.title} | MongoCosmos Practice`,
+          description: problem.description,
+          url: `${CANONICAL_BASE}/problems/${problem.id}`,
+        },
+      };
+    }
   }
 
   const routeMeta: Record<string, { title: string; desc: string }> = {
@@ -145,37 +184,54 @@ export default async function MongoCosmosPage({
   const { slug } = await params;
   const first = slug && slug.length > 0 ? slug[0] : '';
   const second = slug && slug.length > 1 ? slug[1] : '';
+  if (slug && slug.length > 2) notFound();
 
   let content = <Home />;
 
   if (first === 'concepts') {
     if (second) {
+      if (!MONGO_TOPICS.some((topic) => topic.id === second)) notFound();
       content = <ConceptDetail topicId={second} />;
     } else {
       content = <Concepts />;
     }
+  } else if (first === 'learn') {
+    if (second) notFound();
+    content = <Learn />;
   } else if (first === 'wiredtiger-lab') {
+    if (second) notFound();
     content = <WiredTigerLab />;
   } else if (first === 'agg-lab') {
+    if (second) notFound();
     content = <AggLab />;
   } else if (first === 'replica-lab') {
+    if (second) notFound();
     content = <ReplicaLab />;
   } else if (first === 'sharding-lab') {
+    if (second) notFound();
     content = <ShardingLab />;
   } else if (first === 'playground') {
+    if (second) notFound();
     content = <Playground />;
   } else if (first === 'problems') {
-    content = <Problems />;
+    if (second) {
+      if (!MONGO_PROBLEMS.some((problem) => problem.id === second)) notFound();
+      content = <ProblemDetail problemId={second} />;
+    } else {
+      content = <Problems />;
+    }
   } else if (first === 'flashcards') {
+    if (second) notFound();
     content = <Flashcards />;
   } else if (first === 'cheatsheet') {
+    if (second) notFound();
     content = <CheatSheet />;
   } else if (first !== '') {
     notFound();
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors selection:bg-emerald-600/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+    <div className="mongocosmos-root min-h-screen flex flex-col bg-background text-foreground transition-colors selection:bg-emerald-600/20 selection:text-emerald-700 dark:selection:text-emerald-300">
       <Navbar />
       <main className="flex-1 w-full">{content}</main>
       <Footer />

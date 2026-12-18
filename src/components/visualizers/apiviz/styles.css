@@ -1,0 +1,63 @@
+/* ==========================================================================
+   APIViz — Protocol CRT / contract switchboard
+   Keeps the terminal shell coherent in both site themes by pinning dark
+   semantic tokens inside the engine root. Scoped only to .apiviz-root.
+   ========================================================================== */
+
+.apiviz-root {
+  --background: 210 45% 4%;
+  --foreground: 185 80% 90%;
+  --card: 214 38% 8%;
+  --card-foreground: 185 70% 92%;
+  --popover: 214 38% 8%;
+  --popover-foreground: 185 70% 92%;
+  --primary: 188 86% 53%;
+  --primary-foreground: 210 45% 4%;
+  --secondary: 215 30% 14%;
+  --secondary-foreground: 185 70% 92%;
+  --muted: 215 30% 14%;
+  --muted-foreground: 190 22% 74%;
+  --accent: 215 30% 14%;
+  --accent-foreground: 185 70% 92%;
+  --destructive: 350 80% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 190 30% 22%;
+  --input: 190 30% 22%;
+  --ring: 188 86% 53%;
+  color-scheme: dark;
+}
+
+.apiviz-root h1,
+.apiviz-root h2,
+.apiviz-root h3 {
+  font-family: 'Bricolage Grotesque', 'Syne', sans-serif;
+}
+
+/* Accessible accent roles for orphaned/legacy lab pages rendered on the shell. */
+.apiviz-root .text-pink-600,
+.apiviz-root .text-pink-700,
+.apiviz-root .text-pink-500 {
+  color: #f9a8d4;
+}
+
+.apiviz-root .text-slate-400,
+.apiviz-root .text-slate-500,
+.apiviz-root .text-slate-600 {
+  color: #cbd5e1;
+}
+
+.apiviz-root .bg-rose-600 {
+  background-color: #be123c;
+}
+
+.apiviz-root .text-rose-100 {
+  color: #ffffff;
+}
+
+.apiviz-root .bg-pink-600 {
+  background-color: #be185d;
+}
+
+.apiviz-root .bg-pink-600:hover {
+  background-color: #9d174d;
+}

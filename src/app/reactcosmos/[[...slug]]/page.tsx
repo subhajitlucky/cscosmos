@@ -5,10 +5,12 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/visualizers/reactcosmos/components/layout/Navbar';
 import Footer from '@/components/visualizers/reactcosmos/components/layout/Footer';
+import '@/components/visualizers/reactcosmos/styles.css';
 import Home from '@/components/visualizers/reactcosmos/pages/Home';
 import Learn from '@/components/visualizers/reactcosmos/pages/Learn';
 import Playground from '@/components/visualizers/reactcosmos/pages/Playground';
 import About from '@/components/visualizers/reactcosmos/pages/About';
+import Problems from '@/components/visualizers/reactcosmos/pages/Problems';
 import TopicDetail from '@/components/visualizers/reactcosmos/pages/TopicDetail';
 import { TOPICS } from '@/components/visualizers/reactcosmos/data/topics';
 
@@ -92,6 +94,7 @@ function generateAllStaticParams() {
     { slug: [] },
     { slug: ['learn'] },
     { slug: ['playground'] },
+    { slug: ['problems'] },
     { slug: ['about'] },
     ...topicParams,
   ];
@@ -112,12 +115,19 @@ export default async function ReactCosmosPage({ params }: { params: Promise<{ sl
 
   let content = <Home />;
 
+  const singleSegmentRoutes = ['learn', 'playground', 'about', 'problems'];
+  if (singleSegmentRoutes.includes(firstSegment) && slug && slug.length > 1) {
+    notFound();
+  }
+
   if (firstSegment === 'learn') {
     content = <Learn />;
   } else if (firstSegment === 'playground') {
     content = <Playground />;
   } else if (firstSegment === 'about') {
     content = <About />;
+  } else if (firstSegment === 'problems') {
+    content = <Problems />;
   } else if (firstSegment === 'topic') {
     if (!secondSegment) {
       notFound();
@@ -133,7 +143,7 @@ export default async function ReactCosmosPage({ params }: { params: Promise<{ sl
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors">
+    <div className="reactcosmos-root min-h-screen flex flex-col bg-background text-foreground transition-colors">
       <Navbar />
       <main className="flex-1">{content}</main>
       <Footer />

@@ -96,6 +96,12 @@ export function Home() {
             <BookOpen className="w-4 h-4" /> Start Curriculum
           </Link>
           <Link
+            href="/rustviz/learn"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface)] hover:bg-[var(--rust-surface-2)] hover:border-[var(--rust-primary-border)] px-6 py-3 text-sm font-bold text-[var(--rust-text)] transition-all"
+          >
+            <BookOpen className="w-4 h-4 text-[var(--rust-primary-text)]" /> 4-Stage Schematic Path
+          </Link>
+          <Link
             href="/rustviz/lab"
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface)] hover:bg-[var(--rust-surface-2)] hover:border-[var(--rust-primary-border)] px-6 py-3 text-sm font-bold text-[var(--rust-text)] transition-all"
           >

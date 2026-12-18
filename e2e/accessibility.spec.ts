@@ -37,6 +37,21 @@ const ROUTES = [
   { name: 'csscosmos-lab', path: '/fullstack/css-cosmos/lab' },
   { name: 'csscosmos-problems', path: '/fullstack/css-cosmos/problems' },
   { name: 'csscosmos-challenge', path: '/fullstack/css-cosmos/problems/1' },
+  { name: 'tsviz-learn', path: '/fullstack/tsviz/learn' },
+  { name: 'browseruniverse-problems', path: '/fullstack/browseruniverse/problems' },
+  { name: 'reactcosmos-problems', path: '/fullstack/reactcosmos/problems' },
+  { name: 'nextjscosmos-problems', path: '/fullstack/nextjscosmos/problems' },
+  { name: 'nodecosmos-learn', path: '/fullstack/nodecosmos/learn' },
+  { name: 'apiviz-concepts', path: '/fullstack/apiviz/concepts' },
+  { name: 'sqlcosmos-problem', path: '/fullstack/sqlcosmos/problems/ch-1' },
+  { name: 'mongocosmos-learn', path: '/fullstack/mongocosmos/learn' },
+  { name: 'redisviz-problem', path: '/fullstack/redisviz/problems/rp-1' },
+  { name: 'vuecosmos-problems', path: '/fullstack/vuecosmos/problems' },
+  { name: 'sveltecosmos-problems', path: '/fullstack/sveltecosmos/problems' },
+  { name: 'tailwindcosmos-problems', path: '/fullstack/tailwindcosmos/problems' },
+  { name: 'golangviz-problems', path: '/fullstack/golangviz/problems' },
+  { name: 'rustviz-learn', path: '/fullstack/rustviz/learn' },
+  { name: 'fastapicosmos-problems', path: '/fullstack/fastapicosmos/problems' },
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {

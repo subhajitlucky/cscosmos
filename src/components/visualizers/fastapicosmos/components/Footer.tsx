@@ -22,7 +22,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-6 text-xs text-[var(--fastapi-muted)] font-mono">
+        <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--fastapi-muted)] font-mono sm:gap-6">
           <Link href="/fastapicosmos/learn" className="hover:text-[var(--fastapi-teal-text)] transition-colors">
             Concept Map
           </Link>
@@ -31,6 +31,12 @@ export function Footer() {
           </Link>
           <Link href="/fastapicosmos/async-lab" className="hover:text-[var(--fastapi-teal-text)] transition-colors">
             AsyncIO Lab
+          </Link>
+          <Link href="/fastapicosmos/problems" className="hover:text-[var(--fastapi-teal-text)] transition-colors">
+            Travel Drills
+          </Link>
+          <Link href="/fastapicosmos/cheatsheet" className="hover:text-[var(--fastapi-teal-text)] transition-colors">
+            Cheatsheet
           </Link>
           <Link href="/fastapicosmos/about" className="hover:text-[var(--fastapi-teal-text)] transition-colors">
             Architecture

@@ -15,6 +15,7 @@ function generateAllStaticParams() {
     { slug: ['playground'] },
     { slug: ['cheatsheet'] },
     { slug: ['labs'] },
+    { slug: ['problems'] },
     { slug: ['flashcards'] },
     { slug: ['pitfalls'] },
     ...conceptRoutes,

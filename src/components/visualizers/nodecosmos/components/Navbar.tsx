@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, BookOpen, CheckCircle2, FlaskConical, Server } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, FlaskConical, Server, Compass } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Navbar() {
@@ -11,6 +11,7 @@ export function Navbar() {
 
   const navLinks = [
     { label: 'Concepts', href: '/nodecosmos/concepts', icon: BookOpen },
+    { label: 'Learn', href: '/nodecosmos/learn', icon: Compass },
     { label: 'Lab', href: '/nodecosmos/lab', icon: FlaskConical },
     { label: 'Problems', href: '/nodecosmos/problems', icon: CheckCircle2 },
   ];

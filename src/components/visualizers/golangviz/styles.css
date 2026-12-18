@@ -1,0 +1,227 @@
+/* ==========================================================================
+   GolangViz — Gopher Harbor / goroutine ferry
+   Scoped on .golangviz-scope so the shared Lumen shell stays untouched.
+   ========================================================================== */
+
+.golangviz-scope {
+  --background: #f5efe2;
+  --foreground: #07202b;
+  --accent: #006c8f;
+  --accent-solid: #006c8f;
+  --muted: #3f5563;
+  --panel: #fffaf0;
+  --panel-border: #c3d3d8;
+  --bg-pattern: #f5efe2;
+
+  --gv-blue: #00add8;
+  --gv-blue-ink: #006c8f;
+  --gv-seafoam: #0b5f59;
+  --gv-seafoam-tint: rgba(15, 118, 110, 0.1);
+  --gv-blue-tint: rgba(0, 108, 143, 0.1);
+  --gv-blue-line: rgba(0, 108, 143, 0.3);
+  --gv-sand: #f5efe2;
+  --gv-card: #fffaf0;
+  --gv-ink: #07202b;
+  --gv-muted: #3f5563;
+  --gv-line: rgba(7, 32, 43, 0.14);
+  --gv-display: 'Space Grotesk', 'Inter', sans-serif;
+  --gv-mono: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+
+  background: var(--background) !important;
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+html.dark .golangviz-scope,
+[data-theme='dark'] .golangviz-scope,
+.golangviz-scope.dark {
+  --background: #071a26;
+  --foreground: #edf6f8;
+  --accent: #00add8;
+  --accent-solid: #00add8;
+  --muted: #9fb8c4;
+  --panel: rgba(255, 255, 255, 0.05);
+  --panel-border: rgba(255, 255, 255, 0.13);
+  --bg-pattern: #071a26;
+
+  --gv-blue: #00add8;
+  --gv-blue-ink: #67e8f9;
+  --gv-seafoam: #4ade80;
+  --gv-seafoam-tint: rgba(74, 222, 128, 0.12);
+  --gv-blue-tint: rgba(0, 173, 216, 0.12);
+  --gv-blue-line: rgba(0, 173, 216, 0.35);
+  --gv-sand: #071a26;
+  --gv-card: #0b2432;
+  --gv-ink: #edf6f8;
+  --gv-muted: #9fb8c4;
+  --gv-line: rgba(237, 246, 248, 0.14);
+}
+
+.golangviz-scope h1,
+.golangviz-scope h2,
+.golangviz-scope h3 {
+  font-family: var(--gv-display);
+}
+
+.golangviz-scope code,
+.golangviz-scope pre {
+  font-family: var(--gv-mono);
+}
+
+.golangviz-scope .gv-harbor-page {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .golangviz-scope .gv-harbor-page { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+
+.golangviz-scope .gv-harbor-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
+  gap: 2rem;
+  align-items: end;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--gv-line);
+  background: var(--gv-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.golangviz-scope .gv-harbor-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--gv-blue-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gv-blue-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.25;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.8), transparent 75%);
+}
+
+.golangviz-scope .gv-harbor-hero > * { position: relative; z-index: 1; }
+
+.golangviz-scope .gv-harbor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--gv-blue-line);
+  background: var(--gv-blue-tint);
+  color: var(--gv-blue-ink);
+  font: 500 11px var(--gv-mono);
+  letter-spacing: 0.04em;
+}
+
+.golangviz-scope .gv-harbor-hero h1 {
+  margin: 1rem 0 0.85rem;
+  color: var(--gv-ink);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+
+.golangviz-scope .gv-harbor-hero h1 span { color: var(--gv-blue-ink); }
+.golangviz-scope .gv-harbor-hero p { max-width: 620px; color: var(--gv-muted); font-size: 14px; line-height: 1.75; }
+.golangviz-scope .gv-harbor-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.3rem; }
+
+.golangviz-scope .gv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gv-line);
+  background: var(--gv-card);
+  color: var(--gv-ink);
+  font: 600 12px var(--gv-mono);
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.golangviz-scope .gv-btn:hover { border-color: var(--gv-blue-ink); }
+.golangviz-scope .gv-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.golangviz-scope .gv-btn-primary { background: var(--gv-blue-ink); border-color: var(--gv-blue-ink); color: #ffffff; }
+html.dark .golangviz-scope .gv-btn-primary { color: #07202b; }
+.golangviz-scope .gv-btn-primary:hover { opacity: 0.9; }
+
+.golangviz-scope .gv-harbor-progress {
+  padding: 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--gv-line);
+  background: var(--gv-blue-tint);
+}
+
+.golangviz-scope .gv-harbor-progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; color: var(--gv-muted); font: 500 11px var(--gv-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.golangviz-scope .gv-harbor-progress-top strong { color: var(--gv-ink); font-size: 14px; }
+.golangviz-scope .gv-harbor-progress-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--gv-ink) 14%, transparent); overflow: hidden; margin: 12px 0; }
+.golangviz-scope .gv-harbor-progress-bar span { display: block; height: 100%; border-radius: inherit; background: var(--gv-blue-ink); transition: width 0.3s ease; }
+.golangviz-scope .gv-harbor-progress p { color: var(--gv-muted); font-size: 11px; line-height: 1.6; }
+.golangviz-scope .gv-harbor-reset { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--gv-muted); font: 500 11px var(--gv-mono); text-decoration: underline; text-underline-offset: 4px; }
+.golangviz-scope .gv-harbor-reset:hover { color: var(--gv-ink); }
+
+.golangviz-scope .gv-harbor-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.golangviz-scope .gv-harbor-filters button { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gv-line); background: var(--gv-card); color: var(--gv-muted); font: 500 11px var(--gv-mono); transition: all 0.2s; }
+.golangviz-scope .gv-harbor-filters button:hover { color: var(--gv-ink); border-color: var(--gv-blue-ink); }
+.golangviz-scope .gv-harbor-filters button.is-active { background: var(--gv-blue-ink); border-color: var(--gv-blue-ink); color: #ffffff; font-weight: 700; }
+html.dark .golangviz-scope .gv-harbor-filters button.is-active { color: #07202b; }
+
+.golangviz-scope .gv-harbor-layout { display: grid; grid-template-columns: minmax(230px, 310px) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.golangviz-scope .gv-harbor-list { display: flex; flex-direction: column; gap: 8px; }
+.golangviz-scope .gv-harbor-list-item { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 13px; text-align: left; border-radius: 0.9rem; border: 1px solid var(--gv-line); background: var(--gv-card); transition: border-color 0.2s, background 0.2s; }
+.golangviz-scope .gv-harbor-list-item:hover { border-color: var(--gv-blue-line); }
+.golangviz-scope .gv-harbor-list-item.is-active { border-color: var(--gv-blue-ink); background: var(--gv-blue-tint); }
+.golangviz-scope .gv-harbor-list-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--gv-seafoam); font: 500 10px var(--gv-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.golangviz-scope .gv-harbor-list-item strong { color: var(--gv-ink); font-family: var(--gv-display); font-size: 14px; line-height: 1.25; }
+.golangviz-scope .gv-harbor-list-item small { color: var(--gv-muted); font: 400 10px var(--gv-mono); }
+
+.golangviz-scope .gv-harbor-stage { min-width: 0; padding: 1.5rem; border-radius: 1.2rem; border: 1px solid var(--gv-line); background: var(--gv-card); display: flex; flex-direction: column; gap: 1.15rem; }
+.golangviz-scope .gv-harbor-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.golangviz-scope .gv-harbor-solved { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--gv-seafoam); font: 600 11px var(--gv-mono); }
+.golangviz-scope .gv-harbor-stage h2 { margin: 10px 0 8px; color: var(--gv-ink); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
+.golangviz-scope .gv-harbor-stage-symptom { color: var(--gv-muted); font-size: 13px; line-height: 1.7; }
+
+.golangviz-scope .gv-harbor-code { border-radius: 0.85rem; border: 1px solid var(--gv-line); background: var(--gv-sand); overflow: hidden; }
+.golangviz-scope .gv-harbor-code-head { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--gv-line); color: var(--gv-muted); font: 500 10px var(--gv-mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.golangviz-scope .gv-harbor-code pre { margin: 0; padding: 14px; overflow-x: auto; color: var(--gv-ink); font: 400 12px/1.7 var(--gv-mono); }
+
+.golangviz-scope .gv-harbor-options { display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; border: 0; }
+.golangviz-scope .gv-harbor-options legend { margin-bottom: 3px; color: var(--gv-ink); font-size: 13px; font-weight: 600; }
+.golangviz-scope .gv-harbor-option { display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; border-radius: 0.75rem; border: 1px solid var(--gv-line); background: var(--gv-sand); color: var(--gv-ink); font-size: 12px; line-height: 1.65; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.golangviz-scope .gv-harbor-option:hover { border-color: var(--gv-blue-line); }
+.golangviz-scope .gv-harbor-option input { margin-top: 3px; accent-color: var(--gv-blue-ink); }
+.golangviz-scope .gv-harbor-option.is-chosen { border-color: var(--gv-blue-ink); background: var(--gv-blue-tint); }
+.golangviz-scope .gv-harbor-option.is-correct { border-color: var(--gv-seafoam); background: var(--gv-seafoam-tint); }
+.golangviz-scope .gv-harbor-option.is-wrong { border-color: #b91c1c; background: rgba(185, 28, 28, 0.08); }
+
+.golangviz-scope .gv-harbor-feedback { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 0.85rem; border: 1px solid var(--gv-line); color: var(--gv-ink); font-size: 13px; line-height: 1.7; }
+.golangviz-scope .gv-harbor-feedback strong { display: block; margin-bottom: 3px; font-family: var(--gv-display); font-size: 15px; }
+.golangviz-scope .gv-harbor-feedback p { color: var(--gv-muted); }
+.golangviz-scope .gv-harbor-feedback.is-correct { border-color: var(--gv-seafoam); background: var(--gv-seafoam-tint); }
+.golangviz-scope .gv-harbor-feedback.is-correct > svg { color: var(--gv-seafoam); flex-shrink: 0; margin-top: 3px; }
+.golangviz-scope .gv-harbor-feedback.is-wrong { border-color: #fca5a5; background: rgba(185, 28, 28, 0.08); }
+.golangviz-scope .gv-harbor-feedback.is-wrong > svg { color: #b91c1c; flex-shrink: 0; margin-top: 3px; }
+html.dark .golangviz-scope .gv-harbor-feedback.is-wrong > svg { color: #fca5a5; }
+.golangviz-scope .gv-harbor-fix { margin-top: 8px; padding: 10px 12px; border-radius: 0.65rem; border: 1px solid var(--gv-line); background: var(--gv-card); color: var(--gv-ink); font-family: var(--gv-mono); font-size: 11px; line-height: 1.7; }
+.golangviz-scope .gv-harbor-fix span { color: var(--gv-seafoam); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-right: 6px; }
+
+@media (max-width: 900px) {
+  .golangviz-scope .gv-harbor-hero { grid-template-columns: 1fr; padding: 1.5rem; }
+  .golangviz-scope .gv-harbor-layout { grid-template-columns: 1fr; }
+  .golangviz-scope .gv-harbor-list { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .golangviz-scope .gv-harbor-list { grid-template-columns: 1fr; }
+  .golangviz-scope .gv-harbor-stage { padding: 1.1rem; }
+}

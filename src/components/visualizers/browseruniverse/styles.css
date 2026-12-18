@@ -66,7 +66,7 @@ html[data-theme='light'] .browseruniverse-root,
   --bu-border-subtle: rgba(15, 23, 42, 0.06);
   --bu-text: #0f172a;
   --bu-text-secondary: #334155;
-  --bu-text-muted: #64748b;
+  --bu-text-muted: #475569;
   --bu-accent: #6d28d9;
   --bu-accent-hover: #7c3aed;
   --bu-accent-soft: #6d28d9;
@@ -292,3 +292,20 @@ html.light .browseruniverse-root .grid-accent,
     font-size: 2.25rem;
   }
 }
+
+
+/* ==========================================================================
+   Planetarium learning + forensics surfaces
+   ========================================================================== */
+
+.browseruniverse-root .bu-border-blue-20 { border-color: color-mix(in srgb, var(--bu-accent-blue) 20%, transparent); }
+.browseruniverse-root .bu-border-blue-30 { border-color: color-mix(in srgb, var(--bu-accent-blue) 30%, transparent); }
+.browseruniverse-root .bu-border-blue-40 { border-color: color-mix(in srgb, var(--bu-accent-blue) 40%, transparent); }
+.browseruniverse-root .bu-border-blue-50 { border-color: color-mix(in srgb, var(--bu-accent-blue) 50%, transparent); }
+.browseruniverse-root .bu-border-accent-30 { border-color: color-mix(in srgb, var(--bu-accent) 30%, transparent); }
+.browseruniverse-root .bu-border-accent-50 { border-color: color-mix(in srgb, var(--bu-accent) 50%, transparent); }
+.browseruniverse-root .bu-bg-blue-05 { background-color: color-mix(in srgb, var(--bu-accent-blue) 5%, transparent); }
+.browseruniverse-root .bu-bg-blue-10 { background-color: color-mix(in srgb, var(--bu-accent-blue) 10%, transparent); }
+.browseruniverse-root .bu-bg-blue-15 { background-color: color-mix(in srgb, var(--bu-accent-blue) 15%, transparent); }
+.browseruniverse-root .bu-bg-accent-15 { background-color: color-mix(in srgb, var(--bu-accent) 15%, transparent); }
+.browseruniverse-root .bu-bg-accent-20 { background-color: color-mix(in srgb, var(--bu-accent) 20%, transparent); }

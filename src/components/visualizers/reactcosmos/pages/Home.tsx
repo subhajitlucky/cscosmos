@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { ArrowRight, Terminal, Layers, Cpu, Radio } from 'lucide-react';
+import { ArrowRight, Terminal, Layers, Cpu, Radio, Stethoscope } from 'lucide-react';
 import Link from 'next/link';
 
 const Home = () => {
@@ -42,6 +42,9 @@ const Home = () => {
           </Link>
           <Link href="/reactcosmos/playground" className="px-8 py-3 bg-background border border-border hover:bg-muted transition-all font-bold rounded-md text-sm flex items-center justify-center">
             Launch Simulation Lab
+          </Link>
+          <Link href="/reactcosmos/problems" className="px-8 py-3 bg-background border border-border hover:bg-muted transition-all font-bold rounded-md text-sm flex items-center justify-center gap-2">
+            <Stethoscope className="w-4 h-4 text-react" /> Render Clinic
           </Link>
         </div>
       </section>

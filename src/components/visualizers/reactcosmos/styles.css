@@ -1,0 +1,146 @@
+/* ==========================================================================
+   ReactCosmos — Component Constellation / atomic orbit theme
+   Scoped tokens only; shared Lumen shell stays untouched.
+   ========================================================================== */
+
+.reactcosmos-root {
+  --background: 210 30% 96%;
+  --foreground: 222 45% 11%;
+  --card: 210 40% 99%;
+  --card-foreground: 222 45% 11%;
+  --popover: 210 40% 99%;
+  --popover-foreground: 222 45% 11%;
+  --primary: 200 88% 31%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 25% 90%;
+  --secondary-foreground: 222 45% 11%;
+  --muted: 210 25% 90%;
+  --muted-foreground: 220 14% 33%;
+  --accent: 210 25% 90%;
+  --accent-foreground: 222 45% 11%;
+  --destructive: 4 72% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 215 20% 80%;
+  --input: 215 20% 80%;
+  --ring: 200 88% 31%;
+
+  --react-accent-text: #0369a1;
+  --react-accent-bright: #0e7490;
+  --react-accent-soft: rgba(3, 105, 161, 0.09);
+  --react-accent-line: rgba(3, 105, 161, 0.28);
+  --react-orbit-line: rgba(15, 23, 42, 0.08);
+  --react-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  --react-mono: 'DM Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+html.dark .reactcosmos-root,
+html[data-theme='dark'] .reactcosmos-root,
+.dark .reactcosmos-root,
+.reactcosmos-root.dark {
+  --background: 222 34% 7%;
+  --foreground: 210 40% 96%;
+  --card: 222 30% 11%;
+  --card-foreground: 210 40% 96%;
+  --popover: 222 30% 11%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 190 92% 64%;
+  --primary-foreground: 222 42% 8%;
+  --secondary: 222 24% 17%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 222 24% 17%;
+  --muted-foreground: 215 20% 70%;
+  --accent: 222 24% 17%;
+  --accent-foreground: 210 40% 96%;
+  --destructive: 4 78% 62%;
+  --destructive-foreground: 222 42% 8%;
+  --border: 218 22% 23%;
+  --input: 218 22% 23%;
+  --ring: 190 92% 64%;
+
+  --react-accent-text: #22d3ee;
+  --react-accent-bright: #67e8f9;
+  --react-accent-soft: rgba(34, 211, 238, 0.1);
+  --react-accent-line: rgba(34, 211, 238, 0.32);
+  --react-orbit-line: rgba(148, 197, 255, 0.12);
+}
+
+.reactcosmos-root h1,
+.reactcosmos-root h2,
+.reactcosmos-root h3,
+.reactcosmos-root .font-display {
+  font-family: var(--react-display);
+}
+
+.reactcosmos-root code,
+.reactcosmos-root pre,
+.reactcosmos-root .font-mono {
+  font-family: var(--react-mono);
+}
+
+/* Keep React's cyan brand while making light-theme text accessible. */
+.reactcosmos-root .text-react,
+.reactcosmos-root .text-cyan-400,
+.reactcosmos-root .text-cyan-500 {
+  color: var(--react-accent-text);
+}
+
+.reactcosmos-root .border-react {
+  border-color: var(--react-accent-line);
+}
+
+.reactcosmos-root .glass-panel {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  backdrop-filter: blur(10px);
+}
+
+/* Constellation orbit backdrop for the clinic and hero accents. */
+.reactcosmos-root .react-orbit-field {
+  position: relative;
+  overflow: hidden;
+}
+
+.reactcosmos-root .react-orbit-field::before,
+.reactcosmos-root .react-orbit-field::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid var(--react-orbit-line);
+  pointer-events: none;
+}
+
+.reactcosmos-root .react-orbit-field::before {
+  width: 420px;
+  height: 420px;
+  right: -160px;
+  top: -190px;
+}
+
+.reactcosmos-root .react-orbit-field::after {
+  width: 260px;
+  height: 260px;
+  right: -70px;
+  top: -110px;
+}
+
+.reactcosmos-root .react-clinic-shell {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 18px 50px -35px var(--react-accent-line);
+}
+
+.reactcosmos-root .react-clinic-code {
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  font-family: var(--react-mono);
+}
+
+.reactcosmos-root .react-accent-chip {
+  border: 1px solid var(--react-accent-line);
+  background-color: var(--react-accent-soft);
+  color: var(--react-accent-text);
+}

@@ -25,12 +25,15 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex items-center gap-6 text-xs font-medium text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-muted-foreground sm:gap-6">
           <Link href="/nextjscosmos/concepts" className="hover:text-primary transition-colors">
             35 Concepts
           </Link>
           <Link href="/nextjscosmos/errors" className="hover:text-primary transition-colors">
             Error Debugger
+          </Link>
+          <Link href="/nextjscosmos/problems" className="hover:text-primary transition-colors">
+            Incident Console
           </Link>
           <Link href="/nextjscosmos/playground" className="hover:text-primary transition-colors">
             Playground Lab

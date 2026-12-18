@@ -20,9 +20,9 @@ export function Home() {
                         Don&apos;t just read definitions. See the <strong>Stack & Heap</strong> in real-time, step through execution, and build a deep mental model of how TypeScript works.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-4">
-                        <Link href="/tsviz/concepts">
+                        <Link href="/tsviz/learn">
                             <Button size="lg" className="gap-2">
-                                Start Learning <ArrowRight className="h-4 w-4" />
+                                Start Blueprint <ArrowRight className="h-4 w-4" />
                             </Button>
                         </Link>
                         <Link href="/tsviz/problems">
@@ -85,8 +85,8 @@ export function Home() {
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary" /> Basics</CardTitle>
                             <CardDescription>Primitives, functions, interfaces vs types, inference, literals, tuples, safety types.</CardDescription>
-                            <Link href="/tsviz/concepts">
-                                <Button variant="outline" size="sm" className="mt-2">View basics</Button>
+                            <Link href="/tsviz/learn">
+                                <Button variant="outline" size="sm" className="mt-2">Open blueprint</Button>
                             </Link>
                         </CardHeader>
                     </Card>

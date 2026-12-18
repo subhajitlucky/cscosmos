@@ -47,6 +47,14 @@ export default function Home() {
           </Link>
 
           <Link
+            href="/mongocosmos/learn"
+            className="px-5 py-2.5 rounded-lg border border-border bg-card hover:bg-muted/40 text-foreground font-semibold text-xs transition-colors shadow-xs flex items-center gap-2"
+          >
+            <ArrowRight className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <span>Document Atlas Path</span>
+          </Link>
+
+          <Link
             href="/mongocosmos/playground"
             className="px-5 py-2.5 rounded-lg border border-border bg-card hover:bg-muted/40 text-foreground font-semibold text-xs transition-colors shadow-xs flex items-center gap-2"
           >

@@ -117,6 +117,17 @@ export function Navigation() {
           </Link>
 
           <Link
+            href="/golangviz/problems"
+            className={`px-3 py-2 rounded-xl transition-all ${
+              isActive("/golangviz/problems")
+                ? "bg-[var(--panel)] text-blue-600 dark:text-blue-400 border border-[var(--panel-border)] shadow-sm"
+                : "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--panel)]"
+            }`}
+          >
+            Harbor Drills
+          </Link>
+
+          <Link
             href="/golangviz/playground"
             className={`px-3 py-2 rounded-xl transition-all ${
               isActive("/golangviz/playground")
@@ -249,6 +260,14 @@ export function Navigation() {
               className="block p-2.5 rounded-xl hover:bg-[var(--panel)] transition"
             >
               Interactive Coding Labs
+            </Link>
+
+            <Link
+              href="/golangviz/problems"
+              onClick={() => setMobileOpen(false)}
+              className="block p-2.5 rounded-xl hover:bg-[var(--panel)] transition"
+            >
+              Harbor Drills (12 concurrency traces)
             </Link>
 
             <Link

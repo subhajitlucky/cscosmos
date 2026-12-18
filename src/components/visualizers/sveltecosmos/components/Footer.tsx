@@ -32,6 +32,9 @@ export function Footer() {
           <Link href="/sveltecosmos/compiler" className="hover:text-[var(--svelte-primary)] transition-colors">
             AST Compiler Lab
           </Link>
+          <Link href="/sveltecosmos/problems" className="hover:text-[var(--svelte-primary)] transition-colors">
+            Forge Trials
+          </Link>
           <Link href="/sveltecosmos/about" className="hover:text-[var(--svelte-primary)] transition-colors">
             Manifesto
           </Link>

@@ -89,6 +89,13 @@ export function Home() {
                 <Activity className="w-4 h-4 text-[var(--fastapi-sky-text)]" />
                 AsyncIO Lab
               </Link>
+              <Link
+                href="/fastapicosmos/problems"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--fastapi-border)] bg-[var(--fastapi-surface)] text-[var(--fastapi-teal-text)] font-mono text-sm hover:border-[var(--fastapi-teal-text)] transition-all"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Dispatcher Drills
+              </Link>
             </div>
           </div>
 

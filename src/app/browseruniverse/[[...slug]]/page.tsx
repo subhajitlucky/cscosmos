@@ -5,6 +5,8 @@ import React, { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import AppShell from '@/components/visualizers/browseruniverse/components/layout/AppShell';
 import HomePage from '@/components/visualizers/browseruniverse/pages/HomePage';
+import LearnPage from '@/components/visualizers/browseruniverse/pages/learn/LearnPage';
+import ProblemsPage from '@/components/visualizers/browseruniverse/pages/problems/ProblemsPage';
 import TopicsPage from '@/components/visualizers/browseruniverse/pages/topics/TopicsPage';
 import TopicDetailPage from '@/components/visualizers/browseruniverse/pages/topics/TopicDetailPage';
 import TourPage from '@/components/visualizers/browseruniverse/pages/tour/TourPage';
@@ -17,8 +19,10 @@ function generateAllStaticParams() {
 
   return [
     { slug: [] },
+    { slug: ['learn'] },
     { slug: ['topics'] },
     ...topicParams,
+    { slug: ['problems'] },
     { slug: ['tour'] },
     { slug: ['sandbox'] },
     { slug: ['about'] },
@@ -39,24 +43,39 @@ export default async function BrowserUniverseAppPage({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug } = await params;
-  const first = slug && slug.length > 0 ? slug[0] : '';
-  const second = slug && slug.length > 1 ? slug[1] : '';
+  const segments = slug ?? [];
+  const first = segments[0] ?? '';
+  const second = segments[1] ?? '';
 
   let content = <HomePage />;
 
-  if (first === 'topics') {
-    if (second) {
+  if (segments.length === 0) {
+    content = <HomePage />;
+  } else if (first === 'topics') {
+    if (segments.length === 1) {
+      content = <TopicsPage />;
+    } else if (segments.length === 2) {
+      if (!topics.some((topic) => topic.slug === second)) notFound();
       content = <TopicDetailPage slug={second} />;
     } else {
-      content = <TopicsPage />;
+      notFound();
     }
+  } else if (first === 'learn') {
+    if (segments.length !== 1) notFound();
+    content = <LearnPage />;
+  } else if (first === 'problems') {
+    if (segments.length !== 1) notFound();
+    content = <ProblemsPage />;
   } else if (first === 'tour') {
+    if (segments.length !== 1) notFound();
     content = <TourPage />;
   } else if (first === 'sandbox') {
+    if (segments.length !== 1) notFound();
     content = <SandboxPage />;
   } else if (first === 'about') {
+    if (segments.length !== 1) notFound();
     content = <AboutPage />;
-  } else if (first !== '') {
+  } else {
     notFound();
   }
 
