@@ -212,16 +212,16 @@ const PatriciaTrieVisualizer: React.FC = () => {
       <div className="w-full max-w-4xl grid md:grid-cols-2 gap-4">
         <div className="flex flex-col gap-4">
           <div className="flex p-1 bg-neutral-100 dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800">
-            <button onClick={() => setMode('trie')} className={`flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${mode === 'trie' ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-md' : 'text-neutral-500'}`}>
+            <button onClick={() => setMode('trie')} className={`flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${mode === 'trie' ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-md' : 'text-neutral-600 dark:text-neutral-400'}`}>
               <GitBranch size={14} /> Standard
             </button>
-            <button onClick={() => setMode('patricia')} className={`flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${mode === 'patricia' ? 'bg-pink-500 text-white shadow-lg' : 'text-neutral-500'}`}>
+            <button onClick={() => setMode('patricia')} className={`flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${mode === 'patricia' ? 'bg-pink-500 text-white shadow-lg' : 'text-neutral-600 dark:text-neutral-400'}`}>
               <GitMerge size={14} /> Patricia
             </button>
           </div>
           <div className="flex p-1 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl">
             {Object.keys(DATASETS).map((key) => (
-              <button key={key} onClick={() => setDatasetKey(key)} className={`flex-1 px-4 py-2 rounded-xl text-xs font-bold transition-all ${datasetKey === key ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-white' : 'text-neutral-500'}`}>
+              <button key={key} onClick={() => setDatasetKey(key)} className={`flex-1 px-4 py-2 rounded-xl text-xs font-bold transition-all ${datasetKey === key ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-white' : 'text-neutral-600 dark:text-neutral-400'}`}>
                 {DATASETS[key].name}
               </button>
             ))}
@@ -230,7 +230,7 @@ const PatriciaTrieVisualizer: React.FC = () => {
 
         <div className="bg-neutral-900 text-white p-6 rounded-[32px] border border-neutral-800 flex flex-col justify-between shadow-xl">
            <div className="flex justify-between items-start">
-              <span className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Live Status</span>
+              <span className="text-[10px] font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400">Live Status</span>
               <Activity size={16} className={isAnimating ? 'text-orange-500 animate-pulse' : 'text-neutral-700'} />
            </div>
            <div className="text-lg font-bold font-mono text-orange-400 mt-2 mb-2 truncate">
@@ -238,7 +238,7 @@ const PatriciaTrieVisualizer: React.FC = () => {
            </div>
            <div className="flex items-baseline gap-2">
               <span className="text-3xl font-black tabular-nums">{stepCount}</span>
-              <span className="text-xs font-bold text-neutral-500 uppercase">Hops</span>
+              <span className="text-xs font-bold text-neutral-600 dark:text-neutral-400 uppercase">Hops</span>
            </div>
         </div>
       </div>

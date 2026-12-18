@@ -74,10 +74,10 @@ export function CircuitBreakerVisualizer() {
 
         <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold flex items-center gap-1.5 ${
           state === 'CLOSED'
-            ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+            ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
             : state === 'OPEN'
-            ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
-            : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
+            ? 'bg-rose-500/20 text-rose-800 dark:text-rose-300'
+            : 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
         }`}>
           {state === 'CLOSED' ? <CheckCircle2 className="w-3.5 h-3.5" /> : state === 'OPEN' ? <ShieldAlert className="w-3.5 h-3.5" /> : <AlertTriangle className="w-3.5 h-3.5" />}
           STATE: {state}
@@ -88,29 +88,29 @@ export function CircuitBreakerVisualizer() {
       <div className="grid sm:grid-cols-3 gap-4 font-mono text-xs">
         <div className={`p-4 rounded-2xl border text-center space-y-1 transition-all ${
           state === 'CLOSED'
-            ? 'border-emerald-500 bg-emerald-500/20 text-emerald-100 ring-2 ring-emerald-400 font-bold scale-105 shadow-md'
-            : 'border-slate-800 bg-slate-900 text-slate-500'
+            ? 'border-emerald-500 bg-emerald-500/20 text-emerald-800 dark:text-emerald-100 ring-2 ring-emerald-400 font-bold scale-105 shadow-md'
+            : 'border-border bg-muted text-muted-foreground'
         }`}>
           <div className="font-extrabold">1. CLOSED (Normal)</div>
-          <p className="text-[10px] text-slate-300">All traffic passes through. Failures counted: {failureCount}/{failureThreshold}</p>
+          <p className="text-[10px] text-slate-600 dark:text-slate-300">All traffic passes through. Failures counted: {failureCount}/{failureThreshold}</p>
         </div>
 
         <div className={`p-4 rounded-2xl border text-center space-y-1 transition-all ${
           state === 'OPEN'
-            ? 'border-rose-500 bg-rose-500/20 text-rose-100 ring-2 ring-rose-400 font-bold scale-105 shadow-md'
-            : 'border-slate-800 bg-slate-900 text-slate-500'
+            ? 'border-rose-500 bg-rose-500/20 text-rose-800 dark:text-rose-100 ring-2 ring-rose-400 font-bold scale-105 shadow-md'
+            : 'border-border bg-muted text-muted-foreground'
         }`}>
           <div className="font-extrabold">2. OPEN (Fast-Fail)</div>
-          <p className="text-[10px] text-slate-300">100% traffic rejected immediately. DB given breathing room.</p>
+          <p className="text-[10px] text-slate-600 dark:text-slate-300">100% traffic rejected immediately. DB given breathing room.</p>
         </div>
 
         <div className={`p-4 rounded-2xl border text-center space-y-1 transition-all ${
           state === 'HALF_OPEN'
-            ? 'border-amber-500 bg-amber-500/20 text-amber-100 ring-2 ring-amber-400 font-bold scale-105 shadow-md'
-            : 'border-slate-800 bg-slate-900 text-slate-500'
+            ? 'border-amber-500 bg-amber-500/20 text-amber-800 dark:text-amber-100 ring-2 ring-amber-400 font-bold scale-105 shadow-md'
+            : 'border-border bg-muted text-muted-foreground'
         }`}>
           <div className="font-extrabold">3. HALF-OPEN (Canary)</div>
-          <p className="text-[10px] text-slate-300">Sends 1 trial probe request to test backend recovery.</p>
+          <p className="text-[10px] text-slate-600 dark:text-slate-300">Sends 1 trial probe request to test backend recovery.</p>
         </div>
       </div>
 
@@ -150,7 +150,7 @@ export function CircuitBreakerVisualizer() {
 
           <button
             onClick={handleSuccess}
-            className="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Simulate DB Success (200 OK)</span>

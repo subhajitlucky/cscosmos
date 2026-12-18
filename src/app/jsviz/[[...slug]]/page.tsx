@@ -156,9 +156,9 @@ export default async function JsVizPage({ params }: { params: Promise<{ slug?: s
     return (
         <div className="jsviz-shell min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300" style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)' }}>
             <Navbar />
-            <div className="flex-grow">
+            <main className="flex-grow">
                 {content}
-            </div>
+            </main>
             <Footer />
         </div>
     );

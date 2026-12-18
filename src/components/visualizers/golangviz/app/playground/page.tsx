@@ -28,14 +28,14 @@ export default function PlaygroundPage() {
             <div className="surface rounded-3xl p-6 shadow-md border border-[var(--panel-border)]">
               <div className="flex items-center justify-between text-sm text-[var(--muted)] border-b border-[var(--panel-border)] pb-3 mb-4">
                 <span className="font-bold text-[var(--foreground)]">Execution Stepper</span>
-                <span className="text-xs font-mono text-blue-500">Topic: Stack vs Heap &amp; Escapes</span>
+                <span className="text-xs font-mono text-blue-700 dark:text-blue-400">Topic: Stack vs Heap &amp; Escapes</span>
               </div>
               <Playground />
             </div>
 
             <div className="space-y-4">
               <div className="rounded-3xl border border-[var(--panel-border)] bg-[var(--panel)] p-6 shadow-sm space-y-3">
-                <div className="text-xs uppercase font-extrabold tracking-wider text-blue-500">Visual Insights</div>
+                <div className="text-xs uppercase font-extrabold tracking-wider text-blue-700 dark:text-blue-400">Visual Insights</div>
                 <ul className="space-y-2 text-xs text-[var(--muted)] leading-relaxed">
                   <li className="flex items-start gap-2">
                     <span className="text-emerald-500 font-bold">•</span>

@@ -1,7 +1,9 @@
 .wasmcosmos-root {
   --wasm-primary: #654ff0;
   --wasm-primary-hover: #523de0;
+  --wasm-primary-text: #a5b4fc;
   --wasm-magenta: #d946ef;
+  --wasm-magenta-solid: #a21caf;
   --wasm-cyan: #06b6d4;
   --wasm-emerald: #10b981;
   --wasm-amber: #f59e0b;
@@ -53,7 +55,13 @@ html:not(.dark) .wasmcosmos-root,
   --wasm-border: rgba(101, 79, 240, 0.28);
   --wasm-border-subtle: rgba(0, 0, 0, 0.08);
   --wasm-text: #0f172a;
-  --wasm-muted: #64748b;
+  --wasm-muted: #475569;
+  --wasm-primary-text: #4338ca;
+  --wasm-magenta: #a21caf;
+  --wasm-cyan: #0e7490;
+  --wasm-emerald: #047857;
+  --wasm-amber: #92400e;
+  --wasm-rose: #be123c;
   /* --wasm-bg flips to #f8fafc in light mode, so its pre-mixed tint must follow. */
   --wasm-bg-80: rgba(248, 250, 252, 0.8);
 }
@@ -69,6 +77,12 @@ html[data-theme='dark'] .wasmcosmos-root,
   --wasm-border-subtle: rgba(255, 255, 255, 0.08);
   --wasm-text: #f8fafc;
   --wasm-muted: #8b92af;
+  --wasm-primary-text: #a5b4fc;
+  --wasm-magenta: #d946ef;
+  --wasm-cyan: #06b6d4;
+  --wasm-emerald: #10b981;
+  --wasm-amber: #f59e0b;
+  --wasm-rose: #f43f5e;
 }
 
 .wasmcosmos-root .font-display {

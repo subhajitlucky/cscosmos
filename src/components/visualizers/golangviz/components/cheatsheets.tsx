@@ -57,7 +57,7 @@ export function CheatSheets() {
         <a
           href="/notes.pdf"
           download
-          className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white shadow"
+          className="rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow"
         >
           Download sample PDF
         </a>

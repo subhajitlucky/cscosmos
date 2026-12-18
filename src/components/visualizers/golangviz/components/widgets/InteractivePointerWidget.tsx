@@ -14,7 +14,7 @@ export function InteractivePointerWidget() {
     <div className="rounded-2xl border border-blue-500/30 bg-blue-500/5 dark:bg-blue-500/10 p-6 space-y-4 shadow-sm my-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Cpu className="w-5 h-5 text-blue-500" />
+          <Cpu className="w-5 h-5 text-blue-700 dark:text-blue-400" />
           <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--foreground)]">
             Live Memory &amp; Pointer Simulator
           </h3>
@@ -40,7 +40,7 @@ export function InteractivePointerWidget() {
         >
           <div className="flex items-center justify-between text-xs text-[var(--muted)] border-b border-[var(--panel-border)] pb-2 mb-2 font-mono">
             <span>Variable: <strong>x</strong> (int)</span>
-            <span className="text-blue-500">Address: {address}</span>
+            <span className="text-blue-700 dark:text-blue-400">Address: {address}</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-xs text-[var(--muted)]">Stored Value:</span>

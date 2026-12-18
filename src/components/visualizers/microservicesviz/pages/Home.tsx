@@ -113,14 +113,14 @@ export function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Hero Copy */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--ms-primary-30)] bg-[var(--ms-primary-10)] text-[var(--ms-primary)] text-xs font-mono">
-              <Network className="w-3.5 h-3.5 animate-pulse text-[var(--ms-primary)]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--ms-primary-30)] bg-[var(--ms-primary-10)] text-[var(--ms-primary-text)] text-xs font-mono">
+              <Network className="w-3.5 h-3.5 animate-pulse text-[var(--ms-primary-text)]" />
               Circuit Breakers &bull; Distributed Sagas &bull; OpenTelemetry
             </div>
 
             <h1 className="font-display text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-[var(--ms-text)]">
               Zero Cascading Failures.<br />
-              <span className="text-[var(--ms-primary)] ms-glow">Resilient Sagas.</span> Distributed Tracing.
+              <span className="text-[var(--ms-primary-text)] ms-glow">Resilient Sagas.</span> Distributed Tracing.
             </h1>
 
             <p className="text-base md:text-lg text-[var(--ms-muted)] max-w-xl leading-relaxed">
@@ -169,7 +169,7 @@ export function Home() {
               
               <Link
                 href="/microservicesviz/circuit-lab"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-text)] font-mono text-sm hover:border-[var(--ms-primary)] hover:text-[var(--ms-primary)] transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--ms-border)] bg-[var(--ms-surface)] text-[var(--ms-text)] font-mono text-sm hover:border-[var(--ms-primary)] hover:text-[var(--ms-primary-text)] transition-all"
               >
                 <ShieldAlert className="w-4 h-4 text-[var(--ms-rose)]" />
                 Circuit Breaker Lab
@@ -207,7 +207,7 @@ export function Home() {
                 </div>
                 <button
                   onClick={resetAll}
-                  className="text-[10px] text-[var(--ms-muted)] hover:text-[var(--ms-primary)]"
+                  className="text-[10px] text-[var(--ms-muted)] hover:text-[var(--ms-primary-text)]"
                   title="Reset"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -259,16 +259,16 @@ export function Home() {
                           }`} />
                           {svc.name}
                         </div>
-                        <div className="text-[9px] opacity-75 text-[var(--ms-muted)]">{svc.role}</div>
+                        <div className="text-[9px] text-[var(--ms-muted)]">{svc.role}</div>
                       </div>
 
                       <div className="text-right space-y-0.5">
                         <span className={`text-[9px] px-1.5 py-0.5 rounded border font-bold ${
                           svc.circuitState === 'CLOSED'
-                            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
+                            ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-500/30'
                             : svc.circuitState === 'HALF_OPEN'
-                            ? 'bg-amber-500/20 text-amber-400 border-amber-500/30'
-                            : 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+                            ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-500/30'
+                            : 'bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40'
                         }`}>
                           CIRCUIT: {svc.circuitState}
                         </span>
@@ -296,7 +296,7 @@ export function Home() {
       {/* Comparison: Monolith vs Microservices vs Service Mesh */}
       <section className="max-w-7xl mx-auto px-6 space-y-12">
         <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--ms-primary)] uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--ms-primary-text)] uppercase tracking-wider">
             <Layers className="w-4 h-4" /> Architecture Paradigm Evolution
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-[var(--ms-text)]">
@@ -312,7 +312,7 @@ export function Home() {
           <div className="p-8 rounded-2xl border border-[var(--ms-border-subtle)] bg-[var(--ms-surface)] space-y-6">
             <div className="flex items-center justify-between">
               <span className="font-display font-bold text-xl text-[var(--ms-text)]">Monolith</span>
-              <span className="text-[10px] font-mono px-2 py-1 rounded bg-slate-500/10 text-slate-400 border border-slate-500/20">
+              <span className="text-[10px] font-mono px-2 py-1 rounded bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">
                 Single Process
               </span>
             </div>
@@ -330,7 +330,7 @@ export function Home() {
           <div className="p-8 rounded-2xl border border-[var(--ms-border-subtle)] bg-[var(--ms-surface)] space-y-6">
             <div className="flex items-center justify-between">
               <span className="font-display font-bold text-xl text-[var(--ms-text)]">Microservices</span>
-              <span className="text-[10px] font-mono px-2 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <span className="text-[10px] font-mono px-2 py-1 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
                 Autonomous RPC
               </span>
             </div>
@@ -348,7 +348,7 @@ export function Home() {
           <div className="p-8 rounded-2xl border-2 border-[var(--ms-primary-40)] bg-[var(--ms-surface)] space-y-6 shadow-[0_0_30px_rgba(139,92,246,0.15)]">
             <div className="flex items-center justify-between">
               <span className="font-display font-bold text-xl text-[var(--ms-text)]">Service Mesh</span>
-              <span className="text-[10px] font-mono px-2 py-1 rounded bg-[var(--ms-primary-10)] text-[var(--ms-primary)] border border-[var(--ms-primary-30)] font-bold">
+              <span className="text-[10px] font-mono px-2 py-1 rounded bg-[var(--ms-primary-10)] text-[var(--ms-primary-text)] border border-[var(--ms-primary-30)] font-bold">
                 Envoy Sidecars
               </span>
             </div>
@@ -356,8 +356,8 @@ export function Home() {
               Envoy sidecar proxies manage all networking out-of-process. Provides transparent mTLS encryption, canary traffic shifting, automatic circuit breaking, and zero-code telemetry.
             </p>
             <div className="p-4 rounded-lg bg-[var(--ms-bg)] font-mono text-[11px] text-[var(--ms-muted)] space-y-1.5 border border-[var(--ms-primary-20)]">
-              <div className="text-[var(--ms-primary)]">• Zero-code mTLS &amp; access control</div>
-              <div className="text-emerald-400">• Out-of-process circuit breakers</div>
+              <div className="text-[var(--ms-primary-text)]">• Zero-code mTLS &amp; access control</div>
+              <div className="text-emerald-700 dark:text-emerald-400">• Out-of-process circuit breakers</div>
               <div className="text-[var(--ms-sky)]">• Automated OpenTelemetry trace injection</div>
             </div>
           </div>

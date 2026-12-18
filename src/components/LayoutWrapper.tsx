@@ -48,6 +48,7 @@ const SELF_CONTAINED_SUBSITE_ROUTES = new Set([
   '/program-cosmos',
   '/ptopblockchain',
   '/reactcosmos',
+  '/redisviz',
   '/rustviz',
   '/solidityviz',
   '/sqlcosmos',
@@ -62,6 +63,9 @@ const SELF_CONTAINED_SUBSITE_ROUTES = new Set([
   '/webprotocols',
   '/websecurity',
   '/xrcosmos',
+  '/digital-logic',
+  '/computer-architecture',
+  '/memory-allocators',
 ]);
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
@@ -87,13 +91,22 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
       {!isSelfContained && <Navbar />}
       {!isEmbed && <GlobalSearch />}
       {showEngineWayfinder && <EngineWayfinder />}
-      <main
-        id="main"
-        data-engine-wayfinder={showEngineWayfinder ? 'true' : undefined}
-        className={cn('flex-1', !isSelfContained && 'site-main')}
-      >
-        {children}
-      </main>
+      {isSelfContained ? (
+        // Self-contained engines own their <main> landmark. Keeping the outer
+        // wrapper as a plain container prevents nested <main> elements while
+        // preserving the #main skip-link target.
+        <div
+          id="main"
+          data-engine-wayfinder={showEngineWayfinder ? 'true' : undefined}
+          className="flex-1"
+        >
+          {children}
+        </div>
+      ) : (
+        <main id="main" className={cn('flex-1', 'site-main')}>
+          {children}
+        </main>
+      )}
       {!isSelfContained && <Footer />}
       {!isEmbed && !isTutorPage && <TutorDock />}
     </>

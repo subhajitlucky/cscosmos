@@ -206,7 +206,7 @@ export function Problems() {
                       {problem.difficulty}
                     </span>
                     <span className="hidden justify-end sm:flex">
-                      {isSolved ? <Check className="h-4 w-4" style={{ color: 'var(--db-ok)' }} /> : <ArrowRight className="h-4 w-4" style={{ color: 'var(--db-border-strong)' }} />}
+                      {isSolved ? <Check className="h-4 w-4" style={{ color: 'var(--db-ok)' }} /> : <ArrowRight className="h-4 w-4" style={{ color: 'var(--db-muted)' }} />}
                     </span>
                   </Link>
                 );

@@ -81,7 +81,7 @@ export function Concept9Lesson() {
       {/* SECTION 1: THE PHYSICAL LATENCY GAP */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -104,7 +104,7 @@ export function Concept9Lesson() {
               onClick={() => setTimeScale('human')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
                 timeScale === 'human'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
@@ -136,11 +136,11 @@ export function Concept9Lesson() {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50">
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
                   <td className="p-4 sm:px-6 font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                    <Cpu className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <Cpu className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     L1 CPU Cache Reference
                   </td>
                   <td className="p-4 sm:px-6 font-mono text-slate-600 dark:text-slate-400">0.5 ns</td>
-                  <td className="p-4 sm:px-6 font-semibold text-emerald-600 dark:text-emerald-400">
+                  <td className="p-4 sm:px-6 font-semibold text-emerald-700 dark:text-emerald-400">
                     {timeScale === 'human' ? '1.5 seconds' : '0.5 ns'}
                   </td>
                   <td className="p-4 sm:px-6 text-slate-600 dark:text-slate-400">Instantaneous register load</td>
@@ -188,7 +188,7 @@ export function Concept9Lesson() {
           </div>
 
           <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200 text-sm font-semibold flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <Sparkles className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span>
               <strong>The Takeaway:</strong> If the single JavaScript thread executed a synchronous network fetch or disk read, it would sit completely frozen for the human equivalent of <strong>weeks or years</strong>, unable to process any other HTTP client!
             </span>
@@ -199,11 +199,11 @@ export function Concept9Lesson() {
       {/* SECTION 2: POSIX UNDERPINNINGS (O_NONBLOCK & EAGAIN) */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
-            Operating System Mechanics: POSIX <code className="font-mono text-emerald-600 dark:text-emerald-400">O_NONBLOCK</code>
+            Operating System Mechanics: POSIX <code className="font-mono text-emerald-700 dark:text-emerald-400">O_NONBLOCK</code>
           </h2>
         </div>
 
@@ -238,7 +238,7 @@ ssize_t bytes = read(socket_fd, buf, 1024);
 
             {/* Non-Blocking Mode */}
             <div className="p-6 rounded-3xl border border-emerald-200 dark:border-emerald-950/60 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
-              <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+              <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                 2. POSIX Non-Blocking (O_NONBLOCK)
               </span>
               <pre className="p-4 rounded-2xl bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 font-mono text-xs overflow-x-auto text-slate-800 dark:text-slate-200">
@@ -269,7 +269,7 @@ ssize_t bytes = read(socket_fd, buf, 1024);
       {/* SECTION 3: NODE.JS API SPLIT: SYNC VS ASYNC */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -302,15 +302,15 @@ ssize_t bytes = read(socket_fd, buf, 1024);
 
             <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
               <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">
-                <Zap className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <Zap className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 Asynchronous (Non-Blocking) APIs
               </div>
               <ul className="space-y-1.5 font-mono text-xs text-slate-600 dark:text-slate-400">
-                <li><code className="text-emerald-600 dark:text-emerald-400 font-bold">fs.promises.readFile(path)</code></li>
-                <li><code className="text-emerald-600 dark:text-emerald-400 font-bold">fs.promises.writeFile(...)</code></li>
-                <li><code className="text-emerald-600 dark:text-emerald-400 font-bold">crypto.pbkdf2(...)</code></li>
-                <li><code className="text-emerald-600 dark:text-emerald-400 font-bold">net.connect() / http.get()</code></li>
-                <li><code className="text-emerald-600 dark:text-emerald-400 font-bold">child_process.exec(...)</code></li>
+                <li><code className="text-emerald-700 dark:text-emerald-400 font-bold">fs.promises.readFile(path)</code></li>
+                <li><code className="text-emerald-700 dark:text-emerald-400 font-bold">fs.promises.writeFile(...)</code></li>
+                <li><code className="text-emerald-700 dark:text-emerald-400 font-bold">crypto.pbkdf2(...)</code></li>
+                <li><code className="text-emerald-700 dark:text-emerald-400 font-bold">net.connect() / http.get()</code></li>
+                <li><code className="text-emerald-700 dark:text-emerald-400 font-bold">child_process.exec(...)</code></li>
               </ul>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 Registers work with OS kernel or libuv thread pool. Returns immediately and fires callback/promise when ready.
@@ -323,7 +323,7 @@ ssize_t bytes = read(socket_fd, buf, 1024);
       {/* SECTION 4: CPU-BOUND VS I/O-BOUND BLOCKING */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -371,7 +371,7 @@ ssize_t bytes = read(socket_fd, buf, 1024);
       {/* SECTION 5: INTERACTIVE CODE LAB */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             5
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -469,7 +469,7 @@ console.log("2. Script setup complete.");`,
       {/* SECTION 6: TWO PRODUCTION TRAPS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -542,7 +542,7 @@ console.log("2. Script setup complete.");`,
       <section className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">University Knowledge Assessment</h2>
@@ -556,7 +556,7 @@ console.log("2. Script setup complete.");`,
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 1
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -614,7 +614,7 @@ console.log("2. Script setup complete.");`,
                 </div>
                 {q1 === opt.id &&
                   (opt.id === 'C' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -647,7 +647,7 @@ console.log("2. Script setup complete.");`,
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 2
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -705,7 +705,7 @@ console.log("2. Script setup complete.");`,
                 </div>
                 {q2 === opt.id &&
                   (opt.id === 'A' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -738,7 +738,7 @@ console.log("2. Script setup complete.");`,
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 3
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -796,7 +796,7 @@ console.log("2. Script setup complete.");`,
                 </div>
                 {q3 === opt.id &&
                   (opt.id === 'B' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -848,7 +848,7 @@ console.log("2. Script setup complete.");`,
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -895,7 +895,7 @@ console.log("2. Script setup complete.");`,
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

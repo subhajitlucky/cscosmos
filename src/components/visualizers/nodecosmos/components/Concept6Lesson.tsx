@@ -74,7 +74,7 @@ export function Concept6Lesson() {
       {/* SECTION 1: FIRST, UNDERSTAND THE PROBLEM */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">First, Understand the Problem: The Operating System Jungle</h2>
@@ -116,7 +116,7 @@ export function Concept6Lesson() {
           </div>
 
           <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200 text-sm font-semibold flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <Sparkles className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span>
               <strong>The libuv Solution:</strong> The Node.js core team developed <strong>libuv</strong> in C. It acts as an abstraction bridge over all OS notification systems and bundles a background worker thread pool to handle blocking disk and crypto operations.
             </span>
@@ -127,7 +127,7 @@ export function Concept6Lesson() {
       {/* SECTION 2: THE 4 PILLARS OF LIBUV */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The 4 Architectural Pillars of libuv</h2>
@@ -142,14 +142,14 @@ export function Concept6Lesson() {
             {/* Pillar 1 */}
             <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
                   <Activity className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">
                     1. The 6-Phase Event Loop
                   </h3>
-                  <p className="text-xs sm:text-sm font-mono text-emerald-600 dark:text-emerald-400">
+                  <p className="text-xs sm:text-sm font-mono text-emerald-700 dark:text-emerald-400">
                     uv_run()
                   </p>
                 </div>
@@ -225,7 +225,7 @@ export function Concept6Lesson() {
       {/* SECTION 3: THE TWO CONCURRENCY MECHANISMS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The Two Concurrency Paths: Kernel vs. Thread Pool</h2>
@@ -289,7 +289,7 @@ export function Concept6Lesson() {
       {/* SECTION 4: THE 6 EVENT LOOP PHASES AT A GLANCE */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The 6 Event Loop Phases (Execution Sequence)</h2>
@@ -343,7 +343,7 @@ export function Concept6Lesson() {
                   },
                 ].map((row, idx) => (
                   <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                    <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm">
+                    <td className="py-3.5 px-4 font-mono font-bold text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm">
                       {row.num}
                     </td>
                     <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-slate-100">
@@ -368,7 +368,7 @@ export function Concept6Lesson() {
       {/* SECTION 5: INTERACTIVE CODE LAB */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             5
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Interactive libuv Code Lab: Observing Event Ordering</h2>
@@ -418,7 +418,7 @@ console.log("2. [Synchronous] Main JavaScript script execution completes");`}
       {/* SECTION 6: TWO CRITICAL PRODUCTION LIBUV TRAPS */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Two Critical Production libuv Traps</h2>
@@ -463,7 +463,7 @@ console.log("2. [Synchronous] Main JavaScript script execution completes");`}
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-sm">
+            <span className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-mono font-bold text-sm">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">Check Your Understanding</h2>
@@ -471,7 +471,7 @@ console.log("2. [Synchronous] Main JavaScript script execution completes");`}
 
           <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-full text-xs font-mono font-bold">
             <span className="text-slate-600 dark:text-slate-400">Progress:</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">
+            <span className="text-emerald-700 dark:text-emerald-400 font-extrabold">
               {totalCompleted} / 4 Completed
             </span>
           </div>
@@ -540,7 +540,7 @@ console.log("2. [Synchronous] Main JavaScript script execution completes");`}
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -631,7 +631,7 @@ console.log("2. [Synchronous] Main JavaScript script execution completes");`}
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -719,7 +719,7 @@ console.log("2. [Synchronous] Main JavaScript script execution completes");`}
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -774,7 +774,7 @@ console.log("2. [Synchronous] Main JavaScript script execution completes");`}
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -808,7 +808,7 @@ console.log("2. [Synchronous] Main JavaScript script execution completes");`}
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

@@ -1,6 +1,8 @@
 .sveltecosmos-root {
   --svelte-primary: #ff3e00;
   --svelte-primary-hover: #ff6200;
+  --svelte-primary-fill: #c2410c;
+  --svelte-primary-fill-hover: #9a3412;
   --svelte-accent: #ffb700;
   --svelte-mint: #00f090;
   --svelte-cyan: #00d4ff;
@@ -49,7 +51,15 @@ html:not(.dark) .sveltecosmos-root,
   --svelte-border: rgba(255, 62, 0, 0.25);
   --svelte-border-subtle: rgba(0, 0, 0, 0.1);
   --svelte-text: #1a1b23;
-  --svelte-muted: #5a5f73;
+  --svelte-muted: #475569;
+  /* Light-theme text roles: darker shades of the brand hues so primary text,
+     badges, and solid fills all clear WCAG AA on light surfaces. */
+  --svelte-primary: #a63a0c;
+  --svelte-primary-hover: #9a3412;
+  --svelte-accent: #92400e;
+  --svelte-mint: #065f46;
+  --svelte-cyan: #155e75;
+  --svelte-purple: #6d28d9;
   --svelte-bg-80: rgba(248, 249, 250, 0.8);
 }
 

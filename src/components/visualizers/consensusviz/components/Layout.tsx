@@ -48,10 +48,10 @@ const Layout: React.FC = () => {
                     <span className="font-black text-xl tracking-tighter text-gray-900 dark:text-white uppercase">
                       Consensus<span className="text-blue-600 dark:text-blue-400">Term</span>
                     </span>
-                    <div className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase tracking-[0.3em] mt-0.5">Automated_Logic_Stream</div>
+                    <div className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase tracking-[0.3em] mt-0.5">Automated_Logic_Stream</div>
                   </div>
                 </div>
-                <p className="text-gray-500 dark:text-slate-500 text-xs font-bold uppercase leading-relaxed tracking-tight max-w-sm">
+                <p className="text-gray-500 dark:text-slate-400 text-xs font-bold uppercase leading-relaxed tracking-tight max-w-sm">
                   An advanced cryptographic simulation engine designed to decompose and visualize
                   distributed agreement protocols through high-fidelity interactivity.
                 </p>
@@ -88,7 +88,7 @@ const Layout: React.FC = () => {
                   { label: 'Laboratory_Sim', path: '/playground' }
                 ].map(link => (
                   <li key={link.path}>
-                    <Link to={link.path} className="text-[10px] font-black text-gray-400 dark:text-slate-600 hover:text-blue-600 dark:hover:text-blue-400 uppercase tracking-widest transition-colors flex items-center gap-2 group">
+                    <Link to={link.path} className="text-[10px] font-black text-gray-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 uppercase tracking-widest transition-colors flex items-center gap-2 group">
                       <div className="w-1 h-1 rounded-full bg-gray-200 dark:bg-slate-800 group-hover:bg-blue-500 transition-colors" />
                       {link.label}
                     </Link>
@@ -114,7 +114,7 @@ const Layout: React.FC = () => {
                     {...(social.href.startsWith('http')
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 text-gray-500 dark:text-slate-500 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-500/30 hover:text-blue-600 dark:hover:text-blue-400 transition-all group shadow-sm"
+                    className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 text-gray-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-500/30 hover:text-blue-600 dark:hover:text-blue-400 transition-all group shadow-sm"
                   >
                     <div className="group-hover:scale-110 transition-transform">{social.icon}</div>
                     <span className="text-[9px] font-black uppercase tracking-tighter">{social.label}</span>

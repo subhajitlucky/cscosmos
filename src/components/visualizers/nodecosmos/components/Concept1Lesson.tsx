@@ -42,7 +42,7 @@ export function Concept1Lesson() {
       {/* 2. Core Idea: Why Node.js Exists */}
       <section className="space-y-4">
         <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Layers className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <Layers className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
           The Core Idea: Escaping the Browser Sandbox
         </h2>
 
@@ -97,7 +97,7 @@ export function Concept1Lesson() {
       {/* 3. Two Essential Examples */}
       <section className="space-y-5">
         <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Server className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <Server className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
           Two Essential Examples
         </h2>
 
@@ -106,7 +106,7 @@ export function Concept1Lesson() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-4">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Example 1
                 </span>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -140,7 +140,7 @@ export function Concept1Lesson() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-4">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Example 2
                 </span>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -189,7 +189,7 @@ export function Concept1Lesson() {
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">Global Root</td>
                 <td className="py-3 px-4 font-mono text-xs"><code className="text-slate-600 dark:text-slate-400">window</code>, <code className="text-slate-600 dark:text-slate-400">document</code></td>
-                <td className="py-3 px-4 font-mono text-xs text-emerald-600 dark:text-emerald-400"><code className="text-emerald-700 dark:text-emerald-400">globalThis</code>, <code className="text-emerald-700 dark:text-emerald-400">process</code></td>
+                <td className="py-3 px-4 font-mono text-xs text-emerald-700 dark:text-emerald-400"><code className="text-emerald-700 dark:text-emerald-400">globalThis</code>, <code className="text-emerald-700 dark:text-emerald-400">process</code></td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">File System Access</td>
@@ -220,7 +220,7 @@ export function Concept1Lesson() {
       <section className="space-y-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Terminal className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <Terminal className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             Try It: In-Browser Node.js Runtime
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -286,7 +286,7 @@ console.log("2. [Sync] Script execution ends (main thread remains active)");`,
       <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="flex items-center justify-between">
           <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <HelpCircle className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             Check Your Understanding
           </h2>
           <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
@@ -325,7 +325,7 @@ console.log("2. [Sync] Script execution ends (main thread remains active)");`,
                   </span>
                   {isSelected && (
                     option.correct ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                     )
@@ -338,7 +338,7 @@ console.log("2. [Sync] Script execution ends (main thread remains active)");`,
           {q1 && (
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
               {q1 === 'B' ? (
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                   Correct. Node.js is neither a language nor a framework—it is an execution host (runtime) embedding V8 and libuv.
                 </span>
               ) : (
@@ -381,7 +381,7 @@ console.log("2. [Sync] Script execution ends (main thread remains active)");`,
                   </span>
                   {isSelected && (
                     option.correct ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                     )
@@ -394,7 +394,7 @@ console.log("2. [Sync] Script execution ends (main thread remains active)");`,
           {q2 && (
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
               {q2 === 'C' ? (
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                   Correct. Node.js bundles native C++ host bindings that execute OS system calls; browsers deliberately sandbox JavaScript to prevent malicious sites from accessing user hardware.
                 </span>
               ) : (
@@ -437,7 +437,7 @@ console.log("2. [Sync] Script execution ends (main thread remains active)");`,
                   </span>
                   {isSelected && (
                     option.correct ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                     )
@@ -450,7 +450,7 @@ console.log("2. [Sync] Script execution ends (main thread remains active)");`,
           {q3 && (
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
               {q3 === 'B' ? (
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                   Correct. Node.js executes JavaScript on a single thread. CPU-intensive work must be offloaded to worker threads or background queues to keep the event loop unblocked.
                 </span>
               ) : (

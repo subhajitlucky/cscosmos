@@ -152,7 +152,7 @@ const Playground = () => {
                         onMouseEnter={playHover}
                         className={clsx(
                             "px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all",
-                            contextMode === mode ? "bg-primary text-primary-foreground shadow-sm" : "text-muted hover:text-foreground hover:bg-secondary"
+                            contextMode === mode ? "bg-blue-700 text-primary-foreground shadow-sm" : "text-muted hover:text-foreground hover:bg-secondary"
                         )}
                     >
                         {mode}
@@ -162,7 +162,7 @@ const Playground = () => {
 
             <div className="hidden sm:flex items-center gap-3 bg-card border border-card-border p-2 rounded-2xl shadow-sm">
                 <div className="flex items-center gap-2 px-3 py-1 border-r border-card-border">
-                    <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-blue-700" />
                     <span className="text-[9px] font-bold uppercase tracking-wider text-muted">Integrity Flow</span>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1">
@@ -185,7 +185,7 @@ const Playground = () => {
               <button 
                 onClick={addItem}
                 onMouseEnter={playHover}
-                className="p-2 bg-primary text-primary-foreground rounded-xl hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20"
+                className="p-2 bg-blue-700 text-primary-foreground rounded-xl hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20"
                 title="Add New Entry"
               >
                 <Plus className="w-5 h-5" />
@@ -208,7 +208,7 @@ const Playground = () => {
                     )}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[9px] font-black text-muted/40 uppercase">
+                      <span className="text-[9px] font-black text-muted uppercase">
                           {contextMode === 'bitcoin' ? 'Transaction' : contextMode === 'git' ? 'File Blob' : contextMode === 'spotify' ? 'Audio Chunk' : 'Data Entry'} #{idx}
                       </span>
                       <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">

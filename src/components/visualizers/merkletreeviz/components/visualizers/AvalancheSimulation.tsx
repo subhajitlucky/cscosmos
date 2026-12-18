@@ -48,7 +48,7 @@ export const AvalancheSimulation = () => {
             className="w-full bg-background border-2 border-primary rounded-xl p-4 font-mono text-center text-lg text-foreground shadow-sm focus:ring-4 focus:ring-primary/10 outline-none transition-all"
             aria-label="Input data to hash"
           />
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[10px] font-bold px-4 py-1 rounded-full uppercase tracking-widest shadow-md pointer-events-none">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-700 text-primary-foreground text-[10px] font-bold px-4 py-1 rounded-full uppercase tracking-widest shadow-md pointer-events-none">
             Edit This Data
           </div>
         </div>
@@ -78,7 +78,7 @@ export const AvalancheSimulation = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             key={input}
-            className="absolute -right-16 top-1/2 -translate-y-1/2 bg-accent text-accent-foreground text-xs font-bold px-2 py-1 rounded-lg shadow-lg"
+            className="absolute -right-16 top-1/2 -translate-y-1/2 bg-blue-700 text-accent-foreground text-xs font-bold px-2 py-1 rounded-lg shadow-lg"
           >
             {diffPercent}% FLIP
           </motion.div>

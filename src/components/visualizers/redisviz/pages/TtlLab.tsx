@@ -162,7 +162,7 @@ export default function TtlLab() {
     <div className="space-y-6 pb-24 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <Timer className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+          <Timer className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
           <span>Lazy reads · active sampling · sampled eviction</span>
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">TTL &amp; Eviction Lab</h1>
@@ -305,7 +305,7 @@ export default function TtlLab() {
                     : line.tone === 'expire'
                       ? 'text-sky-600 dark:text-sky-400'
                       : line.tone === 'error'
-                        ? 'text-rose-600 dark:text-rose-400 font-bold'
+                        ? 'text-rose-700 dark:text-rose-400 font-bold'
                         : 'text-muted-foreground'
                 }
               >

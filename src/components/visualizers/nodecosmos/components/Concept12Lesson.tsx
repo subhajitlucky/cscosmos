@@ -73,7 +73,7 @@ export function Concept12Lesson() {
       {/* SECTION 1: THE MULTI-VERSION CONUNDRUM */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -111,8 +111,8 @@ export function Concept12Lesson() {
 
             <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold uppercase text-emerald-600 dark:text-emerald-400">Project Gamma</span>
-                <span className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-600 font-bold">Node v22 LTS</span>
+                <span className="text-xs font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400">Project Gamma</span>
+                <span className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-700 font-bold">Node v22 LTS</span>
               </div>
               <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm">Next-Gen Realtime Platform</h4>
               <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -132,7 +132,7 @@ export function Concept12Lesson() {
           <div className="grid sm:grid-cols-2 gap-4 pt-1">
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2">
               <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-bold text-sm">
-                <Code2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Code2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 <span>1. Language Syntax &amp; Core API Breaks</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
@@ -142,7 +142,7 @@ export function Concept12Lesson() {
 
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2">
               <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-bold text-sm">
-                <Binary className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Binary className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 <span>2. The C++ ABI Breakdown (NODE_MODULE_VERSION)</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
@@ -156,7 +156,7 @@ export function Concept12Lesson() {
       {/* SECTION 2: HOW VERSION MANAGERS WORK UNDER THE HOOD */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -178,7 +178,7 @@ export function Concept12Lesson() {
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <Terminal className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Terminal className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span>PATH Mutation (NVM)</span>
           </button>
 
@@ -190,7 +190,7 @@ export function Concept12Lesson() {
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Zap className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span>Symlink Redirection (FNM)</span>
           </button>
 
@@ -202,7 +202,7 @@ export function Concept12Lesson() {
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <Compass className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Compass className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span>Shim Interceptor (Volta)</span>
           </button>
         </div>
@@ -213,7 +213,7 @@ export function Concept12Lesson() {
             <div className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
                     1
                   </div>
                   <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100">
@@ -253,7 +253,7 @@ export function Concept12Lesson() {
             <div className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
                     2
                   </div>
                   <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100">
@@ -292,7 +292,7 @@ export function Concept12Lesson() {
             <div className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
                     3
                   </div>
                   <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100">
@@ -334,7 +334,7 @@ export function Concept12Lesson() {
       {/* SECTION 3: REPOSITORY VERSION PINNING STANDARDS */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -350,7 +350,7 @@ export function Concept12Lesson() {
           {/* File 1: .nvmrc */}
           <div className="p-5 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
             <div className="flex items-center gap-2">
-              <FolderTree className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+              <FolderTree className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
               <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base font-mono">
                 .nvmrc
               </h3>
@@ -418,7 +418,7 @@ export function Concept12Lesson() {
       {/* SECTION 4: THE C++ NATIVE ADDON ABI PROBLEM */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -443,7 +443,7 @@ export function Concept12Lesson() {
               Why Does This Happen Under the Hood?
             </h4>
             <p className="text-xs sm:text-sm leading-relaxed">
-              Google V8 does not have a stable C++ Application Binary Interface (ABI). Internal class layouts, memory offsets, and function pointers change between V8 releases. To prevent memory corruption or catastrophic segmentation faults when an incompatible C++ binary runs in memory, Node.js embeds a numerical identifier called <code className="font-mono font-bold text-emerald-600 dark:text-emerald-400">NODE_MODULE_VERSION</code> into every compiled binary:
+              Google V8 does not have a stable C++ Application Binary Interface (ABI). Internal class layouts, memory offsets, and function pointers change between V8 releases. To prevent memory corruption or catastrophic segmentation faults when an incompatible C++ binary runs in memory, Node.js embeds a numerical identifier called <code className="font-mono font-bold text-emerald-700 dark:text-emerald-400">NODE_MODULE_VERSION</code> into every compiled binary:
             </p>
 
             {/* ABI Mapping Table */}
@@ -461,25 +461,25 @@ export function Concept12Lesson() {
                   <tr>
                     <td className="py-2 px-4 font-semibold text-slate-900 dark:text-slate-100">Node v18 LTS</td>
                     <td className="py-2 px-4 text-slate-600 dark:text-slate-400">V8 10.2</td>
-                    <td className="py-2 px-4 text-emerald-600 dark:text-emerald-400 font-bold">108</td>
+                    <td className="py-2 px-4 text-emerald-700 dark:text-emerald-400 font-bold">108</td>
                     <td className="py-2 px-4 text-slate-500 font-sans text-xs">Maintenance LTS</td>
                   </tr>
                   <tr>
                     <td className="py-2 px-4 font-semibold text-slate-900 dark:text-slate-100">Node v20 LTS</td>
                     <td className="py-2 px-4 text-slate-600 dark:text-slate-400">V8 11.3</td>
-                    <td className="py-2 px-4 text-emerald-600 dark:text-emerald-400 font-bold">115</td>
+                    <td className="py-2 px-4 text-emerald-700 dark:text-emerald-400 font-bold">115</td>
                     <td className="py-2 px-4 text-slate-500 font-sans text-xs">Active LTS</td>
                   </tr>
                   <tr className="bg-emerald-50/50 dark:bg-emerald-950/20">
                     <td className="py-2 px-4 font-semibold text-emerald-950 dark:text-emerald-300">Node v22 LTS (Current)</td>
                     <td className="py-2 px-4 text-emerald-800 dark:text-emerald-400">V8 12.4</td>
-                    <td className="py-2 px-4 text-emerald-600 dark:text-emerald-400 font-bold">127</td>
+                    <td className="py-2 px-4 text-emerald-700 dark:text-emerald-400 font-bold">127</td>
                     <td className="py-2 px-4 text-emerald-700 dark:text-emerald-400 font-sans text-xs font-bold">Active LTS</td>
                   </tr>
                   <tr>
                     <td className="py-2 px-4 font-semibold text-slate-900 dark:text-slate-100">Node v24 (2025/2026)</td>
                     <td className="py-2 px-4 text-slate-600 dark:text-slate-400">V8 13.x</td>
-                    <td className="py-2 px-4 text-emerald-600 dark:text-emerald-400 font-bold">135</td>
+                    <td className="py-2 px-4 text-emerald-700 dark:text-emerald-400 font-bold">135</td>
                     <td className="py-2 px-4 text-slate-500 font-sans text-xs">Future Active LTS</td>
                   </tr>
                 </tbody>
@@ -502,14 +502,14 @@ export function Concept12Lesson() {
       <section className="space-y-5">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
               5
             </span>
             <h2 className="text-2xl font-bold tracking-tight">
               Interactive Lab: Version Manager Simulation (Node v22 LTS)
             </h2>
           </div>
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
             In-Browser Runtime Engine
           </span>
         </div>
@@ -643,7 +643,7 @@ if (incomingAddonAbi === modulesAbi) {
       {/* SECTION 6: TWO CRITICAL PRODUCTION TRAPS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -716,7 +716,7 @@ if (incomingAddonAbi === modulesAbi) {
       <section className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">University Knowledge Assessment</h2>
@@ -730,7 +730,7 @@ if (incomingAddonAbi === modulesAbi) {
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 1
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -792,7 +792,7 @@ if (incomingAddonAbi === modulesAbi) {
                 </div>
                 {q1 === opt.id &&
                   (opt.id === 'B' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -825,7 +825,7 @@ if (incomingAddonAbi === modulesAbi) {
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 2
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -887,7 +887,7 @@ if (incomingAddonAbi === modulesAbi) {
                 </div>
                 {q2 === opt.id &&
                   (opt.id === 'C' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -920,7 +920,7 @@ if (incomingAddonAbi === modulesAbi) {
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 3
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -982,7 +982,7 @@ if (incomingAddonAbi === modulesAbi) {
                 </div>
                 {q3 === opt.id &&
                   (opt.id === 'A' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -1034,7 +1034,7 @@ if (incomingAddonAbi === modulesAbi) {
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -1086,7 +1086,7 @@ if (incomingAddonAbi === modulesAbi) {
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

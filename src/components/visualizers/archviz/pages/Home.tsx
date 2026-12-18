@@ -39,8 +39,8 @@ function useCountUp(target: number, durationMs = 900): number {
 const STAGE_CHIPS = [
   { label: 'IF', color: '#7c3aed' },
   { label: 'ID', color: '#2563eb' },
-  { label: 'EX', color: '#059669' },
-  { label: 'MEM', color: '#d97706' },
+  { label: 'EX', color: '#047857' },
+  { label: 'MEM', color: '#b45309' },
   { label: 'WB', color: '#db2777' },
 ];
 
@@ -99,7 +99,7 @@ export function Home() {
           <div className="arch-rise flex flex-wrap items-center gap-3" style={{ animationDelay: '240ms' }}>
             <Link
               href={`${basePath}/learn/${nextLesson.id}`}
-              className="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-bold text-white dark:text-slate-950 shadow-lg transition-all hover:-translate-y-0.5 hover:opacity-90"
               style={{ backgroundColor: 'var(--arch-primary)', boxShadow: '0 10px 28px -10px var(--arch-primary)' }}
             >
               <BookOpen className="h-4 w-4" />

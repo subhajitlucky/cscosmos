@@ -64,7 +64,7 @@ export function Learn() {
           </div>
           <Link
             href={`${basePath}/learn/${nextLesson.id}`}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-white dark:text-slate-950 transition-opacity hover:opacity-90"
             style={{ backgroundColor: 'var(--dl-primary)' }}
           >
             <Play className="h-3.5 w-3.5" />

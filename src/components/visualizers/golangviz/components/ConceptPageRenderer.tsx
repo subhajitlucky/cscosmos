@@ -54,7 +54,7 @@ export function ConceptPageRenderer({ concept }: ConceptPageRendererProps) {
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted)] border-b border-[var(--panel-border)] pb-4">
           <Link
             href="/golangviz/path"
-            className="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)] hover:text-blue-500 transition-colors"
+            className="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)] hover:text-blue-700 dark:text-blue-400 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Concepts Roadmap
           </Link>
@@ -153,7 +153,7 @@ export function ConceptPageRenderer({ concept }: ConceptPageRendererProps) {
         {concept.bullets && concept.bullets.length > 0 && (
           <div className="surface rounded-2xl p-6 shadow-sm border border-[var(--panel-border)] space-y-4">
             <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--foreground)] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-blue-500" /> Key Concepts &amp; Rules To Remember
+              <Sparkles className="w-4 h-4 text-blue-700 dark:text-blue-400" /> Key Concepts &amp; Rules To Remember
             </h2>
             <ul className="grid gap-3">
               {concept.bullets.map((bullet, idx) => (
@@ -238,7 +238,7 @@ export function ConceptPageRenderer({ concept }: ConceptPageRendererProps) {
         {/* Lesson Completion Action Card */}
         <div className="rounded-2xl border border-[var(--panel-border)] bg-[var(--panel)] p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${done ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 'bg-blue-500/10 text-blue-500 border border-blue-500/20'}`}>
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${done ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20'}`}>
               <Trophy className="w-5 h-5" />
             </div>
             <div>

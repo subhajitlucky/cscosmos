@@ -71,7 +71,7 @@ export function Home() {
       <section className="flex flex-col items-center text-center max-w-3xl mx-auto space-y-6">
         
         {/* Edition Pill */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3.5 py-1 text-xs font-semibold text-[var(--rust-primary)]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3.5 py-1 text-xs font-semibold text-[var(--rust-primary-text)]">
           <Flame className="h-3.5 w-3.5" />
           <span>Rust 1.85 Edition • Visual Memory Engine</span>
         </div>
@@ -79,7 +79,7 @@ export function Home() {
         {/* Headline */}
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[var(--rust-text)] leading-[1.1]">
           Master Rust Internals by{' '}
-          <span className="text-[var(--rust-primary)]">Visualizing Memory</span>
+          <span className="text-[var(--rust-primary-text)]">Visualizing Memory</span>
         </h1>
 
         {/* Subtitle */}
@@ -91,7 +91,7 @@ export function Home() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/rustviz/concepts"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--rust-primary)] hover:bg-[var(--rust-primary-hover)] px-6 py-3 text-sm font-bold text-white transition-all shadow-sm active:scale-95"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--rust-primary-fill)] hover:bg-[var(--rust-primary-fill-hover)] px-6 py-3 text-sm font-bold text-white transition-all shadow-sm active:scale-95"
           >
             <BookOpen className="w-4 h-4" /> Start Curriculum
           </Link>
@@ -99,7 +99,7 @@ export function Home() {
             href="/rustviz/lab"
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface)] hover:bg-[var(--rust-surface-2)] hover:border-[var(--rust-primary-border)] px-6 py-3 text-sm font-bold text-[var(--rust-text)] transition-all"
           >
-            <FlaskConical className="w-4 h-4 text-[var(--rust-primary)]" /> Open Simulation Lab
+            <FlaskConical className="w-4 h-4 text-[var(--rust-primary-text)]" /> Open Simulation Lab
           </Link>
         </div>
       </section>
@@ -116,14 +116,14 @@ export function Home() {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-xl bg-[var(--rust-primary-light)] text-[var(--rust-primary)] border border-[var(--rust-primary-border)]">
+                  <div className="p-2 rounded-xl bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] border border-[var(--rust-primary-border)]">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--rust-primary-light)] text-[var(--rust-primary)]">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)]">
                     {hub.badge}
                   </span>
                 </div>
-                <h3 className="font-bold text-base text-[var(--rust-text)] group-hover:text-[var(--rust-primary)] transition-colors">
+                <h3 className="font-bold text-base text-[var(--rust-text)] group-hover:text-[var(--rust-primary-text)] transition-colors">
                   {hub.name}
                 </h3>
                 <p className="text-xs text-[var(--rust-muted)] leading-relaxed">
@@ -131,7 +131,7 @@ export function Home() {
                 </p>
               </div>
 
-              <div className="pt-4 mt-3 border-t border-[var(--rust-border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--rust-primary)]">
+              <div className="pt-4 mt-3 border-t border-[var(--rust-border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--rust-primary-text)]">
                 <span>Explore</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </div>
@@ -147,7 +147,7 @@ export function Home() {
             const Icon = pillar.icon;
             return (
               <div key={pillar.title} className="flex items-start gap-3.5">
-                <div className="p-2 rounded-xl bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] shrink-0 mt-0.5">
+                <div className="p-2 rounded-xl bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] shrink-0 mt-0.5">
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="space-y-1">

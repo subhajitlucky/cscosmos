@@ -12,7 +12,7 @@ export const Header = () => {
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
               <div className="w-4 h-4 bg-background rounded-sm" />
           </div>
-          <h1 className="font-bold text-xl tracking-tighter">BlockViz</h1>
+          <span className="font-bold text-xl tracking-tighter">BlockViz</span>
         </Link>
         
         <nav className="flex items-center gap-6">

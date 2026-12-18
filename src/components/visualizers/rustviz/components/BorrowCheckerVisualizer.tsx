@@ -39,7 +39,7 @@ export function BorrowCheckerVisualizer() {
         <div className="lg:col-span-5 space-y-4">
           <div className="rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface-2)] p-4 shadow-sm">
             <div className="flex items-center justify-between border-b border-[var(--rust-border)] pb-2 mb-3">
-              <span className="text-xs font-mono font-bold text-[var(--rust-primary)]">
+              <span className="text-xs font-mono font-bold text-[var(--rust-primary-text)]">
                 Step {currentStep + 1} of {scenario.steps.length}
               </span>
               <span className="text-[11px] font-mono text-[var(--rust-muted)]">Line {stepData.codeLine}</span>
@@ -63,7 +63,7 @@ export function BorrowCheckerVisualizer() {
                 {stepData.isConflict ? (
                   <AlertTriangle className="h-4 w-4 text-rose-400 mt-0.5 shrink-0" />
                 ) : (
-                  <CheckCircle2 className="h-4 w-4 text-[var(--rust-primary)] mt-0.5 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-[var(--rust-primary-text)] mt-0.5 shrink-0" />
                 )}
                 <span>{stepData.explanation}</span>
               </div>
@@ -92,7 +92,7 @@ export function BorrowCheckerVisualizer() {
               <button
                 onClick={() => setCurrentStep(Math.min(scenario.steps.length - 1, currentStep + 1))}
                 disabled={currentStep === scenario.steps.length - 1}
-                className="flex h-8 items-center space-x-1.5 px-3 rounded-lg bg-[var(--rust-primary)] text-white text-xs font-bold hover:bg-[var(--rust-primary-hover)] transition-colors"
+                className="flex h-8 items-center space-x-1.5 px-3 rounded-lg bg-[var(--rust-primary-fill)] text-white text-xs font-bold hover:bg-[var(--rust-primary-fill-hover)] transition-colors"
               >
                 <span>Next Line</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -115,7 +115,7 @@ export function BorrowCheckerVisualizer() {
             
             <div className="flex items-center justify-between border-b border-[var(--rust-border)] pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--rust-text)] flex items-center">
-                <Eye className="mr-1.5 h-4 w-4 text-[var(--rust-primary)]" />
+                <Eye className="mr-1.5 h-4 w-4 text-[var(--rust-primary-text)]" />
                 Active Loans & Ownership State
               </span>
               <span className="text-[11px] font-mono text-[var(--rust-muted)]">Rule: &amp;T (many) XOR &amp;mut T (1)</span>
@@ -135,7 +135,7 @@ export function BorrowCheckerVisualizer() {
                   }`}
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded bg-[var(--rust-bg)] font-mono font-bold text-xs text-[var(--rust-primary)] border border-[var(--rust-border)]">
+                    <div className="flex h-8 w-8 items-center justify-center rounded bg-[var(--rust-bg)] font-mono font-bold text-xs text-[var(--rust-primary-text)] border border-[var(--rust-border)]">
                       {v.name}
                     </div>
                     <div>

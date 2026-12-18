@@ -12,11 +12,11 @@ export function CniPacketFlowVisualizer() {
     <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
             <Network className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-600 dark:text-sky-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
               Container Network Interface (CNI)
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -25,7 +25,7 @@ export function CniPacketFlowVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold">
           {cni === 'cilium-ebpf' ? '⚡ eBPF Socket Bypass (Wire Speed)' : cni === 'calico-bgp' ? 'Layer-3 BGP Routing' : 'UDP Overlay (Port 8472)'}
         </span>
       </div>
@@ -42,15 +42,15 @@ export function CniPacketFlowVisualizer() {
             onClick={() => setCni(item.id)}
             className={`p-3.5 rounded-2xl border text-left font-mono text-xs transition-all ${
               cni === item.id
-                ? 'bg-sky-600 text-white shadow-md border-sky-500 font-bold'
+                ? 'bg-sky-700 text-white shadow-md border-sky-500 font-bold'
                 : 'bg-card border-border text-foreground hover:border-sky-500'
             }`}
           >
             <div className="font-bold">{item.name}</div>
-            <div className={`text-[10px] ${cni === item.id ? 'text-sky-100' : 'text-muted-foreground'}`}>
+            <div className={`text-[10px] ${cni === item.id ? 'text-white' : 'text-muted-foreground'}`}>
               {item.sub}
             </div>
-            <div className={`text-[10px] pt-1 font-bold ${cni === item.id ? 'text-emerald-200' : 'text-emerald-600 dark:text-emerald-400'}`}>
+            <div className={`text-[10px] pt-1 font-bold ${cni === item.id ? 'text-emerald-200' : 'text-emerald-800 dark:text-emerald-300'}`}>
               {item.speed}
             </div>
           </button>

@@ -111,7 +111,7 @@ export function RetrySimulator() {
                     onClick={() => setStrategy(id as any)}
                     className={`py-2 rounded text-[10px] transition-all ${
                       strategy === id
-                        ? 'bg-[var(--mq-primary)] text-black font-bold'
+                        ? 'bg-[var(--mq-primary)] text-white dark:text-black font-bold'
                         : 'border border-[var(--mq-border-subtle)] bg-[var(--mq-bg)] text-[var(--mq-muted)] hover:text-[var(--mq-text)]'
                     }`}
                   >
@@ -154,7 +154,7 @@ export function RetrySimulator() {
             <div className="grid grid-cols-2 gap-3 pt-2">
               <button
                 onClick={() => runSimulation(false)}
-                className="py-3 rounded-lg bg-[var(--mq-emerald)] text-black font-semibold text-xs hover:opacity-90 transition-all shadow-md flex items-center justify-center gap-1.5"
+                className="py-3 rounded-lg bg-[var(--mq-emerald)] text-white dark:text-black font-semibold text-xs hover:opacity-90 transition-all shadow-md flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" /> Recover After Retries
               </button>

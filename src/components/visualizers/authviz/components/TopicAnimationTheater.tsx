@@ -106,7 +106,7 @@ export default function TopicAnimationTheater({
             onClick={() => setIsPlaying(!isPlaying)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono flex items-center gap-1.5 transition shadow-sm ${
               isPlaying
-                ? 'bg-emerald-600 text-white hover:bg-emerald-500'
+                ? 'bg-emerald-700 text-white hover:bg-emerald-800'
                 : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700'
             }`}
             title={isPlaying ? 'Pause Auto-Play' : 'Start Auto-Play'}

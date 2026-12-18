@@ -44,9 +44,9 @@ export default function EngineMount({ slug }: { slug: string[] }) {
 
   return (
     <RouteProvider basePath="/ptopblockchain" params={routeParams}>
-      <div className="min-h-screen w-full bg-background text-foreground transition-colors">
+      <main className="min-h-screen w-full bg-background text-foreground transition-colors">
         {pageContent}
-      </div>
+      </main>
     </RouteProvider>
   );
 }

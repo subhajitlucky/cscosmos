@@ -3,7 +3,7 @@
 Date: 2026-12-18
 Engine source: `src/components/visualizers/jsviz/`
 Canonical URL: `/fullstack/jsviz`
-Status: Implemented and verified (uncommitted at time of writing)
+Status: Implemented and verified
 
 ## Scope
 
@@ -67,6 +67,5 @@ Audited the JSViz shell and routes: home, curriculum library (`/learn`), 100 con
 
 ## Follow-ups
 
-- Playground still has 4 dark-theme contrast nodes; problem solver has 1 dark-theme Monaco token contrast node (both pass in light theme except playground’s light theme nodes). Align both with Lumen tokens next.
-- A few topic-to-legacy-content mappings are loose (for example `what-is-javascript-history-evolution-ecmascript` still uses legacy-syntax reading content and `javascript-runtime-environments-browser-vs-nodejs` uses browser-storage content). Add curated content overrides for those concepts.
+- **Done:** playground contrast (EventLoopStepper / V8GarbageCollector), solver Monaco dark comments, and curated content overrides for the four loosely mapped concepts (`what-is-javascript-history-evolution-ecmascript`, `javascript-runtime-environments-browser-vs-nodejs`, `javascript-syntax-statements-expressions`, `object-array-destructuring`). See `docs/audits/2026-12-18-legacy-shell-remediation.md`.
 - Review generated quiz wording for some auto-generated knowledge checks and review challenge validators.

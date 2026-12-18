@@ -127,25 +127,25 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--ms-border-subtle)] bg-[var(--ms-bg-80)] backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         {/* Left branding */}
-        <div className="flex items-center gap-4 min-w-0">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           <Link
             href="/topics"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-[var(--ms-muted)] hover:text-[var(--ms-primary)] border border-transparent hover:border-[var(--ms-border)] transition-colors shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-[var(--ms-muted)] hover:text-[var(--ms-primary-text)] border border-transparent hover:border-[var(--ms-border)] transition-colors shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> CSCosmos
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> <span className="hidden sm:inline">CSCosmos</span>
           </Link>
 
-          <Link href="/microservicesviz" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-[var(--ms-primary-10)] border border-[var(--ms-primary-30)] flex items-center justify-center text-[var(--ms-primary)] group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(139,92,246,0.25)]">
-              <Network className="w-4 h-4 text-[var(--ms-primary)]" />
+          <Link href="/microservicesviz" className="flex min-w-0 items-center gap-2 sm:gap-2.5 group">
+            <div className="w-8 h-8 rounded-lg bg-[var(--ms-primary-10)] border border-[var(--ms-primary-30)] flex items-center justify-center text-[var(--ms-primary-text)] group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(139,92,246,0.25)]">
+              <Network className="w-4 h-4 text-[var(--ms-primary-text)]" />
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-bold text-lg tracking-tight text-[var(--ms-text)] flex items-center gap-1">
-                MICROSERVICES<span className="text-[var(--ms-primary)] font-mono">::VIZ</span>
+              <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[var(--ms-text)] flex items-center gap-1 whitespace-nowrap">
+                MICROSERVICES<span className="text-[var(--ms-primary-text)] font-mono">::VIZ</span>
               </span>
-              <span className="text-[9px] font-mono text-[var(--ms-muted)] tracking-wider uppercase -mt-1">
+              <span className="hidden sm:block text-[9px] font-mono text-[var(--ms-muted)] tracking-wider uppercase -mt-1">
                 Failure-first distributed systems
               </span>
             </div>
@@ -195,7 +195,7 @@ export function Navbar() {
         </nav>
 
         {/* Actions + live trace span for the current hop */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div className="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-md border border-[var(--ms-border-subtle)] bg-[var(--ms-surface)] font-mono text-[10px] max-w-[19rem]">
             <span
               aria-hidden="true"
@@ -257,7 +257,7 @@ export function Navbar() {
                 <span className="flex items-start gap-3 min-w-0">
                   <Icon
                     className={`w-4 h-4 mt-0.5 shrink-0 ${
-                      active ? 'text-[var(--ms-primary)]' : 'text-[var(--ms-muted)]'
+                      active ? 'text-[var(--ms-primary-text)]' : 'text-[var(--ms-muted)]'
                     }`}
                   />
                   <span className="min-w-0">
@@ -278,7 +278,7 @@ export function Navbar() {
                 </span>
                 <ChevronRight
                   className={`w-4 h-4 mt-1 shrink-0 ${
-                    active ? 'text-[var(--ms-primary)]' : 'text-[var(--ms-muted)]'
+                    active ? 'text-[var(--ms-primary-text)]' : 'text-[var(--ms-muted)]'
                   }`}
                   aria-hidden="true"
                 />

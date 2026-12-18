@@ -143,7 +143,7 @@ export const Home: React.FC = () => {
                 <h3 className="font-bold text-sm text-foreground transition-colors">
                   Practice Problems
                 </h3>
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500">
+                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-400">
                   100 Qs
                 </span>
               </div>
@@ -173,7 +173,7 @@ export const Home: React.FC = () => {
             <div>
               <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
                 {isComplete ? (
-                  <>Course Complete <CheckCircle2 className="w-5 h-5 text-emerald-500" /></>
+                  <>Course Complete <CheckCircle2 className="w-5 h-5 text-emerald-800 dark:text-emerald-400" /></>
                 ) : (
                   'Continue where you left off'
                 )}

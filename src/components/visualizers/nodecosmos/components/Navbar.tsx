@@ -19,7 +19,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 backdrop-blur-md transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* Left: Hub backlink & Logo */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           <Link
             href="/topics"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/80 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
@@ -28,18 +28,18 @@ export function Navbar() {
             <span className="hidden sm:inline">CSCosmos</span>
           </Link>
 
-          <Link href="/nodecosmos" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+          <Link href="/nodecosmos" aria-label="NodeCosmos home" className="flex items-center gap-2 group">
+            <div className="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-sm shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
               <Server className="w-4 h-4" />
             </div>
-            <span className="font-extrabold text-base tracking-tight text-foreground">
+            <span className="hidden sm:inline font-extrabold text-base tracking-tight text-foreground">
               NodeCosmos
             </span>
           </Link>
         </div>
 
         {/* Center: Nav links (Only Concepts, Lab, Problems) */}
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav className="flex items-center gap-1" aria-label="Primary">
           {navLinks.map((item) => {
             const Icon = item.icon;
             const isActive =
@@ -48,14 +48,15 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                aria-label={item.label}
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   isActive
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-emerald-700 text-white shadow-xs'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
                 }`}
               >
                 <Icon className="w-4 h-4" />
-                <span>{item.label}</span>
+                <span className="hidden sm:inline">{item.label}</span>
               </Link>
             );
           })}

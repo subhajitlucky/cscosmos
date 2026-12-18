@@ -37,7 +37,7 @@ export function ConceptDetail({ slug }: { slug: string }) {
         </p>
         <Link 
           href="/rustviz/concepts" 
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--rust-primary)] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--rust-primary-text)] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to all 100 concepts
         </Link>
@@ -111,7 +111,7 @@ export function ConceptDetail({ slug }: { slug: string }) {
       {/* Concept Header */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-md bg-[var(--rust-primary-light)] text-[var(--rust-primary)] font-mono text-xs font-medium border border-[var(--rust-primary-border)]">
+          <span className="px-2.5 py-0.5 rounded-md bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] font-mono text-xs font-medium border border-[var(--rust-primary-border)]">
             Concept #{String(concept.number).padStart(3, '0')}
           </span>
           <span className="px-2.5 py-0.5 rounded-md bg-[var(--rust-surface-2)] text-[var(--rust-muted)] text-xs font-medium border border-[var(--rust-border)]">
@@ -138,7 +138,7 @@ export function ConceptDetail({ slug }: { slug: string }) {
       {/* If Coming Soon notice */}
       {!isLive && (
         <div className="rounded-2xl border border-dashed border-[var(--rust-border)] bg-[var(--rust-surface-2)]/40 p-8 sm:p-10 text-center space-y-4">
-          <div className="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-[var(--rust-primary-light)] text-[var(--rust-primary)] border border-[var(--rust-primary-border)] mx-auto">
+          <div className="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] border border-[var(--rust-primary-border)] mx-auto">
             <Lock className="h-6 w-6" />
           </div>
           <div className="space-y-1">
@@ -152,7 +152,7 @@ export function ConceptDetail({ slug }: { slug: string }) {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/rustviz/concepts/variables-and-mutability"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--rust-primary)] hover:bg-[var(--rust-primary-hover)] text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--rust-primary-fill)] hover:bg-[var(--rust-primary-fill-hover)] text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-all"
             >
               <BookOpen className="h-4 w-4" /> Start with Concept #001
             </Link>
@@ -174,14 +174,14 @@ export function ConceptDetail({ slug }: { slug: string }) {
         <>
           {/* Key Takeaways Callout */}
           <div className="rounded-2xl border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)]/40 p-6 space-y-3">
-            <div className="text-xs font-bold uppercase tracking-wider text-[var(--rust-primary)] flex items-center gap-1.5 font-mono">
+            <div className="text-xs font-bold uppercase tracking-wider text-[var(--rust-primary-text)] flex items-center gap-1.5 font-mono">
               <Sparkles className="h-4 w-4" />
               <span>Core Systems Takeaways</span>
             </div>
             <ul className="space-y-2 text-xs sm:text-sm text-[var(--rust-text)]">
               {concept.keyTakeaways.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--rust-primary)] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-[var(--rust-primary-text)] shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{item}</span>
                 </li>
               ))}
@@ -192,14 +192,14 @@ export function ConceptDetail({ slug }: { slug: string }) {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--rust-text)] flex items-center gap-1.5 font-mono">
-                <Code className="h-4 w-4 text-[var(--rust-primary)]" />
+                <Code className="h-4 w-4 text-[var(--rust-primary-text)]" />
                 <span>Idiomatic Rust Implementation</span>
               </span>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-mono font-bold text-[var(--rust-text)] hidden sm:inline">Rust 2024</span>
                 <button
                   onClick={handleCopy}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--rust-surface-2)] border border-[var(--rust-border)] text-xs font-mono font-bold text-[var(--rust-text)] hover:text-[var(--rust-primary)] transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--rust-surface-2)] border border-[var(--rust-border)] text-xs font-mono font-bold text-[var(--rust-text)] hover:text-[var(--rust-primary-text)] transition-colors"
                 >
                   {copiedCode ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                   <span>{copiedCode ? 'Copied' : 'Copy'}</span>
@@ -292,7 +292,7 @@ export function ConceptDetail({ slug }: { slug: string }) {
             <div className="text-xs text-[var(--rust-muted)] flex items-center gap-1">
               <ChevronLeft className="h-3.5 w-3.5" /> Previous Concept
             </div>
-            <div className="mt-1 font-medium text-sm sm:text-base text-[var(--rust-text)] group-hover:text-[var(--rust-primary)] transition-colors">
+            <div className="mt-1 font-medium text-sm sm:text-base text-[var(--rust-text)] group-hover:text-[var(--rust-primary-text)] transition-colors">
               #{String(prevConcept.number).padStart(3, '0')}: {prevConcept.title}
             </div>
           </Link>
@@ -310,7 +310,7 @@ export function ConceptDetail({ slug }: { slug: string }) {
             <div className="text-xs text-[var(--rust-muted)] flex items-center justify-end gap-1">
               Next Concept <ChevronRight className="h-3.5 w-3.5" />
             </div>
-            <div className="mt-1 font-medium text-sm sm:text-base text-[var(--rust-text)] group-hover:text-[var(--rust-primary)] transition-colors">
+            <div className="mt-1 font-medium text-sm sm:text-base text-[var(--rust-text)] group-hover:text-[var(--rust-primary-text)] transition-colors">
               #{String(nextConcept.number).padStart(3, '0')}: {nextConcept.title}
             </div>
           </Link>

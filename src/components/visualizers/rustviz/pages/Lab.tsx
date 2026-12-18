@@ -85,7 +85,7 @@ export function Lab() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--rust-border)] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--rust-primary-light)] text-[var(--rust-primary)] border border-[var(--rust-primary-border)] mb-3">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] border border-[var(--rust-primary-border)] mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Interactive Experimentation Engine</span>
           </div>
@@ -132,7 +132,7 @@ export function Lab() {
               <div className="flex items-center justify-between w-full mb-2">
                 <div className={`p-1.5 rounded-lg ${
                   isActive 
-                    ? 'bg-[var(--rust-primary)] text-white' 
+                    ? 'bg-[var(--rust-primary-fill)] text-white'
                     : 'bg-[var(--rust-surface-2)] text-[var(--rust-muted)]'
                 }`}>
                   <Icon className="w-4 h-4" />
@@ -141,7 +141,7 @@ export function Lab() {
                   studio.id === 'playground'
                     ? 'bg-amber-500/10 text-amber-500 border border-amber-500/30'
                     : isActive
-                      ? 'bg-[var(--rust-primary)]/10 text-[var(--rust-primary)] font-semibold'
+                      ? 'bg-[var(--rust-primary)]/10 text-[var(--rust-primary-text)] font-semibold'
                       : 'bg-[var(--rust-surface-2)] text-[var(--rust-muted)]'
                 }`}>
                   {studio.badge}
@@ -149,7 +149,7 @@ export function Lab() {
               </div>
               <div>
                 <div className={`text-xs font-bold leading-tight ${
-                  isActive ? 'text-[var(--rust-primary)]' : 'text-[var(--rust-text)]'
+                  isActive ? 'text-[var(--rust-primary-text)]' : 'text-[var(--rust-text)]'
                 }`}>
                   {studio.name}
                 </div>
@@ -177,7 +177,7 @@ export function Lab() {
               </div>
               <Link
                 href="/rustviz/concepts/016-the-stack-and-heap"
-                className="text-xs text-[var(--rust-primary)] font-semibold hover:underline hidden sm:block"
+                className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
                 Lesson 16: Stack &amp; Heap →
               </Link>
@@ -199,7 +199,7 @@ export function Lab() {
               </div>
               <Link
                 href="/rustviz/concepts/019-aliasing-xor-mutability"
-                className="text-xs text-[var(--rust-primary)] font-semibold hover:underline hidden sm:block"
+                className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
                 Lesson 19: Aliasing Law →
               </Link>
@@ -221,7 +221,7 @@ export function Lab() {
               </div>
               <Link
                 href="/rustviz/concepts/031-what-are-lifetimes"
-                className="text-xs text-[var(--rust-primary)] font-semibold hover:underline hidden sm:block"
+                className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
                 Lesson 31: Lifetimes Primer →
               </Link>
@@ -243,7 +243,7 @@ export function Lab() {
               </div>
               <Link
                 href="/rustviz/concepts/079-box-unique-heap-allocation"
-                className="text-xs text-[var(--rust-primary)] font-semibold hover:underline hidden sm:block"
+                className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
                 Lesson 79: Box Pointers →
               </Link>
@@ -265,7 +265,7 @@ export function Lab() {
               </div>
               <Link
                 href="/rustviz/concepts/089-fearless-concurrency-threads"
-                className="text-xs text-[var(--rust-primary)] font-semibold hover:underline hidden sm:block"
+                className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline hidden sm:block"
               >
                 Lesson 89: Threads &amp; Concurrency →
               </Link>
@@ -294,7 +294,7 @@ export function Lab() {
 
             <div className="p-4 rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface-2)] text-left text-xs font-mono space-y-2">
               <div className="flex items-center gap-2 text-[var(--rust-muted)]">
-                <Terminal className="w-4 h-4 text-[var(--rust-primary)]" />
+                <Terminal className="w-4 h-4 text-[var(--rust-primary-text)]" />
                 <span>Planned Sandbox Features:</span>
               </div>
               <ul className="space-y-1.5 pl-6 list-disc text-[var(--rust-text)]">
@@ -308,7 +308,7 @@ export function Lab() {
             <div className="pt-2 flex justify-center gap-3">
               <button
                 onClick={() => setActiveTab('ownership')}
-                className="px-5 py-2.5 rounded-xl bg-[var(--rust-primary)] text-white font-bold text-xs hover:bg-[var(--rust-primary-hover)] transition-colors"
+                className="px-5 py-2.5 rounded-xl bg-[var(--rust-primary-fill)] text-white font-bold text-xs hover:bg-[var(--rust-primary-fill-hover)] transition-colors"
               >
                 Explore Active Ownership Studio
               </button>

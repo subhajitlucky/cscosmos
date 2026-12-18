@@ -71,7 +71,7 @@ export function Concept4Lesson() {
       {/* SECTION 1: FIRST, UNDERSTAND THE PROBLEM */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">First, Understand the Problem: The Language vs. The Host</h2>
@@ -79,7 +79,7 @@ export function Concept4Lesson() {
 
         <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
           <p>
-            When beginner developers write JavaScript, they often assume <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">window</code>, <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">document</code>, or <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">fs.readFile</code> are built-in parts of the JavaScript language itself.
+            When beginner developers write JavaScript, they often assume <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">window</code>, <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">document</code>, or <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">fs.readFile</code> are built-in parts of the JavaScript language itself.
           </p>
 
           <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm font-semibold flex items-center gap-3">
@@ -131,7 +131,7 @@ export function Concept4Lesson() {
       {/* SECTION 2: THE SECURITY MODEL DIVERGENCE */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The Security Model: Sandboxed vs. Unsandboxed</h2>
@@ -178,7 +178,7 @@ export function Concept4Lesson() {
             <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 shadow-xs">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">
@@ -211,7 +211,7 @@ export function Concept4Lesson() {
       {/* SECTION 3: GLOBAL SCOPE & MODULE WRAPPER DIFFERENCE */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Scope Architecture: The Module Wrapper Function</h2>
@@ -241,7 +241,7 @@ export function Concept4Lesson() {
             </div>
 
             <div className="p-5 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2 shadow-xs">
-              <span className="text-xs sm:text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+              <span className="text-xs sm:text-sm font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                 In Node.js CommonJS File
               </span>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -273,7 +273,7 @@ export function Concept4Lesson() {
       {/* SECTION 4: COMPREHENSIVE 8-DIMENSION COMPARISON TABLE */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The Comprehensive 8-Dimension Comparison</h2>
@@ -343,7 +343,7 @@ export function Concept4Lesson() {
                     <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300">
                       {row.browser}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-emerald-600 dark:text-emerald-400">
+                    <td className="py-3.5 px-4 font-semibold text-emerald-700 dark:text-emerald-400">
                       {row.node}
                     </td>
                   </tr>
@@ -357,7 +357,7 @@ export function Concept4Lesson() {
       {/* SECTION 5: INTERACTIVE CODE LAB */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             5
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Interactive Code Lab: Detecting Host Environments</h2>
@@ -411,7 +411,7 @@ console.log("typeof document:", typeof document);`}
       {/* SECTION 6: TWO CRITICAL ENGINEERING TRAPS */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Two Critical Production Failure Modes</h2>
@@ -456,7 +456,7 @@ console.log("typeof document:", typeof document);`}
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-sm">
+            <span className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-mono font-bold text-sm">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">Check Your Understanding</h2>
@@ -464,7 +464,7 @@ console.log("typeof document:", typeof document);`}
 
           <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-full text-xs font-mono font-bold">
             <span className="text-slate-600 dark:text-slate-400">Progress:</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">
+            <span className="text-emerald-700 dark:text-emerald-400 font-extrabold">
               {totalCompleted} / 4 Completed
             </span>
           </div>
@@ -533,7 +533,7 @@ console.log("typeof document:", typeof document);`}
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -624,7 +624,7 @@ console.log("typeof document:", typeof document);`}
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -715,7 +715,7 @@ console.log("typeof document:", typeof document);`}
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -770,7 +770,7 @@ console.log("typeof document:", typeof document);`}
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -801,7 +801,7 @@ console.log("typeof document:", typeof document);`}
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

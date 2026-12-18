@@ -83,7 +83,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
               onClick={() => setActiveTab('source')}
               className={`px-3 py-1.5 rounded text-xs font-mono transition-colors ${
                 activeTab === 'source'
-                  ? 'bg-[var(--svelte-primary)] text-white'
+                  ? 'bg-[var(--svelte-primary-fill)] text-white'
                   : 'border border-[var(--svelte-border-subtle)] text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
               }`}
             >
@@ -93,7 +93,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
               onClick={() => setActiveTab('compiled')}
               className={`px-3 py-1.5 rounded text-xs font-mono transition-colors ${
                 activeTab === 'compiled'
-                  ? 'bg-[var(--svelte-primary)] text-white'
+                  ? 'bg-[var(--svelte-primary-fill)] text-white'
                   : 'border border-[var(--svelte-border-subtle)] text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
               }`}
             >
@@ -157,7 +157,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
                 </button>
                 <button
                   onClick={() => setSimValue(v => v + 1)}
-                  className="px-4 py-2 rounded-lg bg-[var(--svelte-primary)] text-white text-xs font-mono hover:bg-[var(--svelte-primary-hover)]"
+                  className="px-4 py-2 rounded-lg bg-[var(--svelte-primary-fill)] text-white text-xs font-mono hover:bg-[var(--svelte-primary-fill-hover)]"
                 >
                   + Increment
                 </button>

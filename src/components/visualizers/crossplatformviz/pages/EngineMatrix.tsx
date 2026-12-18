@@ -153,7 +153,7 @@ export function EngineMatrix() {
                 >
                   <td className="p-4 font-bold text-[var(--cp-text)] space-y-1">
                     <div className="text-sm font-sans">{row.name}</div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--cp-surface-2)] text-[var(--cp-primary)] border border-[var(--cp-border)] inline-block">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--cp-surface-2)] text-[var(--cp-primary-text)] border border-[var(--cp-border)] inline-block">
                       {row.badge}
                     </span>
                   </td>
@@ -172,7 +172,7 @@ export function EngineMatrix() {
       {/* Engineering Decision Guide for Students */}
       <section className="p-6 md:p-8 rounded-xl border border-[var(--cp-border)] bg-[var(--cp-surface)] space-y-6">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-mono text-[var(--cp-primary)] font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-mono text-[var(--cp-primary-text)] font-bold uppercase tracking-wider">
             <HelpCircle className="w-4 h-4" /> Architectural Decision Guide
           </div>
           <h2 className="font-display text-2xl font-bold text-[var(--cp-text)]">
@@ -182,7 +182,7 @@ export function EngineMatrix() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans text-xs">
           <div className="p-5 rounded-lg border border-[var(--cp-border)] bg-[var(--cp-surface-2)] space-y-2">
-            <span className="font-mono font-bold text-[var(--cp-primary)] text-sm">Choose React Native JSI if:</span>
+            <span className="font-mono font-bold text-[var(--cp-primary-text)] text-sm">Choose React Native JSI if:</span>
             <ul className="text-[var(--cp-muted)] space-y-1.5 list-disc list-inside leading-relaxed">
               <li>Your app relies heavily on standard native platform components and accessibility.</li>
               <li>Your team has strong React / TypeScript expertise.</li>

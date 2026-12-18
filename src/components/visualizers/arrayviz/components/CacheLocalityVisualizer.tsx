@@ -34,11 +34,11 @@ export function CacheLocalityVisualizer() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <Cpu className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-emerald-400">
               Hardware Cache Performance Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -49,7 +49,7 @@ export function CacheLocalityVisualizer() {
 
         <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold ${
           mode === 'row-major'
-            ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+            ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
             : 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
         }`}>
           {mode === 'row-major' ? '⚡ 94% L1 CACHE HIT RATIO' : '🚨 CACHE THRASHING (MISS ON EVERY STEP)'}
@@ -65,12 +65,12 @@ export function CacheLocalityVisualizer() {
           }}
           className={`p-3.5 rounded-2xl border text-left transition-all ${
             mode === 'row-major'
-              ? 'bg-emerald-600 text-white font-bold shadow-md border-emerald-500'
+              ? 'bg-emerald-700 text-white font-bold shadow-md border-emerald-500'
               : 'bg-card border-border text-foreground hover:border-emerald-500'
           }`}
         >
           <div className="font-bold">1. Row-Major Order (Fast)</div>
-          <div className={`text-[10px] ${mode === 'row-major' ? 'text-emerald-100' : 'text-muted-foreground'}`}>
+          <div className={`text-[10px] ${mode === 'row-major' ? 'text-white' : 'text-muted-foreground'}`}>
             matrix[i][j] sequential 64-byte prefetch
           </div>
         </button>
@@ -82,12 +82,12 @@ export function CacheLocalityVisualizer() {
           }}
           className={`p-3.5 rounded-2xl border text-left transition-all ${
             mode === 'col-major'
-              ? 'bg-rose-600 text-white font-bold shadow-md border-rose-500'
+              ? 'bg-rose-700 text-white font-bold shadow-md border-rose-500'
               : 'bg-card border-border text-foreground hover:border-emerald-500'
           }`}
         >
           <div className="font-bold">2. Column-Major Order (100x Slower)</div>
-          <div className={`text-[10px] ${mode === 'col-major' ? 'text-rose-100' : 'text-muted-foreground'}`}>
+          <div className={`text-[10px] ${mode === 'col-major' ? 'text-white' : 'text-muted-foreground'}`}>
             matrix[j][i] strided cache invalidations
           </div>
         </button>
@@ -148,7 +148,7 @@ export function CacheLocalityVisualizer() {
 
         <button
           onClick={() => setStep((prev) => (prev < 15 ? prev + 1 : 0))}
-          className="px-6 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-6 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <Zap className="w-3.5 h-3.5 fill-current" />
           <span>Step Next Cell ({step + 1}/16)</span>

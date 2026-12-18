@@ -36,7 +36,7 @@ export function LifetimeVisualizer() {
               onClick={() => setSelectedIdx(idx)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 selectedIdx === idx
-                  ? 'bg-[var(--rust-primary)] text-white shadow-md'
+                  ? 'bg-[var(--rust-primary-fill)] text-white shadow-md'
                   : 'bg-[var(--rust-surface-2)] text-[var(--rust-muted)] hover:text-[var(--rust-text)] border border-[var(--rust-border)]'
               }`}
             >
@@ -53,7 +53,7 @@ export function LifetimeVisualizer() {
         <div className="lg:col-span-6 space-y-4">
           <div className="rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface)] p-4 shadow-sm">
             <div className="flex items-center justify-between border-b border-[var(--rust-border)] pb-2 mb-3">
-              <span className="text-xs font-mono font-bold text-[var(--rust-primary)]">Source Code</span>
+              <span className="text-xs font-mono font-bold text-[var(--rust-primary-text)]">Source Code</span>
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded border uppercase ${
                 scenario.isValid
                   ? 'bg-emerald-950/40 text-emerald-400 border-emerald-500/30'
@@ -116,7 +116,7 @@ export function LifetimeVisualizer() {
                         marginLeft: `${(lt.startLine - 1) * 11}%`,
                         width: `${(lt.endLine - lt.startLine + 1) * 11}%`,
                       }}
-                      className="h-full rounded bg-[var(--rust-primary)] text-white text-[10px] font-bold flex items-center justify-center shadow-sm"
+                      className="h-full rounded bg-[var(--rust-primary-fill)] text-white text-[10px] font-bold flex items-center justify-center shadow-sm"
                     >
                       {lt.endLine - lt.startLine + 1} lines
                     </div>
@@ -129,7 +129,7 @@ export function LifetimeVisualizer() {
             {/* Lifetime Subtyping (Variance) Cheat Sheet Box */}
             <div className="rounded-lg border border-[var(--rust-border)] bg-[var(--rust-surface-2)] p-3.5 space-y-2 text-xs">
               <div className="font-bold text-[var(--rust-text)] flex items-center">
-                <GitCommit className="h-3.5 w-3.5 text-[var(--rust-primary)] mr-1.5" />
+                <GitCommit className="h-3.5 w-3.5 text-[var(--rust-primary-text)] mr-1.5" />
                 Lifetime Subtyping &amp; Variance Rules
               </div>
               <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-[var(--rust-muted)]">

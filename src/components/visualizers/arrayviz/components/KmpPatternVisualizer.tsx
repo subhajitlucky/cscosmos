@@ -12,11 +12,11 @@ export function KmpPatternVisualizer() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <Search className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-emerald-400">
               Linear String Pattern Matching
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -25,7 +25,7 @@ export function KmpPatternVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold">
           Search Time: O(N + M) Zero Backtracking
         </span>
       </div>
@@ -48,7 +48,7 @@ export function KmpPatternVisualizer() {
                   : 'border-slate-800 bg-slate-900 text-slate-400 hover:border-emerald-500'
               }`}
             >
-              <div className="text-[10px] opacity-70">[{idx}]</div>
+              <div className="text-[10px]">[{idx}]</div>
               <div className="text-base font-extrabold text-amber-300 py-0.5">{char}</div>
               <div className="text-xs font-bold text-emerald-400">LPS: {lps[idx]}</div>
             </button>
@@ -58,7 +58,7 @@ export function KmpPatternVisualizer() {
 
       {/* Explanation Box */}
       <div className="p-4 rounded-2xl bg-card border border-border font-mono text-xs space-y-1 shadow-sm">
-        <span className="text-emerald-600 dark:text-emerald-400 font-bold">LPS Analysis for index {activeIdx}:</span>
+        <span className="text-emerald-800 dark:text-emerald-400 font-bold">LPS Analysis for index {activeIdx}:</span>
         <p className="text-foreground leading-relaxed">
           Prefix substring: <code>&quot;{pattern.slice(0, activeIdx + 1)}&quot;</code>.
           The longest proper prefix that is also a suffix is of length <strong>{lps[activeIdx]}</strong>.

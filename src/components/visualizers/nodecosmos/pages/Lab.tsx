@@ -34,7 +34,7 @@ export default function Lab() {
     <div className="space-y-8 pb-20 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       {/* Header */}
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
           <FlaskConical className="w-3.5 h-3.5" /> Interactive Sandbox Suite
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
@@ -56,7 +56,7 @@ export default function Lab() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold transition-all ${
                 isActive
-                  ? 'bg-emerald-600 text-white shadow-sm'
+                  ? 'bg-emerald-700 text-white shadow-sm'
                   : 'bg-card border border-border text-muted-foreground hover:text-foreground hover:border-emerald-500/50'
               }`}
             >

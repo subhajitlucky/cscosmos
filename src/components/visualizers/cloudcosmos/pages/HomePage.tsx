@@ -180,7 +180,7 @@ function ComparisonItem({ label, left, right, highlight }: { label: string, left
     <div className="group p-4 rounded-2xl glass border hover:border-primary/40 transition-all">
        <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2">{label}</div>
        <div className="flex justify-between items-center font-semibold">
-          <span className="text-muted-foreground opacity-50">{left}</span>
+          <span className="text-muted-foreground">{left}</span>
           <ArrowRight className="h-4 w-4 text-muted-foreground/30 group-hover:text-primary transition-colors" />
           <span className={highlight ? "text-primary font-bold" : ""}>{right}</span>
        </div>

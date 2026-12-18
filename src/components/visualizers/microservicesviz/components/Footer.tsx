@@ -47,8 +47,8 @@ export function Footer() {
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
           <div className="space-y-4 max-w-md">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[var(--ms-primary-10)] border border-[var(--ms-primary-30)] flex items-center justify-center text-[var(--ms-primary)]">
-                <Network className="w-4 h-4 text-[var(--ms-primary)]" />
+              <div className="w-8 h-8 rounded-lg bg-[var(--ms-primary-10)] border border-[var(--ms-primary-30)] flex items-center justify-center text-[var(--ms-primary-text)]">
+                <Network className="w-4 h-4 text-[var(--ms-primary-text)]" />
               </div>
               <div>
                 <span className="font-display font-bold text-sm text-[var(--ms-text)]">
@@ -151,7 +151,7 @@ export function Footer() {
           <span>Contain the failure, then compensate.</span>
           <span className="flex items-center gap-2 shrink-0">
             <span>Part of CSCosmos</span>
-            <Sparkles className="w-3.5 h-3.5 text-[var(--ms-primary)]" />
+            <Sparkles className="w-3.5 h-3.5 text-[var(--ms-primary-text)]" />
           </span>
         </div>
       </div>

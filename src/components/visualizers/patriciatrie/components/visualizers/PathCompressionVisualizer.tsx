@@ -50,7 +50,7 @@ const PathCompressionVisualizer: React.FC = () => {
                 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer relative z-20
                 ${step === s.id 
                   ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-md' 
-                  : 'text-neutral-500 hover:bg-white/50 dark:hover:bg-neutral-800/50'}
+                  : 'text-neutral-600 dark:text-neutral-400 hover:bg-white/50 dark:hover:bg-neutral-800/50'}
               `}
             >
               <s.icon size={14} className={step === s.id ? s.color.replace('bg-', 'text-') : ''} />
@@ -171,7 +171,7 @@ const PathCompressionVisualizer: React.FC = () => {
         />
         <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl flex items-center gap-4 shadow-sm">
            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-xl">
-              <Database size={20} className="text-neutral-500" />
+              <Database size={20} className="text-neutral-600 dark:text-neutral-400" />
            </div>
            <div>
               <div className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Total Nodes</div>
@@ -198,7 +198,7 @@ const BranchNode = ({ nibble, index, isHighlight }: { nibble: string, index: num
     <div className="flex justify-between items-center mb-2">
       <div className="flex items-center gap-1.5">
         <LayoutGrid size={12} className={isHighlight ? 'text-amber-500' : 'text-blue-500'} />
-        <span className="text-[9px] font-black uppercase tracking-widest text-neutral-500">Branch Node</span>
+        <span className="text-[9px] font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400">Branch Node</span>
       </div>
       <span className="text-[9px] font-mono text-neutral-300">Level {index}</span>
     </div>
@@ -236,7 +236,7 @@ const MetricCard = ({ label, value, sub, color }: { label: string, value: string
   <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl flex flex-col gap-1 shadow-sm">
     <div className="text-[10px] font-black uppercase tracking-widest text-neutral-400">{label}</div>
     <div className={`text-2xl font-black ${color}`}>{value}</div>
-    <div className="text-[10px] font-medium text-neutral-500">{sub}</div>
+    <div className="text-[10px] font-medium text-neutral-600 dark:text-neutral-400">{sub}</div>
   </div>
 );
 

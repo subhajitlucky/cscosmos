@@ -158,7 +158,7 @@ export const Playground: React.FC = () => {
                             isMatch ? "bg-emerald-500 border-emerald-200 text-white" : 
                             "bg-white dark:bg-slate-800 border-brand-500 text-brand-500"
                           )}>
-                            {isMismatch ? <X size={12} strokeWidth={4} /> : isMatch ? <Check size={12} strokeWidth={4} /> : <div className="animate-ping w-1 h-1 bg-brand-500 rounded-full" />}
+                            {isMismatch ? <X size={12} strokeWidth={4} /> : isMatch ? <Check size={12} strokeWidth={4} /> : <div className="animate-ping w-1 h-1 bg-brand-700 rounded-full" />}
                           </div>
                         </motion.div>
                       )}
@@ -190,7 +190,7 @@ export const Playground: React.FC = () => {
 
                   {/* Thinking Bubble / Real-time Logic Callout */}
                   <div className="w-full flex justify-center pb-4">
-                    <div className="bg-brand-500 text-white px-6 py-3 rounded-2xl shadow-xl shadow-brand-500/20 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2">
+                    <div className="bg-brand-700 text-white px-6 py-3 rounded-2xl shadow-xl shadow-brand-500/20 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2">
                       <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center flex-none">
                         <Info size={16} />
                       </div>
@@ -237,7 +237,7 @@ export const Playground: React.FC = () => {
                         <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2"><Binary size={14} /> Memory Inspection</h3>
                         <div className="grid grid-cols-6 sm:grid-cols-10 gap-2">
                           {byteStream.map((byte, i) => (
-                            <div key={i} className={cn("flex flex-col items-center p-1 rounded-lg border transition-all", step.highlightedIndices.includes(i) ? "bg-brand-500 border-brand-600 text-white shadow-sm" : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 text-slate-400 opacity-40")}>
+                            <div key={i} className={cn("flex flex-col items-center p-1 rounded-lg border transition-all", step.highlightedIndices.includes(i) ? "bg-brand-700 border-brand-600 text-white shadow-sm" : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 text-slate-400 opacity-40")}>
                               <span className="text-[8px] font-mono font-bold">0x{byte.toString(16).toUpperCase()}</span>
                             </div>
                           ))}

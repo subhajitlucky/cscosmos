@@ -50,7 +50,15 @@ html:not(.dark) .tailwindcosmos-root,
   --twc-border: rgba(6, 182, 212, 0.28);
   --twc-border-subtle: rgba(0, 0, 0, 0.08);
   --twc-text: #0f172a;
-  --twc-muted: #64748b;
+  --twc-muted: #475569;
+  /* Light-theme text roles tuned for AA contrast on light surfaces and tints. */
+  --twc-primary: #155e75;
+  --twc-primary-hover: #0e7490;
+  --twc-sky: #0369a1;
+  --twc-indigo: #4338ca;
+  --twc-emerald: #047857;
+  --twc-rose: #be123c;
+  --twc-amber: #92400e;
   /* --twc-bg flips to #f8fafc in light mode, so its pre-mixed tint must follow. */
   --twc-bg-80: rgba(248, 250, 252, 0.8);
 }

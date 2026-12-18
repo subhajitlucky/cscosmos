@@ -83,7 +83,7 @@ export function CircuitLab() {
           <ShieldAlert className="w-3.5 h-3.5" /> Fault Tolerance &amp; Blast Radius Control
         </div>
         <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--ms-text)]">
-          Circuit Breaker <span className="text-[var(--ms-primary)] ms-glow">State Machine</span>
+          Circuit Breaker <span className="text-[var(--ms-primary-text)] ms-glow">State Machine</span>
         </h1>
         <p className="text-sm md:text-base text-[var(--ms-muted)] max-w-2xl leading-relaxed">
           Simulate downstream failure cascades. Observe the 3-state lifecycle (<code>CLOSED</code> &rarr; <code>OPEN</code> &rarr; <code>HALF_OPEN</code>) preventing thread exhaustion.
@@ -95,12 +95,12 @@ export function CircuitLab() {
         {/* Left State Machine Visualization */}
         <div className="lg:col-span-7 rounded-2xl border border-[var(--ms-border)] bg-[var(--ms-surface)] p-6 space-y-6 shadow-xl">
           <div className="flex items-center justify-between border-b border-[var(--ms-border-subtle)] pb-4">
-            <span className="text-[var(--ms-primary)] uppercase tracking-wider font-bold flex items-center gap-2">
+            <span className="text-[var(--ms-primary-text)] uppercase tracking-wider font-bold flex items-center gap-2">
               <Activity className="w-3.5 h-3.5" /> Circuit Breaker Lifecycle
             </span>
             <button
               onClick={resetCircuit}
-              className="text-[10px] text-[var(--ms-muted)] hover:text-[var(--ms-primary)] flex items-center gap-1"
+              className="text-[10px] text-[var(--ms-muted)] hover:text-[var(--ms-primary-text)] flex items-center gap-1"
             >
               <RotateCcw className="w-3 h-3" /> Reset
             </button>
@@ -165,7 +165,7 @@ export function CircuitLab() {
         <div className="lg:col-span-5 space-y-6">
           {/* Sliding Window */}
           <div className="p-6 rounded-2xl border border-[var(--ms-border-subtle)] bg-[var(--ms-surface)] space-y-3">
-            <span className="text-[var(--ms-primary)] uppercase tracking-wider font-bold text-[10px]">
+            <span className="text-[var(--ms-primary-text)] uppercase tracking-wider font-bold text-[10px]">
               Sliding Window (Last 5 Calls)
             </span>
             <div className="flex gap-2">

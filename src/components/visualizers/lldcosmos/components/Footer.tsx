@@ -97,7 +97,7 @@ export function Footer() {
                       href={`/lldcosmos/learn/${leadTopic.id}`}
                       className="group block text-xs text-[var(--lld-muted)] hover:text-[var(--lld-primary-text)] transition-colors"
                     >
-                      <span className="font-mono text-[10px] text-[var(--lld-border)] group-hover:text-[var(--lld-primary-text)] mr-1.5">
+                      <span className="font-mono text-[10px] text-[var(--lld-muted)] group-hover:text-[var(--lld-primary-text)] mr-1.5">
                         {String(lldTopicGroups.indexOf(group) + 1).padStart(2, '0')}
                       </span>
                       {group.name}

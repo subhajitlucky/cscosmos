@@ -37,7 +37,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center text-white font-bold group-hover:rotate-12 transition-transform">
+            <div className="w-8 h-8 bg-brand-700 rounded-lg flex items-center justify-center text-white font-bold group-hover:rotate-12 transition-transform">
               S
             </div>
             <span className="font-bold text-xl tracking-tight hidden sm:block">StringCosmos</span>

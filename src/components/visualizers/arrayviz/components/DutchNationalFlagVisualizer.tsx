@@ -51,11 +51,11 @@ export function DutchNationalFlagVisualizer() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <LayoutGrid className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-emerald-400">
               In-Place 3-Way Partitioning
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -66,8 +66,8 @@ export function DutchNationalFlagVisualizer() {
 
         <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold ${
           isSorted
-            ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-            : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
+            ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
+            : 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
         }`}>
           {isSorted ? '✅ 3-WAY PARTITION COMPLETE (O(N) Time, O(1) Space)' : 'PARTITIONING IN PROGRESS'}
         </span>
@@ -96,12 +96,12 @@ export function DutchNationalFlagVisualizer() {
                     : 'border-blue-500 bg-blue-500/20 text-blue-300 font-bold'
                 }`}
               >
-                <div className="text-[10px] opacity-70">[{idx}]</div>
+                <div className="text-[10px]">[{idx}]</div>
                 <div className="text-xl font-extrabold py-1">{val}</div>
                 <div className="text-[10px] space-x-1 pt-1 font-mono">
-                  {isLow && <span className="px-1.5 py-0.5 rounded bg-rose-500 text-white font-bold">LOW</span>}
+                  {isLow && <span className="px-1.5 py-0.5 rounded bg-rose-700 text-white font-bold">LOW</span>}
                   {isMid && <span className="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-bold">MID</span>}
-                  {isHigh && <span className="px-1.5 py-0.5 rounded bg-blue-500 text-white font-bold">HIGH</span>}
+                  {isHigh && <span className="px-1.5 py-0.5 rounded bg-blue-700 text-white font-bold">HIGH</span>}
                 </div>
               </div>
             );
@@ -128,7 +128,7 @@ export function DutchNationalFlagVisualizer() {
         <button
           onClick={handleStep}
           disabled={isSorted}
-          className="px-6 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-6 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <Zap className="w-3.5 h-3.5 fill-current" />
           <span>Step Next Swap</span>

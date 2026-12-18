@@ -38,11 +38,11 @@ export function IngressRouterVisualizer() {
     <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
             <Globe className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-600 dark:text-sky-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
               Layer-7 Edge Routing Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -51,7 +51,7 @@ export function IngressRouterVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold flex items-center gap-1.5">
+        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold flex items-center gap-1.5">
           <Lock className="w-3.5 h-3.5" /> TLS Terminated (cert-manager)
         </span>
       </div>
@@ -64,13 +64,13 @@ export function IngressRouterVisualizer() {
             onClick={() => setSelectedRule(r)}
             className={`p-3.5 rounded-2xl border text-left font-mono text-xs transition-all ${
               selectedRule.path === r.path && selectedRule.host === r.host
-                ? 'bg-sky-600 text-white shadow-md border-sky-500 font-bold'
+                ? 'bg-sky-700 text-white shadow-md border-sky-500 font-bold'
                 : 'bg-card border-border text-foreground hover:border-sky-500'
             }`}
           >
-            <div className="text-[10px] opacity-80">{r.host}</div>
+            <div className="text-[10px]">{r.host}</div>
             <div className="text-xs font-bold truncate">https://{r.host}{r.path}</div>
-            <div className={`text-[10px] pt-1 ${selectedRule.path === r.path ? 'text-sky-100' : 'text-sky-600 dark:text-sky-400'}`}>
+            <div className={`text-[10px] pt-1 ${selectedRule.path === r.path ? 'text-white' : 'text-sky-800 dark:text-sky-300'}`}>
               ➔ {r.targetService.split(' ')[0]}
             </div>
           </button>
@@ -99,7 +99,7 @@ export function IngressRouterVisualizer() {
             <span className="text-purple-400 font-bold block">2. ClusterIP Service</span>
             <div className="text-[10px] text-slate-300">
               {selectedRule.targetService}<br/>
-              <span className="text-slate-500">Virtual internal IP routing</span>
+              <span className="text-slate-400">Virtual internal IP routing</span>
             </div>
           </div>
 

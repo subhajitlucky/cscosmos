@@ -151,8 +151,10 @@ export function Home() {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="text-[10px] text-[var(--xr-muted)]">Yaw Rotation (RotY: {rotY}°)</label>
+                      <label htmlFor="xr-yaw-rotation" className="text-[10px] text-[var(--xr-muted)]">Yaw Rotation (RotY: {rotY}°)</label>
                       <input
+                        id="xr-yaw-rotation"
+                        aria-label="Yaw rotation in degrees"
                         type="range"
                         min="-90"
                         max="90"
@@ -162,8 +164,10 @@ export function Home() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[10px] text-[var(--xr-muted)]">Depth Distance (Z: {posZ}m)</label>
+                      <label htmlFor="xr-depth-distance" className="text-[10px] text-[var(--xr-muted)]">Depth Distance (Z: {posZ}m)</label>
                       <input
+                        id="xr-depth-distance"
+                        aria-label="Depth distance in meters"
                         type="range"
                         min="-3"
                         max="0"

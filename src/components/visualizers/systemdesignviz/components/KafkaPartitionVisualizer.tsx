@@ -87,11 +87,11 @@ export function KafkaPartitionVisualizer() {
             </div>
 
             <div className="space-y-1.5 min-h-[100px]">
-              <span className="text-[10px] text-slate-500 block">Append-Only Commit Log:</span>
+              <span className="text-[10px] text-slate-400 block">Append-Only Commit Log:</span>
               {p.messages.map((msg, mIdx) => (
                 <div key={mIdx} className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 flex justify-between">
                   <span>{msg}</span>
-                  <span className="text-slate-500 text-[10px]">[{mIdx}]</span>
+                  <span className="text-slate-400 text-[10px]">[{mIdx}]</span>
                 </div>
               ))}
             </div>
@@ -123,7 +123,7 @@ export function KafkaPartitionVisualizer() {
           {consumerBDead ? (
             <button
               onClick={handleHealConsumerB}
-              className="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Revive Consumer B (Heal)</span>

@@ -521,7 +521,7 @@ export function NodeJsEditor({
           <div className="h-3.5 w-px bg-slate-200 dark:bg-slate-800" />
 
           <div className="flex items-center gap-2">
-            <Terminal className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Terminal className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 font-mono">
               {title}
             </span>
@@ -538,7 +538,7 @@ export function NodeJsEditor({
             onClick={handleRun}
             disabled={isRunning}
             title="Execute Code (⌘+Enter / Ctrl+Enter)"
-            className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-xs"
+            className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-500 active:scale-95 text-white font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-xs"
           >
             <Play className={`w-3.5 h-3.5 fill-current ${isRunning ? 'animate-spin' : ''}`} />
             <span>{isRunning ? 'Running...' : 'Run Code'}</span>
@@ -549,7 +549,7 @@ export function NodeJsEditor({
             title="Copy Code"
             className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition text-xs font-medium flex items-center gap-1 cursor-pointer shadow-xs"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
           </button>
 
@@ -736,7 +736,7 @@ export function NodeJsEditor({
                       key={log.id}
                       className="text-slate-800 dark:text-emerald-300 flex items-start gap-2 py-0.5"
                     >
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">&gt;</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-bold shrink-0">&gt;</span>
                       <pre className="whitespace-pre-wrap leading-relaxed">{log.message}</pre>
                     </div>
                   );
@@ -751,7 +751,7 @@ export function NodeJsEditor({
               <div className="grid grid-cols-2 gap-2">
                 <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
                   <span className="text-[10px] text-slate-500 uppercase">V8 Engine</span>
-                  <div className="text-emerald-600 dark:text-emerald-400 font-semibold">v12.4.254</div>
+                  <div className="text-emerald-700 dark:text-emerald-400 font-semibold">v12.4.254</div>
                 </div>
                 <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
                   <span className="text-[10px] text-slate-500 uppercase">libuv Event Loop</span>
@@ -770,7 +770,7 @@ export function NodeJsEditor({
               <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1">
                 <div className="flex items-center justify-between text-slate-600 dark:text-slate-400 text-[11px]">
                   <span>V8 Heap Usage</span>
-                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">5.8 MB / 9.7 MB</span>
+                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold">5.8 MB / 9.7 MB</span>
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: '60%' }} />

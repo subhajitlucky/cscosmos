@@ -10,7 +10,7 @@ export function Home() {
 
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
                     Master Solidity <br />
-                    <span className="text-amber-600 dark:text-amber-500">
+                    <span className="text-amber-800 dark:text-amber-300">
                         Visually.
                     </span>
                 </h1>

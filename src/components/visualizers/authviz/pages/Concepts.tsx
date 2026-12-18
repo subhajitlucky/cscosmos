@@ -26,7 +26,7 @@ export default function Concepts() {
     <div className="space-y-8 pb-24 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       {/* Header */}
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
           Curriculum
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
@@ -45,7 +45,7 @@ export default function Concepts() {
             onClick={() => setFilter(cat.id)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
               filter === cat.id
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-emerald-700 text-white shadow-xs'
                 : 'bg-card border border-border text-foreground hover:border-emerald-500/50 hover:bg-muted/40'
             }`}
           >
@@ -78,7 +78,7 @@ export default function Concepts() {
                     </span>
                     <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold ${
                       topic.difficulty === 'Beginner'
-                        ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                        ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400'
                         : topic.difficulty === 'Intermediate'
                         ? 'bg-slate-500/10 text-slate-700 dark:text-slate-300'
                         : topic.difficulty === 'Advanced'
@@ -95,7 +95,7 @@ export default function Concepts() {
                 </h3>
               </div>
 
-              <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-emerald-800 dark:text-emerald-400">
                 <span>Start Lesson</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>

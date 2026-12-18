@@ -120,7 +120,7 @@ const ConceptDetail = () => {
                                     "Optimizes resource utilization",
                                     "Enhances user experience latency"
                                 ].map((item, i) => (
-                                    <li key={i} className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-start gap-2">
+                                    <li key={i} className="text-xs font-medium text-zinc-600 dark:text-zinc-400 flex items-start gap-2">
                                         <div className="mt-1.5 h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-700 shrink-0" />
                                         {item}
                                     </li>
@@ -174,7 +174,7 @@ const ConceptDetail = () => {
                     <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                             <h5 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Visual Behavior</h5>
-                            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
+                            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
                                 {concept.slug === 'client-vs-server-side' && "Notice the absence of a central load balancer. The 'Smart Client' itself holds the registry and directs traffic to specific nodes."}
                                 {concept.slug === 'reverse-proxy' && "Observe the 'Proxy Gateway' boundary. Requests must clear SSL and Caching checks. Watch for red 'Blocked' dots—these represent invalid traffic or SSL handshake failures that are rejected before reaching your servers."}
                                 {concept.slug === 'layer-4' && "Traffic is shown as simple square 'packets'. The balancer routes based on raw connection data (IP/Port) without inspecting content."}
@@ -192,7 +192,7 @@ const ConceptDetail = () => {
                         </div>
                         <div className="space-y-2">
                             <h5 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">Technical Significance</h5>
-                            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
+                            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
                                 {concept.slug === 'layer-4' && "This operates at the Transport Layer (TCP). It is extremely fast and CPU-efficient but cannot perform URL-based routing."}
                                 {concept.slug === 'layer-7' && "By operating at the Application Layer (HTTP), this allows for complex logic like A/B testing or microservice routing."}
                                 {concept.slug === 'circuit-breaker' && "This pattern prevents 'cascading failures' by stopping requests before they can further overwhelm a struggling system."}

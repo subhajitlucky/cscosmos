@@ -49,7 +49,7 @@ const PoWOverviewViz: React.FC = () => {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-gray-50 dark:bg-slate-900/40 border border-gray-100 dark:border-slate-800/50 p-2 rounded-lg flex items-center justify-between text-[9px] text-gray-500 dark:text-slate-500 group hover:border-blue-500/30 transition-colors"
+                className="bg-gray-50 dark:bg-slate-900/40 border border-gray-100 dark:border-slate-800/50 p-2 rounded-lg flex items-center justify-between text-[9px] text-gray-500 dark:text-slate-400 group hover:border-blue-500/30 transition-colors"
               >
                 <div className="flex items-center gap-2">
                    <div className={`w-1 h-1 rounded-full ${status === 'mining' ? 'bg-blue-500 dark:bg-blue-400 animate-pulse' : 'bg-gray-300 dark:bg-slate-700'}`} />
@@ -129,7 +129,7 @@ const PoWOverviewViz: React.FC = () => {
               </AnimatePresence>
               
               <div className="flex flex-col items-center">
-                <span className={`text-[8px] font-black tracking-[0.2em] ${status === 'success' ? 'text-emerald-600 dark:text-emerald-500' : 'text-gray-400 dark:text-slate-500'}`}>
+                <span className={`text-[8px] font-black tracking-[0.2em] ${status === 'success' ? 'text-emerald-600 dark:text-emerald-500' : 'text-gray-400 dark:text-slate-400'}`}>
                   {status === 'success' ? 'VALIDATED' : status === 'mining' ? 'FORGING' : 'STANDBY'}
                 </span>
                 {status === 'mining' && (
@@ -143,11 +143,11 @@ const PoWOverviewViz: React.FC = () => {
           <div className="mt-12 w-full max-w-[240px] space-y-3">
             <div className="flex justify-between items-end">
               <div className="space-y-1">
-                 <div className="text-[7px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Search Space</div>
+                 <div className="text-[7px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">Search Space</div>
                  <div className="text-[10px] font-bold text-gray-600 dark:text-slate-300">Target: 0000x...</div>
               </div>
               <div className="text-right">
-                 <div className="text-[7px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Progress</div>
+                 <div className="text-[7px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">Progress</div>
                  <div className={`text-[10px] font-bold ${status === 'success' ? 'text-emerald-600 dark:text-emerald-400' : 'text-blue-600 dark:text-blue-400'}`}>
                    {Math.floor(progress)}%
                  </div>
@@ -183,7 +183,7 @@ const PoWOverviewViz: React.FC = () => {
                  className="h-16 bg-gray-50/50 dark:bg-slate-900/40 border border-gray-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center gap-1 transition-colors"
                >
                  <Server size={12} className={status === 'success' ? 'text-emerald-600 dark:text-emerald-500' : 'text-gray-300 dark:text-slate-700'} />
-                 <span className="text-[7px] text-gray-400 dark:text-slate-600 font-bold uppercase">Node_{i}</span>
+                 <span className="text-[7px] text-gray-600 dark:text-slate-400 font-bold uppercase">Node_{i}</span>
                  {status === 'success' && (
                     <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="w-1 h-1 rounded-full bg-emerald-500" />
                  )}
@@ -192,7 +192,7 @@ const PoWOverviewViz: React.FC = () => {
           </div>
 
           <div className="p-3 bg-gray-50 dark:bg-slate-900/60 rounded-xl border border-gray-100 dark:border-slate-800/50">
-             <div className="text-[7px] font-black text-gray-400 dark:text-slate-500 uppercase mb-2">Network Logs</div>
+             <div className="text-[7px] font-black text-gray-400 dark:text-slate-400 uppercase mb-2">Network Logs</div>
              <div className="space-y-1">
                 <div className="text-[8px] text-gray-500 dark:text-slate-400 flex justify-between">
                    <span>P2P_HANDSHAKE</span>
@@ -216,14 +216,14 @@ const PoWOverviewViz: React.FC = () => {
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-gray-100 dark:border-slate-900/50">
         <div className="flex gap-10">
            <div className="space-y-1">
-              <div className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase tracking-widest">Energy Load</div>
+              <div className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase tracking-widest">Energy Load</div>
               <div className="text-xs font-bold text-gray-700 dark:text-slate-300 flex items-center gap-2">
                 <Zap size={10} className={status === 'mining' ? 'text-amber-500 animate-pulse' : 'text-gray-300 dark:text-slate-700'} />
                 <span className="font-mono">{status === 'mining' ? '842.12 kW' : '0.00 kW'}</span>
               </div>
            </div>
            <div className="space-y-1">
-              <div className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase tracking-widest">Computation Power</div>
+              <div className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase tracking-widest">Computation Power</div>
               <div className="text-xs font-bold text-gray-700 dark:text-slate-300 flex items-center gap-2">
                 <Activity size={10} className={status === 'mining' ? 'text-blue-600 dark:text-blue-500 animate-bounce' : 'text-gray-300 dark:text-slate-700'} />
                 <span className="font-mono">14.28 PH/s</span>

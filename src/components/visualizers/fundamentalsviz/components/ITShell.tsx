@@ -37,7 +37,7 @@ export function ITShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 border-b" style={{ borderColor: 'var(--it-border)', backgroundColor: 'var(--it-bg)' }}>
         <div className="mx-auto flex w-full max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-6">
-            <Link href={basePath} className="flex shrink-0 items-center gap-2.5 py-3" aria-label="IT Fundamentals study notes">
+            <Link href={basePath} className="flex shrink-0 items-center gap-2.5 py-3">
               <span className="flex h-8 w-8 items-center justify-center border" style={{ borderColor: 'var(--it-primary)', color: 'var(--it-primary)' }}>
                 <BookOpen className="h-4 w-4" strokeWidth={1.7} />
               </span>

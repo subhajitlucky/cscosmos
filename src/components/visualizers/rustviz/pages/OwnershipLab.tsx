@@ -10,7 +10,7 @@ export function OwnershipLab() {
       
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary)]">
+        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary-text)]">
           <Layers className="h-3.5 w-3.5" />
           <span>Physical Memory Architecture</span>
         </div>
@@ -30,7 +30,7 @@ export function OwnershipLab() {
       {/* Deep-Dive Technical Notes */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
         <div className="rust-card rounded-xl p-5 space-y-2">
-          <div className="text-xs font-bold uppercase text-[var(--rust-primary)] font-mono flex items-center">
+          <div className="text-xs font-bold uppercase text-[var(--rust-primary-text)] font-mono flex items-center">
             <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> Move Semantics
           </div>
           <p className="text-xs text-[var(--rust-muted)] leading-relaxed">

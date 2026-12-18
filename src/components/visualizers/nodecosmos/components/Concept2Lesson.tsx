@@ -42,7 +42,7 @@ export function Concept2Lesson() {
       {/* 2. Core Idea: The 4-Tier Internal Engine */}
       <section className="space-y-4">
         <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Layers className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <Layers className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
           The Core Idea: The 4-Tier Internal Engine
         </h2>
 
@@ -98,7 +98,7 @@ export function Concept2Lesson() {
       {/* 3. Two Essential Examples */}
       <section className="space-y-5">
         <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Server className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <Server className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
           Two Essential Examples
         </h2>
 
@@ -107,7 +107,7 @@ export function Concept2Lesson() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-4">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Example 1
                 </span>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -140,7 +140,7 @@ export function Concept2Lesson() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-4">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Example 2
                 </span>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -220,7 +220,7 @@ export function Concept2Lesson() {
       <section className="space-y-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Terminal className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <Terminal className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             Try It: Inspecting Internal Architecture
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -293,7 +293,7 @@ console.log("Platform     :", process.platform, process.arch);`,
       <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="flex items-center justify-between">
           <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <HelpCircle className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             Check Your Understanding
           </h2>
           <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
@@ -332,7 +332,7 @@ console.log("Platform     :", process.platform, process.arch);`,
                   </span>
                   {isSelected && (
                     option.correct ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                     )
@@ -345,7 +345,7 @@ console.log("Platform     :", process.platform, process.arch);`,
           {q1 && (
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
               {q1 === 'B' ? (
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                   Correct. Node.js uses an event-driven non-blocking I/O model powered by libuv, freeing the single JavaScript main thread from waiting on slow network or disk tasks.
                 </span>
               ) : (
@@ -388,7 +388,7 @@ console.log("Platform     :", process.platform, process.arch);`,
                   </span>
                   {isSelected && (
                     option.correct ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                     )
@@ -401,7 +401,7 @@ console.log("Platform     :", process.platform, process.arch);`,
           {q2 && (
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
               {q2 === 'B' ? (
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                   Correct. V8 parses, compiles, and optimizes JavaScript into native machine code, while libuv manages asynchronous I/O and the event loop.
                 </span>
               ) : (
@@ -444,7 +444,7 @@ console.log("Platform     :", process.platform, process.arch);`,
                   </span>
                   {isSelected && (
                     option.correct ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                     )
@@ -457,7 +457,7 @@ console.log("Platform     :", process.platform, process.arch);`,
           {q3 && (
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
               {q3 === 'B' ? (
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                   Correct. The default is 4 threads (UV_THREADPOOL_SIZE=4). It can be configured up to 1024 threads for I/O heavy workloads.
                 </span>
               ) : (

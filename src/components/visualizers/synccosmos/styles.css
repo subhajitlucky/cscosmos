@@ -48,7 +48,14 @@ html:not(.dark) .synccosmos-root,
   --sync-border: rgba(6, 182, 212, 0.28);
   --sync-border-subtle: rgba(0, 0, 0, 0.08);
   --sync-text: #0f172a;
-  --sync-muted: #64748b;
+  --sync-muted: #475569;
+  /* Light-theme text roles tuned for AA contrast on light surfaces and tints. */
+  --sync-primary: #155e75;
+  --sync-primary-hover: #0e7490;
+  --sync-teal: #065f46;
+  --sync-indigo: #4338ca;
+  --sync-amber: #92400e;
+  --sync-rose: #be123c;
   /* --sync-bg flips to a near-white surface in light mode, so its pre-mixed
      translucent twin has to flip with it. */
   --sync-bg-80: rgba(248, 250, 252, 0.8);

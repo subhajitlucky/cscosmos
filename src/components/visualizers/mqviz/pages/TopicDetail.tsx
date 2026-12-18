@@ -124,7 +124,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
                     }`}
                   >
                     <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                      isActive ? 'bg-[var(--mq-primary)] text-black' : 'bg-[var(--mq-surface-2)] text-[var(--mq-muted)]'
+                      isActive ? 'bg-[var(--mq-primary)] text-white dark:text-black' : 'bg-[var(--mq-surface-2)] text-[var(--mq-muted)]'
                     }`}>
                       0{idx + 1}
                     </span>

@@ -168,7 +168,7 @@ export default function Problems() {
 
         {/* Progress Tracker Card */}
         <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-4 shrink-0">
-          <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+          <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-400">
             <Trophy className="w-6 h-6" />
           </div>
           <div>
@@ -229,7 +229,7 @@ export default function Problems() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 selectedCategory === cat.id
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-emerald-700 text-white shadow-xs'
                   : 'bg-card border border-border text-foreground hover:border-emerald-500/50 hover:bg-muted/40'
               }`}
             >
@@ -311,7 +311,7 @@ export default function Problems() {
                 <span
                   className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full ${
                     currentProblem.difficulty === 'Beginner'
-                      ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+                      ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/20'
                       : currentProblem.difficulty === 'Intermediate'
                       ? 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border border-slate-500/20'
                       : currentProblem.difficulty === 'Advanced'
@@ -324,7 +324,7 @@ export default function Problems() {
 
                 <Link
                   href={`/security/authviz/concepts/${currentProblem.topicId}`}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline"
                   title="Study corresponding lesson"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
@@ -396,7 +396,7 @@ export default function Problems() {
                   {answerState.isCorrect ? (
                     <>
                       <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                      <span className="text-emerald-600 dark:text-emerald-400">Correct Answer</span>
+                      <span className="text-emerald-800 dark:text-emerald-400">Correct Answer</span>
                     </>
                   ) : (
                     <>
@@ -428,7 +428,7 @@ export default function Problems() {
               <button
                 onClick={goToNext}
                 disabled={currentIndexInFiltered === filteredProblems.length - 1}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-xs"
               >
                 Next <ArrowRight className="w-3.5 h-3.5" />
               </button>

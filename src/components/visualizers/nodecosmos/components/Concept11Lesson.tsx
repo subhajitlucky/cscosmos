@@ -81,7 +81,7 @@ export function Concept11Lesson() {
       {/* SECTION 1: WHAT IS ACTUALLY BEING INSTALLED */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -100,7 +100,7 @@ export function Concept11Lesson() {
 
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-3 pt-1">
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5 shadow-xs">
-              <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+              <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                 1. Google V8
               </span>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -150,7 +150,7 @@ export function Concept11Lesson() {
       {/* SECTION 2: LTS VS CURRENT RELEASE SCHEDULE */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -173,7 +173,7 @@ export function Concept11Lesson() {
               onClick={() => setReleaseFilter('lts')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
                 releaseFilter === 'lts'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
@@ -201,7 +201,7 @@ export function Concept11Lesson() {
               </p>
               <div className="grid sm:grid-cols-3 gap-3 pt-1">
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 space-y-1">
-                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                  <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                     Phase 1: Initial (6 Mos)
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -209,7 +209,7 @@ export function Concept11Lesson() {
                   </p>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 space-y-1">
-                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                  <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                     Phase 2: Active LTS (18 Mos)
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -217,7 +217,7 @@ export function Concept11Lesson() {
                   </p>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 space-y-1">
-                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                  <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                     Phase 3: Maintenance (12 Mos)
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -263,7 +263,7 @@ export function Concept11Lesson() {
       {/* SECTION 3: THE 4 INSTALLATION PATHWAYS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -312,7 +312,7 @@ export function Concept11Lesson() {
             {/* Method 3 */}
             <div className="p-6 rounded-3xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/20 dark:bg-emerald-950/20 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold uppercase text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400">
                   Method 3
                 </span>
                 <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded-full">
@@ -349,7 +349,7 @@ export function Concept11Lesson() {
       {/* SECTION 4: SANITY VERIFICATION COMMANDS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -364,28 +364,28 @@ export function Concept11Lesson() {
 
           <div className="grid sm:grid-cols-2 gap-3 font-mono text-xs">
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-              <code className="text-emerald-600 dark:text-emerald-400 font-bold">$ node -v</code>
+              <code className="text-emerald-700 dark:text-emerald-400 font-bold">$ node -v</code>
               <p className="text-slate-600 dark:text-slate-400 font-sans text-xs">
                 Prints active Node version (e.g. <code className="font-mono">v22.11.0</code>).
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-              <code className="text-emerald-600 dark:text-emerald-400 font-bold">$ npm -v</code>
+              <code className="text-emerald-700 dark:text-emerald-400 font-bold">$ npm -v</code>
               <p className="text-slate-600 dark:text-slate-400 font-sans text-xs">
                 Verifies bundled Node Package Manager version (e.g. <code className="font-mono">10.9.0</code>).
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-              <code className="text-emerald-600 dark:text-emerald-400 font-bold">$ which node (or where node)</code>
+              <code className="text-emerald-700 dark:text-emerald-400 font-bold">$ which node (or where node)</code>
               <p className="text-slate-600 dark:text-slate-400 font-sans text-xs">
                 Reveals the exact physical path on disk where the binary resides.
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-              <code className="text-emerald-600 dark:text-emerald-400 font-bold">$ node -p &quot;process.arch&quot;</code>
+              <code className="text-emerald-700 dark:text-emerald-400 font-bold">$ node -p &quot;process.arch&quot;</code>
               <p className="text-slate-600 dark:text-slate-400 font-sans text-xs">
                 Verifies native hardware compilation (<code className="font-mono">arm64</code> vs <code className="font-mono">x64</code>).
               </p>
@@ -397,7 +397,7 @@ export function Concept11Lesson() {
       {/* SECTION 5: INTERACTIVE CODE LAB */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             5
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -491,7 +491,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
       {/* SECTION 6: TWO PRODUCTION TRAPS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -564,7 +564,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
       <section className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">University Knowledge Assessment</h2>
@@ -578,7 +578,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 1
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -636,7 +636,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
                 </div>
                 {q1 === opt.id &&
                   (opt.id === 'C' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -669,7 +669,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 2
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -727,7 +727,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
                 </div>
                 {q2 === opt.id &&
                   (opt.id === 'B' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -760,7 +760,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 3
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -818,7 +818,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
                 </div>
                 {q3 === opt.id &&
                   (opt.id === 'A' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -870,7 +870,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -918,7 +918,7 @@ console.log("\\nUsing User-Space Version Manager (Safe):", isUserSpace ? "YES (S
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

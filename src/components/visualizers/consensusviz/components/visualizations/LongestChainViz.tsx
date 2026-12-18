@@ -91,7 +91,7 @@ const LongestChainViz: React.FC = () => {
                 <span className="text-[10px] font-black uppercase tracking-widest">Chain Statistics</span>
              </div>
              <div className="flex items-end justify-between">
-                <div className="text-2xl font-black text-gray-800 dark:text-slate-200">{blocks.length} <span className="text-[10px] text-gray-400 dark:text-slate-600 uppercase">Total Blocks</span></div>
+                <div className="text-2xl font-black text-gray-800 dark:text-slate-200">{blocks.length} <span className="text-[10px] text-gray-600 dark:text-slate-400 uppercase">Total Blocks</span></div>
                 <div className="text-[10px] text-blue-500 font-black">HEAD: #{blocks[blocks.length-1].id}</div>
              </div>
           </div>
@@ -102,7 +102,7 @@ const LongestChainViz: React.FC = () => {
                 <span className="text-[10px] font-black uppercase tracking-widest">Network Topology</span>
              </div>
              <div className="flex items-end justify-between">
-                <div className="text-2xl font-black text-gray-800 dark:text-slate-200">{isForked ? '2' : '1'} <span className="text-[10px] text-gray-400 dark:text-slate-600 uppercase">Active Branches</span></div>
+                <div className="text-2xl font-black text-gray-800 dark:text-slate-200">{isForked ? '2' : '1'} <span className="text-[10px] text-gray-600 dark:text-slate-400 uppercase">Active Branches</span></div>
                 <div className={clsx("text-[10px] font-black uppercase", isForked ? "text-amber-500" : "text-emerald-500")}>
                    {isForked ? 'Branch Contention' : 'Stable State'}
                 </div>
@@ -116,7 +116,7 @@ const LongestChainViz: React.FC = () => {
              </div>
              <div className="space-y-1">
                 {logs.map((log, i) => (
-                  <div key={i} className={clsx("text-[8px] truncate", i === 0 ? "text-blue-500 font-bold" : "text-gray-400 dark:text-slate-600")}>
+                  <div key={i} className={clsx("text-[8px] truncate", i === 0 ? "text-blue-500 font-bold" : "text-gray-600 dark:text-slate-400")}>
                     {`> ${log}`}
                   </div>
                 ))}
@@ -132,7 +132,7 @@ const LongestChainViz: React.FC = () => {
               <div className="flex items-center gap-6">
                  <div className="flex-shrink-0 w-24 h-16 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm">
                     <div className={clsx("w-2 h-2 rounded-full", activeChain === 'A' ? "bg-emerald-500 animate-pulse" : "bg-gray-300 dark:bg-slate-700")} />
-                    <span className="text-[9px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-tighter">Pool Alpha</span>
+                    <span className="text-[9px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-tighter">Pool Alpha</span>
                     <span className="text-[10px] font-bold text-gray-800 dark:text-slate-300">{maxA} Blocks</span>
                  </div>
                  
@@ -175,7 +175,7 @@ const LongestChainViz: React.FC = () => {
               <div className="flex items-center gap-6">
                  <div className="flex-shrink-0 w-24 h-16 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm">
                     <div className={clsx("w-2 h-2 rounded-full", activeChain === 'B' ? "bg-emerald-500 animate-pulse" : "bg-gray-300 dark:bg-slate-700")} />
-                    <span className="text-[9px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-tighter">Pool Bravo</span>
+                    <span className="text-[9px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-tighter">Pool Bravo</span>
                     <span className="text-[10px] font-bold text-gray-800 dark:text-slate-300">{maxB} Blocks</span>
                  </div>
                  
@@ -241,7 +241,7 @@ const LongestChainViz: React.FC = () => {
            <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex-shrink-0">
               <AlertCircle className="w-4 h-4 text-blue-600 dark:text-blue-400" />
            </div>
-           <p className="text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed text-left font-bold">
+           <p className="text-[10px] text-gray-500 dark:text-slate-400 leading-relaxed text-left font-bold">
               <span className="text-blue-600 dark:text-blue-400 uppercase mr-1">Consensus Rule:</span>
               The network always follows the chain with the most work (highest block count). Try mining on Pool Bravo until it's longer than Pool Alpha to see a reorganization.
            </p>

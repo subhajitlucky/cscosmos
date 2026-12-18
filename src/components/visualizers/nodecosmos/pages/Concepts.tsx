@@ -53,7 +53,7 @@ export default function Concepts() {
     <div className="space-y-10 pb-24 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
           Node.js 2027 Complete Learning Roadmap &bull; 280 Concepts
         </div>
@@ -86,7 +86,7 @@ export default function Concepts() {
               onClick={() => setGroupByModule(true)}
               className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition ${
                 groupByModule
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-emerald-700 text-white shadow-xs'
                   : 'bg-muted/40 text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -96,7 +96,7 @@ export default function Concepts() {
               onClick={() => setGroupByModule(false)}
               className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition ${
                 !groupByModule
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-emerald-700 text-white shadow-xs'
                   : 'bg-muted/40 text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -168,7 +168,7 @@ export default function Concepts() {
               <div className="p-4 sm:p-5 rounded-3xl bg-muted/30 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
                       Module {module.number} &bull; {module.level}
                     </span>
                     <span className="text-xs sm:text-sm font-mono text-muted-foreground">
@@ -209,7 +209,7 @@ function ConceptCard({ topic }: { topic: NodeTopic }) {
     >
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+          <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
             #{topic.number}
           </span>
           <div className="flex items-center gap-1.5">
@@ -237,9 +237,9 @@ function ConceptCard({ topic }: { topic: NodeTopic }) {
         </p>
       </div>
 
-      <div className="pt-2 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+      <div className="pt-2 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400">
         {topic.status === 'ready' ? (
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
             <CheckCircle2 className="w-3.5 h-3.5" /> Ready &bull; Full Lesson
           </span>
         ) : (

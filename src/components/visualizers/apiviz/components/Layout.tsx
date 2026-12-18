@@ -14,7 +14,12 @@ interface LayoutProps {
 
 export function Layout({ children }: LayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-  const pathname = usePathname();
+  const rawPathname = usePathname() || '';
+  // Under canonical rewrites `/fullstack/apiviz/...` -> `/apiviz/...` the
+  // server can see the destination path while the client sees the canonical
+  // URL. Normalise both to the engine-local path so SSR and hydration agree.
+  const engineIndex = rawPathname.indexOf('/apiviz');
+  const pathname = engineIndex >= 0 ? rawPathname.slice(engineIndex) : rawPathname;
 
   const navItems = [
     { id: 'home', icon: HomeIcon, label: 'OVERVIEW', path: '/apiviz' },
@@ -102,6 +107,9 @@ export function Layout({ children }: LayoutProps) {
         <header className="h-20 border-b-2 border-cyan-500/20 px-8 flex items-center justify-between bg-black/20 backdrop-blur-sm sticky top-0 z-30">
           <div className="flex items-center gap-4">
             <button 
+              type="button"
+              aria-label={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+              aria-expanded={isSidebarOpen}
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               className="p-2 border border-cyan-500/20 hover:border-cyan-400 hover:text-cyan-400 transition-colors"
             >

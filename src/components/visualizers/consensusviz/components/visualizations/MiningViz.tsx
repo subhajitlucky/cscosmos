@@ -111,7 +111,7 @@ const MiningViz: React.FC = () => {
               <span className="text-[10px] font-black uppercase tracking-widest">Mining Parameters</span>
            </div>
            <div className="flex items-center justify-between bg-white dark:bg-slate-900 rounded-xl p-2 border border-gray-100 dark:border-slate-800">
-              <span className="text-[9px] font-bold text-gray-400 dark:text-slate-500 ml-2 uppercase">Difficulty</span>
+              <span className="text-[9px] font-bold text-gray-400 dark:text-slate-400 ml-2 uppercase">Difficulty</span>
               <div className="flex gap-1">
                 {[1, 2, 3, 4].map(d => (
                   <button
@@ -119,7 +119,7 @@ const MiningViz: React.FC = () => {
                     onClick={() => { setDifficulty(d); resetBlock(); }}
                     className={clsx(
                       "w-7 h-7 rounded-lg text-[10px] font-black transition-all",
-                      difficulty === d ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "text-gray-400 dark:text-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800"
+                      difficulty === d ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" : "text-gray-400 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800"
                     )}
                   >
                     {d}
@@ -135,8 +135,8 @@ const MiningViz: React.FC = () => {
               <span className="text-[10px] font-black uppercase tracking-widest">Computation Load</span>
            </div>
            <div className="flex items-end justify-between">
-              <div className="text-2xl font-black text-gray-800 dark:text-slate-200">{hashRate.toLocaleString()} <span className="text-[10px] text-gray-400 dark:text-slate-600">H/s</span></div>
-              <div className="text-[10px] text-gray-400 dark:text-slate-500 font-bold">{elapsedTime.toFixed(1)}s</div>
+              <div className="text-2xl font-black text-gray-800 dark:text-slate-200">{hashRate.toLocaleString()} <span className="text-[10px] text-gray-600 dark:text-slate-400">H/s</span></div>
+              <div className="text-[10px] text-gray-400 dark:text-slate-400 font-bold">{elapsedTime.toFixed(1)}s</div>
            </div>
         </div>
 
@@ -171,12 +171,12 @@ const MiningViz: React.FC = () => {
            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 pb-6 border-b border-gray-100 dark:border-slate-800/50">
               <div className="flex gap-8">
                 <div className="space-y-1">
-                   <div className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase">Block Identifier</div>
+                   <div className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase">Block Identifier</div>
                    <div className="text-sm font-bold text-gray-800 dark:text-slate-200">#00{blockHeight}</div>
                 </div>
                 <div className="space-y-1">
-                   <div className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase">Prev Signature</div>
-                   <div className="text-[10px] font-mono text-gray-400 dark:text-slate-500">{prevHash.substring(0, 16)}...</div>
+                   <div className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase">Prev Signature</div>
+                   <div className="text-[10px] font-mono text-gray-400 dark:text-slate-400">{prevHash.substring(0, 16)}...</div>
                 </div>
               </div>
               
@@ -187,7 +187,7 @@ const MiningViz: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   className={clsx(
                     "px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border flex items-center gap-2",
-                    isFound ? "bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-500 dark:border-emerald-500/30" : "bg-gray-100 text-gray-400 border-gray-200 dark:bg-slate-800 dark:text-slate-500 dark:border-slate-700"
+                    isFound ? "bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-500 dark:border-emerald-500/30" : "bg-gray-100 text-gray-400 border-gray-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700"
                   )}
                 >
                   {isFound ? <CheckCircle size={12} /> : <div className={clsx("w-1.5 h-1.5 rounded-full bg-red-500", isMining && "animate-pulse")} />}
@@ -211,7 +211,7 @@ const MiningViz: React.FC = () => {
                     placeholder="Enter transaction data..."
                   />
                   <div className="absolute top-3 right-3 opacity-20 group-hover:opacity-100 transition-opacity">
-                    <Lock size={12} className="text-gray-400 dark:text-slate-500" />
+                    <Lock size={12} className="text-gray-400 dark:text-slate-400" />
                   </div>
                 </div>
               </div>
@@ -226,7 +226,7 @@ const MiningViz: React.FC = () => {
                       <div className="text-3xl font-black text-blue-600 dark:text-blue-500 font-mono tracking-tighter">
                          {nonce.toLocaleString()}
                       </div>
-                      <div className="text-[8px] text-gray-400 dark:text-slate-600 font-bold uppercase rotate-90 origin-right translate-x-4">Iterating</div>
+                      <div className="text-[8px] text-gray-600 dark:text-slate-400 font-bold uppercase rotate-90 origin-right translate-x-4">Iterating</div>
                    </div>
                 </div>
 
@@ -237,7 +237,7 @@ const MiningViz: React.FC = () => {
                    </div>
                    <div className={clsx(
                      "p-4 rounded-2xl border font-mono text-[10px] break-all transition-all duration-500 h-20 flex items-center shadow-inner",
-                     isFound ? "bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-400" : "bg-gray-50 dark:bg-slate-950 border-gray-100 dark:border-slate-800 text-gray-400 dark:text-slate-500"
+                     isFound ? "bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-400" : "bg-gray-50 dark:bg-slate-950 border-gray-100 dark:border-slate-800 text-gray-400 dark:text-slate-400"
                    )}>
                       <span className="font-black text-gray-900 dark:text-white">{hash.substring(0, isFound ? difficulty : 0)}</span>
                       {hash.substring(isFound ? difficulty : 0)}

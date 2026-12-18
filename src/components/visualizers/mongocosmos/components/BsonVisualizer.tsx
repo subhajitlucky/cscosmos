@@ -121,7 +121,7 @@ export function BsonVisualizer() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs">
+            <span className="p-1.5 rounded-lg bg-emerald-700/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs">
               <Binary className="w-4 h-4" />
             </span>
             <h3 className="text-base font-bold text-foreground">BSON Binary Byte Layout Inspector</h3>
@@ -156,7 +156,7 @@ export function BsonVisualizer() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-3 rounded-lg border border-border bg-muted/20">
           <div className="text-[11px] text-muted-foreground font-medium">BSON Total Size</div>
-          <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">
+          <div className="text-lg font-bold font-mono text-emerald-700 dark:text-emerald-400">
             {current.totalDocSize} bytes
           </div>
           <div className="text-[10px] text-muted-foreground">Incl. 4B header &amp; 1B \0</div>
@@ -264,7 +264,7 @@ export function BsonVisualizer() {
         <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 space-y-2 animate-in fade-in">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono text-xs font-bold">
+              <span className="px-2 py-0.5 rounded bg-emerald-700 text-white font-mono text-xs font-bold">
                 {activeElement.tag}
               </span>
               <h4 className="text-sm font-bold text-foreground">
@@ -279,7 +279,7 @@ export function BsonVisualizer() {
 
       {/* Architectural Takeaway Alert */}
       <div className="p-3.5 rounded-lg border border-border bg-muted/20 text-xs text-muted-foreground flex items-start gap-2.5">
-        <HelpCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+        <HelpCircle className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
         <div>
           <span className="font-semibold text-foreground">Why BSON over JSON? </span>
           JSON is text-based and requires full stream parsing ($O(N)$) to find an inner property. BSON embeds length headers for each document and string, letting WiredTiger jump directly to the target byte offset in $O(1)$ time.

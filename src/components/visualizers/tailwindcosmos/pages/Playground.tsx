@@ -89,7 +89,7 @@ export function Playground() {
             onClick={() => selectPreset(p)}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all ${
               selectedPreset.id === p.id
-                ? 'bg-[var(--twc-primary)] text-black font-bold'
+                ? 'bg-[var(--twc-primary)] text-white dark:text-black font-bold'
                 : 'border border-[var(--twc-border-subtle)] bg-[var(--twc-surface)] text-[var(--twc-muted)] hover:text-[var(--twc-text)]'
             }`}
           >
@@ -148,7 +148,7 @@ export function Playground() {
                 <button
                   key={token}
                   onClick={() => setCustomClasses(prev => `${prev} ${token}`)}
-                  className="px-2 py-1 rounded bg-[var(--twc-surface-2)] text-[10px] text-[var(--twc-primary)] hover:bg-[var(--twc-primary)] hover:text-black transition-colors"
+                  className="px-2 py-1 rounded bg-[var(--twc-surface-2)] text-[10px] text-[var(--twc-primary)] hover:bg-[var(--twc-primary)] hover:text-white dark:hover:text-black transition-colors"
                 >
                   +{token}
                 </button>
@@ -165,21 +165,21 @@ export function Playground() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setViewport('mobile')}
-                  className={`p-1.5 rounded transition-colors ${viewport === 'mobile' ? 'bg-[var(--twc-primary)] text-black' : 'text-[var(--twc-muted)] hover:text-[var(--twc-text)]'}`}
+                  className={`p-1.5 rounded transition-colors ${viewport === 'mobile' ? 'bg-[var(--twc-primary)] text-white dark:text-black' : 'text-[var(--twc-muted)] hover:text-[var(--twc-text)]'}`}
                   title="Mobile 340px"
                 >
                   <Smartphone className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setViewport('tablet')}
-                  className={`p-1.5 rounded transition-colors ${viewport === 'tablet' ? 'bg-[var(--twc-primary)] text-black' : 'text-[var(--twc-muted)] hover:text-[var(--twc-text)]'}`}
+                  className={`p-1.5 rounded transition-colors ${viewport === 'tablet' ? 'bg-[var(--twc-primary)] text-white dark:text-black' : 'text-[var(--twc-muted)] hover:text-[var(--twc-text)]'}`}
                   title="Tablet 600px"
                 >
                   <Tablet className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setViewport('desktop')}
-                  className={`p-1.5 rounded transition-colors ${viewport === 'desktop' ? 'bg-[var(--twc-primary)] text-black' : 'text-[var(--twc-muted)] hover:text-[var(--twc-text)]'}`}
+                  className={`p-1.5 rounded transition-colors ${viewport === 'desktop' ? 'bg-[var(--twc-primary)] text-white dark:text-black' : 'text-[var(--twc-muted)] hover:text-[var(--twc-text)]'}`}
                   title="Desktop Full"
                 >
                   <Laptop className="w-4 h-4" />

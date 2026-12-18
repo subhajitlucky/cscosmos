@@ -37,14 +37,14 @@ const PHASES: PodPhase[] = [
     name: '4. Readiness Probe Passed',
     sub: 'Added to Service Endpoints',
     status: 'Ready',
-    color: 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+    color: 'border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300',
     description: 'Readiness probe returns HTTP 200. kube-proxy immediately adds the Pod IP to the Service endpoint pool to start receiving user traffic.'
   },
   {
     name: '5. Running & Healthy',
     sub: 'Active Production Service',
     status: 'Running',
-    color: 'border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold',
+    color: 'border-emerald-500 bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold',
     description: 'Pod is actively processing incoming HTTP requests with recurring Liveness probes ensuring process health.'
   }
 ];
@@ -74,11 +74,11 @@ export function K8sPodLifecycleVisualizer() {
     <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
             <Network className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-600 dark:text-sky-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
               Kubernetes Orchestration Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -88,7 +88,7 @@ export function K8sPodLifecycleVisualizer() {
         </div>
 
         <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold ${
-          isCrashed ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+          isCrashed ? 'bg-rose-500/20 text-rose-800 dark:text-rose-300' : 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
         }`}>
           {isCrashed ? '🚨 STATUS: CrashLoopBackOff' : `STATUS: ${currentPhase.status}`}
         </span>
@@ -119,7 +119,7 @@ export function K8sPodLifecycleVisualizer() {
                 : 'bg-card border-border text-foreground hover:border-sky-500'
             }`}
           >
-            <div className="text-[10px] opacity-70">Step {idx + 1}</div>
+            <div className="text-[10px]">Step {idx + 1}</div>
             <div className="text-xs font-extrabold truncate">{p.status}</div>
           </button>
         ))}
@@ -128,7 +128,7 @@ export function K8sPodLifecycleVisualizer() {
       {/* Active Phase Card */}
       <div className="p-6 rounded-3xl bg-card border border-border space-y-4 shadow-sm font-mono text-xs">
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
             Lifecycle Stage Analysis:
           </span>
           <h4 className="text-lg font-bold text-foreground">{!isCrashed ? currentPhase.name : 'CrashLoopBackOff State'}</h4>
@@ -153,7 +153,7 @@ export function K8sPodLifecycleVisualizer() {
 
           <button
             onClick={handleCrash}
-            className="px-4 py-2.5 rounded-2xl bg-rose-600/20 text-rose-700 dark:text-rose-300 border border-rose-500/30 hover:bg-rose-600/30 text-xs font-bold transition flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-2xl bg-rose-700/20 text-rose-800 dark:text-rose-300 border border-rose-500/30 hover:bg-rose-700/30 text-xs font-bold transition flex items-center gap-1.5"
           >
             <Skull className="w-3.5 h-3.5" />
             <span>Simulate App Crash</span>
@@ -163,7 +163,7 @@ export function K8sPodLifecycleVisualizer() {
         <button
           onClick={handleNext}
           disabled={phaseIdx >= PHASES.length - 1 || isCrashed}
-          className="px-6 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-6 py-2.5 rounded-2xl bg-sky-700 hover:bg-sky-800 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <span>Next Lifecycle Step</span>
           <ChevronRight className="w-4 h-4" />

@@ -74,7 +74,7 @@ const TrieNodeVisualizer: React.FC<TrieNodeVisualizerProps> = ({
                 </Tooltip>
               </div>
               <div className="px-0.5">
-                <span className="text-[7px] text-neutral-500 dark:text-neutral-400 uppercase font-bold block mb-0.5">Value</span>
+                <span className="text-[7px] text-neutral-600 dark:text-neutral-400 uppercase font-bold block mb-0.5">Value</span>
                 <Tooltip content="RLP Encoded Value">
                   <p className="font-bold text-[10px] truncate text-neutral-900 dark:text-white">{node.value}</p>
                 </Tooltip>
@@ -148,7 +148,7 @@ const TrieNodeVisualizer: React.FC<TrieNodeVisualizerProps> = ({
                         w-3.5 h-3.5 sm:w-4 sm:h-4 rounded flex items-center justify-center text-[7px] sm:text-[8px] font-mono border transition-all
                         ${hasChild 
                           ? 'bg-primary text-primary-foreground font-bold border-primary shadow-sm' 
-                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-400 dark:text-neutral-500 border-neutral-200 dark:border-neutral-700'}
+                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-400 dark:text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700'}
                       `}
                     >
                       {i.toString(16).toUpperCase()}
@@ -180,7 +180,7 @@ const TrieNodeVisualizer: React.FC<TrieNodeVisualizerProps> = ({
                          w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-mono font-bold border z-20 transition-all
                          ${affectedNodes?.has(branchHash) 
                            ? 'bg-primary text-primary-foreground border-primary shadow-lg' 
-                           : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-400 dark:text-neutral-500 border-neutral-200 dark:border-neutral-700'}
+                           : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-400 dark:text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700'}
                        `}>
                           {i.toString(16).toUpperCase()}
                        </div>

@@ -1,6 +1,6 @@
 .lldcosmos-root {
-  --lld-primary: #3b82f6;
-  --lld-primary-hover: #2563eb;
+  --lld-primary: #1d4ed8;
+  --lld-primary-hover: #1e40af;
   /* Text-safe companion to --lld-primary. --lld-primary doubles as a solid
      fill behind white labels (`bg-[var(--lld-primary)] text-white`), so its
      value must stay the brand blue in every theme; brand-coloured TEXT points

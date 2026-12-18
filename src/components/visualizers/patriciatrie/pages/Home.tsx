@@ -41,7 +41,7 @@ const Home: React.FC = () => {
           <h1 className="text-6xl sm:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.9] text-neutral-900 dark:text-white">
             State <span className="text-orange-600 dark:text-amber-500">Machine</span>
             <br />
-            <span className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-neutral-400">Architecture</span>
+            <span className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-neutral-600 dark:text-neutral-400">Architecture</span>
           </h1>
 
           <p className="max-w-2xl mx-auto text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-medium leading-relaxed">
@@ -66,7 +66,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Infinite Marquee */}
-      <div className="w-full overflow-hidden py-12 sm:py-24 opacity-20 pointer-events-none select-none">
+      <div className="w-full overflow-hidden py-12 sm:py-24 opacity-50 pointer-events-none select-none">
         <motion.div 
           animate={{ x: [0, -1000] }}
           transition={{ repeat: Infinity, duration: 20, ease: "linear" }}

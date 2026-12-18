@@ -72,7 +72,7 @@ export function RelatedTopics({
             <Link
               key={topic!.slug}
               href={topic!.canonicalPath}
-              className="group flex items-center justify-between gap-2 rounded-md border border-border px-3 py-2 transition-colors hover:border-foreground/30 hover:bg-secondary/40"
+              className="group flex min-w-0 items-center justify-between gap-2 rounded-md border border-border px-3 py-2 transition-colors hover:border-foreground/30 hover:bg-secondary/40"
             >
               <span className="min-w-0">
                 <span className="block truncate text-xs font-medium text-foreground">

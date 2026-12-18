@@ -116,7 +116,7 @@ export function Navbar() {
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                       }`}
                     >
-                      <LabIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                      <LabIcon className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
                       <span>{lab.label}</span>
                     </Link>
                   );
@@ -179,7 +179,7 @@ export function Navbar() {
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
                   }`}
                 >
-                  <LabIcon className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                  <LabIcon className="w-4 h-4 text-rose-700 dark:text-rose-400" />
                   <span>{lab.label}</span>
                 </Link>
               );

@@ -48,7 +48,7 @@ export function Footer() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/golangviz/playground"
-              className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white !text-white shadow-md transition hover:-translate-y-0.5"
+              className="rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white !text-white shadow-md transition hover:-translate-y-0.5"
             >
               Open playground
             </Link>

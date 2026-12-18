@@ -13,11 +13,11 @@ export function ManacherVisualizer() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <Search className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-emerald-400">
               Optimal Palindromic Substring Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -26,7 +26,7 @@ export function ManacherVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold">
           Radius P[{activeIdx}] = {pArray[activeIdx]} (Length: {pArray[activeIdx]} chars)
         </span>
       </div>
@@ -55,9 +55,9 @@ export function ManacherVisualizer() {
                     : 'border-slate-800 bg-slate-900 text-slate-400 hover:border-emerald-500'
                 }`}
               >
-                <div className="text-[9px] opacity-70">[{idx}]</div>
+                <div className="text-[9px]">[{idx}]</div>
                 <div className="text-base font-extrabold py-0.5">{char}</div>
-                <div className="text-[10px] text-emerald-400">P:{pArray[idx]}</div>
+                <div className={`text-[10px] ${isCenter ? 'text-slate-950' : 'text-emerald-400'}`}>P:{pArray[idx]}</div>
               </button>
             );
           })}
@@ -66,7 +66,7 @@ export function ManacherVisualizer() {
 
       {/* Explanation Box */}
       <div className="p-4 rounded-2xl bg-card border border-border font-mono text-xs space-y-1 shadow-sm">
-        <span className="text-emerald-600 dark:text-emerald-400 font-bold">Palindrome Radius Analysis:</span>
+        <span className="text-emerald-800 dark:text-emerald-400 font-bold">Palindrome Radius Analysis:</span>
         <p className="text-foreground leading-relaxed">
           Centered at index {activeIdx} (<code>&apos;{transformed[activeIdx]}&apos;</code>), the palindrome expands {pArray[activeIdx]} steps in both directions.
           By inserting virtual <code>#</code> delimiters, odd palindromes (like <code>&quot;aba&quot;</code>) and even palindromes (like <code>&quot;abba&quot;</code>) are handled with a single unified algorithm in linear <strong>O(N) time</strong>.

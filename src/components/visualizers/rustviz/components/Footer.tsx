@@ -13,7 +13,7 @@ export function Footer() {
           {/* Col 1: Brand & Identity */}
           <div className="space-y-3 md:col-span-2">
             <div className="flex items-center space-x-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded bg-[var(--rust-primary-light)] text-[var(--rust-primary)] border border-[var(--rust-primary-border)]">
+              <div className="flex h-7 w-7 items-center justify-center rounded bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] border border-[var(--rust-primary-border)]">
                 <Flame className="h-4 w-4" />
               </div>
               <span className="text-sm font-bold text-[var(--rust-text)]">RustViz Backend Internals</span>
@@ -42,22 +42,22 @@ export function Footer() {
             <h4 className="font-bold text-[var(--rust-text)] uppercase tracking-wider text-[11px] mb-3">Core Hubs</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/rustviz/concepts" className="hover:text-[var(--rust-primary)] transition-colors flex items-center">
+                <Link href="/rustviz/concepts" className="hover:text-[var(--rust-primary-text)] transition-colors flex items-center">
                   100 Concepts Syllabus <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
                 </Link>
               </li>
               <li>
-                <Link href="/rustviz/lab" className="hover:text-[var(--rust-primary)] transition-colors flex items-center">
+                <Link href="/rustviz/lab" className="hover:text-[var(--rust-primary-text)] transition-colors flex items-center">
                   Simulation &amp; Experiment Lab <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
                 </Link>
               </li>
               <li>
-                <Link href="/rustviz/problems" className="hover:text-[var(--rust-primary)] transition-colors flex items-center">
+                <Link href="/rustviz/problems" className="hover:text-[var(--rust-primary-text)] transition-colors flex items-center">
                   100 Practice Problems <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
                 </Link>
               </li>
               <li>
-                <Link href="/rustviz/interview" className="hover:text-[var(--rust-primary)] transition-colors flex items-center">
+                <Link href="/rustviz/interview" className="hover:text-[var(--rust-primary-text)] transition-colors flex items-center">
                   100 Interview Questions <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
                 </Link>
               </li>
@@ -69,27 +69,27 @@ export function Footer() {
             <h4 className="font-bold text-[var(--rust-text)] uppercase tracking-wider text-[11px] mb-3">Simulation Engines</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/rustviz/ownership-lab" className="hover:text-[var(--rust-primary)] transition-colors">
+                <Link href="/rustviz/ownership-lab" className="hover:text-[var(--rust-primary-text)] transition-colors">
                   Ownership &amp; Move Lab
                 </Link>
               </li>
               <li>
-                <Link href="/rustviz/borrow-checker" className="hover:text-[var(--rust-primary)] transition-colors">
+                <Link href="/rustviz/borrow-checker" className="hover:text-[var(--rust-primary-text)] transition-colors">
                   Borrow Checker &amp; NLL
                 </Link>
               </li>
               <li>
-                <Link href="/rustviz/lifetimes-lab" className="hover:text-[var(--rust-primary)] transition-colors">
+                <Link href="/rustviz/lifetimes-lab" className="hover:text-[var(--rust-primary-text)] transition-colors">
                   Lifetimes &amp; Variance
                 </Link>
               </li>
               <li>
-                <Link href="/rustviz/smart-pointers" className="hover:text-[var(--rust-primary)] transition-colors">
+                <Link href="/rustviz/smart-pointers" className="hover:text-[var(--rust-primary-text)] transition-colors">
                   Smart Pointers (Rc/Arc)
                 </Link>
               </li>
               <li>
-                <Link href="/topics" className="text-[var(--rust-primary)] hover:underline font-semibold flex items-center pt-2">
+                <Link href="/topics" className="text-[var(--rust-primary-text)] hover:underline font-semibold flex items-center pt-2">
                   All CSCosmos Visualizers <ExternalLink className="ml-1 h-3 w-3" />
                 </Link>
               </li>

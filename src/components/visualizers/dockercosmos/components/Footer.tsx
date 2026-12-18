@@ -9,14 +9,14 @@ export function Footer() {
     <footer className="w-full border-t border-border/80 bg-card/40 py-10 px-4 sm:px-6 transition-colors mt-auto">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-md bg-sky-600 text-white font-mono font-bold text-[10px] flex items-center justify-center">
+          <div className="w-6 h-6 rounded-md bg-sky-700 text-white font-mono font-bold text-[10px] flex items-center justify-center">
             <Box className="w-3.5 h-3.5" />
           </div>
           <span className="font-semibold text-foreground">DockerCosmos by CSCosmos</span>
           <span>• Linux Namespaces, OverlayFS, cgroups &amp; Kubernetes Visualizer</span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <Link href="/dockercosmos/concepts" className="hover:text-foreground transition-colors">
             Concepts
           </Link>

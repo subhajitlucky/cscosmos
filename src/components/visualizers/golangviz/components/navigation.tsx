@@ -87,7 +87,7 @@ export function Navigation() {
               <Cpu className="w-4 h-4 text-blue-400" />
             </div>
             <span className="font-extrabold text-base">
-              Golang<span className="text-blue-500">Viz</span>
+              Golang<span className="text-blue-700 dark:text-blue-400">Viz</span>
             </span>
           </Link>
         </div>
@@ -159,7 +159,7 @@ export function Navigation() {
                             : "hover:bg-slate-500/10 text-[var(--foreground)]"
                         }`}
                       >
-                        <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500 shrink-0 mt-0.5">
+                        <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-700 dark:text-blue-400 shrink-0 mt-0.5">
                           <Icon className="w-4 h-4" />
                         </div>
                         <div>

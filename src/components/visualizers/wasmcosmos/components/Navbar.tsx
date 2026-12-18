@@ -19,25 +19,25 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--wasm-border-subtle)] bg-[var(--wasm-bg-80)] backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         {/* Left branding */}
-        <div className="flex items-center gap-6">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-6">
           <Link
-            href="/topics"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-[var(--wasm-muted)] hover:text-[var(--wasm-primary)] border border-transparent hover:border-[var(--wasm-border)] transition-colors"
+            href="/topics" aria-label="Back to CSCosmos"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-[var(--wasm-muted)] hover:text-[var(--wasm-primary-text)] border border-transparent hover:border-[var(--wasm-border)] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> CSCosmos
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> <span className="hidden sm:inline">CSCosmos</span>
           </Link>
           
           <Link href="/wasmcosmos" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-[var(--wasm-primary-10)] border border-[var(--wasm-primary-30)] flex items-center justify-center text-[var(--wasm-primary)] group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(101,79,240,0.25)]">
-              <Cpu className="w-4 h-4 text-[var(--wasm-primary)]" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--wasm-primary-10)] border border-[var(--wasm-primary-30)] flex items-center justify-center text-[var(--wasm-primary-text)] group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(101,79,240,0.25)]">
+              <Cpu className="w-4 h-4 text-[var(--wasm-primary-text)]" />
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-bold text-lg tracking-tight text-[var(--wasm-text)] flex items-center gap-1">
-                WASM<span className="text-[var(--wasm-primary)] font-mono">::COSMOS</span>
+              <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[var(--wasm-text)] flex items-center gap-1">
+                WASM<span className="text-[var(--wasm-primary-text)] font-mono">::COSMOS</span>
               </span>
-              <span className="text-[9px] font-mono text-[var(--wasm-muted)] tracking-wider uppercase -mt-1">
+              <span className="hidden sm:block text-[9px] font-mono text-[var(--wasm-muted)] tracking-wider uppercase -mt-1">
                 WebAssembly &amp; Linear Memory Engine
               </span>
             </div>
@@ -55,7 +55,7 @@ export function Navbar() {
                 href={item.href}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all ${
                   isActive
-                    ? 'bg-[var(--wasm-primary-10)] text-[var(--wasm-primary)] border border-[var(--wasm-border)]'
+                    ? 'bg-[var(--wasm-primary-10)] text-[var(--wasm-primary-text)] border border-[var(--wasm-border)]'
                     : 'text-[var(--wasm-muted)] hover:text-[var(--wasm-text)] hover:bg-[var(--wasm-surface)]'
                 }`}
               >
@@ -67,7 +67,7 @@ export function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -89,7 +89,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 px-3 py-2 rounded text-sm text-[var(--wasm-muted)] hover:text-[var(--wasm-primary)] hover:bg-[var(--wasm-surface-2)]"
+                className="flex items-center gap-3 px-3 py-2 rounded text-sm text-[var(--wasm-muted)] hover:text-[var(--wasm-primary-text)] hover:bg-[var(--wasm-surface-2)]"
               >
                 <Icon className="w-4 h-4" />
                 {item.label}

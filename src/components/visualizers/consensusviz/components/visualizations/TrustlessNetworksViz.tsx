@@ -82,7 +82,7 @@ const TrustlessNetworksViz: React.FC = () => {
                 <div className={clsx("text-[8px] truncate font-bold", isTransacting ? "text-blue-500 animate-pulse" : "text-gray-400")}>
                    {isTransacting ? `> SYNCHRONIZING: ${verifyingNodes.length} OK` : '> STANDBY: WAITING_FOR_TX'}
                 </div>
-                <div className="text-[8px] text-gray-400 dark:text-slate-600 truncate uppercase tracking-tighter">
+                <div className="text-[8px] text-gray-600 dark:text-slate-400 truncate uppercase tracking-tighter">
                    {`> GLOBAL_CONSENSUS: ${verifyingNodes.length === (mode === 'centralized' ? 1 : 4) ? 'SETTLED' : 'IDLE'}`}
                 </div>
              </div>

@@ -112,11 +112,11 @@ export function StackLab() {
     <div className="max-w-7xl mx-auto px-6 py-12 space-y-12">
       {/* Header */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--wasm-primary-30)] bg-[var(--wasm-primary-10)] text-[var(--wasm-primary)] text-xs font-mono">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--wasm-primary-30)] bg-[var(--wasm-primary-10)] text-[var(--wasm-primary-text)] text-xs font-mono">
           <Activity className="w-3.5 h-3.5" /> Virtual Stack Machine Emulator
         </div>
         <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--wasm-text)]">
-          Stack Machine <span className="text-[var(--wasm-primary)] wasm-glow">&amp; Memory Lab</span>
+          Stack Machine <span className="text-[var(--wasm-primary-text)] wasm-glow">&amp; Memory Lab</span>
         </h1>
         <p className="text-sm md:text-base text-[var(--wasm-muted)] max-w-2xl leading-relaxed">
           Step through WebAssembly bytecode instruction by instruction. Observe the evaluation stack push/pop cycle and inspect 64KB Linear Memory cell mutations.
@@ -146,7 +146,7 @@ export function StackLab() {
         {/* Left Instruction Timeline */}
         <div className="lg:col-span-5 rounded-2xl border border-[var(--wasm-border)] bg-[var(--wasm-surface)] p-6 space-y-6 shadow-xl font-mono text-xs">
           <div className="flex items-center justify-between border-b border-[var(--wasm-border-subtle)] pb-4">
-            <span className="text-[var(--wasm-primary)] uppercase tracking-wider font-bold">
+            <span className="text-[var(--wasm-primary-text)] uppercase tracking-wider font-bold">
               Bytecode Instruction Stream
             </span>
             <span className="text-[10px] text-[var(--wasm-muted)]">
@@ -211,7 +211,7 @@ export function StackLab() {
           {/* Virtual Stack Stage */}
           <div className="rounded-2xl border border-[var(--wasm-border-subtle)] bg-[var(--wasm-surface)] p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-[var(--wasm-primary)] uppercase tracking-wider font-bold flex items-center gap-2">
+              <span className="text-[var(--wasm-primary-text)] uppercase tracking-wider font-bold flex items-center gap-2">
                 <Cpu className="w-4 h-4" /> Virtual Evaluation Stack (LIFO)
               </span>
               <span className="text-[10px] text-[var(--wasm-muted)]">
@@ -233,7 +233,7 @@ export function StackLab() {
                   >
                     <span>Slot #{idx}</span>
                     <span className="text-base text-[var(--wasm-text)]">{val}</span>
-                    <span className="text-[10px] text-[var(--wasm-primary)]">{isTop ? 'TOP' : ''}</span>
+                    <span className="text-[10px] text-[var(--wasm-primary-text)]">{isTop ? 'TOP' : ''}</span>
                   </div>
                 );
               })}

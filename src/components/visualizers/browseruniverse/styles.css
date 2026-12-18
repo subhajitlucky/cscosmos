@@ -14,7 +14,7 @@
   --bu-text-muted: #94a3b8;
   --bu-accent: #7c3aed;
   --bu-accent-hover: #9333ea;
-  --bu-accent-soft: #c084fc;
+  --bu-accent-soft: #d8b4fe;
   --bu-accent-blue: #22d3ee;
   --bu-accent-green: #22c55e;
   --bu-glass-bg: rgba(15, 23, 42, 0.78);
@@ -178,6 +178,22 @@ html.light .browseruniverse-root .border-border\/80,
 .browseruniverse-root.light-mode .border-border\/60,
 .browseruniverse-root.light-mode .border-border\/80 {
   border-color: var(--bu-border) !important;
+}
+
+/* Keep solid accent actions white-on-accent in light mode (the generic
+   .text-white light override above must not darken these fills). */
+html.light .browseruniverse-root a.bg-accent,
+html.light .browseruniverse-root button.bg-accent,
+html.light .browseruniverse-root .bg-accent.text-white,
+html[data-theme='light'] .browseruniverse-root a.bg-accent,
+html[data-theme='light'] .browseruniverse-root button.bg-accent,
+html[data-theme='light'] .browseruniverse-root .bg-accent.text-white,
+.light .browseruniverse-root a.bg-accent,
+.light .browseruniverse-root button.bg-accent,
+.browseruniverse-root.light-mode a.bg-accent,
+.browseruniverse-root.light-mode button.bg-accent,
+.browseruniverse-root.light-mode .bg-accent.text-white {
+  color: #ffffff !important;
 }
 
 /* Glass cards */

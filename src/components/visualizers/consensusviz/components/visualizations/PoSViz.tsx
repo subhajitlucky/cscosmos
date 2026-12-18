@@ -95,7 +95,7 @@ const PoSViz: React.FC = () => {
                 <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-indigo-400">Network Liquidity</span>
              </div>
              <div className="flex items-end justify-between">
-                <div className="text-2xl font-black text-gray-800 dark:text-slate-200">{totalStake} <span className="text-[10px] text-gray-400 dark:text-slate-600 uppercase">ETH Staked</span></div>
+                <div className="text-2xl font-black text-gray-800 dark:text-slate-200">{totalStake} <span className="text-[10px] text-gray-600 dark:text-slate-400 uppercase">ETH Staked</span></div>
                 <div className="text-[10px] text-indigo-500 font-black tracking-tighter">POOL_CAP: 100%</div>
              </div>
           </div>
@@ -118,7 +118,7 @@ const PoSViz: React.FC = () => {
              </div>
              <div className="space-y-1">
                 {logs.map((log, i) => (
-                  <div key={i} className={clsx("text-[8px] truncate", i === 0 ? "text-indigo-500 font-bold" : "text-gray-400 dark:text-slate-600")}>
+                  <div key={i} className={clsx("text-[8px] truncate", i === 0 ? "text-indigo-500 font-bold" : "text-gray-600 dark:text-slate-400")}>
                     {`> ${log}`}
                   </div>
                 ))}
@@ -173,14 +173,14 @@ const PoSViz: React.FC = () => {
               {/* Card Stats */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <div className="text-[7px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Stake Weight</div>
+                  <div className="text-[7px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">Stake Weight</div>
                   <div className="flex items-center gap-1.5">
                     <TrendingUp size={10} className="text-indigo-500" />
                     <span className="text-[10px] font-bold">{((v.stake / totalStake) * 100).toFixed(1)}%</span>
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[7px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Node Uptime</div>
+                  <div className="text-[7px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">Node Uptime</div>
                   <div className="flex items-center gap-1.5">
                     <Activity size={10} className="text-emerald-500" />
                     <span className="text-[10px] font-bold">{v.uptime}%</span>
@@ -231,7 +231,7 @@ const PoSViz: React.FC = () => {
                   animate={{ scale: 1, x: 0, opacity: 1 }}
                   className="flex-shrink-0 w-12 h-12 bg-white dark:bg-slate-900 border-2 border-indigo-500/20 dark:border-indigo-500/40 rounded-xl flex flex-col items-center justify-center gap-0.5 shadow-sm"
                 >
-                  <span className="text-[7px] font-black text-gray-400 dark:text-slate-600">#{b.id}</span>
+                  <span className="text-[7px] font-black text-gray-600 dark:text-slate-400">#{b.id}</span>
                   <span className="text-[8px] font-black text-indigo-600 dark:text-indigo-400 uppercase">{b.proposer}</span>
                 </motion.div>
               ))}
@@ -249,7 +249,7 @@ const PoSViz: React.FC = () => {
            <div className="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg flex-shrink-0 transition-colors">
               <AlertCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
            </div>
-           <p className="text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed text-left font-bold uppercase tracking-tight">
+           <p className="text-[10px] text-gray-500 dark:text-slate-400 leading-relaxed text-left font-bold uppercase tracking-tight">
               <span className="text-indigo-600 dark:text-indigo-400 mr-1">Selection Logic:</span>
               In PoS, you don't mine; you're selected. The more ETH you stake, the higher your "weight" in the lottery. If you behave maliciously (like double-signing), you get slashed and lose your stake.
            </p>

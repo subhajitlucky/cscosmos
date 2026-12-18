@@ -52,7 +52,7 @@ const NodeArchetypeVisualizer: React.FC = () => {
               flex-1 min-w-[100px] flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer relative z-20
               ${activeType === type 
                 ? 'bg-white dark:bg-neutral-800 text-primary shadow-sm' 
-                : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'}
             `}
           >
             {React.createElement(NODE_DATA[type].icon, { size: 12 })}
@@ -141,7 +141,7 @@ const NodeArchetypeVisualizer: React.FC = () => {
               <div className="w-7 h-7 rounded-lg bg-white dark:bg-neutral-900 flex items-center justify-center shadow-sm">
                 <Cpu size={14} className={active.color} />
               </div>
-              <h4 className="text-[9px] font-black uppercase tracking-widest text-neutral-500">Node Logic</h4>
+              <h4 className="text-[9px] font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400">Node Logic</h4>
             </div>
             <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed font-medium">
               {active.logic}

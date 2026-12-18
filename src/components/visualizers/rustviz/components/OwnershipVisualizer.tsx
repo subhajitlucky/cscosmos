@@ -70,7 +70,7 @@ export function OwnershipVisualizer() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--rust-border)] pb-4">
         <div>
           <h3 className="text-lg font-bold text-[var(--rust-text)] flex items-center">
-            <Layers className="mr-2 h-5 w-5 text-[var(--rust-primary)]" />
+            <Layers className="mr-2 h-5 w-5 text-[var(--rust-primary-text)]" />
             Stack vs Heap Memory Stepper
           </h3>
           <p className="text-xs text-[var(--rust-muted)]">
@@ -86,7 +86,7 @@ export function OwnershipVisualizer() {
               onClick={() => handleScenarioChange(idx)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                 scenarioIndex === idx
-                  ? 'bg-[var(--rust-primary)] text-white shadow-md'
+                  ? 'bg-[var(--rust-primary-fill)] text-white shadow-md'
                   : 'bg-[var(--rust-surface-2)] text-[var(--rust-muted)] hover:text-[var(--rust-text)] border border-[var(--rust-border)]'
               }`}
             >
@@ -105,20 +105,20 @@ export function OwnershipVisualizer() {
           {/* Active Code Snippet Block */}
           <div className="rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface-2)] p-4 shadow-sm">
             <div className="flex items-center justify-between border-b border-[var(--rust-border)] pb-2 mb-3">
-              <span className="text-xs font-mono font-bold text-[var(--rust-primary)]">
+              <span className="text-xs font-mono font-bold text-[var(--rust-primary-text)]">
                 Step {currentStep + 1} of {activeScenario.steps.length}
               </span>
               <span className="text-[11px] font-mono text-[var(--rust-muted)]">Line {stepData.codeLine}</span>
             </div>
 
             <div className="font-mono text-sm bg-[var(--rust-bg)] p-3 rounded-lg border border-[var(--rust-border)] text-[var(--rust-text)]">
-              <code className="text-[var(--rust-primary)] font-bold">{stepData.codeSnippet}</code>
+              <code className="text-[var(--rust-primary-text)] font-bold">{stepData.codeSnippet}</code>
             </div>
 
             {/* Explanation box */}
             <div className="mt-3 p-3 rounded-lg bg-[var(--rust-primary-light)] border border-[var(--rust-primary-border)] text-xs leading-relaxed text-[var(--rust-text)]">
               <div className="flex items-start space-x-2">
-                <CheckCircle2 className="h-4 w-4 text-[var(--rust-primary)] mt-0.5 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-[var(--rust-primary-text)] mt-0.5 shrink-0" />
                 <span>{stepData.explanation}</span>
               </div>
             </div>
@@ -138,7 +138,7 @@ export function OwnershipVisualizer() {
 
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="flex h-8 items-center space-x-1.5 px-3 rounded-lg bg-[var(--rust-primary)] text-white text-xs font-bold hover:bg-[var(--rust-primary-hover)] transition-colors"
+                className="flex h-8 items-center space-x-1.5 px-3 rounded-lg bg-[var(--rust-primary-fill)] text-white text-xs font-bold hover:bg-[var(--rust-primary-fill-hover)] transition-colors"
               >
                 {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                 <span>{isPlaying ? 'Pause' : 'Auto Play'}</span>
@@ -171,7 +171,7 @@ export function OwnershipVisualizer() {
                 onClick={() => setCurrentStep(idx)}
                 className={`h-1.5 flex-1 rounded-full cursor-pointer transition-all ${
                   idx === currentStep
-                    ? 'bg-[var(--rust-primary)]'
+                    ? 'bg-[var(--rust-primary-fill)]'
                     : idx < currentStep
                     ? 'bg-[var(--rust-primary-40)]'
                     : 'bg-[var(--rust-border)]'
@@ -241,7 +241,7 @@ export function OwnershipVisualizer() {
                               </div>
                             ) : (
                               <div className="space-y-0.5 text-[11px] text-[var(--rust-muted)]">
-                                <div>ptr: <span className="text-[var(--rust-primary)] font-bold">{v.heapAddress}</span></div>
+                                <div>ptr: <span className="text-[var(--rust-primary-text)] font-bold">{v.heapAddress}</span></div>
                                 {v.capacity !== undefined && (
                                   <div className="flex justify-between text-[10px]">
                                     <span>len: {v.length}</span>
@@ -301,7 +301,7 @@ export function OwnershipVisualizer() {
             {/* Pointer Link Indicator */}
             <div className="rounded-lg border border-[var(--rust-border-subtle)] bg-[var(--rust-bg)] p-3 text-[11px] text-[var(--rust-muted)] flex items-center justify-between">
               <span className="font-mono">Fat Pointer (Stack) 24B</span>
-              <ArrowRight className="h-4 w-4 text-[var(--rust-primary)]" />
+              <ArrowRight className="h-4 w-4 text-[var(--rust-primary-text)]" />
               <span className="font-mono">Heap Buffer ({stepData.heapAllocations.filter(h => !h.isFreed).length} active)</span>
             </div>
 

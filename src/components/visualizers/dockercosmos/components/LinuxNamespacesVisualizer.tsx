@@ -77,11 +77,11 @@ export function LinuxNamespacesVisualizer() {
     <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
             <Box className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-600 dark:text-sky-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
               Linux Kernel Isolation Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -90,7 +90,7 @@ export function LinuxNamespacesVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-300 font-mono text-xs font-bold">
           Syscall: {activeNs.flag}
         </span>
       </div>
@@ -103,11 +103,11 @@ export function LinuxNamespacesVisualizer() {
             onClick={() => setActiveNs(ns)}
             className={`p-3 rounded-2xl border text-left font-mono text-xs transition-all ${
               activeNs.id === ns.id
-                ? 'bg-sky-600 text-white font-bold shadow-md scale-105 border-sky-500'
+                ? 'bg-sky-700 text-white font-bold shadow-md scale-105 border-sky-500'
                 : 'bg-card border-border text-foreground hover:border-sky-500'
             }`}
           >
-            <div className="text-[10px] opacity-70">Namespace</div>
+            <div className="text-[10px]">Namespace</div>
             <div className="text-xs font-extrabold truncate">{ns.id.toUpperCase()}</div>
           </button>
         ))}
@@ -118,7 +118,7 @@ export function LinuxNamespacesVisualizer() {
         {/* Host Perspective */}
         <div className="p-5 rounded-3xl bg-card border border-border space-y-3 shadow-sm">
           <div className="flex items-center justify-between border-b border-border pb-2 text-foreground font-bold">
-            <span className="flex items-center gap-1.5"><Server className="w-4 h-4 text-slate-500" /> Host OS Perspective (Global)</span>
+            <span className="flex items-center gap-1.5"><Server className="w-4 h-4 text-slate-400" /> Host OS Perspective (Global)</span>
             <span className="text-xs text-muted-foreground">Linux Kernel</span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">
@@ -130,7 +130,7 @@ export function LinuxNamespacesVisualizer() {
         <div className="p-5 rounded-3xl bg-sky-500/10 border border-sky-500/30 space-y-3 shadow-sm">
           <div className="flex items-center justify-between border-b border-sky-500/20 text-sky-800 dark:text-sky-200 font-bold">
             <span className="flex items-center gap-1.5"><Box className="w-4 h-4 text-sky-500" /> Container Perspective (Isolated)</span>
-            <span className="text-xs font-bold text-sky-600 dark:text-sky-400">Private Illusion</span>
+            <span className="text-xs font-bold text-sky-800 dark:text-sky-300">Private Illusion</span>
           </div>
           <p className="text-xs text-foreground leading-relaxed">
             {activeNs.containerView}

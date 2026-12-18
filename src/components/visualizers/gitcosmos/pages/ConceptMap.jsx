@@ -36,7 +36,7 @@ function ConceptMap() {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest"
+          className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 rounded-full border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest"
         >
           <Sparkles className="w-3.5 h-3.5" />
           {filteredConcepts.length} Concepts Available
@@ -125,14 +125,14 @@ function ConceptMap() {
                           {concept.difficulty}
                         </span>
                       </div>
-                      <h3 className="text-lg font-bold mb-2 text-slate-800 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                      <h3 className="text-lg font-bold mb-2 text-slate-800 dark:text-slate-100 group-hover:text-emerald-800 dark:group-hover:text-emerald-400 transition-colors">
                         {concept.name}
                       </h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-6 line-clamp-2">
                         {concept.definition}
                       </p>
                       <div className="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Explore Module</span>
+                        <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400">Explore Module</span>
                         <ChevronRight className="w-4 h-4 text-emerald-500 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </Link>

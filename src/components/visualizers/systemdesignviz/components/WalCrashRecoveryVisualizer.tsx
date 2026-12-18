@@ -61,7 +61,7 @@ export function WalCrashRecoveryVisualizer() {
         </div>
 
         <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold ${
-          crashed ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+          crashed ? 'bg-rose-500/20 text-rose-800 dark:text-rose-300' : 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
         }`}>
           {crashed ? '💥 CRASHED / RAM WIPED' : 'ACID DURABILITY PROTECTED'}
         </span>
@@ -77,7 +77,7 @@ export function WalCrashRecoveryVisualizer() {
         }`}>
           <div className="flex items-center justify-between border-b border-border/40 pb-2">
             <span className="text-amber-400 font-bold">Volatile In-Memory Buffer (RAM):</span>
-            <span className="text-slate-500">{crashed ? 'WIPED (0)' : 'Live'}</span>
+            <span className="text-slate-400">{crashed ? 'WIPED (0)' : 'Live'}</span>
           </div>
           <div className="text-2xl font-extrabold text-white py-2">
             Balance: ${ramValue}

@@ -28,7 +28,7 @@ const MerkleProofVisualizer: React.FC = () => {
             </div>
             <div>
               <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400">Proof Engine</h4>
-              <p className="text-[8px] text-neutral-500 font-bold uppercase">Generate Inclusion Proofs</p>
+              <p className="text-[8px] text-neutral-600 dark:text-neutral-400 font-bold uppercase">Generate Inclusion Proofs</p>
             </div>
           </div>
 
@@ -50,7 +50,7 @@ const MerkleProofVisualizer: React.FC = () => {
         <div className="flex items-center justify-between px-2">
           <div className="flex items-center gap-3">
             <ShieldCheck className="text-primary" size={18} />
-            <h3 className="text-xs font-black uppercase tracking-widest text-neutral-500">Path</h3>
+            <h3 className="text-xs font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400">Path</h3>
           </div>
           <span className="text-[9px] font-black bg-primary/10 text-primary px-2 py-0.5 rounded-full uppercase">
             {proof.length} Nodes

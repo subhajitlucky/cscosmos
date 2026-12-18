@@ -54,6 +54,7 @@ import legacy from './legacy.js';
 import additionalTopics from './additionalTopics.js';
 import { TOPIC_SLUG_MAP, SPECIALIZED_TOPICS_2027 } from './curriculum2027.js';
 import { CURRICULUM_EXTRA_EXAMPLES, CURRICULUM_QUIZZES } from '../curriculum100Bank.js';
+import { TOPIC_CONTENT_OVERRIDES_2027 } from './curriculumOverrides.js';
 
 export const topicContents = {
     'variables-scope': variablesScope,
@@ -142,11 +143,13 @@ export const getTopicContent = (topicId) => {
         }
     }
 
-    return {
+    const base = {
         ...content,
         examples: mergedExamples,
         quiz: quiz || content.quiz
     };
+    const override = TOPIC_CONTENT_OVERRIDES_2027[topicId];
+    return override ? { ...base, ...override } : base;
 };
 
 export default topicContents;

@@ -157,7 +157,7 @@ export default function CacheLab() {
     <div className="space-y-6 pb-24 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <Database className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+          <Database className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
           <span>Cache-aside · breakdown · penetration · avalanche</span>
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">Cache Patterns Lab</h1>
@@ -277,7 +277,7 @@ export default function CacheLab() {
                 key={`${tick}-${i}`}
                 className={
                   line.includes('STAMPEDE') || line.includes('stampede')
-                    ? 'text-rose-600 dark:text-rose-400 font-bold'
+                    ? 'text-rose-700 dark:text-rose-400 font-bold'
                     : line.includes('MISS')
                       ? 'text-amber-600 dark:text-amber-400'
                       : line.includes('HIT') || line.includes('coalesced')

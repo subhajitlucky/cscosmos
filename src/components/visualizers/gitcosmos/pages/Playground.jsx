@@ -87,7 +87,7 @@ function Playground() {
                   <button
                     key={item.id}
                     onClick={() => setActiveMenu(item.id)}
-                    className={`flex flex-col items-center justify-center gap-1 py-3 rounded-xl transition-all ${activeMenu === item.id ? 'bg-white dark:bg-slate-800 shadow-sm text-emerald-600 ring-1 ring-emerald-500/10' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                    className={`flex flex-col items-center justify-center gap-1 py-3 rounded-xl transition-all ${activeMenu === item.id ? 'bg-white dark:bg-slate-800 shadow-sm text-emerald-800 ring-1 ring-emerald-500/10' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                   >
                     <item.icon className="w-4 h-4" />
                     <span className="text-[9px] font-bold uppercase tracking-wider">{item.label}</span>
@@ -192,7 +192,7 @@ function Playground() {
         </AnimatePresence>
 
         {/* MAIN VISUALIZATION AREA */}
-        <main className="flex-grow flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden relative">
+        <section aria-label="Git command playground" className="flex-grow flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden relative">
 
           {/* Main Toolbar Overlay */}
           <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
@@ -261,7 +261,7 @@ function Playground() {
             </div>
           </div>
 
-        </main>
+        </section>
       </div>
     </div>
   )

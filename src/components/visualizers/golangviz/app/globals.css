@@ -9,6 +9,7 @@ html:not(.dark),
   --background: #f4f6fb; /* light slate base */
   --foreground: #0b1220; /* near-black for max contrast */
   --accent: #1d4ed8; /* blue-700 */
+  --accent-solid: #1d4ed8;
   --muted: #334155; /* slate-700 */
   --panel: #ffffff;
   --panel-border: #94a3b8; /* slate-400 */
@@ -25,6 +26,7 @@ html[data-theme="dark"],
   --background: #050914;
   --foreground: #e5edff;
   --accent: #3b82f6;
+  --accent-solid: #2563eb;
   --muted: #94a3b8;
   --panel: rgba(255, 255, 255, 0.05);
   --panel-border: rgba(255, 255, 255, 0.1);

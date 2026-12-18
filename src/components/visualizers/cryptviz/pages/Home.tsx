@@ -68,7 +68,7 @@ const BentoCard = ({ icon: Icon, title, desc, delay, className, color, to }: Ben
         className
     )}
   >
-    <Link to={to} className="absolute inset-0 z-20" />
+    <Link to={to} aria-label={`Explore ${title}`} className="absolute inset-0 z-20" />
     <div className={clsx("absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700", color)} />
     
     <div className="relative z-10 p-8 flex flex-col h-full">

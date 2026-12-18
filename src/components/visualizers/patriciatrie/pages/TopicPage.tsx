@@ -77,7 +77,7 @@ const TopicPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 pb-20">
       {/* Navigation Breadcrumb */}
       <div className="flex justify-between items-center py-8">
-        <Link to="/learn" className="inline-flex items-center gap-2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors group">
+        <Link to="/learn" className="inline-flex items-center gap-2 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors group">
           <div className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-colors">
              <ArrowLeft size={14} />
           </div>
@@ -134,7 +134,7 @@ const TopicPage: React.FC = () => {
             <div className="flex items-center justify-between px-8 py-6 border-b border-neutral-200 dark:border-white/5">
                <div className="flex items-center gap-3">
                   <Cpu size={18} className="text-violet-500" />
-                  <span className="text-xs font-black uppercase tracking-widest text-neutral-500">Interactive Environment</span>
+                  <span className="text-xs font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400">Interactive Environment</span>
                </div>
                <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/20" />
@@ -203,7 +203,7 @@ const TopicPage: React.FC = () => {
                     </div>
                     <div>
                       <span className="font-bold block mb-2 text-lg text-neutral-900 dark:text-white">{step.title}</span>
-                      <p className="text-neutral-500 dark:text-neutral-400 text-sm leading-relaxed font-medium">{step.description}</p>
+                      <p className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed font-medium">{step.description}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -243,7 +243,7 @@ const TopicPage: React.FC = () => {
                     {prevTopic && (
                       <Link
                         to={`/learn/${prevTopic.id}`}
-                        className="p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 hover:border-orange-500/50 hover:bg-white dark:hover:bg-neutral-900 transition-all text-neutral-500 hover:text-orange-500"
+                        className="p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 hover:border-orange-500/50 hover:bg-white dark:hover:bg-neutral-900 transition-all text-neutral-600 dark:text-neutral-400 hover:text-orange-500"
                         title="Previous Lesson"
                       >
                         <ArrowLeft size={20} />

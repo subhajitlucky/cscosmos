@@ -83,7 +83,7 @@ const SlashingViz: React.FC = () => {
                 <span className="text-[10px] tracking-widest">Active Collateral</span>
              </div>
              <div className="flex items-end justify-between">
-                <div className="text-2xl font-black text-gray-800 dark:text-slate-200 transition-all">{stake.toFixed(1)} <span className="text-[10px] text-gray-400 dark:text-slate-500 uppercase">ETH</span></div>
+                <div className="text-2xl font-black text-gray-800 dark:text-slate-200 transition-all">{stake.toFixed(1)} <span className="text-[10px] text-gray-400 dark:text-slate-400 uppercase">ETH</span></div>
                 <div className={clsx("text-[8px] font-black uppercase tracking-tighter", status === 'honest' ? "text-blue-500" : "text-red-500")}>
                    {status === 'honest' ? 'Fully Vested' : 'Penalty Applied'}
                 </div>
@@ -97,7 +97,7 @@ const SlashingViz: React.FC = () => {
              </div>
              <div className="space-y-1">
                 {logs.map((log, i) => (
-                  <div key={i} className={clsx("text-[8px] truncate uppercase font-bold", i === 0 && status !== 'honest' ? "text-red-500 animate-pulse" : "text-gray-400 dark:text-slate-600")}>
+                  <div key={i} className={clsx("text-[8px] truncate uppercase font-bold", i === 0 && status !== 'honest' ? "text-red-500 animate-pulse" : "text-gray-600 dark:text-slate-400")}>
                     {`> ${log}`}
                   </div>
                 ))}
@@ -146,7 +146,7 @@ const SlashingViz: React.FC = () => {
                       <Flame className="text-red-500 animate-bounce w-10 h-10" />
                     )}
                     <div className="flex flex-col items-center text-center px-2">
-                       <span className="text-[7px] font-black uppercase tracking-[0.2em] text-gray-400 dark:text-slate-500 mb-1 uppercase">Reputation</span>
+                       <span className="text-[7px] font-black uppercase tracking-[0.2em] text-gray-400 dark:text-slate-400 mb-1 uppercase">Reputation</span>
                        <span className={clsx("text-[9px] font-black uppercase tracking-wider", status === 'honest' ? "text-emerald-500" : "text-red-500")}>
                           {status === 'honest' ? 'TRUSTED' : status === 'penalized' ? 'EVICTED' : 'CORRUPTED'}
                        </span>
@@ -182,7 +182,7 @@ const SlashingViz: React.FC = () => {
            {/* Emergency HUD */}
            <div className="absolute top-6 right-6 flex items-center gap-2">
               <div className={clsx("w-1.5 h-1.5 rounded-full animate-pulse", status === 'honest' ? "bg-emerald-500" : "bg-red-500")} />
-              <span className="text-[9px] text-gray-400 dark:text-slate-500 uppercase font-black tracking-widest">
+              <span className="text-[9px] text-gray-400 dark:text-slate-400 uppercase font-black tracking-widest">
                 {status === 'honest' ? 'Protocol Monitor' : 'Enforcement Active'}
               </span>
            </div>
@@ -218,7 +218,7 @@ const SlashingViz: React.FC = () => {
            <div className="p-2 bg-red-50 dark:bg-red-900/20 rounded-lg flex-shrink-0 transition-colors">
               <Zap className="w-4 h-4 text-red-600 dark:text-red-400" />
            </div>
-           <p className="text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed font-bold uppercase tracking-tight">
+           <p className="text-[10px] text-gray-500 dark:text-slate-400 leading-relaxed font-bold uppercase tracking-tight">
               <span className="text-red-600 dark:text-red-400 uppercase mr-1 uppercase">Deterrence:</span>
               Slashing prevents "Nothing-at-Stake" attacks by making it mathematically expensive to act dishonestly. You lose real money for lying.
            </p>

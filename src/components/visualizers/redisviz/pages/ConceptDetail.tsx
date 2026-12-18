@@ -96,7 +96,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs font-bold text-rose-600 dark:text-rose-400">
+          <span className="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">
             LESSON {topic.topicNumber.toString().padStart(2, '0')} / {total}
           </span>
           <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-muted text-muted-foreground">
@@ -117,7 +117,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
       {demo && demoReady && (
         <section className="space-y-2">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            <Sparkles className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+            <Sparkles className="w-4 h-4 text-rose-700 dark:text-rose-400" />
             <span>Live store from this lesson&apos;s commands</span>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
@@ -132,7 +132,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
 
       <section className="space-y-3 p-5 rounded-xl border border-border bg-card">
         <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+          <BookOpen className="w-4 h-4 text-rose-700 dark:text-rose-400" />
           <span>1. Formal Definition &amp; Architecture Intent</span>
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed">{topic.definition}</p>
@@ -187,7 +187,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
 
       <section className="space-y-3 p-5 rounded-xl border border-border bg-card">
         <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+          <CheckCircle2 className="w-4 h-4 text-rose-700 dark:text-rose-400" />
           <span>5. Critical Engineering Rules</span>
         </h2>
         <div className="border border-border rounded-lg overflow-x-auto">
@@ -222,7 +222,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
           </pre>
         )}
         {topic.deepDive.warning && (
-          <div className="p-3.5 rounded-lg border border-rose-500/30 bg-rose-500/5 text-xs text-rose-600 dark:text-rose-400 flex items-start gap-2">
+          <div className="p-3.5 rounded-lg border border-rose-500/30 bg-rose-500/5 text-xs text-rose-700 dark:text-rose-400 flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <div>
               <span className="font-bold">Production Warning: </span>
@@ -249,7 +249,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
             </ul>
           </div>
           <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Disadvantages</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">Disadvantages</h3>
             <ul className="space-y-1.5">
               {topic.disadvantages.map((d, i) => (
                 <li key={i} className="flex gap-2 text-sm text-muted-foreground leading-relaxed">
@@ -307,7 +307,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
 
       <section className="space-y-3 p-5 rounded-xl border border-rose-500/20 bg-rose-500/5">
         <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+          <MessageSquare className="w-4 h-4 text-rose-700 dark:text-rose-400" />
           <span>9. Staff-Level Ready Answer</span>
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed">{topic.interviewReadyAnswer}</p>
@@ -409,7 +409,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
         <Link
           href="/redisviz/playground"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline"
         >
           <Terminal className="w-3.5 h-3.5" /> Try it in the Command Playground
         </Link>

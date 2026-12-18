@@ -51,7 +51,7 @@ export function Flashcards() {
       
       {/* Header */}
       <div className="space-y-3 text-center sm:text-left">
-        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary)]">
+        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary-text)]">
           <Bookmark className="h-3.5 w-3.5" />
           <span>Active Recall &amp; Memory Training</span>
         </div>
@@ -78,7 +78,7 @@ export function Flashcards() {
         <div className="h-1.5 w-full rounded-full bg-[var(--rust-surface-2)] overflow-hidden">
           <div
             style={{ width: `${((currentIndex + 1) / rustFlashcards.length) * 100}%` }}
-            className="h-full bg-[var(--rust-primary)] transition-all duration-300"
+            className="h-full bg-[var(--rust-primary-fill)] transition-all duration-300"
           />
         </div>
 
@@ -89,7 +89,7 @@ export function Flashcards() {
         >
           {/* Top category badge */}
           <div className="flex items-center justify-between">
-            <span className="px-2.5 py-1 rounded bg-[var(--rust-primary-light)] text-[var(--rust-primary)] font-mono text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-1 rounded bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] font-mono text-[11px] font-bold uppercase tracking-wider">
               {currentCard.category}
             </span>
             <span className="text-xs text-[var(--rust-muted)] flex items-center group-hover:text-[var(--rust-text)]">
@@ -115,7 +115,7 @@ export function Flashcards() {
                 </p>
 
                 {currentCard.codeSnippet && (
-                  <pre className="font-mono text-xs p-3 rounded-lg bg-[var(--rust-bg)] border border-[var(--rust-border)] text-[var(--rust-primary)] overflow-x-auto">
+                  <pre className="font-mono text-xs p-3 rounded-lg bg-[var(--rust-bg)] border border-[var(--rust-border)] text-[var(--rust-primary-text)] overflow-x-auto">
                     <code>{currentCard.codeSnippet}</code>
                   </pre>
                 )}
@@ -170,7 +170,7 @@ export function Flashcards() {
 
           <button
             onClick={handleNext}
-            className="flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-[var(--rust-primary)] text-xs font-bold text-white hover:bg-[var(--rust-primary-hover)] transition-colors"
+            className="flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-[var(--rust-primary-fill)] text-xs font-bold text-white hover:bg-[var(--rust-primary-fill-hover)] transition-colors"
           >
             <span>Next Card</span>
             <ChevronRight className="h-4 w-4" />

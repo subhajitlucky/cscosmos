@@ -35,7 +35,6 @@ export function DBMSShell({ children }: { children: React.ReactNode }) {
             <Link
               href={basePath}
               className="flex shrink-0 items-center gap-3 py-3"
-              aria-label="DB Cosmos home"
             >
               <span
                 className="flex h-9 w-9 items-center justify-center border"
@@ -64,7 +63,7 @@ export function DBMSShell({ children }: { children: React.ReactNode }) {
                     className="group relative flex items-center gap-2 px-4 text-[12px] font-semibold"
                     style={{ color: active ? 'var(--db-text)' : 'var(--db-muted)' }}
                   >
-                    <span className="db-mono text-[9px] font-bold" style={{ color: active ? 'var(--db-primary)' : 'var(--db-border-strong)' }}>
+                    <span className="db-mono text-[9px] font-bold" style={{ color: active ? 'var(--db-primary)' : 'var(--db-muted)' }}>
                       {item.index}
                     </span>
                     {item.label}

@@ -10,7 +10,7 @@ export function LifetimesLab() {
       
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary)]">
+        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary-text)]">
           <Clock className="h-3.5 w-3.5" />
           <span>Lifespan Overlap Proofs</span>
         </div>
@@ -30,7 +30,7 @@ export function LifetimesLab() {
       {/* 3 Elision Rules Overview */}
       <div className="rust-card rounded-xl p-6 space-y-4">
         <h3 className="text-sm font-bold text-[var(--rust-text)] uppercase tracking-wider flex items-center">
-          <Sparkles className="h-4 w-4 text-[var(--rust-primary)] mr-2" />
+          <Sparkles className="h-4 w-4 text-[var(--rust-primary-text)] mr-2" />
           The 3 Lifetime Elision Rules Desugared
         </h3>
 
@@ -40,7 +40,7 @@ export function LifetimesLab() {
             <p className="font-sans leading-relaxed">
               Each elided lifetime in function arguments is assigned its own distinct lifetime parameter.
             </p>
-            <div className="text-[10px] text-[var(--rust-primary)]">fn f(x: &amp;i32, y: &amp;i32) &rarr; fn f&lt;&apos;a, &apos;b&gt;</div>
+            <div className="text-[10px] text-[var(--rust-primary-text)]">fn f(x: &amp;i32, y: &amp;i32) &rarr; fn f&lt;&apos;a, &apos;b&gt;</div>
           </div>
 
           <div className="p-4 rounded-lg bg-[var(--rust-surface-2)] border border-[var(--rust-border)] space-y-2">

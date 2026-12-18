@@ -62,7 +62,7 @@ export default function Flashcards() {
     <div className="space-y-8 pb-24 max-w-4xl mx-auto px-4 sm:px-6 pt-10">
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <Database className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+          <Database className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
           <span>Interview deck • {REDIS_FLASHCARDS.length} staff-level cards</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
@@ -130,7 +130,7 @@ export default function Flashcards() {
             className="w-full text-left rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 hover:border-foreground/40 transition-colors min-h-64 flex flex-col"
           >
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] font-bold text-rose-600 dark:text-rose-400">
+              <span className="font-mono text-[11px] font-bold text-rose-700 dark:text-rose-400">
                 {safeIndex + 1} / {filtered.length}
               </span>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-muted text-muted-foreground">

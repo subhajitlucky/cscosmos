@@ -45,7 +45,7 @@ export default function CheatSheet() {
       {/* Header */}
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <FileCode2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <FileCode2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
           <span>Production Reference • 8 Architectural Modules</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
@@ -105,7 +105,7 @@ export default function CheatSheet() {
           <section key={sec.id} className="space-y-4">
             <div className="border-b border-border/80 pb-2">
               <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-600 dark:text-emerald-400" />
+                <span className="w-2 h-2 rounded-full bg-emerald-700 dark:text-emerald-400" />
                 <span>{sec.title}</span>
               </h2>
               <p className="text-xs text-muted-foreground mt-0.5">{sec.subtitle}</p>

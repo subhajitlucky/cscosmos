@@ -9,7 +9,8 @@
   --c-primary: #0b5cad;
   --c-primary-hover: #084a8c;
   --c-primary-soft: #e3eef9;
-  --c-accent: #b45309;
+  --c-on-primary: #ffffff;
+  --c-accent: #92400e;
   --c-accent-soft: #fdf0dc;
   --c-code-bg: #111820;
   --c-code-text: #d7e1ea;
@@ -34,6 +35,7 @@
   --c-primary: #63b3ed;
   --c-primary-hover: #8bc7f3;
   --c-primary-soft: #12283b;
+  --c-on-primary: #06121f;
   --c-accent: #f6ad55;
   --c-accent-soft: #2b2113;
   --c-code-bg: #070b0f;

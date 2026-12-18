@@ -170,7 +170,7 @@ export default function StructureLab() {
     <div className="space-y-6 pb-24 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <Layers className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+          <Layers className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
           <span>Step-through data-structure anatomy</span>
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">Structure Anatomy Lab</h1>

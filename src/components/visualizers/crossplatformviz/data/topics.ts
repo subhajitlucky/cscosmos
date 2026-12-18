@@ -702,28 +702,28 @@ export const crossPlatformTopicGroups: CrossPlatformTopicGroup[] = [
     id: 'foundations-pipeline',
     name: 'Foundations & Mobile OS Pipeline',
     description: 'Native vs Hybrid vs Cross-Platform paradigms, the 16.6ms UI frame budget, and why WebViews struggle with gestures.',
-    badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+    badgeColor: 'border-emerald-500/30 text-emerald-800 dark:text-emerald-300 bg-emerald-500/10',
     topics: crossPlatformTopics.filter(t => t.group === 'Foundations & Mobile OS Pipeline')
   },
   {
     id: 'bridge-jsi',
     name: 'React Native: Bridge to JSI',
     description: 'JSON serialization bottlenecks, C++ HostObjects, Hermes AOT bytecode, and Fabric immutable shadow trees.',
-    badgeColor: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/10',
+    badgeColor: 'border-indigo-500/30 text-indigo-800 dark:text-indigo-300 bg-indigo-500/10',
     topics: crossPlatformTopics.filter(t => t.group === 'React Native: Bridge to JSI')
   },
   {
     id: 'flutter-impeller',
     name: 'Flutter: Own-Canvas & Impeller',
     description: 'Bypassing OEM widgets, the 3-Tree architecture, and Impeller pre-compiled GPU shaders eliminating jank.',
-    badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+    badgeColor: 'border-sky-500/30 text-sky-800 dark:text-sky-300 bg-sky-500/10',
     topics: crossPlatformTopics.filter(t => t.group === 'Flutter: Own-Canvas & Impeller')
   },
   {
     id: 'kmp-strategy',
     name: 'KMP & Architecture Strategy',
     description: 'Shared Kotlin business logic, LLVM native compilation, and the Senior Architect decision framework.',
-    badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+    badgeColor: 'border-amber-500/30 text-amber-800 dark:text-amber-300 bg-amber-500/10',
     topics: crossPlatformTopics.filter(t => t.group === 'KMP & Architecture Strategy')
   }
 ];

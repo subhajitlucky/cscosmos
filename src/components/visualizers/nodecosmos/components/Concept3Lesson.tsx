@@ -70,7 +70,7 @@ export function Concept3Lesson() {
       {/* SECTION 1: FIRST, UNDERSTAND THE PROBLEM */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">First, Understand the Problem: What is a &ldquo;Runtime&rdquo;?</h2>
@@ -82,7 +82,7 @@ export function Concept3Lesson() {
           </p>
 
           <p>
-            A programming language is merely an <strong>abstract specification</strong> (ECMAScript standard). It defines syntax rules: keywords like <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">function</code>, <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">const</code>, object prototypes, and loops.
+            A programming language is merely an <strong>abstract specification</strong> (ECMAScript standard). It defines syntax rules: keywords like <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">function</code>, <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">const</code>, object prototypes, and loops.
           </p>
 
           <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm font-semibold flex items-center gap-3">
@@ -116,7 +116,7 @@ export function Concept3Lesson() {
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
-              <span className="font-mono text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+              <span className="font-mono text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                 Node.js (JavaScript)
               </span>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -130,7 +130,7 @@ export function Concept3Lesson() {
       {/* SECTION 2: THE 5 CORE RUNTIME SUBSYSTEMS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The 5 Core Subsystems of the Node.js Runtime</h2>
@@ -138,7 +138,7 @@ export function Concept3Lesson() {
 
         <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
           <p>
-            When you launch a Node.js application (<code className="font-mono font-bold text-emerald-600 dark:text-emerald-400">node server.js</code>), the operating system spawns a process containing <strong>five interconnected subsystems</strong>:
+            When you launch a Node.js application (<code className="font-mono font-bold text-emerald-700 dark:text-emerald-400">node server.js</code>), the operating system spawns a process containing <strong>five interconnected subsystems</strong>:
           </p>
 
           <div className="space-y-4">
@@ -146,12 +146,12 @@ export function Concept3Lesson() {
             <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-3">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center font-mono font-bold text-sm">
+                  <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center font-mono font-bold text-sm">
                     01
                   </div>
                   <div>
                     <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100">
-                      The Global Execution Scope (<code className="font-mono text-emerald-600 dark:text-emerald-400">globalThis</code> &amp; <code className="font-mono text-emerald-600 dark:text-emerald-400">global</code>)
+                      The Global Execution Scope (<code className="font-mono text-emerald-700 dark:text-emerald-400">globalThis</code> &amp; <code className="font-mono text-emerald-700 dark:text-emerald-400">global</code>)
                     </h3>
                     <p className="text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400">
                       Universal Top-Level Environment
@@ -273,7 +273,7 @@ export function Concept3Lesson() {
       {/* SECTION 3: THE LIFECYCLE OF A NODE.JS PROCESS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The Lifecycle of a Node.js Process: From Boot to Exit</h2>
@@ -375,7 +375,7 @@ export function Concept3Lesson() {
       {/* SECTION 4: PROCESS MEMORY DEEP DIVE */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Understanding process.memoryUsage()</h2>
@@ -383,7 +383,7 @@ export function Concept3Lesson() {
 
         <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
           <p>
-            In production backend engineering, diagnosing memory issues requires mastering the output of <code className="font-mono font-bold text-emerald-600 dark:text-emerald-400">process.memoryUsage()</code>. Here is what each property measures:
+            In production backend engineering, diagnosing memory issues requires mastering the output of <code className="font-mono font-bold text-emerald-700 dark:text-emerald-400">process.memoryUsage()</code>. Here is what each property measures:
           </p>
 
           <div className="overflow-x-auto rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs">
@@ -430,7 +430,7 @@ export function Concept3Lesson() {
                     <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300">
                       {row.desc}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-emerald-600 dark:text-emerald-400">
+                    <td className="py-3.5 px-4 font-semibold text-emerald-700 dark:text-emerald-400">
                       {row.where}
                     </td>
                   </tr>
@@ -444,7 +444,7 @@ export function Concept3Lesson() {
       {/* SECTION 5: INTERACTIVE CODE LAB */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             5
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Interactive Runtime Lab: Inspect Your Environment</h2>
@@ -492,7 +492,7 @@ console.log("External C++ Mem :", (mem.external / 1024 / 1024).toFixed(2), "MB")
       {/* SECTION 6: TWO CRITICAL ENGINEERING TRAPS */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Two Critical Production Runtime Traps</h2>
@@ -537,7 +537,7 @@ console.log("External C++ Mem :", (mem.external / 1024 / 1024).toFixed(2), "MB")
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-sm">
+            <span className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-mono font-bold text-sm">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">Check Your Understanding</h2>
@@ -545,7 +545,7 @@ console.log("External C++ Mem :", (mem.external / 1024 / 1024).toFixed(2), "MB")
 
           <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-full text-xs font-mono font-bold">
             <span className="text-slate-600 dark:text-slate-400">Progress:</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">
+            <span className="text-emerald-700 dark:text-emerald-400 font-extrabold">
               {totalCompleted} / 4 Completed
             </span>
           </div>
@@ -614,7 +614,7 @@ console.log("External C++ Mem :", (mem.external / 1024 / 1024).toFixed(2), "MB")
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -705,7 +705,7 @@ console.log("External C++ Mem :", (mem.external / 1024 / 1024).toFixed(2), "MB")
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -796,7 +796,7 @@ console.log("External C++ Mem :", (mem.external / 1024 / 1024).toFixed(2), "MB")
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -851,7 +851,7 @@ console.log("External C++ Mem :", (mem.external / 1024 / 1024).toFixed(2), "MB")
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -885,7 +885,7 @@ console.log("External C++ Mem :", (mem.external / 1024 / 1024).toFixed(2), "MB")
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

@@ -54,7 +54,7 @@ const ForksReorgsViz: React.FC = () => {
                 <div className="text-lg font-black text-gray-800 dark:text-slate-200 uppercase transition-colors">
                    {stage === 0 ? 'None Detected' : 'Split Detected'}
                 </div>
-                <span className="text-[10px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-tighter">Depth: {stage === 0 ? '0' : '2'}</span>
+                <span className="text-[10px] text-gray-400 dark:text-slate-400 font-bold uppercase tracking-tighter">Depth: {stage === 0 ? '0' : '2'}</span>
              </div>
           </div>
 
@@ -64,8 +64,8 @@ const ForksReorgsViz: React.FC = () => {
                 <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-indigo-400">Global Sync</span>
              </div>
              <div className="flex items-end justify-between">
-                <div className="text-2xl font-black text-gray-800 dark:text-slate-200 transition-colors">{stage === 2 ? '100' : stage === 1 ? '48' : '100'}<span className="text-[10px] text-gray-400 dark:text-slate-500">%</span></div>
-                <div className="text-[8px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-tighter">Propagation</div>
+                <div className="text-2xl font-black text-gray-800 dark:text-slate-200 transition-colors">{stage === 2 ? '100' : stage === 1 ? '48' : '100'}<span className="text-[10px] text-gray-400 dark:text-slate-400">%</span></div>
+                <div className="text-[8px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-tighter">Propagation</div>
              </div>
           </div>
         </div>
@@ -169,7 +169,7 @@ const ForksReorgsViz: React.FC = () => {
            <div className="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg flex-shrink-0 transition-colors">
               <Database className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
            </div>
-           <p className="text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed font-bold">
+           <p className="text-[10px] text-gray-500 dark:text-slate-400 leading-relaxed font-bold">
               {stage === 0 && "Current network is synchronized. Block production is stable and sequential."}
               {stage === 1 && "Fork detected! Two pools found blocks at the same time. The network is split between Chain A and Chain B."}
               {stage === 2 && "Consensus reached. Pool Bravo mined a longer chain (#104B). The network reorganization (reorg) automatically orphaned Chain A."}

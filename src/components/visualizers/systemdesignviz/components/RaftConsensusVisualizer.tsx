@@ -86,7 +86,7 @@ export function RaftConsensusVisualizer() {
         </div>
 
         <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold ${
-          hasQuorum ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
+          hasQuorum ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300' : 'bg-rose-500/20 text-rose-800 dark:text-rose-300'
         }`}>
           {hasQuorum ? `QUORUM HEALTHY (${quorumCount}/5 Nodes Alive)` : 'SPLIT BRAIN / NO QUORUM'}
         </span>

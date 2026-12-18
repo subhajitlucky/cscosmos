@@ -107,7 +107,7 @@ export function Playground() {
               onClick={() =>
                 setStepIndex((i) => Math.min(sampleSteps.length - 1, i + 1))
               }
-              className="rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={stepIndex === sampleSteps.length - 1}
             >
               Next

@@ -38,11 +38,11 @@ export function ArrayPlayground() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <Terminal className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-emerald-400">
               Interactive Algorithm Sandbox
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -51,7 +51,7 @@ export function ArrayPlayground() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold">
           Linear Time O(N) Engine
         </span>
       </div>
@@ -59,8 +59,9 @@ export function ArrayPlayground() {
       {/* Input & Selector */}
       <div className="grid sm:grid-cols-3 gap-3 font-mono text-xs">
         <div className="sm:col-span-2 space-y-1">
-          <label className="text-muted-foreground block">Comma-Separated Array Input:</label>
+          <label htmlFor="arrayviz-array-input" className="text-muted-foreground block">Comma-Separated Array Input:</label>
           <input
+            id="arrayviz-array-input"
             type="text"
             value={arrayInput}
             onChange={(e) => setArrayInput(e.target.value)}
@@ -69,11 +70,12 @@ export function ArrayPlayground() {
         </div>
 
         <div className="space-y-1">
-          <label className="text-muted-foreground block">Select Algorithm:</label>
+          <label htmlFor="arrayviz-algorithm-select" className="text-muted-foreground block">Select Algorithm:</label>
           <select
+            id="arrayviz-algorithm-select"
             value={operation}
             onChange={(e) => setOperation(e.target.value)}
-            className="w-full px-4 py-3 rounded-2xl bg-slate-950 text-foreground font-mono text-xs border border-border focus:border-emerald-500 outline-none shadow-inner"
+            className="w-full px-4 py-3 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs border border-border focus:border-emerald-500 outline-none shadow-inner"
           >
             <option value="prefix-sum">1. Prefix Sum Array</option>
             <option value="reverse">2. In-Place Reverse</option>
@@ -87,7 +89,7 @@ export function ArrayPlayground() {
       <div className="flex justify-end">
         <button
           onClick={handleExecute}
-          className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
           <span>Execute Algorithm</span>

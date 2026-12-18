@@ -71,7 +71,7 @@ export function Home() {
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <Link
                 href="/synccosmos/learn"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[var(--sync-primary)] text-black font-semibold text-sm hover:bg-[var(--sync-primary-hover)] transition-all shadow-[0_0_20px_rgba(6,182,212,0.35)] active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[var(--sync-primary)] text-white dark:text-black font-semibold text-sm hover:bg-[var(--sync-primary-hover)] transition-all shadow-[0_0_20px_rgba(6,182,212,0.35)] active:scale-95"
               >
                 Explore Concept Map <ArrowRight className="w-4 h-4" />
               </Link>
@@ -108,7 +108,7 @@ export function Home() {
                   <button
                     onClick={() => setIsOnline(o => !o)}
                     className={`text-[10px] px-2 py-0.5 rounded border flex items-center gap-1 transition-colors ${
-                      isOnline ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/20 text-rose-400 border-rose-500/30'
+                      isOnline ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-500/30' : 'bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/30'
                     }`}
                   >
                     {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
@@ -131,7 +131,7 @@ export function Home() {
                     onClick={() => setSyncEngine('crdt')}
                     className={`py-1.5 rounded-lg text-[10px] transition-all text-center ${
                       syncEngine === 'crdt'
-                        ? 'bg-[var(--sync-primary)] text-black font-bold shadow'
+                        ? 'bg-[var(--sync-primary)] text-white dark:text-black font-bold shadow'
                         : 'text-[var(--sync-muted)] hover:text-[var(--sync-text)]'
                     }`}
                   >
@@ -153,12 +153,13 @@ export function Home() {
                 <div className="grid grid-cols-2 gap-3">
                   {/* Alice (Peer A) */}
                   <div className="p-3 rounded-xl bg-[var(--sync-bg)] border border-cyan-500/30 space-y-2">
-                    <div className="flex items-center justify-between text-[10px] text-cyan-400 font-bold">
+                    <div className="flex items-center justify-between text-[10px] text-cyan-700 dark:text-cyan-400 font-bold">
                       <span>Peer A (Alice)</span>
                       <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
                     </div>
                     <input
                       type="text"
+                      aria-label="Peer A document text"
                       value={aliceText}
                       onChange={(e) => setAliceText(e.target.value)}
                       className="w-full p-2 rounded bg-[var(--sync-surface-2)] border border-[var(--sync-border-subtle)] text-[var(--sync-text)] text-xs font-bold focus:outline-none focus:border-cyan-400"
@@ -167,12 +168,13 @@ export function Home() {
 
                   {/* Bob (Peer B) */}
                   <div className="p-3 rounded-xl bg-[var(--sync-bg)] border border-indigo-500/30 space-y-2">
-                    <div className="flex items-center justify-between text-[10px] text-indigo-400 font-bold">
+                    <div className="flex items-center justify-between text-[10px] text-indigo-700 dark:text-indigo-400 font-bold">
                       <span>Peer B (Bob)</span>
                       <span className="w-2 h-2 rounded-full bg-indigo-400 animate-ping" />
                     </div>
                     <input
                       type="text"
+                      aria-label="Peer B document text"
                       value={bobText}
                       onChange={(e) => setBobText(e.target.value)}
                       className="w-full p-2 rounded bg-[var(--sync-surface-2)] border border-[var(--sync-border-subtle)] text-[var(--sync-text)] text-xs font-bold focus:outline-none focus:border-indigo-400"
@@ -183,7 +185,7 @@ export function Home() {
                 {/* Converged Output Box */}
                 <div className="p-4 rounded-xl bg-[var(--sync-bg)] border border-emerald-500/40 space-y-2 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className="text-emerald-400 font-bold flex items-center gap-1.5">
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Converged Document State (SEC)
                     </span>
                     <span className="text-[var(--sync-muted)]">STRONG CONSISTENCY</span>
@@ -196,7 +198,7 @@ export function Home() {
                 {/* Merge Action */}
                 <button
                   onClick={triggerMerge}
-                  className="w-full py-3 rounded-lg bg-[var(--sync-primary)] text-black font-bold hover:bg-[var(--sync-primary-hover)] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-lg bg-[var(--sync-primary)] text-white dark:text-black font-bold hover:bg-[var(--sync-primary-hover)] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Synchronize &amp; Reconcile Peers
@@ -226,7 +228,7 @@ export function Home() {
           <div className="p-8 rounded-2xl border border-[var(--sync-border-subtle)] bg-[var(--sync-surface)] space-y-6">
             <div className="flex items-center justify-between">
               <span className="font-display font-bold text-xl text-[var(--sync-text)]">Operational Transformation (OT)</span>
-              <span className="text-[10px] font-mono px-2 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <span className="text-[10px] font-mono px-2 py-1 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
                 Centralized Server
               </span>
             </div>
@@ -254,7 +256,7 @@ export function Home() {
             </p>
             <div className="p-4 rounded-lg bg-[var(--sync-bg)] font-mono text-[11px] text-[var(--sync-muted)] space-y-2 border border-[var(--sync-primary-20)]">
               <div className="text-[var(--sync-primary)]">• Mathematical Strong Eventual Consistency (SEC)</div>
-              <div className="text-emerald-400">• Commutative, Associative, Idempotent merge functions</div>
+              <div className="text-emerald-700 dark:text-emerald-400">• Commutative, Associative, Idempotent merge functions</div>
               <div>• 100% Offline capability with instant local writes</div>
               <div>• Decentralized P2P synchronization without central servers</div>
             </div>

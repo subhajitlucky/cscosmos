@@ -31,7 +31,7 @@ const PRESETS: WatPreset[] = [
       { name: 'Preamble', id: '0x00', hex: '00 61 73 6d 01 00 00 00', desc: 'Magic bytes \\0asm + Version 1', color: 'text-purple-400 border-purple-500/30 bg-purple-500/10' },
       { name: 'Type Section', id: '0x01', hex: '01 07 01 60 02 7f 7f 01 7f', desc: 'Declares signature (i32, i32) -> i32', color: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10' },
       { name: 'Function Section', id: '0x03', hex: '03 02 01 00', desc: 'Maps func 0 to Type signature index 0', color: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' },
-      { name: 'Export Section', id: '0x07', hex: '07 07 01 03 61 64 64 00 00', desc: 'Exports func 0 with name "add"', color: 'text-amber-400 border-amber-500/30 bg-amber-500/10' },
+      { name: 'Export Section', id: '0x07', hex: '07 07 01 03 61 64 64 00 00', desc: 'Exports func 0 with name "add"', color: 'text-amber-800 dark:text-amber-300 border-amber-500/30 bg-amber-500/10' },
       { name: 'Code Section', id: '0x0a', hex: '0a 09 01 07 00 20 00 20 01 6a 0b', desc: 'local.get 0 (20 00), local.get 1 (20 01), i32.add (6a), end (0b)', color: 'text-pink-400 border-pink-500/30 bg-pink-500/10' },
     ]
   },
@@ -50,7 +50,7 @@ const PRESETS: WatPreset[] = [
       { name: 'Preamble', id: '0x00', hex: '00 61 73 6d 01 00 00 00', desc: 'Magic bytes \\0asm + Version 1', color: 'text-purple-400 border-purple-500/30 bg-purple-500/10' },
       { name: 'Type Section', id: '0x01', hex: '01 05 01 60 01 7f 00', desc: 'Signature: (i32) -> void', color: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10' },
       { name: 'Memory Section', id: '0x05', hex: '05 03 01 00 01', desc: 'Allocates 1 page (64 KiB) linear memory', color: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/10' },
-      { name: 'Export Section', id: '0x07', hex: '07 11 02 03 6d 65 6d 02 00 07 73 74 6f 72 65 41 74 00 00', desc: 'Exports "mem" (memory) and "storeAt" (function)', color: 'text-amber-400 border-amber-500/30 bg-amber-500/10' },
+      { name: 'Export Section', id: '0x07', hex: '07 11 02 03 6d 65 6d 02 00 07 73 74 6f 72 65 41 74 00 00', desc: 'Exports "mem" (memory) and "storeAt" (function)', color: 'text-amber-800 dark:text-amber-300 border-amber-500/30 bg-amber-500/10' },
       { name: 'Code Section', id: '0x0a', hex: '0a 0b 01 09 00 41 00 20 00 36 02 00 0b', desc: 'i32.const 0 (41 00), local.get 0, i32.store (36 02 00), end (0b)', color: 'text-pink-400 border-pink-500/30 bg-pink-500/10' },
     ]
   }
@@ -76,7 +76,7 @@ export function WatCompiler() {
           <Binary className="w-3.5 h-3.5" /> Binary Bytecode &amp; Section Tables
         </div>
         <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--wasm-text)]">
-          WAT Text &rarr; <span className="text-[var(--wasm-primary)] wasm-glow">Binary Hex Inspector</span>
+          WAT Text &rarr; <span className="text-[var(--wasm-primary-text)] wasm-glow">Binary Hex Inspector</span>
         </h1>
         <p className="text-sm md:text-base text-[var(--wasm-muted)] max-w-2xl leading-relaxed">
           Inspect how human-readable WebAssembly Text S-expressions encode into raw machine bytecode with sequential section headers.
@@ -106,7 +106,7 @@ export function WatCompiler() {
         {/* Left WAT Source Code */}
         <div className="lg:col-span-5 rounded-2xl border border-[var(--wasm-border)] bg-[var(--wasm-surface)] p-6 space-y-4 shadow-xl font-mono text-xs">
           <div className="flex items-center justify-between border-b border-[var(--wasm-border-subtle)] pb-4">
-            <span className="text-[var(--wasm-primary)] uppercase tracking-wider font-bold flex items-center gap-2">
+            <span className="text-[var(--wasm-primary-text)] uppercase tracking-wider font-bold flex items-center gap-2">
               <Code2 className="w-3.5 h-3.5" /> WebAssembly S-Expression (WAT)
             </span>
             <span className="text-[10px] text-[var(--wasm-muted)]">
@@ -123,12 +123,12 @@ export function WatCompiler() {
         <div className="lg:col-span-7 space-y-6 font-mono text-xs">
           <div className="rounded-2xl border border-[var(--wasm-border-subtle)] bg-[var(--wasm-surface)] p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--wasm-border-subtle)] pb-4">
-              <span className="text-[var(--wasm-primary)] uppercase tracking-wider font-bold flex items-center gap-2">
+              <span className="text-[var(--wasm-primary-text)] uppercase tracking-wider font-bold flex items-center gap-2">
                 <Binary className="w-3.5 h-3.5" /> Encoded Bytecode Sections
               </span>
               <button
                 onClick={copyHex}
-                className="text-[10px] text-[var(--wasm-muted)] hover:text-[var(--wasm-primary)] flex items-center gap-1 transition-colors"
+                className="text-[10px] text-[var(--wasm-muted)] hover:text-[var(--wasm-primary-text)] flex items-center gap-1 transition-colors"
               >
                 {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                 {copied ? 'Copied Hex' : 'Copy All Bytes'}

@@ -30,8 +30,8 @@ export function CapTheoremVisualizer() {
           onClick={() => setPartitionActive((prev) => !prev)}
           className={`px-3 py-1 rounded-full font-mono text-xs font-bold border transition ${
             partitionActive
-              ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-500/40'
-              : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+              ? 'bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40'
+              : 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-500/40'
           }`}
         >
           {partitionActive ? '🚨 NETWORK PARTITION ACTIVE' : '✅ HEALTHY NETWORK (NO PARTITION)'}

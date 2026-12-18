@@ -50,7 +50,7 @@ export function ProblemDetail({ problemId }: { problemId: string }) {
           <Link href={`${basePath}/problems`} className="db-label inline-flex items-center gap-1.5 text-[9px]" style={{ color: 'var(--db-muted)' }}>
             <ArrowLeft className="h-3 w-3" /> Drill book
           </Link>
-          <span className="db-mono text-[9px]" style={{ color: 'var(--db-border-strong)' }}>/</span>
+          <span className="db-mono text-[9px]" style={{ color: 'var(--db-muted)' }}>/</span>
           <span className="db-mono text-[9px]" style={{ color: 'var(--db-primary)' }}>
             DRILL {String(problem.number).padStart(2, '0')}
           </span>
@@ -76,7 +76,7 @@ export function ProblemDetail({ problemId }: { problemId: string }) {
               <span className="db-kicker" style={{ color: 'var(--db-primary)' }}>
                 {problem.difficulty}
               </span>
-              <span className="db-mono text-[9px]" style={{ color: 'var(--db-border-strong)' }}>/</span>
+              <span className="db-mono text-[9px]" style={{ color: 'var(--db-muted)' }}>/</span>
               <span className="db-mono text-[9px]" style={{ color: 'var(--db-muted)' }}>
                 {problem.type === 'scenario' ? 'Scenario reasoning' : 'Concept check'}
               </span>

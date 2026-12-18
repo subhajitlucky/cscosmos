@@ -75,7 +75,7 @@ export function BridgeSim() {
     <div className="max-w-7xl mx-auto px-6 py-12 space-y-12">
       {/* Header */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--cp-border)] bg-[var(--cp-surface-2)] text-[var(--cp-primary)] text-xs font-mono font-medium">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--cp-border)] bg-[var(--cp-surface-2)] text-[var(--cp-primary-text)] text-xs font-mono font-medium">
           <Activity className="w-3.5 h-3.5" /> High-Frequency Gesture &amp; Sensor Stress Lab
         </div>
         <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--cp-text)]">
@@ -115,12 +115,12 @@ export function BridgeSim() {
         {/* Left Simulator Controls */}
         <div className="lg:col-span-5 rounded-xl border border-[var(--cp-border)] bg-[var(--cp-surface)] p-6 space-y-6">
           <div className="flex items-center justify-between border-b border-[var(--cp-border)] pb-4">
-            <span className="text-[var(--cp-primary)] uppercase tracking-wider font-bold">
+            <span className="text-[var(--cp-primary-text)] uppercase tracking-wider font-bold">
               Traffic Generator Configuration
             </span>
             <button
               onClick={() => resetSim()}
-              className="text-[10px] text-[var(--cp-muted)] hover:text-[var(--cp-primary)] flex items-center gap-1 font-bold"
+              className="text-[10px] text-[var(--cp-muted)] hover:text-[var(--cp-primary-text)] flex items-center gap-1 font-bold"
             >
               <RotateCcw className="w-3 h-3" /> Reset
             </button>
@@ -130,7 +130,7 @@ export function BridgeSim() {
             <div className="space-y-2">
               <div className="flex justify-between text-xs">
                 <span className="text-[var(--cp-muted)]">Gesture Sampling Frequency:</span>
-                <span className="font-bold text-[var(--cp-primary)]">{eventRateHz} Hz (Events / sec)</span>
+                <span className="font-bold text-[var(--cp-primary-text)]">{eventRateHz} Hz (Events / sec)</span>
               </div>
               <input
                 type="range"
@@ -210,7 +210,7 @@ export function BridgeSim() {
           {/* Queue Visualization Bar */}
           <div className="p-6 rounded-xl border border-[var(--cp-border)] bg-[var(--cp-surface)] space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-[var(--cp-primary)] uppercase tracking-wider font-bold flex items-center gap-2">
+              <span className="text-[var(--cp-primary-text)] uppercase tracking-wider font-bold flex items-center gap-2">
                 <Cpu className="w-3.5 h-3.5" /> Asynchronous Queue Congestion Monitor
               </span>
               <span className="text-[10px] text-[var(--cp-muted)] font-bold">
@@ -257,7 +257,7 @@ export function BridgeSim() {
           {/* Educational Takeaway Box */}
           <div className="p-5 rounded-xl border border-[var(--cp-border)] bg-[var(--cp-surface)] space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold text-[var(--cp-text)]">
-              <Info className="w-4 h-4 text-[var(--cp-primary)]" />
+              <Info className="w-4 h-4 text-[var(--cp-primary-text)]" />
               <span>Key Systems Takeaway for Students:</span>
             </div>
             <p className="text-xs text-[var(--cp-muted)] font-sans leading-relaxed">

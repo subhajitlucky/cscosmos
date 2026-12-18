@@ -201,7 +201,7 @@ interface TabButtonProps {
 }
 
 const TabButton = ({ id, icon: Icon, label, active, onClick }: TabButtonProps) => (
-  <button onClick={() => onClick(id)} className={`flex items-center gap-2 px-4 md:px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${active === id ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-md' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}`}>
+  <button onClick={() => onClick(id)} className={`flex items-center gap-2 px-4 md:px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${active === id ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-md' : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'}`}>
     <Icon size={14} /> <span className="hidden md:inline">{label}</span>
   </button>
 );
@@ -217,7 +217,7 @@ const InfoCard = ({ label, value, desc, highlight }: InfoCardProps) => (
   <div className={`p-5 rounded-2xl border ${highlight ? 'bg-orange-500/5 border-orange-500/20' : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800'}`}>
      <div className="text-[10px] font-black uppercase text-neutral-400 tracking-widest mb-1">{label}</div>
      <div className={`text-xl font-black mb-1 ${highlight ? 'text-orange-600 dark:text-orange-400' : 'text-neutral-900 dark:text-white'}`}>{value}</div>
-     <div className="text-xs font-medium text-neutral-500">{desc}</div>
+     <div className="text-xs font-medium text-neutral-600 dark:text-neutral-400">{desc}</div>
   </div>
 );
 
@@ -279,7 +279,7 @@ const RecursiveNode = ({ node, activePath, isTrie }: RecursiveNodeProps) => {
       <div data-id={node.id} className="relative">
          <motion.div
            animate={{ scale: isActive ? 1.1 : 1, borderColor: isActive ? (isTrie ? '#ec4899' : '#3b82f6') : '#e5e5e5' }}
-           className={`w-10 h-10 md:w-14 md:h-14 rounded-full border-2 flex items-center justify-center font-mono font-bold text-[10px] md:text-sm shadow-sm ${isActive ? 'bg-neutral-50 dark:bg-neutral-800' : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800'} ${isActive ? (isTrie ? 'text-pink-600 dark:text-pink-400 border-pink-500' : 'text-blue-600 dark:text-blue-400 border-blue-500') : 'text-neutral-500 dark:text-neutral-400'} ${isTarget ? '!bg-emerald-500 !border-emerald-500 !text-white' : ''}`}
+           className={`w-10 h-10 md:w-14 md:h-14 rounded-full border-2 flex items-center justify-center font-mono font-bold text-[10px] md:text-sm shadow-sm ${isActive ? 'bg-neutral-50 dark:bg-neutral-800' : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800'} ${isActive ? (isTrie ? 'text-pink-600 dark:text-pink-400 border-pink-500' : 'text-blue-600 dark:text-blue-400 border-blue-500') : 'text-neutral-600 dark:text-neutral-400'} ${isTarget ? '!bg-emerald-500 !border-emerald-500 !text-white' : ''}`}
          >
            {node.label}
          </motion.div>
@@ -343,13 +343,13 @@ const MapEngine = ({ buckets, activePath }: MapEngineProps) => {
        <div className="relative">
           <motion.div animate={{ scale: isHashing ? 1.1 : 1, borderColor: isHashing ? '#f97316' : '#e5e5e5' }} className={`w-20 h-20 md:w-32 md:h-32 rounded-full border-4 flex flex-col items-center justify-center bg-white dark:bg-neutral-900 z-10 relative transition-colors ${isHashing ? 'border-orange-500' : 'border-neutral-200 dark:border-neutral-800'}`}>
              <Cpu size={24} className={`md:w-8 md:h-8 ${isHashing ? 'text-orange-500' : 'text-neutral-300'}`} />
-             <span className="text-[8px] md:text-[10px] font-black uppercase mt-2 text-neutral-500">Hash Fn</span>
+             <span className="text-[8px] md:text-[10px] font-black uppercase mt-2 text-neutral-600 dark:text-neutral-400">Hash Fn</span>
           </motion.div>
        </div>
        <div className="text-neutral-300 dark:text-neutral-700 rotate-90 md:rotate-0"><ArrowRight size={20} className="md:w-6 md:h-6" /></div>
        <div className="grid grid-cols-2 md:grid-cols-1 gap-2 w-full max-w-[280px] md:max-w-[200px]">
           {buckets.map((b: { id: string; label: string }) => (
-             <motion.div key={b.id} animate={{ scale: b.id === 'b3' && isFound ? 1.05 : 1, borderColor: b.id === 'b3' && isFound ? '#10b981' : '' }} className={`w-full p-2 rounded-lg border-2 border-neutral-200 dark:border-neutral-800 flex items-center justify-between px-3 md:px-4 bg-white dark:bg-neutral-900 transition-colors ${b.id === 'b3' && isFound ? '!border-emerald-500 !bg-emerald-50 dark:!bg-emerald-900/20 text-emerald-600' : 'text-neutral-500'}`}>
+             <motion.div key={b.id} animate={{ scale: b.id === 'b3' && isFound ? 1.05 : 1, borderColor: b.id === 'b3' && isFound ? '#10b981' : '' }} className={`w-full p-2 rounded-lg border-2 border-neutral-200 dark:border-neutral-800 flex items-center justify-between px-3 md:px-4 bg-white dark:bg-neutral-900 transition-colors ${b.id === 'b3' && isFound ? '!border-emerald-500 !bg-emerald-50 dark:!bg-emerald-900/20 text-emerald-600' : 'text-neutral-600 dark:text-neutral-400'}`}>
                 <span className="font-mono text-[10px] md:text-xs font-bold">{b.label}</span>
                 {b.id === 'b3' && isFound ? <span className="font-black text-[8px] md:text-xs">VALUE</span> : <span className="text-[8px] md:text-[10px] opacity-50">Empty</span>}
              </motion.div>

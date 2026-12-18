@@ -83,7 +83,7 @@ const RLPVisualizer: React.FC = () => {
          ].map((item, i) => (
            <div key={i} className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl flex flex-col gap-1">
               <h5 className="text-[9px] font-black text-primary uppercase">{item.label}</h5>
-              <p className="text-[11px] text-neutral-500 font-medium leading-tight">{item.desc}</p>
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-400 font-medium leading-tight">{item.desc}</p>
            </div>
          ))}
       </div>

@@ -265,6 +265,7 @@ export function SpatialLab() {
                     <span>{posX.toFixed(1)}m</span>
                   </div>
                   <input
+                    aria-label="X position in meters"
                     type="range"
                     min="-1.5"
                     max="1.5"
@@ -280,6 +281,7 @@ export function SpatialLab() {
                     <span>{posY.toFixed(1)}m</span>
                   </div>
                   <input
+                    aria-label="Y position in meters"
                     type="range"
                     min="-1"
                     max="1"
@@ -295,6 +297,7 @@ export function SpatialLab() {
                     <span>{posZ.toFixed(1)}m</span>
                   </div>
                   <input
+                    aria-label="Z position in meters"
                     type="range"
                     min="-3"
                     max="-0.5"
@@ -317,6 +320,7 @@ export function SpatialLab() {
                     <span className="text-[var(--xr-primary-text)]">{rotX}°</span>
                   </div>
                   <input
+                    aria-label="Pitch rotation in degrees"
                     type="range"
                     min="-180"
                     max="180"
@@ -331,6 +335,7 @@ export function SpatialLab() {
                     <span className="text-[var(--xr-primary-text)]">{rotY}°</span>
                   </div>
                   <input
+                    aria-label="Yaw rotation in degrees"
                     type="range"
                     min="-180"
                     max="180"
@@ -345,6 +350,7 @@ export function SpatialLab() {
                     <span className="text-[var(--xr-primary-text)]">{rotZ}°</span>
                   </div>
                   <input
+                    aria-label="Roll rotation in degrees"
                     type="range"
                     min="-180"
                     max="180"
@@ -363,6 +369,7 @@ export function SpatialLab() {
                 <span className="font-bold text-[var(--xr-primary-text)]">{scale.toFixed(2)}&times;</span>
               </div>
               <input
+                    aria-label="Uniform scale"
                 type="range"
                 min="0.5"
                 max="2"
@@ -380,6 +387,7 @@ export function SpatialLab() {
                 <span className="font-bold text-[var(--xr-teal-text)]">{ipdMm} mm</span>
               </div>
               <input
+                    aria-label="Inter-pupillary distance in millimetres"
                 type="range"
                 min="58"
                 max="72"

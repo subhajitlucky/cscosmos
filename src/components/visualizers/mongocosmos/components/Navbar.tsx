@@ -54,7 +54,7 @@ export function Navbar() {
           </Link>
 
           <Link href="/mongocosmos" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white font-mono font-bold flex items-center justify-center text-sm shadow-xs transition-colors">
+            <div className="w-8 h-8 rounded-lg bg-emerald-700 text-white font-mono font-bold flex items-center justify-center text-sm shadow-xs transition-colors">
               <Database className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
@@ -121,7 +121,7 @@ export function Navbar() {
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                       }`}
                     >
-                      <LabIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <LabIcon className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                       <span>{lab.label}</span>
                     </Link>
                   );
@@ -187,7 +187,7 @@ export function Navbar() {
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
                   }`}
                 >
-                  <LabIcon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <LabIcon className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                   <span>{lab.label}</span>
                 </Link>
               );

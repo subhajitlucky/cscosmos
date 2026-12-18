@@ -15,7 +15,7 @@ export default function Concepts() {
   return (
     <div className="space-y-8 pb-20 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 text-xs font-bold uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-800 dark:text-sky-300 text-xs font-bold uppercase tracking-widest">
           Curriculum
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
@@ -34,7 +34,7 @@ export default function Concepts() {
             onClick={() => setFilter(cat)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize transition-all ${
               filter === cat
-                ? 'bg-sky-600 text-white shadow-md'
+                ? 'bg-sky-700 text-white shadow-md'
                 : 'bg-card border border-border text-foreground hover:border-sky-500'
             }`}
           >
@@ -53,7 +53,7 @@ export default function Concepts() {
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-0.5 rounded-md bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 text-[10px] font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-md bg-sky-500/10 border border-sky-500/20 text-sky-800 dark:text-sky-300 text-[10px] font-bold uppercase tracking-wider">
                   {topic.category}
                 </span>
                 <span className="text-xs text-muted-foreground font-mono">{topic.difficulty}</span>
@@ -66,7 +66,7 @@ export default function Concepts() {
               </p>
             </div>
 
-            <div className="pt-2 border-t border-border flex items-center justify-between text-xs font-semibold text-sky-600 dark:text-sky-400">
+            <div className="pt-2 border-t border-border flex items-center justify-between text-xs font-semibold text-sky-800 dark:text-sky-300">
               <span>Start Interactive Lesson</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>

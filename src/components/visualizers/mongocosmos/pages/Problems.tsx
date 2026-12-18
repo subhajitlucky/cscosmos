@@ -141,7 +141,7 @@ export default function Problems() {
       {/* Header & Progress */}
       <div className="space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <Terminal className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <Terminal className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
           <span>MQL Practice Arena // In-Memory Document Engine</span>
         </div>
 
@@ -164,7 +164,7 @@ export default function Problems() {
             </div>
             <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
               <div
-                className="h-full bg-emerald-600 transition-all duration-300"
+                className="h-full bg-emerald-700 transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -178,7 +178,7 @@ export default function Problems() {
           {/* Target Problem Meta */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 pb-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
                 PRACTICE_CHALLENGE // {activeProblem.difficulty.toUpperCase()}
               </span>
               <h2 className="text-base font-bold text-foreground">
@@ -187,7 +187,7 @@ export default function Problems() {
             </div>
 
             {solvedIds.has(activeProblem.id) && (
-              <span className="flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md">
+              <span className="flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Challenge Solved</span>
               </span>
@@ -198,7 +198,7 @@ export default function Problems() {
           <div className="grid md:grid-cols-2 gap-4 text-xs">
             <div className="space-y-1.5 p-3.5 rounded-lg border border-border bg-muted/10">
               <div className="font-bold text-foreground flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Problem Prompt</span>
                 <span className="text-muted-foreground font-normal">({activeProblem.category})</span>
               </div>
@@ -247,7 +247,7 @@ export default function Problems() {
               <button
                 type="button"
                 onClick={() => setShowHint(true)}
-                className="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                className="text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>Need a hint? Click here</span>
@@ -287,14 +287,14 @@ export default function Problems() {
             <button
               type="button"
               onClick={handleEvaluate}
-              className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition-colors flex items-center gap-2"
+              className="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs shadow-xs transition-colors flex items-center gap-2"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>Evaluate Challenge</span>
             </button>
 
             {evalStatus === 'passed' && (
-              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>PASS</span>
               </span>
@@ -390,7 +390,7 @@ export default function Problems() {
                 <div className="flex items-start sm:items-center gap-3">
                   <div className="mt-0.5 sm:mt-0">
                     {isSolved ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                     ) : (
                       <div className="w-4 h-4 rounded-full border border-border" />
                     )}
@@ -417,7 +417,7 @@ export default function Problems() {
                     }}
                     className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
                       isCurrent
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-emerald-700 text-white'
                         : 'border border-border hover:bg-muted/40 text-foreground'
                     }`}
                   >

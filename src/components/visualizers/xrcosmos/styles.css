@@ -9,7 +9,7 @@
      to 3.51:1. Brand-coloured TEXT points at this token instead. Dark mode
      keeps it byte-identical to --xr-primary (#8b5cf6), so the dark rendering
      is untouched; only the light block below re-tunes it. */
-  --xr-primary-text: #8b5cf6;
+  --xr-primary-text: #a78bfa;
   /* Text-safe companions to the sibling brand hues (FS-65), added the same way
      --xr-primary-text was: the FILLS are not re-tuned (each is also a real
      background - `bg-[var(--xr-teal)]` carries `text-black`, the teal/rose
@@ -86,7 +86,7 @@ html:not(.dark) .xrcosmos-root,
   --xr-border: rgba(139, 92, 246, 0.28);
   --xr-border-subtle: rgba(0, 0, 0, 0.08);
   --xr-text: #0f172a;
-  --xr-muted: #64748b;
+  --xr-muted: #475569;
   --xr-bg-80: rgba(248, 250, 252, 0.8);
 
   /* As TEXT, #8b5cf6 measures 4.05:1 on --xr-bg, 3.87:1 on --xr-surface-2 and
@@ -133,7 +133,7 @@ html[data-theme='dark'] .xrcosmos-root,
   --xr-text: #f8fafc;
   --xr-muted: #8a91ad;
   /* Pinned so dark mode is byte-identical to --xr-primary (#8b5cf6). */
-  --xr-primary-text: #8b5cf6;
+  --xr-primary-text: #a78bfa;
   /* Same pin for the sibling hues: dark mode text is the original fill value,
      which already clears AA here (teal 7.01-8.04:1, rose 4.75-5.45:1, emerald
      6.88-7.88:1 across --xr-bg / --xr-surface / --xr-surface-2). */

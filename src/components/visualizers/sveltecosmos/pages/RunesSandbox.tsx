@@ -50,7 +50,7 @@ export function RunesSandbox() {
             onClick={() => setActiveRune(rune)}
             className={`px-4 py-2 rounded-lg text-xs font-mono transition-all ${
               activeRune === rune
-                ? 'bg-[var(--svelte-primary)] text-white shadow-[0_0_15px_rgba(255,62,0,0.3)]'
+                ? 'bg-[var(--svelte-primary-fill)] text-white shadow-[0_0_15px_rgba(255,62,0,0.3)]'
                 : 'border border-[var(--svelte-border-subtle)] bg-[var(--svelte-surface)] text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
             }`}
           >
@@ -133,7 +133,7 @@ export function RunesSandbox() {
                 />
                 <button
                   onClick={() => updateScore(+5)}
-                  className="px-4 py-2 rounded-lg bg-[var(--svelte-primary)] text-white text-xs font-mono hover:bg-[var(--svelte-primary-hover)]"
+                  className="px-4 py-2 rounded-lg bg-[var(--svelte-primary-fill)] text-white text-xs font-mono hover:bg-[var(--svelte-primary-fill-hover)]"
                 >
                   +5 pts
                 </button>

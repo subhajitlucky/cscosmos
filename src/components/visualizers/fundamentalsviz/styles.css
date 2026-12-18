@@ -174,13 +174,13 @@
 .it-btn-solid {
   border-color: var(--it-primary);
   background: var(--it-primary);
-  color: #fff;
+  color: var(--it-bg);
 }
 
 .it-btn-solid:hover {
   border-color: var(--it-primary-hover);
   background: var(--it-primary-hover);
-  color: #fff;
+  color: var(--it-bg);
 }
 
 .it-btn-quiet {

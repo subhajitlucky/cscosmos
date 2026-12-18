@@ -41,7 +41,7 @@ export function CheatSheet() {
       
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary)]">
+        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary-text)]">
           <Terminal className="h-3.5 w-3.5" />
           <span>Quick Reference Manual</span>
         </div>
@@ -70,7 +70,7 @@ export function CheatSheet() {
         {filteredSections.map((section, sIdx) => (
           <div key={sIdx} className="space-y-4">
             <h2 className="text-lg font-bold text-[var(--rust-text)] flex items-center border-b border-[var(--rust-border)] pb-2">
-              <span className="h-2 w-2 rounded-full bg-[var(--rust-primary)] mr-2" />
+              <span className="h-2 w-2 rounded-full bg-[var(--rust-primary-fill)] mr-2" />
               {section.title}
             </h2>
 
@@ -82,7 +82,7 @@ export function CheatSheet() {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono font-bold text-sm text-[var(--rust-primary)]">
+                      <span className="font-mono font-bold text-sm text-[var(--rust-primary-text)]">
                         {item.name}
                       </span>
                       <button

@@ -158,7 +158,7 @@ export function SceneAuthnVsAuthz({ step }: SceneProps) {
               onClick={() => setRole(r)}
               className={`px-3 py-1 rounded-lg capitalize transition ${
                 role === r
-                  ? 'bg-emerald-600 text-white font-bold'
+                  ? 'bg-emerald-700 text-white font-bold'
                   : 'bg-zinc-800 text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -276,7 +276,7 @@ export function ScenePasswordHashing({ step }: SceneProps) {
                 onClick={() => setAlgo(a)}
                 className={`py-1.5 px-2 rounded-lg uppercase font-bold text-center transition ${
                   algo === a
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-emerald-700 text-white'
                     : 'bg-zinc-800 text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -475,7 +475,7 @@ export function SceneCookiesVsTokens({ step }: SceneProps) {
           <button
             onClick={() => setStorageType('httponly')}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition ${
-              storageType === 'httponly' ? 'bg-emerald-600 text-white' : 'bg-zinc-800 text-zinc-400'
+              storageType === 'httponly' ? 'bg-emerald-700 text-white' : 'bg-zinc-800 text-zinc-400'
             }`}
           >
             HttpOnly Cookie
@@ -581,7 +581,7 @@ export function SceneTotpMfa({ step }: SceneProps) {
         </div>
         <button
           onClick={advanceWindow}
-          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] transition"
+          className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[10px] transition"
         >
           Advance 30s Window
         </button>
@@ -965,7 +965,7 @@ export function SceneRbac({ step }: SceneProps) {
               key={r}
               onClick={() => setRole(r)}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition ${
-                role === r ? 'bg-emerald-600 text-white' : 'bg-zinc-800 text-zinc-400'
+                role === r ? 'bg-emerald-700 text-white' : 'bg-zinc-800 text-zinc-400'
               }`}
             >
               {r}
@@ -1033,7 +1033,7 @@ export function SceneAbac({ step }: SceneProps) {
             <button
               key={n}
               onClick={() => setNetwork(n)}
-              className={`px-2 py-1 rounded capitalize ${network === n ? 'bg-emerald-600 text-white' : 'bg-zinc-800 text-zinc-400'}`}
+              className={`px-2 py-1 rounded capitalize ${network === n ? 'bg-emerald-700 text-white' : 'bg-zinc-800 text-zinc-400'}`}
             >
               {n}
             </button>
@@ -1094,7 +1094,7 @@ export function SceneIdorBola({ step }: SceneProps) {
         <button
           onClick={() => setScoped(!scoped)}
           className={`px-3 py-1 rounded-lg text-xs font-bold transition ${
-            scoped ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+            scoped ? 'bg-emerald-700 text-white' : 'bg-rose-600 text-white'
           }`}
         >
           {scoped ? 'Tenant Scoped (Secure)' : 'Naked ID Lookup (Vulnerable)'}

@@ -49,7 +49,7 @@ export function Topic({ chapterId }: { chapterId: string }) {
           >
             <ArrowLeft className="h-3 w-3" /> Contents
           </Link>
-          <span className="db-mono text-[9px]" style={{ color: 'var(--db-border-strong)' }}>/</span>
+          <span className="db-mono text-[9px]" style={{ color: 'var(--db-muted)' }}>/</span>
           <span className="db-mono text-[9px]" style={{ color: 'var(--db-primary)' }}>
             CH {String(chapter.number).padStart(2, '0')}
           </span>
@@ -80,7 +80,7 @@ export function Topic({ chapterId }: { chapterId: string }) {
               <span className="db-kicker" style={{ color: 'var(--db-primary)' }}>
                 {chapter.category}
               </span>
-              <span className="db-mono text-[9px]" style={{ color: 'var(--db-border-strong)' }}>/</span>
+              <span className="db-mono text-[9px]" style={{ color: 'var(--db-muted)' }}>/</span>
               <span className="db-mono text-[9px]" style={{ color: 'var(--db-muted)' }}>
                 {chapter.difficulty} · {chapter.estimatedMinutes} min
               </span>
@@ -182,7 +182,7 @@ export function Topic({ chapterId }: { chapterId: string }) {
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <p className="text-[13px] leading-relaxed">{step.action}</p>
-                    <ArrowRight className="hidden h-3.5 w-3.5 sm:mt-1 sm:block" style={{ color: 'var(--db-border-strong)' }} />
+                    <ArrowRight className="hidden h-3.5 w-3.5 sm:mt-1 sm:block" style={{ color: 'var(--db-muted)' }} />
                     <p className="text-[13px] leading-relaxed" style={{ color: 'var(--db-muted)' }}>{step.result}</p>
                   </div>
                 ))}

@@ -7,7 +7,7 @@ export const InternalNodeVisualizer = () => {
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ delay: 2, type: 'spring' }}
-        className="mb-8 p-4 bg-primary text-primary-foreground rounded-xl shadow-xl z-10"
+        className="mb-8 p-4 bg-blue-700 text-primary-foreground rounded-xl shadow-xl z-10"
       >
         <div className="text-[10px] font-mono font-bold">PARENT HASH</div>
         <div className="text-[8px] opacity-75">Hash(Left + Right)</div>

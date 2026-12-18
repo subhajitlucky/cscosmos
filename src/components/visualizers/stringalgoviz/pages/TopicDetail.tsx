@@ -67,7 +67,7 @@ export const TopicDetail: React.FC = () => {
           <div className="grid grid-cols-3 gap-4 w-full max-w-xl">
              {sample.split('').map((c, i) => (
                <div key={i} className="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center gap-4 shadow-sm">
-                  <div className="w-12 h-12 flex items-center justify-center bg-brand-500 text-white rounded-lg text-2xl font-bold">{c}</div>
+                  <div className="w-12 h-12 flex items-center justify-center bg-brand-700 text-white rounded-lg text-2xl font-bold">{c}</div>
                   <div className="flex flex-col items-center">
                     <span className="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Decimal</span>
                     <span className="text-lg font-mono font-bold">{c.charCodeAt(0)}</span>
@@ -108,8 +108,8 @@ export const TopicDetail: React.FC = () => {
             <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border-2 border-brand-500 shadow-sm flex flex-col items-center gap-4">
                <div className="text-xs font-bold text-brand-500 uppercase tracking-widest">UTF-16 (JavaScript/C#)</div>
                <div className="flex gap-2">
-                 <div className="px-3 py-2 bg-brand-500 text-white rounded font-mono text-xs shadow-inner">0xD83D</div>
-                 <div className="px-3 py-2 bg-brand-500 text-white rounded font-mono text-xs shadow-inner">0xDE80</div>
+                 <div className="px-3 py-2 bg-brand-700 text-white rounded font-mono text-xs shadow-inner">0xD83D</div>
+                 <div className="px-3 py-2 bg-brand-700 text-white rounded font-mono text-xs shadow-inner">0xDE80</div>
                </div>
                <p className="text-[10px] text-slate-500 text-center">Uses 2 or 4 bytes. Emojis use "Surrogate Pairs".</p>
             </div>
@@ -496,7 +496,7 @@ export const TopicDetail: React.FC = () => {
           <div className="flex flex-col items-center gap-8 w-full py-8">
             <div className="bg-slate-950 rounded-3xl p-12 relative overflow-hidden w-full max-w-2xl border-4 border-brand-500/20 shadow-2xl">
                <div className="flex items-center justify-center gap-16 relative z-10">
-                  <div className="w-12 h-12 rounded-full bg-brand-500 shadow-lg shadow-brand-500/50" />
+                  <div className="w-12 h-12 rounded-full bg-brand-700 shadow-lg shadow-brand-500/50" />
                   <div className="flex flex-col gap-12">
                     <div className="flex gap-12">
                        <div className="px-4 py-2 rounded-lg border-2 border-brand-400 bg-brand-900/40 text-white font-mono text-xs shadow-sm">BAN$</div>
@@ -532,7 +532,7 @@ export const TopicDetail: React.FC = () => {
                           {suffixes[i+1].split('').map((c, ci) => <span key={ci} className={ci < 1 ? "text-brand-500 font-bold bg-brand-50 px-0.5 rounded" : "opacity-40"}>{c}</span>)}
                         </div>
                       </div>
-                      <div className="bg-brand-500 text-white w-12 h-12 rounded-full flex flex-col items-center justify-center shadow-lg">
+                      <div className="bg-brand-700 text-white w-12 h-12 rounded-full flex flex-col items-center justify-center shadow-lg">
                         <span className="text-[8px] font-bold uppercase">LCP</span>
                         <span className="text-xl font-bold">{i === 0 ? 1 : 3}</span>
                       </div>
@@ -580,7 +580,7 @@ export const TopicDetail: React.FC = () => {
         const trieResult = trieInsert(trieWords);
         const renderNode = (node: TrieNode): React.ReactNode => (
           <div className="flex flex-col items-center gap-4" key={node.id}>
-            <div className={`w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all duration-300 ${node.id === 'root' ? 'bg-slate-900 text-white border-slate-800' : (node.isEndOfWord ? 'bg-brand-500 text-white border-brand-600 shadow-lg' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-sm')}`}>
+            <div className={`w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all duration-300 ${node.id === 'root' ? 'bg-slate-900 text-white border-slate-800' : (node.isEndOfWord ? 'bg-brand-700 text-white border-brand-600 shadow-lg' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-sm')}`}>
               {node.char || 'R'}
             </div>
             {Object.keys(node.children).length > 0 && (
@@ -613,10 +613,10 @@ export const TopicDetail: React.FC = () => {
             <div className="flex items-center gap-12">
                <div className="flex flex-col items-center gap-4">
                   <div className="w-36 h-24 bg-slate-50 dark:bg-slate-900 rounded-2xl border-4 border-slate-100 dark:border-slate-800 border-dashed flex items-center justify-center text-slate-400 font-bold text-sm text-center px-4 shadow-inner">UNCOMPRESSED<br />(100%)</div>
-                  <div className="h-12 w-0.5 bg-brand-500 animate-pulse relative">
+                  <div className="h-12 w-0.5 bg-brand-700 animate-pulse relative">
                     <ChevronRight size={16} className="rotate-90 absolute -bottom-4 -left-2 text-brand-500" />
                   </div>
-                  <div className="w-28 h-12 bg-brand-500 rounded-xl flex items-center justify-center text-white font-bold shadow-xl shadow-brand-500/30">30% SIZE</div>
+                  <div className="w-28 h-12 bg-brand-700 rounded-xl flex items-center justify-center text-white font-bold shadow-xl shadow-brand-500/30">30% SIZE</div>
                </div>
                <div className="flex flex-col gap-4">
                   <div className="flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm hover:translate-x-2 transition-transform">
@@ -712,13 +712,13 @@ export const TopicDetail: React.FC = () => {
                     <span className="text-slate-300">grep --color=always "KMP" performance.log</span>
                   </div>
                   <div className="text-slate-500 pl-4 py-4 border-l-4 border-brand-500/30 leading-loose space-y-2">
-                    <div>[INFO] Initializing search with <span className="bg-brand-500 text-white px-1 rounded font-bold">KMP</span> engine...</div>
+                    <div>[INFO] Initializing search with <span className="bg-brand-700 text-white px-1 rounded font-bold">KMP</span> engine...</div>
                     <div>[DEBUG] Optimization: skip backtracking in linear time.</div>
-                    <div>[SUCCESS] Pattern <span className="bg-brand-500 text-white px-1 rounded font-bold">KMP</span> found in 4.2ms.</div>
+                    <div>[SUCCESS] Pattern <span className="bg-brand-700 text-white px-1 rounded font-bold">KMP</span> found in 4.2ms.</div>
                   </div>
                   <div className="flex gap-2 animate-pulse">
                     <span className="text-emerald-500 font-bold">$</span>
-                    <div className="w-2 h-5 bg-brand-500 shadow-lg shadow-brand-500/50" />
+                    <div className="w-2 h-5 bg-brand-700 shadow-lg shadow-brand-500/50" />
                   </div>
                </div>
             </div>
@@ -1053,7 +1053,7 @@ export const TopicDetail: React.FC = () => {
           {nextTopic && (
             <Link 
               to={nextTopic.path}
-              className="flex items-center gap-2 px-3 py-1.5 bg-brand-500 hover:bg-brand-600 text-white rounded-lg transition-colors font-bold text-xs shadow-md shadow-brand-500/20"
+              className="flex items-center gap-2 px-3 py-1.5 bg-brand-700 hover:bg-brand-800 text-white rounded-lg transition-colors font-bold text-xs shadow-md shadow-brand-500/20"
             >
               Next Topic <ChevronRight size={16} />
             </Link>
@@ -1095,7 +1095,7 @@ export const TopicDetail: React.FC = () => {
 
       <section className="mb-16 overflow-x-hidden">
         <h2 className="text-xl font-bold mb-6 flex items-center gap-3 text-slate-800 dark:text-slate-100">
-          <div className="w-7 h-7 bg-brand-500 rounded-lg flex items-center justify-center text-white"><Cpu size={16} /></div>
+          <div className="w-7 h-7 bg-brand-700 rounded-lg flex items-center justify-center text-white"><Cpu size={16} /></div>
           Interactive Visualization
         </h2>
         <div className="bg-slate-50 dark:bg-slate-950/50 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-inner overflow-x-auto custom-scrollbar">
@@ -1168,7 +1168,7 @@ export const TopicDetail: React.FC = () => {
               <span className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-slate-100 group-hover:text-brand-500 transition-all text-center">
                 {nextTopic.title}
               </span>
-              <div className="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center text-white shadow-xl shadow-brand-500/20 group-hover:scale-110 transition-all duration-300">
+              <div className="w-12 h-12 bg-brand-700 rounded-full flex items-center justify-center text-white shadow-xl shadow-brand-500/20 group-hover:scale-110 transition-all duration-300">
                 <ChevronRight size={24} strokeWidth={3} />
               </div>
             </Link>

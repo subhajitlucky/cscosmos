@@ -21,7 +21,7 @@ function Home() {
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full border border-emerald-500/20 text-xs font-bold uppercase tracking-widest"
+            className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 rounded-full border border-emerald-500/20 text-xs font-bold uppercase tracking-widest"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Visual Git Learning
@@ -41,7 +41,7 @@ function Home() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Link
               to="/playground"
-              className="px-8 py-3 bg-emerald-500 text-white rounded-xl font-bold text-sm hover:bg-emerald-600 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
+              className="px-8 py-3 bg-emerald-700 text-white rounded-xl font-bold text-sm hover:bg-emerald-800 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
             >
               <Terminal className="w-4 h-4" />
               Open Playground
@@ -128,7 +128,7 @@ function Home() {
                 </div>
                 <div className="text-sm">
                   <p className="text-white font-bold">Join 10,000+ developers</p>
-                  <p className="text-slate-500">learning Git visually</p>
+                  <p className="text-slate-400">learning Git visually</p>
                 </div>
               </div>
             </div>

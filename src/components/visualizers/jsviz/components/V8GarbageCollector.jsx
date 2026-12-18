@@ -52,11 +52,11 @@ export function V8GarbageCollector() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8 font-sans">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <Trash2 className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-emerald-300">
               V8 Engine Memory Management
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -85,7 +85,7 @@ export function V8GarbageCollector() {
           >
             <div className="flex items-center justify-between">
               <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full ${
-                obj.isRoot ? 'bg-blue-500/20 text-blue-600 dark:text-blue-400' : 'bg-slate-500/10 text-muted-foreground'
+                obj.isRoot ? 'bg-blue-500/20 text-blue-800 dark:text-blue-300' : 'bg-slate-500/10 text-muted-foreground'
               }`}>
                 {obj.isRoot ? 'GC Root' : `${obj.generation} Gen`}
               </span>
@@ -114,7 +114,7 @@ export function V8GarbageCollector() {
         <button
           onClick={runTriColorGC}
           disabled={stage === 'swept'}
-          className="px-6 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-2"
+          className="px-6 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-2"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
           <span>Run Tri-Color Mark &amp; Sweep</span>

@@ -157,7 +157,7 @@ export default function App($$payload, $$props) {
               <button
                 onClick={() => setMode('client')}
                 className={`px-2.5 py-1 rounded text-[10px] font-mono transition-colors ${
-                  mode === 'client' ? 'bg-[var(--svelte-primary)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
+                  mode === 'client' ? 'bg-[var(--svelte-primary-fill)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
                 }`}
               >
                 Client DOM
@@ -165,7 +165,7 @@ export default function App($$payload, $$props) {
               <button
                 onClick={() => setMode('ssr')}
                 className={`px-2.5 py-1 rounded text-[10px] font-mono transition-colors ${
-                  mode === 'ssr' ? 'bg-[var(--svelte-primary)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
+                  mode === 'ssr' ? 'bg-[var(--svelte-primary-fill)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
                 }`}
               >
                 SSR String
@@ -173,7 +173,7 @@ export default function App($$payload, $$props) {
               <button
                 onClick={() => setMode('ast')}
                 className={`px-2.5 py-1 rounded text-[10px] font-mono transition-colors ${
-                  mode === 'ast' ? 'bg-[var(--svelte-primary)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
+                  mode === 'ast' ? 'bg-[var(--svelte-primary-fill)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
                 }`}
               >
                 AST JSON

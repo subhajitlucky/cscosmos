@@ -56,7 +56,7 @@ export function Problems() {
       {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--rust-border)] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--rust-primary-light)] text-[var(--rust-primary)] border border-[var(--rust-primary-border)] mb-3">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] border border-[var(--rust-primary-border)] mb-3">
             <Code2 className="w-3.5 h-3.5" />
             <span>100 LeetCode-Style Challenges</span>
           </div>
@@ -102,7 +102,7 @@ export function Problems() {
                 onClick={() => setSelectedDifficulty(diff)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                   selectedDifficulty === diff
-                    ? 'bg-[var(--rust-primary)] text-white shadow-sm'
+                    ? 'bg-[var(--rust-primary-fill)] text-white shadow-sm'
                     : 'text-[var(--rust-muted)] hover:text-[var(--rust-text)]'
                 }`}
               >
@@ -120,7 +120,7 @@ export function Problems() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all border ${
                 selectedCategory === cat
-                  ? 'border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] text-[var(--rust-primary)] font-semibold'
+                  ? 'border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] font-semibold'
                   : 'border-[var(--rust-border)] bg-[var(--rust-surface)] text-[var(--rust-muted)] hover:text-[var(--rust-text)] hover:border-[var(--rust-border-subtle)]'
               }`}
             >
@@ -141,7 +141,7 @@ export function Problems() {
             <div className="space-y-2.5">
               {/* Card Top: Number + Badges */}
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-[var(--rust-primary)] bg-[var(--rust-primary-light)] px-2 py-0.5 rounded-md border border-[var(--rust-primary-border)]">
+                <span className="text-xs font-mono font-bold text-[var(--rust-primary-text)] bg-[var(--rust-primary-light)] px-2 py-0.5 rounded-md border border-[var(--rust-primary-border)]">
                   #{String(problem.number).padStart(3, '0')}
                 </span>
                 
@@ -156,7 +156,7 @@ export function Problems() {
               </div>
 
               {/* Title */}
-              <h3 className="text-sm font-bold text-[var(--rust-text)] group-hover:text-[var(--rust-primary)] transition-colors leading-snug">
+              <h3 className="text-sm font-bold text-[var(--rust-text)] group-hover:text-[var(--rust-primary-text)] transition-colors leading-snug">
                 {problem.title}
               </h3>
             </div>
@@ -167,7 +167,7 @@ export function Problems() {
                 {problem.category}
               </span>
 
-              <span className="inline-flex items-center gap-1 text-[var(--rust-primary)] group-hover:translate-x-0.5 transition-transform text-xs">
+              <span className="inline-flex items-center gap-1 text-[var(--rust-primary-text)] group-hover:translate-x-0.5 transition-transform text-xs">
                 <span>View Problem</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </span>
@@ -187,7 +187,7 @@ export function Problems() {
               setSelectedCategory('All');
               setSelectedDifficulty('All');
             }}
-            className="text-xs text-[var(--rust-primary)] font-semibold hover:underline"
+            className="text-xs text-[var(--rust-primary-text)] font-semibold hover:underline"
           >
             Reset Filters
           </button>

@@ -24,7 +24,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="space-y-6 max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <Database className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <Database className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
           <span>Document engine architecture &amp; visualizers</span>
         </div>
 
@@ -40,7 +40,7 @@ export default function Home() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/mongocosmos/concepts"
-            className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors shadow-xs flex items-center gap-2"
+            className="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition-colors shadow-xs flex items-center gap-2"
           >
             <BookOpen className="w-4 h-4" />
             <span>Explore {MONGO_TOPICS.length} Concepts</span>
@@ -68,7 +68,7 @@ export default function Home() {
             <div className="text-xs text-muted-foreground font-medium">Interactive labs</div>
           </div>
           <div className="p-3.5 rounded-xl border border-border bg-card text-left">
-            <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">16 MB</div>
+            <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-700 dark:text-emerald-400">16 MB</div>
             <div className="text-xs text-muted-foreground font-medium">Max BSON limit</div>
           </div>
           <div className="p-3.5 rounded-xl border border-border bg-card text-left">
@@ -137,7 +137,7 @@ export default function Home() {
           </div>
           <Link
             href="/mongocosmos/cheatsheet"
-            className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+            className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
           >
             <span>View Cheatsheet</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -160,7 +160,7 @@ export default function Home() {
             href="/mongocosmos/agg-lab"
             className="p-4 rounded-xl border border-border bg-card hover:border-foreground/40 transition-colors space-y-2 group"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <Layers className="w-4 h-4" />
             </div>
             <h4 className="text-sm font-bold text-foreground group-hover:underline">Aggregation Pipeline</h4>

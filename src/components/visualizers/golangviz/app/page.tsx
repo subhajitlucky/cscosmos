@@ -62,7 +62,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-3">
             <a
               href="/golangviz/playground"
-              className="rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white !text-white shadow-md transition hover:-translate-y-0.5"
+              className="rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white !text-white shadow-md transition hover:-translate-y-0.5"
               aria-label="Open playground"
             >
               Open playground

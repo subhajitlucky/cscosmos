@@ -27,7 +27,7 @@ export default function CheatSheet() {
   return (
     <div className="space-y-8 pb-20 max-w-6xl mx-auto px-4 sm:px-6 pt-10">
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 text-xs font-bold uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-800 dark:text-sky-300 text-xs font-bold uppercase tracking-widest">
           <Bookmark className="w-3.5 h-3.5" /> Production Operations Vault
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
@@ -73,8 +73,8 @@ export default function CheatSheet() {
                         >
                           {copiedId === uniqueId ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-emerald-500" />
-                              <span className="text-[11px] text-emerald-500 font-bold">Copied</span>
+                              <Check className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
+                              <span className="text-[11px] text-emerald-800 dark:text-emerald-400 font-bold">Copied</span>
                             </>
                           ) : (
                             <>

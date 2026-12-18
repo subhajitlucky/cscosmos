@@ -42,11 +42,11 @@ export function CgroupsV2Visualizer() {
     <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
             <Cpu className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-600 dark:text-sky-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
               Linux Resource Enforcement
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -57,8 +57,8 @@ export function CgroupsV2Visualizer() {
 
         <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold ${
           status === 'oom-killed'
-            ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
-            : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+            ? 'bg-rose-500/20 text-rose-800 dark:text-rose-300'
+            : 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300'
         }`}>
           {status === 'oom-killed' ? 'EXIT CODE 137 (OOMKILLED)' : 'CONTAINER RUNNING'}
         </span>
@@ -97,7 +97,7 @@ export function CgroupsV2Visualizer() {
             <span className="font-bold text-sm text-foreground flex items-center gap-2">
               <Cpu className="w-4 h-4 text-purple-500" /> cpu.max (CFS Quota: 0.5 CPU)
             </span>
-            <span className={`text-xs font-mono font-bold ${cpuThrottled ? 'text-amber-500' : 'text-emerald-500'}`}>
+            <span className={`text-xs font-mono font-bold ${cpuThrottled ? 'text-amber-500' : 'text-emerald-800 dark:text-emerald-400'}`}>
               {cpuThrottled ? 'THROTTLED (50ms wait)' : '100% RESPONSIVE'}
             </span>
           </div>
@@ -118,7 +118,7 @@ export function CgroupsV2Visualizer() {
         <button
           onClick={handleLeakMemory}
           disabled={status === 'oom-killed'}
-          className="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-5 py-2.5 rounded-2xl bg-rose-700 hover:bg-rose-800 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <Skull className="w-4 h-4" />
           <span>Allocate +180MB (Trigger OOM Killer)</span>

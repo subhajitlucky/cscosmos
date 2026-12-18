@@ -130,7 +130,7 @@ export default function Problems() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
             <CheckSquare className="w-3.5 h-3.5" /> Hands-On Challenges
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
@@ -204,7 +204,7 @@ export default function Problems() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                 selectedCategory === cat.id
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-emerald-700 text-white shadow-xs'
                   : 'bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted'
               }`}
             >
@@ -273,7 +273,7 @@ export default function Problems() {
         <div className="lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-sm space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/80 pb-4">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-bold">
+              <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold">
                 Problem #{activeProblem.id}
               </span>
               <span className="text-xs text-muted-foreground font-mono">
@@ -282,7 +282,7 @@ export default function Problems() {
             </div>
 
             {currentAnswer?.isCorrect && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 className="w-4 h-4" /> Solved
               </span>
             )}
@@ -347,7 +347,7 @@ export default function Problems() {
               <button
                 onClick={handleVerify}
                 disabled={selectedOption === null || currentAnswer?.isCorrect}
-                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm"
+                className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm"
               >
                 {currentAnswer?.isCorrect ? 'Verified' : 'Check Answer'}
               </button>

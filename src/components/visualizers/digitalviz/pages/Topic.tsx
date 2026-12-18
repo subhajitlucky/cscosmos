@@ -265,7 +265,7 @@ export function Topic({ chapterId }: { chapterId: string }) {
             type="button"
             disabled={Object.keys(answers).length < lesson.quiz.length}
             onClick={() => setSubmitted(true)}
-            className="rounded-lg px-4 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="rounded-lg px-4 py-2 text-xs font-bold text-white dark:text-slate-950 transition-opacity hover:opacity-90 disabled:opacity-40"
             style={{ backgroundColor: 'var(--dl-primary)' }}
           >
             Check answers ({Object.keys(answers).length}/{lesson.quiz.length})
@@ -282,7 +282,7 @@ export function Topic({ chapterId }: { chapterId: string }) {
           <button
             type="button"
             onClick={completeAndContinue}
-            className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold text-white dark:text-slate-950 transition-opacity hover:opacity-90"
             style={{ backgroundColor: 'var(--dl-primary)' }}
           >
             <CheckCircle2 className="h-4 w-4" />

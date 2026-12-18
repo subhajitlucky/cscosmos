@@ -11,9 +11,9 @@ export const Footer = () => {
               <div className="p-2 bg-zinc-950 dark:bg-zinc-800 border border-zinc-200/10 rounded-xl group-hover:scale-105 transition-transform">
                 <Network className="h-5 w-5 text-white dark:text-zinc-100" />
               </div>
-              <span className="font-bold text-lg tracking-tight">LoadBalancer<span className="text-zinc-400 font-medium">.lab</span></span>
+              <span className="font-bold text-lg tracking-tight">LoadBalancer<span className="text-zinc-600 dark:text-zinc-400 font-medium">.lab</span></span>
             </Link>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-sm leading-relaxed font-medium">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-sm leading-relaxed font-medium">
               An open-source research environment for traffic engineering and distributed systems analysis.
               Designed for educational clarity and technical accuracy.
             </p>
@@ -29,7 +29,7 @@ export const Footer = () => {
 
           <div className="md:col-span-2 space-y-6">
             <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-zinc-900 dark:text-zinc-100">Resources</h4>
-            <ul className="space-y-3 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <ul className="space-y-3 text-xs font-medium text-zinc-600 dark:text-zinc-400">
               <li><Link to="/concepts" className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">Documentation</Link></li>
               <li><Link to="/lab" className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">Simulation Lab</Link></li>
               <li><Link to="/" className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">Architecture</Link></li>
@@ -38,7 +38,7 @@ export const Footer = () => {
 
           <div className="md:col-span-2 space-y-6">
             <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-zinc-900 dark:text-zinc-100">Community</h4>
-            <ul className="space-y-3 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <ul className="space-y-3 text-xs font-medium text-zinc-600 dark:text-zinc-400">
               <li><a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">GitHub</a></li>
               <li><a href="/topics" className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">CSCosmos Topics</a></li>
               <li><a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">Contribute</a></li>
@@ -57,7 +57,7 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-bold uppercase tracking-widest text-zinc-400">
+        <div className="mt-16 pt-8 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
           <p>© {new Date().getFullYear()} LOADBALANCER LAB. Built by Gemini 3 Flash. MIT LICENSE.</p>
           <div className="flex gap-6">
             <a href="/topics" className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors">Back to CSCosmos</a>

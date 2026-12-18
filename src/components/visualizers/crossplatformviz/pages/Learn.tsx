@@ -43,7 +43,7 @@ export function Learn() {
     <div className="max-w-7xl mx-auto px-6 py-12 space-y-16">
       {/* Header */}
       <div className="space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--cp-border)] bg-[var(--cp-surface-2)] text-[var(--cp-primary)] text-xs font-mono font-medium">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--cp-border)] bg-[var(--cp-surface-2)] text-[var(--cp-primary-text)] text-xs font-mono font-medium">
           <BookOpen className="w-3.5 h-3.5" /> 14-Topic Progressive Curriculum Map
         </div>
 
@@ -133,7 +133,7 @@ export function Learn() {
                 setSelectedGroup('all');
                 setSelectedDifficulty('all');
               }}
-              className="text-xs text-[var(--cp-primary)] font-bold hover:underline"
+              className="text-xs text-[var(--cp-primary-text)] font-bold hover:underline"
             >
               Reset all filters
             </button>
@@ -144,7 +144,7 @@ export function Learn() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--cp-border)] pb-4 gap-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold text-[var(--cp-primary)]">
+                    <span className="font-mono text-xs font-bold text-[var(--cp-primary-text)]">
                       STAGE_0{groupIdx + 1}
                     </span>
                     <h2 className="font-display text-2xl font-bold text-[var(--cp-text)]">
@@ -170,13 +170,13 @@ export function Learn() {
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono text-[var(--cp-primary)] font-bold uppercase tracking-wider">
+                        <span className="text-[10px] font-mono text-[var(--cp-primary-text)] font-bold uppercase tracking-wider">
                           {topic.kicker}
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-[var(--cp-muted)] group-hover:text-[var(--cp-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        <ArrowUpRight className="w-4 h-4 text-[var(--cp-muted)] group-hover:text-[var(--cp-primary-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
 
-                      <h3 className="font-display font-bold text-base text-[var(--cp-text)] group-hover:text-[var(--cp-primary)] transition-colors">
+                      <h3 className="font-display font-bold text-base text-[var(--cp-text)] group-hover:text-[var(--cp-primary-text)] transition-colors">
                         {topic.title}
                       </h3>
 
@@ -189,7 +189,7 @@ export function Learn() {
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[var(--cp-border)] text-[var(--cp-muted)]">
                         {topic.difficulty}
                       </span>
-                      <span className="text-[10px] font-mono text-[var(--cp-primary)] font-bold flex items-center gap-1">
+                      <span className="text-[10px] font-mono text-[var(--cp-primary-text)] font-bold flex items-center gap-1">
                         Read Topic &rarr;
                       </span>
                     </div>

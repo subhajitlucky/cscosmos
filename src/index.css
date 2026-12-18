@@ -194,8 +194,8 @@
     --primary-glow: rgba(37, 99, 235, 0.15);
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 215.4 16.3% 46.9%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 215.4 16.3% 40%;
+    --muted-foreground: 215.4 16.3% 38%;
     --accent: 221.2 83.2% 53.3%;
     --accent-foreground: 0 0% 100%;
     --accent-glow: rgba(37, 99, 235, 0.1);
@@ -231,7 +231,7 @@
     --secondary: 222.2 47.4% 13%;
     --secondary-foreground: 210 40% 98%;
     --muted: 215 20.2% 65.1%;
-    --muted-foreground: 215 16.3% 50%;
+    --muted-foreground: 215 20.2% 68%;
     --accent: 217.2 91.2% 59.8%;
     --accent-foreground: 0 0% 100%;
     --accent-glow: rgba(59, 130, 246, 0.2);
@@ -242,6 +242,7 @@
     --input: 222.2 47.4% 15%;
     --ring: 217.2 91.2% 59.8%;
     --grid-color: rgba(255, 255, 255, 0.04);
+    color: #f8fafc !important;
     background-color: #0b0f19 !important;
     background-image:
       radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0, transparent 50%),

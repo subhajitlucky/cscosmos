@@ -49,7 +49,7 @@ export function Concepts() {
       
       {/* Header */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3.5 py-1 text-xs font-semibold text-[var(--rust-primary)]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3.5 py-1 text-xs font-semibold text-[var(--rust-primary-text)]">
           <BookOpen className="h-3.5 w-3.5" />
           <span>Curated Blueprint • 100 Concepts</span>
         </div>
@@ -113,7 +113,7 @@ export function Concepts() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all flex items-center gap-1.5 ${
                   isSelected
-                    ? 'bg-[var(--rust-primary)] text-white shadow-sm'
+                    ? 'bg-[var(--rust-primary-fill)] text-white shadow-sm'
                     : 'bg-[var(--rust-surface)] text-[var(--rust-muted)] hover:text-[var(--rust-text)] hover:bg-[var(--rust-surface-2)] border border-[var(--rust-border)]'
                 }`}
               >
@@ -156,7 +156,7 @@ export function Concepts() {
                 {/* Card Top: Number + Status Tag */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[var(--rust-primary)]">
+                    <span className="font-mono text-xs font-bold text-[var(--rust-primary-text)]">
                       #{String(concept.number).padStart(3, '0')}
                     </span>
                     <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--rust-surface-2)] text-[var(--rust-muted)] border border-[var(--rust-border)]">
@@ -180,7 +180,7 @@ export function Concepts() {
                 {/* Title */}
                 <h3 className={`text-base font-bold transition-colors ${
                   isLive 
-                    ? 'text-[var(--rust-text)] group-hover:text-[var(--rust-primary)]' 
+                    ? 'text-[var(--rust-text)] group-hover:text-[var(--rust-primary-text)]'
                     : 'text-[var(--rust-text)]/90'
                 }`}>
                   {concept.title}
@@ -194,7 +194,7 @@ export function Concepts() {
                 </span>
                 
                 {isLive ? (
-                  <span className="text-[var(--rust-primary)] flex items-center gap-1">
+                  <span className="text-[var(--rust-primary-text)] flex items-center gap-1">
                     Read Lesson <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 ) : (
@@ -215,7 +215,7 @@ export function Concepts() {
           <p className="text-xs text-[var(--rust-muted)]">Try adjusting your search query or selecting a different category.</p>
           <button
             onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
-            className="text-xs font-bold text-[var(--rust-primary)] hover:underline"
+            className="text-xs font-bold text-[var(--rust-primary-text)] hover:underline"
           >
             Reset all filters
           </button>

@@ -32,7 +32,7 @@ export default function Home() {
     <div className="space-y-16 pb-24 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       <section className="space-y-6 max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <Zap className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+          <Zap className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
           <span>In-memory data structure engine &amp; visualizers</span>
         </div>
 
@@ -76,7 +76,7 @@ export default function Home() {
             <div className="text-xs text-muted-foreground font-medium">Interactive labs</div>
           </div>
           <div className="p-3.5 rounded-xl border border-border bg-card text-left">
-            <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-foreground text-rose-600 dark:text-rose-400">
+            <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-foreground text-rose-700 dark:text-rose-400">
               {REDIS_PROBLEMS.length}
             </div>
             <div className="text-xs text-muted-foreground font-medium">Command challenges</div>
@@ -148,7 +148,7 @@ export default function Home() {
           </div>
           <Link
             href="/redisviz/cheatsheet"
-            className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1"
+            className="text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline flex items-center gap-1"
           >
             <span>View Cheatsheet</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -160,7 +160,7 @@ export default function Home() {
             href="/redisviz/structure-lab"
             className="p-4 rounded-xl border border-border bg-card hover:border-foreground/40 transition-colors space-y-2 group"
           >
-            <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-700 dark:text-rose-400 flex items-center justify-center font-bold">
               <Layers className="w-4 h-4" />
             </div>
             <h4 className="text-sm font-bold text-foreground group-hover:underline">Structure Anatomy Lab</h4>
@@ -209,7 +209,7 @@ export default function Home() {
                         href={`/redisviz/concepts/${t.id}`}
                         className="flex items-baseline gap-2 text-sm text-foreground/90 hover:text-foreground hover:underline"
                       >
-                        <span className="font-mono text-[11px] text-rose-600 dark:text-rose-400 shrink-0">
+                        <span className="font-mono text-[11px] text-rose-700 dark:text-rose-400 shrink-0">
                           {t.topicNumber.toString().padStart(2, '0')}
                         </span>
                         <span>{t.title}</span>

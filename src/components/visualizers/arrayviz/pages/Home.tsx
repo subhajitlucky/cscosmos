@@ -19,11 +19,11 @@ export default function Home() {
     <div className="space-y-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       {/* Hero Section */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
           <Sparkles className="w-3.5 h-3.5" /> Hardware Memory &amp; String Algorithms Visualizer
         </div>
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground">
-          Master <span className="text-emerald-600 dark:text-emerald-400">Array Memory &amp; Strings</span>.
+          Master <span className="text-emerald-800 dark:text-emerald-400">Array Memory &amp; Strings</span>.
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
           Interactive visualizers for physical contiguous RAM pointer arithmetic, 64-byte CPU cache lines, dynamic geometric doubling, sliding window two-pointers, Dutch National Flag 3-way partitioning, Monotonic stacks, KMP LPS pattern search, Rabin-Karp rolling hashes, and Manacher&apos;s O(N) palindromes.
@@ -31,7 +31,7 @@ export default function Home() {
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <Link
             href="/arrayviz/concepts"
-            className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-emerald-500/25 flex items-center gap-2"
+            className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-emerald-500/25 flex items-center gap-2"
           >
             <BookOpen className="w-4 h-4" /> Explore 20 Concepts
           </Link>
@@ -80,7 +80,7 @@ export default function Home() {
           href="/arrayviz/concepts"
           className="p-6 rounded-3xl bg-card border border-border/80 hover:border-emerald-500/50 hover:shadow-lg transition-all space-y-3 group"
         >
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 flex items-center justify-center font-bold">
             <BookOpen className="w-5 h-5" />
           </div>
           <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-500 transition-colors">
@@ -95,7 +95,7 @@ export default function Home() {
           href="/arrayviz/cache-lab"
           className="p-6 rounded-3xl bg-card border border-border/80 hover:border-emerald-500/50 hover:shadow-lg transition-all space-y-3 group"
         >
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 flex items-center justify-center font-bold">
             <Cpu className="w-5 h-5" />
           </div>
           <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-500 transition-colors">
@@ -110,7 +110,7 @@ export default function Home() {
           href="/arrayviz/flashcards"
           className="p-6 rounded-3xl bg-card border border-border/80 hover:border-emerald-500/50 hover:shadow-lg transition-all space-y-3 group"
         >
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 flex items-center justify-center font-bold">
             <HelpCircle className="w-5 h-5" />
           </div>
           <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-500 transition-colors">

@@ -71,7 +71,7 @@ export function Lab() {
               }}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="db-mono text-[9px] font-bold" style={{ color: isActive ? 'var(--db-primary)' : 'var(--db-border-strong)' }}>
+                <span className="db-mono text-[9px] font-bold" style={{ color: isActive ? 'var(--db-primary)' : 'var(--db-muted)' }}>
                   INSTRUMENT {String(index + 1).padStart(2, '0')}
                 </span>
                 <ArrowRight className="h-3.5 w-3.5" style={{ color: isActive ? 'var(--db-primary)' : 'var(--db-muted)' }} />

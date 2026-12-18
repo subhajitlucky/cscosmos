@@ -101,7 +101,7 @@ export function Pitfalls() {
                   <p className="text-xs text-[var(--rust-muted)]">{pitfall.summary}</p>
                 </div>
 
-                <span className="text-xs font-mono text-[var(--rust-primary)] ml-4 shrink-0 font-semibold">
+                <span className="text-xs font-mono text-[var(--rust-primary-text)] ml-4 shrink-0 font-semibold">
                   {isExpanded ? 'Collapse' : 'Inspect Fix'}
                 </span>
               </button>
@@ -153,7 +153,7 @@ export function Pitfalls() {
                     <div className="font-bold text-[var(--rust-text)]">Why rustc rejected this:</div>
                     <p className="text-[var(--rust-muted)] leading-relaxed">{pitfall.explanation}</p>
                     
-                    <div className="pt-2 border-t border-[var(--rust-border-subtle)] text-[var(--rust-primary)] flex items-start space-x-1.5">
+                    <div className="pt-2 border-t border-[var(--rust-border-subtle)] text-[var(--rust-primary-text)] flex items-start space-x-1.5">
                       <Sparkles className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                       <div>
                         <span className="font-bold">Mental Model Rule: </span>

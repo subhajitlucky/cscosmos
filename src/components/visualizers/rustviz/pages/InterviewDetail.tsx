@@ -82,7 +82,7 @@ export function InterviewDetail({ slug }: { slug: string }) {
       {/* Main Question Header */}
       <div className="space-y-4">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-mono font-bold text-[var(--rust-primary)] bg-[var(--rust-primary-light)] px-2.5 py-0.5 rounded-md border border-[var(--rust-primary-border)]">
+          <span className="text-xs font-mono font-bold text-[var(--rust-primary-text)] bg-[var(--rust-primary-light)] px-2.5 py-0.5 rounded-md border border-[var(--rust-primary-border)]">
             Question #{String(question.number).padStart(3, '0')}
           </span>
           <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${difficultyColors[question.difficulty]}`}>
@@ -121,7 +121,7 @@ export function InterviewDetail({ slug }: { slug: string }) {
         
         {/* Section 1: Why Interviewers Ask This */}
         <div className="p-6 rounded-2xl border border-[var(--rust-border)] bg-[var(--rust-surface)] space-y-3">
-          <div className="flex items-center gap-2 text-[var(--rust-primary)]">
+          <div className="flex items-center gap-2 text-[var(--rust-primary-text)]">
             <Lightbulb className="w-4 h-4" />
             <h2 className="text-sm font-bold uppercase tracking-wider">
               1. What The Interviewer Is Evaluating
@@ -134,7 +134,7 @@ export function InterviewDetail({ slug }: { slug: string }) {
 
         {/* Section 2: Step-by-Step Ultra Simplest Breakdown */}
         <div className="p-6 rounded-2xl border border-[var(--rust-border)] bg-[var(--rust-surface)] space-y-4">
-          <div className="flex items-center gap-2 text-[var(--rust-primary)]">
+          <div className="flex items-center gap-2 text-[var(--rust-primary-text)]">
             <Layers className="w-4 h-4" />
             <h2 className="text-sm font-bold uppercase tracking-wider">
               2. Step-by-Step Clear Breakdown
@@ -143,7 +143,7 @@ export function InterviewDetail({ slug }: { slug: string }) {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
             <div className="p-3.5 rounded-xl border border-[var(--rust-border-subtle)] bg-[var(--rust-surface-2)] space-y-1.5">
-              <span className="text-[10px] font-mono font-bold text-[var(--rust-primary)] uppercase">
+              <span className="text-[10px] font-mono font-bold text-[var(--rust-primary-text)] uppercase">
                 Step 1: The Core Law
               </span>
               <h4 className="text-xs font-bold text-[var(--rust-text)]">Mental Invariant</h4>
@@ -153,7 +153,7 @@ export function InterviewDetail({ slug }: { slug: string }) {
             </div>
 
             <div className="p-3.5 rounded-xl border border-[var(--rust-border-subtle)] bg-[var(--rust-surface-2)] space-y-1.5">
-              <span className="text-[10px] font-mono font-bold text-[var(--rust-primary)] uppercase">
+              <span className="text-[10px] font-mono font-bold text-[var(--rust-primary-text)] uppercase">
                 Step 2: Hardware Level
               </span>
               <h4 className="text-xs font-bold text-[var(--rust-text)]">Machine Execution</h4>
@@ -163,7 +163,7 @@ export function InterviewDetail({ slug }: { slug: string }) {
             </div>
 
             <div className="p-3.5 rounded-xl border border-[var(--rust-border-subtle)] bg-[var(--rust-surface-2)] space-y-1.5">
-              <span className="text-[10px] font-mono font-bold text-[var(--rust-primary)] uppercase">
+              <span className="text-[10px] font-mono font-bold text-[var(--rust-primary-text)] uppercase">
                 Step 3: Industry Contrast
               </span>
               <h4 className="text-xs font-bold text-[var(--rust-text)]">Why Others Fail</h4>
@@ -194,7 +194,7 @@ export function InterviewDetail({ slug }: { slug: string }) {
         {prevQuestion ? (
           <Link
             href={`/rustviz/interview/${prevQuestion.slug}`}
-            className="flex items-center gap-1.5 text-xs font-semibold text-[var(--rust-primary)] hover:underline"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[var(--rust-primary-text)] hover:underline"
           >
             ← Previous: {prevQuestion.title}
           </Link>
@@ -203,7 +203,7 @@ export function InterviewDetail({ slug }: { slug: string }) {
         {nextQuestion && (
           <Link
             href={`/rustviz/interview/${nextQuestion.slug}`}
-            className="flex items-center gap-1.5 text-xs font-semibold text-[var(--rust-primary)] hover:underline"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[var(--rust-primary-text)] hover:underline"
           >
             Next: {nextQuestion.title} →
           </Link>

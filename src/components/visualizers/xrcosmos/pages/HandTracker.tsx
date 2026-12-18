@@ -113,6 +113,7 @@ export function HandTracker() {
             </div>
             <input
               type="range"
+              aria-label="Pinch distance in millimetres"
               min="8"
               max="60"
               value={pinchDistanceMm}

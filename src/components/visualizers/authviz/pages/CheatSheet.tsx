@@ -27,7 +27,7 @@ export default function CheatSheet() {
   return (
     <div className="space-y-8 pb-20 max-w-6xl mx-auto px-4 sm:px-6 pt-10">
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
           <Bookmark className="w-3.5 h-3.5" /> Security Patterns Vault
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">

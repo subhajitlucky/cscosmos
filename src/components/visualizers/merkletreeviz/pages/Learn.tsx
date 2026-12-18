@@ -62,7 +62,7 @@ const Learn = () => {
                     <motion.div 
                         initial={{ width: 0 }}
                         animate={{ width: "5%" }}
-                        className="h-full bg-accent"
+                        className="h-full bg-blue-700"
                     />
                 </div>
                 <ShieldCheck className="w-6 h-6 text-muted/20" />
@@ -113,7 +113,7 @@ const Learn = () => {
                 
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 relative z-10">
                   <div className="flex items-center gap-6">
-                    <div className="w-16 h-16 rounded-3xl bg-accent/5 flex items-center justify-center text-accent group-hover/card:scale-110 group-hover/card:bg-accent group-hover/card:text-white transition-all duration-500">
+                    <div className="w-16 h-16 rounded-3xl bg-accent/5 flex items-center justify-center text-accent group-hover/card:scale-110 group-hover/card:bg-blue-700 group-hover/card:text-white transition-all duration-500">
                       <topic.icon className="w-8 h-8" />
                     </div>
                     
@@ -149,7 +149,7 @@ const Learn = () => {
             <Link 
                 to="/playground"
                 onClick={playClick}
-                className="px-10 py-4 bg-accent text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all"
+                className="px-10 py-4 bg-blue-700 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all"
             >
                 Launch Playground
             </Link>

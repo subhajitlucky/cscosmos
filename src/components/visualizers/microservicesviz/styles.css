@@ -1,6 +1,7 @@
 .microservicesviz-root {
-  --ms-primary: #8b5cf6;
-  --ms-primary-hover: #7c3aed;
+  --ms-primary: #6d28d9;
+  --ms-primary-hover: #5b21b6;
+  --ms-primary-text: #a78bfa;
   --ms-indigo: #6366f1;
   --ms-emerald: #10b981;
   --ms-rose: #f43f5e;
@@ -51,7 +52,9 @@ html:not(.dark) .microservicesviz-root,
   --ms-border: rgba(139, 92, 246, 0.28);
   --ms-border-subtle: rgba(0, 0, 0, 0.08);
   --ms-text: #0f172a;
-  --ms-muted: #64748b;
+  --ms-muted: #475569;
+  --ms-primary-text: #6d28d9;
+  --ms-sky: #0369a1;
   /* --ms-bg flips to #f8fafc in light mode, so its translucent mix must flip too. */
   --ms-bg-80: rgba(248, 250, 252, 0.8);
 }
@@ -67,6 +70,8 @@ html[data-theme='dark'] .microservicesviz-root,
   --ms-border-subtle: rgba(255, 255, 255, 0.08);
   --ms-text: #f8fafc;
   --ms-muted: #8e98b0;
+  --ms-primary-text: #a78bfa;
+  --ms-sky: #38bdf8;
 }
 
 .microservicesviz-root .font-display {

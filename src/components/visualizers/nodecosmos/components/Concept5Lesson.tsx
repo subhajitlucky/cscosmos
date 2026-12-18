@@ -74,7 +74,7 @@ export function Concept5Lesson() {
       {/* SECTION 1: FIRST, UNDERSTAND THE PROBLEM */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">First, Understand the Problem: Interpreted vs. Compiled</h2>
@@ -82,7 +82,7 @@ export function Concept5Lesson() {
 
         <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
           <p>
-            CPUs do not understand JavaScript text. A modern CPU (x86_64 or ARM64) understands only raw binary machine instructions (opcodes like <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">MOV</code>, <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">ADD</code>, <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">JMP</code>).
+            CPUs do not understand JavaScript text. A modern CPU (x86_64 or ARM64) understands only raw binary machine instructions (opcodes like <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">MOV</code>, <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">ADD</code>, <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">JMP</code>).
           </p>
 
           <p>
@@ -110,7 +110,7 @@ export function Concept5Lesson() {
           </div>
 
           <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200 text-sm font-semibold flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <Sparkles className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span>
               <strong>The V8 Breakthrough:</strong> In 2008, Google released V8 (written in C++ by Lars Bak). V8 combined the instant startup of an interpreter with the blistering speed of a compiler using <strong>Just-In-Time (JIT) Compilation</strong>!
             </span>
@@ -121,7 +121,7 @@ export function Concept5Lesson() {
       {/* SECTION 2: THE V8 COMPILATION PIPELINE */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The Complete V8 Execution Pipeline</h2>
@@ -176,7 +176,7 @@ export function Concept5Lesson() {
             {/* Stage 3 */}
             <div className="p-5 rounded-3xl border-2 border-emerald-500/40 bg-slate-50/70 dark:bg-slate-900/90 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center font-mono font-bold text-sm shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center font-mono font-bold text-sm shrink-0">
                   03
                 </div>
                 <div>
@@ -241,7 +241,7 @@ export function Concept5Lesson() {
       {/* SECTION 3: HIDDEN CLASSES (SHAPES) & INLINE CACHING */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Hidden Classes (Shapes) &amp; Inline Caching (IC)</h2>
@@ -262,7 +262,7 @@ export function Concept5Lesson() {
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
-              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm sm:text-base">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm sm:text-base">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>Monomorphic (Fast Path: Same Shape)</span>
               </div>
@@ -306,7 +306,7 @@ delete a.x; // Drops into slow dictionary mode!`}</pre>
       {/* SECTION 4: THE V8 HEAP & GENERATIONAL GARBAGE COLLECTION */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">The V8 Heap &amp; Generational Garbage Collection</h2>
@@ -371,7 +371,7 @@ delete a.x; // Drops into slow dictionary mode!`}</pre>
       {/* SECTION 5: INTERACTIVE CODE LAB */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             5
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Interactive V8 Code Lab: Inspecting Engine Internals</h2>
@@ -417,7 +417,7 @@ console.log("Available Memory  :", (stats.total_available_size / 1024 / 1024).to
       {/* SECTION 6: TWO CRITICAL PRODUCTION V8 TRAPS */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">Two Critical Production V8 Traps</h2>
@@ -462,7 +462,7 @@ console.log("Available Memory  :", (stats.total_available_size / 1024 / 1024).to
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-sm">
+            <span className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-mono font-bold text-sm">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">Check Your Understanding</h2>
@@ -470,7 +470,7 @@ console.log("Available Memory  :", (stats.total_available_size / 1024 / 1024).to
 
           <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-full text-xs font-mono font-bold">
             <span className="text-slate-600 dark:text-slate-400">Progress:</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">
+            <span className="text-emerald-700 dark:text-emerald-400 font-extrabold">
               {totalCompleted} / 4 Completed
             </span>
           </div>
@@ -539,7 +539,7 @@ console.log("Available Memory  :", (stats.total_available_size / 1024 / 1024).to
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -630,7 +630,7 @@ console.log("Available Memory  :", (stats.total_available_size / 1024 / 1024).to
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -721,7 +721,7 @@ console.log("Available Memory  :", (stats.total_available_size / 1024 / 1024).to
                   {isSelected && (
                     <span>
                       {isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       ) : (
                         <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                       )}
@@ -776,7 +776,7 @@ console.log("Available Memory  :", (stats.total_available_size / 1024 / 1024).to
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -810,7 +810,7 @@ console.log("Available Memory  :", (stats.total_available_size / 1024 / 1024).to
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

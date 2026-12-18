@@ -9,8 +9,9 @@
   --cp-mono: 'DM Mono', monospace;
 
   /* Theme Tokens - Dark Mode Default */
-  --cp-primary: #6366f1;
-  --cp-primary-hover: #4f46e5;
+  --cp-primary: #4f46e5;
+  --cp-primary-hover: #4338ca;
+  --cp-primary-text: #818cf8;
   --cp-primary-10: rgba(99, 102, 241, 0.12);
   --cp-primary-20: rgba(99, 102, 241, 0.22);
   --cp-primary-30: rgba(99, 102, 241, 0.32);
@@ -50,11 +51,12 @@ html:not(.dark) .crossplatformviz-root,
 .crossplatformviz-root.light-mode {
   --cp-primary: #4338ca;         /* Deep accessible indigo, >5.5:1 on light */
   --cp-primary-hover: #3730a3;
+  --cp-primary-text: #4338ca;
   --cp-primary-10: rgba(67, 56, 202, 0.1);
   --cp-primary-20: rgba(67, 56, 202, 0.18);
   --cp-primary-30: rgba(67, 56, 202, 0.28);
 
-  --cp-sky: #0284c7;
+  --cp-sky: #0369a1;
   --cp-amber: #b45309;
   --cp-emerald: #047857;
   --cp-rose: #be123c;
@@ -81,8 +83,9 @@ html[data-theme='dark'] .crossplatformviz-root,
 html[data-mode='dark'] .crossplatformviz-root,
 .crossplatformviz-root[data-theme='dark'],
 .crossplatformviz-root.dark-mode {
-  --cp-primary: #6366f1;
-  --cp-primary-hover: #4f46e5;
+  --cp-primary: #4f46e5;
+  --cp-primary-hover: #4338ca;
+  --cp-primary-text: #818cf8;
   --cp-primary-10: rgba(99, 102, 241, 0.12);
   --cp-primary-20: rgba(99, 102, 241, 0.22);
   --cp-primary-30: rgba(99, 102, 241, 0.32);

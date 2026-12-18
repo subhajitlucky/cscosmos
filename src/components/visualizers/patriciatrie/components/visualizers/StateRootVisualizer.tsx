@@ -80,7 +80,7 @@ const StateRootVisualizer: React.FC = () => {
         <div className="p-8 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[40px] flex flex-col justify-between gap-6 shadow-sm">
            <div>
               <h5 className="font-black text-sm mb-2 text-neutral-900 dark:text-neutral-100">Simulate State Corruption</h5>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                 Manually change a single value deep within the trie. Observe how the cryptographic commitment chain immediately invalidates the Root Hash.
               </p>
            </div>

@@ -10,7 +10,7 @@ export function SmartPointersLab() {
       
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary)]">
+        <div className="inline-flex items-center space-x-2 rounded-full border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)] px-3 py-1 text-xs font-semibold text-[var(--rust-primary-text)]">
           <Cpu className="h-3.5 w-3.5" />
           <span>Indirection &amp; Shared Ownership</span>
         </div>
@@ -46,7 +46,7 @@ export function SmartPointersLab() {
             </thead>
             <tbody className="divide-y divide-[var(--rust-border-subtle)]">
               <tr>
-                <td className="py-2.5 font-bold text-[var(--rust-primary)]">Box&lt;T&gt;</td>
+                <td className="py-2.5 font-bold text-[var(--rust-primary-text)]">Box&lt;T&gt;</td>
                 <td>Unique (Single Owner)</td>
                 <td>Send + Sync (if T: Send + Sync)</td>
                 <td>Inherited from binding</td>

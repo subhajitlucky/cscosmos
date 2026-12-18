@@ -27,7 +27,7 @@ const BlockViz: React.FC<BlockVizProps> = ({ block, isHead }) => {
       )}
 
       <div className="flex justify-between items-center border-b pb-2 border-gray-100 dark:border-slate-800">
-        <div className="flex items-center gap-1.5 text-gray-400 dark:text-slate-500">
+        <div className="flex items-center gap-1.5 text-gray-400 dark:text-slate-400">
            <Database size={10} />
            <span className="font-black uppercase tracking-widest">Block</span>
         </div>
@@ -38,14 +38,14 @@ const BlockViz: React.FC<BlockVizProps> = ({ block, isHead }) => {
       
       <div className="space-y-2">
         <div className="flex justify-between items-center">
-          <div className="flex items-center gap-1 text-gray-400 dark:text-slate-600">
+          <div className="flex items-center gap-1 text-gray-600 dark:text-slate-400">
              <Lock size={8} />
              <span className="font-bold uppercase">Prev</span>
           </div>
           <span className="text-gray-600 dark:text-slate-400 font-bold">{block.prevHash.substring(0, 8)}...</span>
         </div>
         <div className="flex justify-between items-center">
-          <div className="flex items-center gap-1 text-gray-400 dark:text-slate-600">
+          <div className="flex items-center gap-1 text-gray-600 dark:text-slate-400">
              <Hash size={8} />
              <span className="font-bold uppercase">Nonce</span>
           </div>
@@ -55,7 +55,7 @@ const BlockViz: React.FC<BlockVizProps> = ({ block, isHead }) => {
 
       <div className="py-2.5 border-t border-gray-100 dark:border-slate-800">
         <div className="flex justify-between items-center mb-2">
-           <span className="text-[7px] font-black text-gray-400 dark:text-slate-600 uppercase tracking-widest">Payload</span>
+           <span className="text-[7px] font-black text-gray-600 dark:text-slate-400 uppercase tracking-widest">Payload</span>
            <span className="text-[7px] font-bold text-gray-400">{block.transactions.length} TXs</span>
         </div>
         <div className="flex flex-wrap gap-1.5 min-h-[16px]">

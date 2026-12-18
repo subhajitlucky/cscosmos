@@ -91,7 +91,7 @@ const Home: React.FC = () => {
                   </div>
                   <div className="space-y-1">
                     <h4 className="font-black text-xs uppercase text-gray-900 dark:text-white tracking-widest">{item.title}</h4>
-                    <p className="text-[11px] font-bold text-gray-500 dark:text-slate-500 leading-normal uppercase">{item.desc}</p>
+                    <p className="text-[11px] font-bold text-gray-500 dark:text-slate-400 leading-normal uppercase">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -165,7 +165,7 @@ const Home: React.FC = () => {
                </div>
                <div className="space-y-2">
                   <h4 className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tight">Theory & Visuals</h4>
-                  <p className="text-xs text-gray-500 font-bold uppercase leading-relaxed">Step-by-step interactive lessons covering everything from Mining to Finality.</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase leading-relaxed">Step-by-step interactive lessons covering everything from Mining to Finality.</p>
                </div>
                <div className="flex items-center gap-2 text-[10px] font-black uppercase text-blue-600 dark:text-blue-400 tracking-widest pt-4">
                   Initialize Path <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -178,7 +178,7 @@ const Home: React.FC = () => {
                </div>
                <div className="space-y-2">
                   <h4 className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tight">Simulated Labs</h4>
-                  <p className="text-xs text-gray-500 font-bold uppercase leading-relaxed">Real-time simulation environment. Build chains, trigger forks, and test consensus.</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase leading-relaxed">Real-time simulation environment. Build chains, trigger forks, and test consensus.</p>
                </div>
                <div className="flex items-center gap-2 text-[10px] font-black uppercase text-indigo-600 dark:text-indigo-400 tracking-widest pt-4">
                   Access Terminal <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -191,7 +191,7 @@ const Home: React.FC = () => {
       {/* System Footer Decoration */}
       <div className="relative z-10 pb-10 px-4 text-center">
          <div className="inline-flex items-center gap-4 bg-gray-50 dark:bg-slate-900/50 px-6 py-3 rounded-2xl border border-gray-100 dark:border-slate-800">
-            <span className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase tracking-[0.3em]">Encrypted_Consensus_Environment_v2.0</span>
+            <span className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase tracking-[0.3em]">Encrypted_Consensus_Environment_v2.0</span>
          </div>
       </div>
     </div>

@@ -127,7 +127,7 @@ ok      golangviz/labs/challenge  (preset trace)`);
                 <div className="space-y-2">
                   {selectedLab.testCases.map((tc, idx) => (
                     <div key={idx} className="p-3 rounded-xl bg-background border border-[var(--panel-border)] text-xs font-mono space-y-1">
-                      <div className="text-blue-500 font-bold">{tc.name}</div>
+                      <div className="text-blue-700 dark:text-blue-400 font-bold">{tc.name}</div>
                       <div className="text-[var(--muted)]">Input: {tc.input}</div>
                       <div className="text-emerald-500">Expected: {tc.expected}</div>
                     </div>
@@ -148,7 +148,7 @@ ok      golangviz/labs/challenge  (preset trace)`);
                   onClick={() => setShowSolution((prev) => !prev)}
                   className="px-3 py-1.5 rounded-xl border border-[var(--panel-border)] bg-[var(--panel)] hover:border-blue-500 text-xs font-semibold flex items-center gap-1.5 text-[var(--foreground)]"
                 >
-                  <Eye className="w-3.5 h-3.5 text-blue-500" />
+                  <Eye className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
                   <span>{showSolution ? 'Hide Solution' : 'View Solution'}</span>
                 </button>
               </div>

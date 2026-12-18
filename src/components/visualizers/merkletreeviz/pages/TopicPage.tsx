@@ -191,7 +191,7 @@ const TopicPage: FC = () => {
             <span className="text-[10px] font-black uppercase tracking-widest text-muted">Progress</span>
             <div className="w-32 h-1.5 bg-background rounded-full overflow-hidden">
                 <div 
-                    className="h-full bg-accent transition-all duration-1000" 
+                    className="h-full bg-blue-700 transition-all duration-1000"
                     style={{ width: `${((currentIndex + 1) / topics.length) * 100}%` }}
                 />
             </div>
@@ -222,14 +222,14 @@ const TopicPage: FC = () => {
                         className={`pb-4 text-[10px] font-black uppercase tracking-widest transition-all relative ${!isSimple ? "text-primary" : "text-muted"}`}
                     >
                         Technical Thesis
-                        {!isSimple && <motion.div layoutId="underline" className="absolute bottom-0 left-0 w-full h-0.5 bg-accent" />}
+                        {!isSimple && <motion.div layoutId="underline" className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-700" />}
                     </button>
                     <button 
                         onClick={() => { playClick(); setIsSimple(true); }}
                         className={`pb-4 text-[10px] font-black uppercase tracking-widest transition-all relative ${isSimple ? "text-primary" : "text-muted"}`}
                     >
                         ELI5 Perspective
-                        {isSimple && <motion.div layoutId="underline" className="absolute bottom-0 left-0 w-full h-0.5 bg-accent" />}
+                        {isSimple && <motion.div layoutId="underline" className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-700" />}
                     </button>
                 </div>
 
@@ -309,7 +309,7 @@ const TopicPage: FC = () => {
                 to={`/learn/${nextTopic}`} 
                 onClick={() => { playSuccess(); }}
                 onMouseEnter={playHover}
-                className="flex items-center gap-4 font-black bg-primary px-10 py-5 rounded-[2rem] text-primary-foreground text-xs uppercase tracking-[0.2em] hover:scale-105 shadow-2xl shadow-primary/20 transition-all"
+                className="flex items-center gap-4 font-black bg-blue-700 px-10 py-5 rounded-[2rem] text-primary-foreground text-xs uppercase tracking-[0.2em] hover:scale-105 shadow-2xl shadow-primary/20 transition-all"
             >
                 Continue Path
                 <ArrowRight className="w-4 h-4" />
@@ -318,7 +318,7 @@ const TopicPage: FC = () => {
             <Link 
                 to="/playground" 
                 onClick={() => { playSuccess(); }}
-                className="flex items-center gap-4 font-black bg-accent px-10 py-5 rounded-[2rem] text-white text-xs uppercase tracking-[0.2em] hover:scale-105 shadow-2xl shadow-accent/20 transition-all"
+                className="flex items-center gap-4 font-black bg-blue-700 px-10 py-5 rounded-[2rem] text-white text-xs uppercase tracking-[0.2em] hover:scale-105 shadow-2xl shadow-accent/20 transition-all"
             >
                 Final Certification
                 <ArrowRight className="w-4 h-4" />

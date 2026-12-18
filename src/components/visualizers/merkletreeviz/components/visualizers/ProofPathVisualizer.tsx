@@ -63,7 +63,7 @@ export const ProofPathVisualizer = () => {
         <button 
           onClick={step === 4 ? reset : next}
           onMouseEnter={playHover}
-          className="relative z-10 px-8 py-3 bg-primary text-primary-foreground text-xs font-black uppercase tracking-widest rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all group/btn"
+          className="relative z-10 px-8 py-3 bg-blue-700 text-primary-foreground text-xs font-black uppercase tracking-widest rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all group/btn"
         >
           <span className="relative z-10">{step === 4 ? "Restart" : step === 0 ? "Begin" : "Next Step"}</span>
           <div className="absolute inset-0 bg-white/10 opacity-0 group-hover/btn:opacity-100 transition-opacity rounded-2xl" />

@@ -91,10 +91,10 @@ export function IdorBolaVisualizer() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/80">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               Station 07 · Access Control
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 font-semibold">
               OWASP API #1 BOLA / IDOR
             </span>
           </div>
@@ -153,7 +153,7 @@ export function IdorBolaVisualizer() {
             }}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               defenseEnabled
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-emerald-700 text-white shadow-xs'
                 : 'bg-card border border-border text-foreground hover:bg-muted'
             }`}
           >
@@ -223,7 +223,7 @@ export function IdorBolaVisualizer() {
 
           <button
             onClick={handleTestRequest}
-            className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-xs"
+            className="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-colors shadow-xs"
           >
             Send HTTP Request
           </button>
@@ -239,7 +239,7 @@ export function IdorBolaVisualizer() {
                   responseStatus === 'breached'
                     ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400'
                     : responseStatus === 'authorized'
-                    ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                    ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-400'
                     : 'bg-muted text-foreground'
                 }`}
               >
@@ -277,7 +277,7 @@ export function IdorBolaVisualizer() {
 
           {responseStatus === 'denied' && (
             <div className="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 space-y-2">
-              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                 <span>Access Denied · Boundary Enforced</span>
               </div>
@@ -289,7 +289,7 @@ export function IdorBolaVisualizer() {
 
           {responseStatus === 'authorized' && activeRecord && (
             <div className="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 space-y-2">
-              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                 <span>Legitimate Access Granted</span>
               </div>

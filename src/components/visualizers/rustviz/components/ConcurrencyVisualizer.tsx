@@ -69,7 +69,7 @@ export function ConcurrencyVisualizer() {
               <div className="flex gap-2">
                 <button
                   onClick={handleSendMessage}
-                  className="flex-1 py-2 px-3 rounded-lg bg-[var(--rust-primary)] text-white font-bold flex items-center justify-center space-x-1 hover:bg-[var(--rust-primary-hover)] transition-colors"
+                  className="flex-1 py-2 px-3 rounded-lg bg-[var(--rust-primary-fill)] text-white font-bold flex items-center justify-center space-x-1 hover:bg-[var(--rust-primary-fill-hover)] transition-colors"
                 >
                   <Send className="h-3 w-3 mr-1" />
                   <span>tx.send(msg)</span>
@@ -108,7 +108,7 @@ export function ConcurrencyVisualizer() {
             </div>
 
             <div className="p-3 rounded-lg bg-[var(--rust-primary-light)] border border-[var(--rust-primary-border)] text-[11px] leading-relaxed text-[var(--rust-text)]">
-              <div className="font-bold text-[var(--rust-primary)] mb-1">Ownership Transfer in Channels:</div>
+              <div className="font-bold text-[var(--rust-primary-text)] mb-1">Ownership Transfer in Channels:</div>
               When <code>tx.send(val)</code> is invoked, full ownership of <code>val</code> moves across thread boundaries. The sending thread can no longer read or modify it.
             </div>
           </div>
@@ -139,7 +139,7 @@ export function ConcurrencyVisualizer() {
                   messages.map((m, idx) => (
                     <div
                       key={idx}
-                      className="px-3 py-1.5 rounded bg-[var(--rust-primary-light)] border border-[var(--rust-primary-border)] text-[var(--rust-primary)] font-mono text-xs font-bold whitespace-nowrap shadow-sm"
+                      className="px-3 py-1.5 rounded bg-[var(--rust-primary-light)] border border-[var(--rust-primary-border)] text-[var(--rust-primary-text)] font-mono text-xs font-bold whitespace-nowrap shadow-sm"
                     >
                       {m}
                     </div>

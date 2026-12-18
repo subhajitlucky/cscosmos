@@ -48,7 +48,7 @@ export function Home() {
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <Link
                 href="/mqviz/learn"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[var(--mq-primary)] text-black font-semibold text-sm hover:bg-[var(--mq-primary-hover)] transition-all shadow-[0_0_20px_rgba(245,158,11,0.35)] active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[var(--mq-primary)] text-white dark:text-black font-semibold text-sm hover:bg-[var(--mq-primary-hover)] transition-all shadow-[0_0_20px_rgba(245,158,11,0.35)] active:scale-95"
               >
                 Explore Concept Map <ArrowRight className="w-4 h-4" />
               </Link>
@@ -103,7 +103,7 @@ export function Home() {
                           className={`p-3 rounded-lg border flex items-center justify-between transition-all ${
                             isTarget
                               ? 'border-[var(--mq-primary)] bg-[var(--mq-primary-10)] shadow-[0_0_15px_rgba(245,158,11,0.15)]'
-                              : 'border-[var(--mq-border-subtle)] bg-[var(--mq-bg)] opacity-70'
+                              : 'border-[var(--mq-border-subtle)] bg-[var(--mq-bg)]'
                           }`}
                         >
                           <div className="flex items-center gap-2">
@@ -143,7 +143,7 @@ export function Home() {
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <button
                     onClick={produceMessage}
-                    className="px-4 py-2.5 rounded-lg bg-[var(--mq-primary)] text-black font-semibold text-xs hover:bg-[var(--mq-primary-hover)] transition-all shadow-md active:scale-95"
+                    className="px-4 py-2.5 rounded-lg bg-[var(--mq-primary)] text-white dark:text-black font-semibold text-xs hover:bg-[var(--mq-primary-hover)] transition-all shadow-md active:scale-95"
                   >
                     + Publish Message
                   </button>
@@ -179,7 +179,7 @@ export function Home() {
           <div className="p-8 rounded-2xl border border-[var(--mq-border-subtle)] bg-[var(--mq-surface)] space-y-6">
             <div className="flex items-center justify-between">
               <span className="font-display font-bold text-xl text-[var(--mq-text)]">Point-to-Point Work Queue</span>
-              <span className="text-[10px] font-mono px-2 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <span className="text-[10px] font-mono px-2 py-1 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
                 RabbitMQ / SQS
               </span>
             </div>

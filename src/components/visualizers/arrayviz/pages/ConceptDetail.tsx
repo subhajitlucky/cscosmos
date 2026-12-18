@@ -28,7 +28,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
 
       <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
             {topic.category} • {topic.difficulty}
           </span>
         </div>
@@ -42,7 +42,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
 
       {/* Mental Model Analogy Card */}
       <div className="p-6 rounded-3xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 space-y-2">
-        <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+        <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
           <Sparkles className="w-4 h-4" /> Intuitive Mental Model
         </div>
         <p className="text-sm sm:text-base text-foreground font-medium leading-relaxed">
@@ -90,7 +90,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
         </div>
 
         <div className="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+          <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4" /> Optimal Solution
           </div>
           <p className="text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed font-medium">
@@ -104,7 +104,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
         <div className="pt-6 border-t border-border flex justify-end">
           <Link
             href={`/arrayviz/concepts/${nextTopic.id}`}
-            className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center gap-2"
+            className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center gap-2"
           >
             <span>Next: {nextTopic.title}</span>
             <ArrowRight className="w-4 h-4" />

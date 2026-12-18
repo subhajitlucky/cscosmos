@@ -47,7 +47,7 @@ export function SmartPointerVisualizer() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--rust-border)] pb-4">
         <div>
           <h3 className="text-lg font-bold text-[var(--rust-text)] flex items-center">
-            <Cpu className="mr-2 h-5 w-5 text-[var(--rust-primary)]" />
+            <Cpu className="mr-2 h-5 w-5 text-[var(--rust-primary-text)]" />
             Smart Pointer Memory &amp; Reference Counter Sandbox
           </h3>
           <p className="text-xs text-[var(--rust-muted)]">
@@ -63,7 +63,7 @@ export function SmartPointerVisualizer() {
               onClick={() => setPointerType(type)}
               className={`rounded-lg px-3 py-1.5 text-xs font-mono font-bold uppercase transition-all ${
                 pointerType === type
-                  ? 'bg-[var(--rust-primary)] text-white shadow-md'
+                  ? 'bg-[var(--rust-primary-fill)] text-white shadow-md'
                   : 'bg-[var(--rust-surface-2)] text-[var(--rust-muted)] hover:text-[var(--rust-text)] border border-[var(--rust-border)]'
               }`}
             >
@@ -102,7 +102,7 @@ export function SmartPointerVisualizer() {
                     >
                       <Minus className="h-3 w-3" />
                     </button>
-                    <span className="font-bold text-sm text-[var(--rust-primary)] w-4 text-center">{strongCount}</span>
+                    <span className="font-bold text-sm text-[var(--rust-primary-text)] w-4 text-center">{strongCount}</span>
                     <button
                       onClick={handleIncrementStrong}
                       className="h-7 w-7 rounded bg-[var(--rust-bg)] border border-[var(--rust-border)] flex items-center justify-center hover:border-[var(--rust-primary)]"
@@ -157,7 +157,7 @@ export function SmartPointerVisualizer() {
                       onClick={() => setRefCellBorrows(item.id as 'unborrowed' | 'shared_1' | 'shared_2' | 'mut_exclusive')}
                       className={`p-2.5 rounded-lg border text-left font-bold transition-all ${
                         refCellBorrows === item.id
-                          ? 'bg-[var(--rust-primary)] text-white border-[var(--rust-primary)]'
+                          ? 'bg-[var(--rust-primary-fill)] text-white border-[var(--rust-primary)]'
                           : 'bg-[var(--rust-surface-2)] text-[var(--rust-text)] border-[var(--rust-border)]'
                       }`}
                     >
@@ -168,7 +168,7 @@ export function SmartPointerVisualizer() {
               </div>
             ) : (
               <div className="p-4 rounded-lg bg-[var(--rust-surface-2)] border border-[var(--rust-border)] text-xs font-mono text-[var(--rust-text)] space-y-2">
-                <div className="font-bold text-[var(--rust-primary)]">Box&lt;T&gt; Unique Heap Ownership</div>
+                <div className="font-bold text-[var(--rust-primary-text)]">Box&lt;T&gt; Unique Heap Ownership</div>
                 <p className="text-[var(--rust-muted)] leading-relaxed">
                   Zero reference counter overhead. A single 8-byte pointer on the stack directly owning the heap allocation. Reclaimed immediately on drop.
                 </p>
@@ -223,7 +223,7 @@ export function SmartPointerVisualizer() {
                   <div className="grid grid-cols-2 gap-3 font-mono text-xs">
                     <div className="p-3 rounded-lg bg-[var(--rust-surface)] border border-[var(--rust-border)] text-center">
                       <div className="text-[10px] uppercase text-[var(--rust-muted)] font-bold">Strong Count</div>
-                      <div className="text-2xl font-bold text-[var(--rust-primary)]">{strongCount}</div>
+                      <div className="text-2xl font-bold text-[var(--rust-primary-text)]">{strongCount}</div>
                       <div className="text-[9px] text-[var(--rust-muted)]">{pointerType === 'arc' ? 'AtomicUsize' : 'Cell<usize>'}</div>
                     </div>
 

@@ -82,7 +82,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900">
+    <div className="min-h-screen overflow-x-hidden bg-white dark:bg-slate-900">
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 lg:py-32">
         {/* Background decoration */}
@@ -153,14 +153,14 @@ export default function HomePage() {
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-4 -right-4 px-3 py-1.5 bg-blue-500 text-white text-sm font-medium rounded-full shadow-lg"
+                className="absolute -top-4 -right-4 px-3 py-1.5 bg-blue-700 text-white text-sm font-medium rounded-full shadow-lg"
               >
                 Linear Algebra
               </motion.div>
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-4 -left-4 px-3 py-1.5 bg-amber-500 text-white text-sm font-medium rounded-full shadow-lg"
+                className="absolute -bottom-4 -left-4 px-3 py-1.5 bg-amber-700 text-white text-sm font-medium rounded-full shadow-lg"
               >
                 Probability
               </motion.div>
@@ -232,7 +232,7 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Matrix Transformation */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="glass-card p-6"
@@ -265,7 +265,7 @@ export default function HomePage() {
 
             {/* Probability Distribution */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="glass-card p-6"

@@ -38,7 +38,7 @@ export function Home() {
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <Link
                 href="/sveltecosmos/learn"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[var(--svelte-primary)] text-white font-medium text-sm hover:bg-[var(--svelte-primary-hover)] transition-all shadow-[0_0_20px_rgba(255,62,0,0.35)] active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[var(--svelte-primary-fill)] text-white font-medium text-sm hover:bg-[var(--svelte-primary-fill-hover)] transition-all shadow-[0_0_20px_rgba(255,62,0,0.35)] active:scale-95"
               >
                 Explore Concept Map <ArrowRight className="w-4 h-4" />
               </Link>
@@ -76,7 +76,7 @@ export function Home() {
                   <button
                     onClick={() => setActiveTab('source')}
                     className={`px-2.5 py-1 rounded text-[10px] font-mono transition-colors ${
-                      activeTab === 'source' ? 'bg-[var(--svelte-primary)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
+                      activeTab === 'source' ? 'bg-[var(--svelte-primary-fill)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
                     }`}
                   >
                     .svelte
@@ -84,7 +84,7 @@ export function Home() {
                   <button
                     onClick={() => setActiveTab('compiled')}
                     className={`px-2.5 py-1 rounded text-[10px] font-mono transition-colors ${
-                      activeTab === 'compiled' ? 'bg-[var(--svelte-primary)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
+                      activeTab === 'compiled' ? 'bg-[var(--svelte-primary-fill)] text-white' : 'text-[var(--svelte-muted)] hover:text-[var(--svelte-text)]'
                     }`}
                   >
                     Vanilla JS
@@ -197,7 +197,7 @@ export function Home() {
           <div className="p-8 rounded-2xl border border-[var(--svelte-border-subtle)] bg-[var(--svelte-surface)] space-y-6">
             <div className="flex items-center justify-between">
               <span className="font-display font-bold text-xl text-[var(--svelte-text)]">Runtime VDOM Model</span>
-              <span className="text-[10px] font-mono px-2 py-1 rounded bg-red-500/10 text-red-400 border border-red-500/20">
+              <span className="text-[10px] font-mono px-2 py-1 rounded bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/20">
                 React / Vue 2
               </span>
             </div>
@@ -205,7 +205,7 @@ export function Home() {
               Every state change generates a brand new Virtual DOM JavaScript tree. The runtime recursively diffs the new tree against the old tree to find mutations before patching the real DOM.
             </p>
             <div className="p-4 rounded-lg bg-[var(--svelte-bg)] font-mono text-[11px] text-[var(--svelte-muted)] space-y-2 border border-[var(--svelte-border-subtle)]">
-              <div>1. State mutation: <span className="text-red-400">count = 4</span></div>
+              <div>1. State mutation: <span className="text-red-700 dark:text-red-400">count = 4</span></div>
               <div>2. Render function re-executes whole component</div>
               <div>3. Build in-memory VNode tree (allocates objects)</div>
               <div>4. Diff VNode tree vs Previous VNode tree</div>

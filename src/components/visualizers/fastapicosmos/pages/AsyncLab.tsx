@@ -240,7 +240,7 @@ export function AsyncLab() {
                     }`}
                   >
                     <span>#{idx + 1}</span>
-                    <span className="text-[8px] opacity-80">{isDone ? '✓' : isCurrent ? '⚡' : '⏳'}</span>
+                    <span className="text-[8px]">{isDone ? '✓' : isCurrent ? '⚡' : '⏳'}</span>
                   </div>
                 );
               })}

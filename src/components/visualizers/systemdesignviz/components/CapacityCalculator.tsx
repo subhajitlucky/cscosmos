@@ -54,7 +54,7 @@ export function CapacityCalculator() {
         <div className="p-4 rounded-2xl bg-card border border-border space-y-2">
           <div className="flex justify-between font-bold">
             <span>Daily Active Users (DAU):</span>
-            <span className="text-indigo-500">{dauM} Million</span>
+            <span className="text-indigo-700 dark:text-indigo-400">{dauM} Million</span>
           </div>
           <input
             type="range"
@@ -62,6 +62,7 @@ export function CapacityCalculator() {
             max="200"
             step="1"
             value={dauM}
+            aria-label="Daily active users in millions"
             onChange={(e) => setDauM(parseFloat(e.target.value))}
             className="w-full accent-indigo-500"
           />
@@ -71,7 +72,7 @@ export function CapacityCalculator() {
         <div className="p-4 rounded-2xl bg-card border border-border space-y-2">
           <div className="flex justify-between font-bold">
             <span>Reads / User / Day:</span>
-            <span className="text-indigo-500">{readsPerUser} Reads</span>
+            <span className="text-indigo-700 dark:text-indigo-400">{readsPerUser} Reads</span>
           </div>
           <input
             type="range"
@@ -79,6 +80,7 @@ export function CapacityCalculator() {
             max="100"
             step="5"
             value={readsPerUser}
+            aria-label="Reads per user per day"
             onChange={(e) => setReadsPerUser(parseFloat(e.target.value))}
             className="w-full accent-indigo-500"
           />
@@ -88,7 +90,7 @@ export function CapacityCalculator() {
         <div className="p-4 rounded-2xl bg-card border border-border space-y-2">
           <div className="flex justify-between font-bold">
             <span>Writes / User / Day:</span>
-            <span className="text-indigo-500">{writesPerUser} Writes</span>
+            <span className="text-indigo-700 dark:text-indigo-400">{writesPerUser} Writes</span>
           </div>
           <input
             type="range"
@@ -96,6 +98,7 @@ export function CapacityCalculator() {
             max="20"
             step="1"
             value={writesPerUser}
+            aria-label="Writes per user per day"
             onChange={(e) => setWritesPerUser(parseFloat(e.target.value))}
             className="w-full accent-indigo-500"
           />
@@ -105,7 +108,7 @@ export function CapacityCalculator() {
         <div className="p-4 rounded-2xl bg-card border border-border space-y-2">
           <div className="flex justify-between font-bold">
             <span>Item Payload Size:</span>
-            <span className="text-indigo-500">{itemSizeKb} KB</span>
+            <span className="text-indigo-700 dark:text-indigo-400">{itemSizeKb} KB</span>
           </div>
           <input
             type="range"
@@ -113,6 +116,7 @@ export function CapacityCalculator() {
             max="10"
             step="0.5"
             value={itemSizeKb}
+            aria-label="Item payload size in kilobytes"
             onChange={(e) => setItemSizeKb(parseFloat(e.target.value))}
             className="w-full accent-indigo-500"
           />
@@ -125,28 +129,28 @@ export function CapacityCalculator() {
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
           <span className="text-slate-400 font-bold block">Peak Read QPS (2.5x):</span>
           <div className="text-xl font-extrabold text-sky-400">{peakReadQps.toLocaleString()} QPS</div>
-          <p className="text-[10px] text-slate-500">Avg: {avgReadQps.toLocaleString()} QPS</p>
+          <p className="text-[10px] text-slate-400">Avg: {avgReadQps.toLocaleString()} QPS</p>
         </div>
 
         {/* Write QPS */}
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
           <span className="text-slate-400 font-bold block">Peak Write QPS (2.5x):</span>
           <div className="text-xl font-extrabold text-amber-400">{peakWriteQps.toLocaleString()} QPS</div>
-          <p className="text-[10px] text-slate-500">Avg: {avgWriteQps.toLocaleString()} QPS</p>
+          <p className="text-[10px] text-slate-400">Avg: {avgWriteQps.toLocaleString()} QPS</p>
         </div>
 
         {/* Storage */}
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
           <span className="text-slate-400 font-bold block">Yearly Storage:</span>
           <div className="text-xl font-extrabold text-emerald-400">{yearlyStorageTb} TB / Year</div>
-          <p className="text-[10px] text-slate-500">+{dailyStorageGb} GB / Day</p>
+          <p className="text-[10px] text-slate-400">+{dailyStorageGb} GB / Day</p>
         </div>
 
         {/* Cache Size */}
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
           <span className="text-slate-400 font-bold block">80/20 RAM Cache Size:</span>
           <div className="text-xl font-extrabold text-indigo-400">{cache8020Gb} GB RAM</div>
-          <p className="text-[10px] text-slate-500">20% of daily read data</p>
+          <p className="text-[10px] text-slate-400">20% of daily read data</p>
         </div>
       </div>
     </div>

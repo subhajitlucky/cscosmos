@@ -24,7 +24,7 @@ function ConceptPage() {
           <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-200">Concept not found</h2>
           <Link
             to="/concepts"
-            className="inline-flex items-center gap-2 px-6 py-2 bg-emerald-500 text-white rounded-xl font-bold text-sm"
+            className="inline-flex items-center gap-2 px-6 py-2 bg-emerald-700 text-white rounded-xl font-bold text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Library
@@ -58,7 +58,7 @@ function ConceptPage() {
               animate={{ opacity: 1, x: 0 }}
               className="flex items-center gap-2"
             >
-              <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[9px] font-black uppercase tracking-tighter border border-emerald-500/20">
+              <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-[9px] font-black uppercase tracking-tighter border border-emerald-500/20">
                 {concept.difficulty}
               </span>
               <span className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">
@@ -188,7 +188,7 @@ function ConceptPage() {
             {nextConcept && (
               <Link to={`/concepts/${nextConcept.id}`} className="flex items-center justify-between p-6 rounded-3xl border border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 transition-all group">
                 <div className="space-y-1">
-                  <span className="text-[9px] font-black text-emerald-600 uppercase tracking-widest block">Next Topic</span>
+                  <span className="text-[9px] font-black text-emerald-800 uppercase tracking-widest block">Next Topic</span>
                   <span className="text-base font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-500 transition-colors">{nextConcept.name}</span>
                 </div>
                 <ChevronRight className="w-5 h-5 text-emerald-500 group-hover:translate-x-1 transition-transform" />
@@ -999,7 +999,7 @@ function Visualization({ type, isDark }) {
                 >
                   <RefreshCw className="w-6 h-6 text-emerald-500" />
                 </motion.div>
-                <div className="absolute bottom-4 text-[8px] font-black text-emerald-600 uppercase">Fetch + Merge</div>
+                <div className="absolute bottom-4 text-[8px] font-black text-emerald-800 uppercase">Fetch + Merge</div>
               </div>
             </div>
           </div>
@@ -1082,7 +1082,7 @@ function Visualization({ type, isDark }) {
               </div>
               <div className="flex gap-2 justify-end pt-2">
                 <div className="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-500 text-[8px] font-black uppercase">Reject</div>
-                <div className="px-3 py-1.5 rounded-lg bg-emerald-500 text-white text-[8px] font-black uppercase shadow-lg shadow-emerald-500/20">Approve & Merge</div>
+                <div className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[8px] font-black uppercase shadow-lg shadow-emerald-500/20">Approve & Merge</div>
               </div>
             </div>
           </div>

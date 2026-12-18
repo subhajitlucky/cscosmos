@@ -61,7 +61,7 @@ export function Learn() {
               onClick={() => setSelectedGroup('all')}
               className={`px-3 py-2 rounded-lg text-xs font-mono whitespace-nowrap transition-colors ${
                 selectedGroup === 'all'
-                  ? 'bg-[var(--sync-primary)] text-black font-semibold'
+                  ? 'bg-[var(--sync-primary)] text-white dark:text-black font-semibold'
                   : 'border border-[var(--sync-border-subtle)] bg-[var(--sync-surface)] text-[var(--sync-muted)] hover:text-[var(--sync-text)]'
               }`}
             >
@@ -73,7 +73,7 @@ export function Learn() {
                 onClick={() => setSelectedGroup(g.id)}
                 className={`px-3 py-2 rounded-lg text-xs font-mono whitespace-nowrap transition-colors ${
                   selectedGroup === g.id
-                    ? 'bg-[var(--sync-primary)] text-black font-semibold'
+                    ? 'bg-[var(--sync-primary)] text-white dark:text-black font-semibold'
                     : 'border border-[var(--sync-border-subtle)] bg-[var(--sync-surface)] text-[var(--sync-muted)] hover:text-[var(--sync-text)]'
                 }`}
               >

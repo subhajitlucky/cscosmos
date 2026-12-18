@@ -24,13 +24,13 @@ export default function Home() {
     <div className="space-y-16 pb-24 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       {/* Hero Section */}
       <section className="text-center space-y-6 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
           Complete Node.js &amp; Libuv Runtime Visualizer
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-          Master the <span className="text-emerald-600 dark:text-emerald-400">Node.js &amp; Libuv</span> Engine.
+          Master the <span className="text-emerald-700 dark:text-emerald-400">Node.js &amp; Libuv</span> Engine.
         </h1>
 
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
@@ -40,7 +40,7 @@ export default function Home() {
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <Link
             href="/nodecosmos/concepts"
-            className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-emerald-500/25 flex items-center gap-2"
+            className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-emerald-500/25 flex items-center gap-2"
           >
             <BookOpen className="w-4 h-4" /> Explore {NODE_TOPICS.length} Concepts
           </Link>
@@ -61,7 +61,7 @@ export default function Home() {
         {/* Engine Spec Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-border/60">
           <div className="p-4 rounded-2xl border border-border bg-card/60 text-left space-y-1">
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-700 dark:text-emerald-400">
               {NODE_TOPICS.length}
             </div>
             <div className="text-xs text-muted-foreground font-semibold">Architectural Lessons</div>
@@ -97,7 +97,7 @@ export default function Home() {
           className="p-6 rounded-3xl bg-card border border-border/80 hover:border-emerald-500/50 hover:shadow-lg transition-all space-y-3 group flex flex-col justify-between"
         >
           <div className="space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <BookOpen className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-500 transition-colors">
@@ -107,7 +107,7 @@ export default function Home() {
               V8 bindings, AsyncLocalStorage, Slab allocator, process signals, and graceful shutdown architectures.
             </p>
           </div>
-          <div className="pt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+          <div className="pt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
             <span>Explore Curriculum</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </div>
@@ -118,7 +118,7 @@ export default function Home() {
           className="p-6 rounded-3xl bg-card border border-border/80 hover:border-emerald-500/50 hover:shadow-lg transition-all space-y-3 group flex flex-col justify-between"
         >
           <div className="space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <FlaskConical className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-500 transition-colors">
@@ -128,7 +128,7 @@ export default function Home() {
               Unified interactive suite for 6-phase loop stepper, thread pool saturation, streams flow, and V8 garbage collection.
             </p>
           </div>
-          <div className="pt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+          <div className="pt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
             <span>Launch Lab</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </div>
@@ -139,7 +139,7 @@ export default function Home() {
           className="p-6 rounded-3xl bg-card border border-border/80 hover:border-emerald-500/50 hover:shadow-lg transition-all space-y-3 group flex flex-col justify-between"
         >
           <div className="space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-500 transition-colors">
@@ -149,7 +149,7 @@ export default function Home() {
               Test your knowledge on microtasks, thread pool saturation, backpressure, and V8 memory management.
             </p>
           </div>
-          <div className="pt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+          <div className="pt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
             <span>Solve Challenges</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </div>
@@ -160,7 +160,7 @@ export default function Home() {
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               <ShieldCheck className="w-4 h-4" /> Production Engineering Guidelines
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
@@ -173,7 +173,7 @@ export default function Home() {
 
           <Link
             href="/nodecosmos/cheatsheet"
-            className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 self-start sm:self-auto"
+            className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1 self-start sm:self-auto"
           >
             <span>Open Complete Cheat Sheet Vault</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -182,7 +182,7 @@ export default function Home() {
 
         <div className="grid sm:grid-cols-3 gap-6">
           <div className="p-6 rounded-3xl bg-card border border-border shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <Flame className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-foreground">
@@ -194,7 +194,7 @@ export default function Home() {
           </div>
 
           <div className="p-6 rounded-3xl bg-card border border-border shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <Waves className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-foreground">
@@ -206,7 +206,7 @@ export default function Home() {
           </div>
 
           <div className="p-6 rounded-3xl bg-card border border-border shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <Server className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-foreground">

@@ -82,10 +82,10 @@ export function SessionLifecycleVisualizer() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/80">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               Station 04 · Session Security
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 font-semibold">
               OWASP ASVS 3.3
             </span>
           </div>
@@ -115,7 +115,7 @@ export function SessionLifecycleVisualizer() {
             <span
               className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
                 sessionState === 'active'
-                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                  ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30'
                   : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30'
               }`}
             >
@@ -151,7 +151,7 @@ export function SessionLifecycleVisualizer() {
 
             <div className="p-3 rounded-lg border border-border/70 bg-card flex items-center justify-between">
               <span className="text-muted-foreground">Cookie Security:</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+              <span className="text-emerald-800 dark:text-emerald-400 font-semibold">
                 HttpOnly; Secure; SameSite=Lax
               </span>
             </div>
@@ -222,7 +222,7 @@ export function SessionLifecycleVisualizer() {
             onClick={sessionState === 'destroyed' ? handleLogin : handleLogout}
             className={`w-full py-2.5 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-2 ${
               sessionState === 'destroyed'
-                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
                 : 'bg-muted hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 text-foreground border border-border'
             }`}
           >

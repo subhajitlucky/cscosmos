@@ -62,7 +62,7 @@ export function About() {
 
         <Link
           href="/sveltecosmos/learn"
-          className="px-6 py-3 rounded-lg bg-[var(--svelte-primary)] text-white font-medium text-xs hover:bg-[var(--svelte-primary-hover)] transition-all shadow-[0_0_20px_rgba(255,62,0,0.3)] whitespace-nowrap"
+          className="px-6 py-3 rounded-lg bg-[var(--svelte-primary-fill)] text-white font-medium text-xs hover:bg-[var(--svelte-primary-fill-hover)] transition-all shadow-[0_0_20px_rgba(255,62,0,0.3)] whitespace-nowrap"
         >
           Explore Concept Map →
         </Link>

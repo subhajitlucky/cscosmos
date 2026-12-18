@@ -59,7 +59,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Curriculum
         </Link>
-        <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+        <span className="font-mono font-bold text-emerald-800 dark:text-emerald-400">
           Lesson {formattedIndex} of {AUTH_TOPICS.length}
         </span>
       </div>
@@ -67,7 +67,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
       {/* 1. Header & Summary */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
             {topic.category}
           </span>
           <span className="px-3 py-1 rounded-full bg-muted border border-border text-foreground text-xs font-mono font-bold">
@@ -93,7 +93,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
           {/* Interactive Step-by-Step Visual Concept Explainer */}
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground font-semibold">
-              <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
                 <Sparkles className="w-4 h-4" /> Interactive Visual Concept Explainer
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">Step-by-Step Educational Simulation</span>
@@ -120,7 +120,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
 
       {/* 3. Intuitive Mental Model Analogy */}
       <div className="p-6 rounded-3xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 space-y-2.5">
-        <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+        <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
           <Sparkles className="w-4 h-4" /> Intuitive Mental Model
         </div>
         <p className="text-sm sm:text-base text-foreground font-medium leading-relaxed">
@@ -171,7 +171,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
                   key={idx}
                   className="p-4 rounded-2xl bg-card border border-border/70 flex items-start gap-3.5 shadow-xs"
                 >
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-bold shrink-0 mt-0.5">
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 font-mono text-xs font-bold shrink-0 mt-0.5">
                     {stepNumber}
                   </span>
                   <p className="text-xs sm:text-sm text-foreground leading-relaxed font-medium">
@@ -255,7 +255,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
         </div>
 
         <div className="p-5 rounded-2xl bg-card border border-border/80 space-y-2 shadow-xs">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+          <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4" /> Production Best Practice Fix
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed font-medium">
@@ -267,7 +267,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
       {/* 11. Interactive Knowledge Check */}
       {topic.knowledgeCheck && (
         <div className="p-6 rounded-3xl bg-card border border-border space-y-4 shadow-xs">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+          <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-2">
             <HelpCircle className="w-4 h-4" />
             <span>Interactive Knowledge Check</span>
           </div>
@@ -294,7 +294,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
 
           {showAnswer && (
             <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-foreground leading-relaxed animate-in fade-in duration-200">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">Architect&apos;s Solution: </span>
+              <span className="font-bold text-emerald-800 dark:text-emerald-400">Architect&apos;s Solution: </span>
               {topic.knowledgeCheck.answer}
             </div>
           )}
@@ -328,7 +328,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
           {nextTopic && (
             <Link
               href={`/security/authviz/concepts/${nextTopic.id}`}
-              className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm flex items-center gap-2"
             >
               <span className="line-clamp-1 max-w-[220px]">Next: {nextTopic.title}</span>
               <ArrowRight className="w-4 h-4" />

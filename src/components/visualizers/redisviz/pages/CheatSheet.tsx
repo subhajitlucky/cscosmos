@@ -41,7 +41,7 @@ export default function CheatSheet() {
     <div className="space-y-10 pb-24 max-w-5xl mx-auto px-4 sm:px-6 pt-10 text-foreground">
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <FileCode2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+          <FileCode2 className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
           <span>Production Reference • {REDIS_CHEATSHEET.length} Command Modules</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">

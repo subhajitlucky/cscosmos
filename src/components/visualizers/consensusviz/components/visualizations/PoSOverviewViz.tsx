@@ -126,7 +126,7 @@ const PoSOverviewViz: React.FC = () => {
                        {phases[step].icon}
                     </div>
                     <div className="flex flex-col items-center text-center px-2">
-                       <span className="text-[7px] font-black uppercase tracking-[0.2em] text-gray-400 dark:text-slate-500 mb-1">Status</span>
+                       <span className="text-[7px] font-black uppercase tracking-[0.2em] text-gray-400 dark:text-slate-400 mb-1">Status</span>
                        <span className={clsx(
                          "text-[9px] font-black uppercase tracking-wider",
                          phases[step].color === 'blue' ? "text-blue-600 dark:text-blue-400" :
@@ -164,11 +164,11 @@ const PoSOverviewViz: React.FC = () => {
            {/* Stats HUD */}
            <div className="absolute bottom-6 left-6 space-y-4 hidden sm:block">
               <div className="space-y-1">
-                 <div className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase tracking-widest">{phases[step].statLabel}</div>
+                 <div className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase tracking-widest">{phases[step].statLabel}</div>
                  <div className="text-sm font-bold text-gray-700 dark:text-slate-300">{phases[step].stat}</div>
               </div>
               <div className="space-y-1">
-                 <div className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase tracking-widest">NETWORK_LOAD</div>
+                 <div className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase tracking-widest">NETWORK_LOAD</div>
                  <div className="flex items-center gap-2">
                     <Activity size={10} className="text-indigo-500" />
                     <span className="text-[10px] font-bold">STABLE</span>
@@ -186,7 +186,7 @@ const PoSOverviewViz: React.FC = () => {
 
            <div className="absolute top-6 right-6 flex items-center gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[9px] text-gray-400 dark:text-slate-500 uppercase font-black tracking-widest">Sync active</span>
+              <span className="text-[9px] text-gray-400 dark:text-slate-400 uppercase font-black tracking-widest">Sync active</span>
            </div>
         </div>
 
@@ -223,7 +223,7 @@ const PoSOverviewViz: React.FC = () => {
            <div className="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg flex-shrink-0 transition-colors">
               <Database className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
            </div>
-           <p className="text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed text-left font-bold uppercase tracking-tight">
+           <p className="text-[10px] text-gray-500 dark:text-slate-400 leading-relaxed text-left font-bold uppercase tracking-tight">
               <span className="text-indigo-600 dark:text-indigo-400 mr-1">Consensus Model:</span>
               PoS replaces electricity with capital. 99.9% more efficient while maintaining security.
            </p>

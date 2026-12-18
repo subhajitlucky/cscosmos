@@ -84,7 +84,7 @@ const Home = () => {
               to="/playground"
               onMouseEnter={playHover}
               onClick={playClick}
-              className="px-10 py-5 bg-primary text-primary-foreground rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-3"
+              className="px-10 py-5 bg-blue-700 text-primary-foreground rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-3"
             >
               Enter the Refinery
               <ArrowRight className="w-4 h-4" />
@@ -189,7 +189,7 @@ const Home = () => {
         
         <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-8 px-4">
             <div className="max-w-2xl space-y-4">
-                <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.9]">Powering the <br /> <span className="text-muted/40">Next Generation</span></h2>
+                <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.9]">Powering the <br /> <span className="text-muted">Next Generation</span></h2>
                 <p className="text-muted-foreground font-medium italic">"Merkle trees are the core architecture powering Bitcoin, Ethereum, and Git. Distributed trust, visualized."</p>
             </div>
             <Link to="/learn" className="text-xs font-black uppercase tracking-[0.3em] text-accent flex items-center gap-2 group">
@@ -234,7 +234,7 @@ const Home = () => {
                 <Link 
                     to="/playground"
                     onClick={playClick}
-                    className="px-12 py-6 bg-accent text-white rounded-3xl font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-accent/30"
+                    className="px-12 py-6 bg-blue-700 text-white rounded-3xl font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-accent/30"
                 >
                     Launch Playground
                 </Link>

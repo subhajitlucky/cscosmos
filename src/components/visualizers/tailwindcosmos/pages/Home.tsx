@@ -72,7 +72,7 @@ export function Home() {
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <Link
                 href="/tailwindcosmos/learn"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[var(--twc-primary)] text-black font-semibold text-sm hover:bg-[var(--twc-primary-hover)] transition-all shadow-[0_0_20px_rgba(6,182,212,0.35)] active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[var(--twc-primary)] text-white dark:text-black font-semibold text-sm hover:bg-[var(--twc-primary-hover)] transition-all shadow-[0_0_20px_rgba(6,182,212,0.35)] active:scale-95"
               >
                 Explore Concept Map <ArrowRight className="w-4 h-4" />
               </Link>
@@ -110,7 +110,7 @@ export function Home() {
                     onClick={() => setShowBoxDiagnostic(!showBoxDiagnostic)}
                     className={`text-[10px] font-mono px-2 py-0.5 rounded border transition-colors flex items-center gap-1 ${
                       showBoxDiagnostic
-                        ? 'bg-[var(--twc-primary)] text-black border-[var(--twc-primary)] font-bold'
+                        ? 'bg-[var(--twc-primary)] text-white dark:text-black border-[var(--twc-primary)] font-bold'
                         : 'bg-[var(--twc-bg)] text-[var(--twc-muted)] border-[var(--twc-border-subtle)]'
                     }`}
                   >
@@ -163,7 +163,7 @@ export function Home() {
                         onClick={() => setPadding(p)}
                         className={`py-1.5 rounded text-[10px] transition-all ${
                           padding === p
-                            ? 'bg-[var(--twc-primary)] text-black font-bold'
+                            ? 'bg-[var(--twc-primary)] text-white dark:text-black font-bold'
                             : 'border border-[var(--twc-border-subtle)] bg-[var(--twc-surface-2)] text-[var(--twc-muted)]'
                         }`}
                       >
@@ -179,7 +179,7 @@ export function Home() {
                         onClick={() => setAccent(acc)}
                         className={`py-1.5 rounded text-[10px] capitalize transition-all ${
                           accent === acc
-                            ? 'bg-[var(--twc-primary)] text-black font-bold'
+                            ? 'bg-[var(--twc-primary)] text-white dark:text-black font-bold'
                             : 'border border-[var(--twc-border-subtle)] bg-[var(--twc-surface-2)] text-[var(--twc-muted)]'
                         }`}
                       >
@@ -213,7 +213,7 @@ export function Home() {
           <div className="p-8 rounded-2xl border border-[var(--twc-border-subtle)] bg-[var(--twc-surface)] space-y-6">
             <div className="flex items-center justify-between">
               <span className="font-display font-bold text-xl text-[var(--twc-text)]">Semantic BEM Stylesheets</span>
-              <span className="text-[10px] font-mono px-2 py-1 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">
+              <span className="text-[10px] font-mono px-2 py-1 rounded bg-rose-500/10 text-rose-800 dark:text-rose-300 border border-rose-500/20">
                 O(N) Growth
               </span>
             </div>

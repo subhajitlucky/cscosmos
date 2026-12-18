@@ -179,7 +179,7 @@
 .db-btn-accent {
   border-color: var(--db-primary);
   background: var(--db-primary);
-  color: #fff;
+  color: var(--db-bg);
 }
 
 .db-btn-accent:hover {

@@ -168,7 +168,7 @@ export function StreamLab() {
 
             <button
               onClick={produceEvent}
-              className="w-full py-3 rounded-lg bg-[var(--mq-primary)] text-black font-semibold text-xs hover:bg-[var(--mq-primary-hover)] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-lg bg-[var(--mq-primary)] text-white dark:text-black font-semibold text-xs hover:bg-[var(--mq-primary-hover)] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
             >
               <Play className="w-3.5 h-3.5 fill-black" />
               Publish Record to Topic
@@ -181,7 +181,7 @@ export function StreamLab() {
               <span className="text-[var(--mq-muted)]">Consumer Scale Controller</span>
               <button
                 onClick={toggleWorker3}
-                className="text-[10px] font-mono px-2.5 py-1 rounded bg-[var(--mq-surface-2)] text-[var(--mq-primary)] border border-[var(--mq-border)] hover:bg-[var(--mq-primary)] hover:text-black transition-colors"
+                className="text-[10px] font-mono px-2.5 py-1 rounded bg-[var(--mq-surface-2)] text-[var(--mq-primary)] border border-[var(--mq-border)] hover:bg-[var(--mq-primary)] hover:text-white dark:hover:text-black transition-colors"
               >
                 {activeWorkers.length === 2 ? '+ Scale Worker 3' : '- Descale Worker 3'}
               </button>

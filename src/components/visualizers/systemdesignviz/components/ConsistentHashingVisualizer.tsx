@@ -144,7 +144,7 @@ export function ConsistentHashingVisualizer() {
               className={`p-3 rounded-2xl border ${node.color} text-center space-y-1 shadow-md`}
             >
               <div className="font-extrabold text-sm">{node.name}</div>
-              <div className="text-[10px] opacity-80">
+              <div className="text-[10px] font-bold">
                 {vNodesEnabled
                   ? `${ring.filter((p) => p.serverId === node.id).length} ring positions`
                   : `Ring Position: ${node.angle}°`}
@@ -169,7 +169,7 @@ export function ConsistentHashingVisualizer() {
                     ➔ {entry.position?.serverName ?? 'no server'}
                   </span>
                 </div>
-                <div className="text-slate-500">
+                <div className="text-slate-400">
                   at {entry.position ? `${entry.position.angle}° ${entry.position.label}` : '—'}
                 </div>
               </div>

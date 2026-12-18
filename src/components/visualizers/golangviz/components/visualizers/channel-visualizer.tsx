@@ -114,7 +114,7 @@ export function ChannelVisualizer() {
             onClick={() => setMode("buffered")}
             className={`rounded-full px-3 py-1 font-semibold transition ${
               mode === "buffered"
-                ? "bg-[var(--accent)] text-white"
+                ? "bg-blue-700 text-white"
                 : "border border-[var(--panel-border)] text-[var(--foreground)]"
             }`}
           >
@@ -124,7 +124,7 @@ export function ChannelVisualizer() {
             onClick={() => setMode("unbuffered")}
             className={`rounded-full px-3 py-1 font-semibold transition ${
               mode === "unbuffered"
-                ? "bg-[var(--accent)] text-white"
+                ? "bg-blue-700 text-white"
                 : "border border-[var(--panel-border)] text-[var(--foreground)]"
             }`}
           >
@@ -145,7 +145,7 @@ export function ChannelVisualizer() {
               }}
               className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
                 capacity === cap
-                  ? "bg-[var(--accent)] text-white"
+                  ? "bg-blue-700 text-white"
                   : "border border-[var(--panel-border)] text-[var(--foreground)]"
               }`}
             >
@@ -195,7 +195,7 @@ export function ChannelVisualizer() {
           <div className="flex gap-2">
             <button
               onClick={send}
-              className="flex-1 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:-translate-y-0.5"
+              className="flex-1 rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:-translate-y-0.5"
             >
               Send
             </button>

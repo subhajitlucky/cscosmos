@@ -1,6 +1,9 @@
 .rustviz-root {
   --rust-primary: #f15a24;
   --rust-primary-hover: #e04e18;
+  --rust-primary-fill: #c2410c;
+  --rust-primary-fill-hover: #9a3412;
+  --rust-primary-text: #fb923c;
   --rust-primary-light: rgba(241, 90, 36, 0.12);
   --rust-primary-border: rgba(241, 90, 36, 0.3);
   
@@ -69,19 +72,22 @@ html[data-theme='light'] .rustviz-root,
 html:not(.dark) .rustviz-root,
 .rustviz-root[data-theme='light'],
 .rustviz-root.light-mode {
-  --rust-primary: #d94814;
-  --rust-primary-hover: #bd3c0e;
+  --rust-primary: #a63a0c;
+  --rust-primary-hover: #8f320a;
+  --rust-primary-fill: #a63a0c;
+  --rust-primary-fill-hover: #8f320a;
+  --rust-primary-text: #a63a0c;
   --rust-primary-light: rgba(217, 72, 20, 0.08);
   --rust-primary-border: rgba(217, 72, 20, 0.25);
   --rust-primary-40: rgba(217, 72, 20, 0.4);
   
-  --rust-emerald: #059669;
+  --rust-emerald: #047857;
   --rust-emerald-light: rgba(5, 150, 105, 0.08);
   --rust-emerald-border: rgba(5, 150, 105, 0.25);
-  --rust-cyan: #0891b2;
+  --rust-cyan: #0369a1;
   --rust-cyan-light: rgba(8, 145, 178, 0.08);
   --rust-cyan-border: rgba(8, 145, 178, 0.25);
-  --rust-amber: #b45309;
+  --rust-amber: #92400e;
   --rust-amber-light: rgba(180, 83, 9, 0.08);
   --rust-amber-border: rgba(180, 83, 9, 0.25);
   --rust-purple: #7c3aed;
@@ -111,6 +117,9 @@ html[data-theme='dark'] .rustviz-root,
 .rustviz-root.dark-mode {
   --rust-primary: #f15a24;
   --rust-primary-hover: #e04e18;
+  --rust-primary-fill: #c2410c;
+  --rust-primary-fill-hover: #9a3412;
+  --rust-primary-text: #fb923c;
   --rust-primary-light: rgba(241, 90, 36, 0.12);
   --rust-primary-border: rgba(241, 90, 36, 0.3);
   

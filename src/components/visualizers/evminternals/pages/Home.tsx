@@ -60,14 +60,14 @@ const Home: React.FC = () => {
           className="text-4xl md:text-6xl font-black mb-6 tracking-tight text-neutral-900 dark:text-white leading-tight"
         >
           THE EVM <br />
-          <span className="text-neutral-300 dark:text-neutral-600">UNPACKED.</span>
+          <span className="text-neutral-700 dark:text-neutral-300">UNPACKED.</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="text-base md:text-lg text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-base md:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto mb-10 leading-relaxed"
         >
           A high-fidelity visual simulator for Ethereum Virtual Machine internals.
           Master opcodes, state transitions, and gas mechanics through interaction.
@@ -98,7 +98,7 @@ const Home: React.FC = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="mt-12 flex flex-wrap justify-center gap-8 text-neutral-400 dark:text-neutral-600 font-mono text-[10px] uppercase tracking-wider"
+          className="mt-12 flex flex-wrap justify-center gap-8 text-neutral-600 dark:text-neutral-400 font-mono text-[10px] uppercase tracking-wider"
         >
           <div className="flex items-center gap-2"><Code size={12} /> 140+ Opcodes Simulated</div>
           <div className="flex items-center gap-2"><ShieldCheck size={12} /> Sandboxed Execution</div>
@@ -123,7 +123,7 @@ const Home: React.FC = () => {
                 <f.icon size={24} />
               </div>
               <h3 className="text-lg font-bold mb-2 text-neutral-900 dark:text-white tracking-tight">{f.title}</h3>
-              <p className="text-sm text-neutral-500 dark:text-neutral-500 leading-relaxed">{f.description}</p>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{f.description}</p>
             </motion.div>
           ))}
         </div>
@@ -137,7 +137,7 @@ const Home: React.FC = () => {
            </div>
            <div className="relative z-10 max-w-xl">
               <h2 className="text-3xl md:text-4xl font-bold mb-4 text-neutral-900 dark:text-white tracking-tight leading-tight">Interactive Execution. No RPC required.</h2>
-              <p className="text-neutral-500 dark:text-neutral-400 text-sm mb-8 leading-relaxed">
+              <p className="text-neutral-600 dark:text-neutral-400 text-sm mb-8 leading-relaxed">
                 Everything runs directly in your browser. We've built a custom EVM engine that mimics the Yellow Paper specifications, allowing you to inspect the stack, memory, and storage at every single step of execution.
               </p>
               <Link to="/learn/intro" className="text-evm-accent-text font-medium flex items-center gap-2 hover:gap-3 transition-all text-sm">

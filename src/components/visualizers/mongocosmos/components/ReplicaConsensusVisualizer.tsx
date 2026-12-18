@@ -134,7 +134,7 @@ export function ReplicaConsensusVisualizer() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs">
+            <span className="p-1.5 rounded-lg bg-emerald-700/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs">
               <Server className="w-4 h-4" />
             </span>
             <h3 className="text-base font-bold text-foreground">
@@ -152,7 +152,7 @@ export function ReplicaConsensusVisualizer() {
               <button
                 type="button"
                 onClick={handleWrite}
-                className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs shadow-xs transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs shadow-xs transition-colors flex items-center gap-1.5"
               >
                 <Zap className="w-3.5 h-3.5" />
                 <span>Write Document</span>
@@ -169,7 +169,7 @@ export function ReplicaConsensusVisualizer() {
             <button
               type="button"
               onClick={handleTriggerElection}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs shadow-xs transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs shadow-xs transition-colors flex items-center gap-1.5"
             >
               <Radio className="w-3.5 h-3.5" />
               <span>Trigger Heartbeat Election</span>
@@ -206,7 +206,7 @@ export function ReplicaConsensusVisualizer() {
         </div>
         <div className="p-3 rounded-lg border border-border bg-muted/20">
           <div className="text-[11px] text-muted-foreground font-medium">Voting Quorum</div>
-          <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">
+          <div className="text-lg font-bold font-mono text-emerald-700 dark:text-emerald-400">
             2 / 3 Majority
           </div>
           <div className="text-[10px] text-muted-foreground">Strict floor(N/2) + 1</div>
@@ -267,7 +267,7 @@ export function ReplicaConsensusVisualizer() {
                 <span
                   className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                     isPrimary
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-emerald-700 text-white'
                       : isDown
                       ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400'
                       : 'bg-muted text-foreground'

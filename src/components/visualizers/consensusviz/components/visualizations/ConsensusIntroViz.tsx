@@ -130,7 +130,7 @@ const ConsensusIntroViz: React.FC = () => {
              </div>
              <div className="flex items-end justify-between">
                 <div className="text-xl font-black text-gray-800 dark:text-slate-200 transition-colors tracking-tighter">
-                   {status === 'attacking' ? (consensus ? '100' : '75') : '0'}<span className="text-[9px] text-gray-400 dark:text-slate-500">%</span>
+                   {status === 'attacking' ? (consensus ? '100' : '75') : '0'}<span className="text-[9px] text-gray-400 dark:text-slate-400">%</span>
                 </div>
                 <div className="text-[7px] font-black text-slate-500 uppercase tracking-tighter tracking-tighter">Agreement</div>
              </div>
@@ -145,7 +145,7 @@ const ConsensusIntroViz: React.FC = () => {
                 <div className={clsx("text-[7px] truncate font-bold", status === 'idle' ? "text-gray-400" : "text-blue-500 animate-pulse")}>
                    {status === 'idle' ? '> Standby for command...' : status === 'messaging' ? '> MESSENGERS: DEPLOYED' : '> FORCES: COMMITTED'}
                 </div>
-                <div className="text-[7px] text-gray-400 dark:text-slate-600 truncate uppercase">
+                <div className="text-[7px] text-gray-600 dark:text-slate-400 truncate uppercase">
                    {status !== 'idle' && (hasTraitor ? '> SPY_ACTIVITY: DETECTED' : '> ALLY_STATUS: FAITHFUL')}
                 </div>
              </div>
@@ -222,7 +222,7 @@ const ConsensusIntroViz: React.FC = () => {
                          </div>
                        )}
                      </motion.div>
-                     <div className="text-[6px] font-black uppercase text-gray-400 dark:text-slate-600 tracking-tighter transition-colors" style={{ color: status === 'idle' ? g.color : undefined }}>{g.label}</div>
+                     <div className="text-[6px] font-black uppercase text-gray-600 dark:text-slate-400 tracking-tighter transition-colors" style={{ color: status === 'idle' ? g.color : undefined }}>{g.label}</div>
                      <AnimatePresence>
                        {status !== 'idle' && (
                          <motion.div initial={{ opacity: 0, scale: 0.8, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.8 }} className={clsx("absolute whitespace-nowrap z-[100]", getBubbleStyle(g.id))}>

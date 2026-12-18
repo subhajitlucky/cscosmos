@@ -100,7 +100,7 @@ export function SagaLab() {
           <GitPullRequest className="w-3.5 h-3.5" /> Distributed Transactions &amp; Eventual Consistency
         </div>
         <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--ms-text)]">
-          Saga Orchestration <span className="text-[var(--ms-primary)] ms-glow">&amp; Compensations</span>
+          Saga Orchestration <span className="text-[var(--ms-primary-text)] ms-glow">&amp; Compensations</span>
         </h1>
         <p className="text-sm md:text-base text-[var(--ms-muted)] max-w-2xl leading-relaxed">
           Step through multi-service transactions without blocking Two-Phase Commit (2PC). Observe forward execution and automated backward compensating rollbacks.
@@ -112,12 +112,12 @@ export function SagaLab() {
         {/* Left Saga Timeline */}
         <div className="lg:col-span-7 rounded-2xl border border-[var(--ms-border)] bg-[var(--ms-surface)] p-6 space-y-6 shadow-xl">
           <div className="flex items-center justify-between border-b border-[var(--ms-border-subtle)] pb-4">
-            <span className="text-[var(--ms-primary)] uppercase tracking-wider font-bold flex items-center gap-2">
+            <span className="text-[var(--ms-primary-text)] uppercase tracking-wider font-bold flex items-center gap-2">
               <GitPullRequest className="w-3.5 h-3.5" /> Saga Execution Pipeline
             </span>
             <button
               onClick={resetAll}
-              className="text-[10px] text-[var(--ms-muted)] hover:text-[var(--ms-primary)] flex items-center gap-1"
+              className="text-[10px] text-[var(--ms-muted)] hover:text-[var(--ms-primary-text)] flex items-center gap-1"
             >
               <RotateCcw className="w-3 h-3" /> Reset
             </button>
@@ -174,10 +174,10 @@ export function SagaLab() {
                   </div>
 
                   <div className="mt-2 text-[10px] space-y-1 text-[var(--ms-muted)]">
-                    <div className="flex items-center gap-1 text-emerald-400">
+                    <div className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
                       <ArrowRight className="w-3 h-3" /> Forward: {step.forwardAction}
                     </div>
-                    <div className="flex items-center gap-1 text-amber-400">
+                    <div className="flex items-center gap-1 text-amber-800 dark:text-amber-300">
                       <ArrowLeft className="w-3 h-3" /> Compensate: {step.compensatingAction}
                     </div>
                   </div>
@@ -197,7 +197,7 @@ export function SagaLab() {
         {/* Right Logs */}
         <div className="lg:col-span-5 space-y-6">
           <div className="p-6 rounded-2xl border border-[var(--ms-border-subtle)] bg-[var(--ms-surface)] space-y-3">
-            <span className="text-[var(--ms-primary)] uppercase tracking-wider font-bold text-[10px]">
+            <span className="text-[var(--ms-primary-text)] uppercase tracking-wider font-bold text-[10px]">
               Why Sagas Beat 2-Phase Commit (2PC)
             </span>
             <p className="text-[11px] text-[var(--ms-muted)] leading-relaxed">

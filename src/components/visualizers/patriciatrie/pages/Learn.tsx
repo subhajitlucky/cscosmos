@@ -82,7 +82,7 @@ const Learn: React.FC = () => {
                  </div>
                  
                  <div className="flex justify-between items-center pt-2">
-                    <span className="text-xs font-bold text-neutral-500">{completedTopics.length} of {allTopics.length} Modules</span>
+                    <span className="text-xs font-bold text-neutral-600 dark:text-neutral-400">{completedTopics.length} of {allTopics.length} Modules</span>
                     {completedTopics.length > 0 && (
                       <button 
                         onClick={clearProgress}
@@ -157,7 +157,7 @@ const Learn: React.FC = () => {
                       <h3 className="text-3xl font-black text-neutral-900 dark:text-white mb-3 group-hover:text-orange-500 transition-colors">
                         {topic.title}
                       </h3>
-                      <p className="text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">
+                      <p className="text-neutral-600 dark:text-neutral-400 font-medium leading-relaxed">
                         {topic.description}
                       </p>
                     </div>

@@ -50,7 +50,7 @@ function IndexingTopicVisualizer({ topic }: { topic: MongoTopic }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs">
+            <span className="p-1.5 rounded-lg bg-emerald-700/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs">
               <Search className="w-4 h-4" />
             </span>
             <h3 className="text-base font-bold text-foreground">
@@ -68,7 +68,7 @@ function IndexingTopicVisualizer({ topic }: { topic: MongoTopic }) {
             onClick={() => setUseIndex((v) => !v)}
             className={`px-3 py-1.5 rounded-lg font-medium text-xs shadow-xs transition-colors ${
               useIndex
-                ? 'bg-emerald-600 text-white font-bold'
+                ? 'bg-emerald-700 text-white font-bold'
                 : 'border border-border bg-card hover:bg-muted/40 text-foreground'
             }`}
           >
@@ -81,7 +81,7 @@ function IndexingTopicVisualizer({ topic }: { topic: MongoTopic }) {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-3 rounded-lg border border-border bg-muted/20">
           <div className="text-[11px] text-muted-foreground font-medium">Execution Stage</div>
-          <div className={`text-lg font-bold font-mono ${useIndex ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-500'}`}>
+          <div className={`text-lg font-bold font-mono ${useIndex ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-500'}`}>
             {useIndex ? 'IXSCAN + FETCH' : 'COLLSCAN'}
           </div>
           <div className="text-[10px] text-muted-foreground">{useIndex ? 'B-Tree leaf seek' : 'Full collection scan'}</div>
@@ -98,7 +98,7 @@ function IndexingTopicVisualizer({ topic }: { topic: MongoTopic }) {
         </div>
         <div className="p-3 rounded-lg border border-border bg-muted/20">
           <div className="text-[11px] text-muted-foreground font-medium">Query Latency</div>
-          <div className={`text-lg font-bold font-mono ${useIndex ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`}>
+          <div className={`text-lg font-bold font-mono ${useIndex ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-500'}`}>
             {useIndex ? '0.3 ms' : '84.2 ms'}
           </div>
           <div className="text-[10px] text-muted-foreground">WiredTiger execution time</div>

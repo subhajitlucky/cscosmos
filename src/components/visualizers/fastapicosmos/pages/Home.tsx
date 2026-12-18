@@ -130,7 +130,7 @@ export function Home() {
                           }`} />
                           <span className="font-bold">{stage.name}</span>
                         </div>
-                        <span className="text-[10px] opacity-80">{stage.time}</span>
+                        <span className="text-[10px]">{stage.time}</span>
                       </div>
                     );
                   })}

@@ -101,7 +101,7 @@ export default function Problems() {
     <div className="space-y-8 pb-24 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border/80 bg-muted/30 text-muted-foreground font-mono text-xs">
-          <CheckSquare className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+          <CheckSquare className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />
           <span>Hands-on command challenges · validated against live store state</span>
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
@@ -162,7 +162,7 @@ export default function Problems() {
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold text-rose-600 dark:text-rose-400 uppercase">
+                  <span className="font-mono text-[11px] font-bold text-rose-700 dark:text-rose-400 uppercase">
                     {p.id}
                   </span>
                   <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-muted text-muted-foreground">

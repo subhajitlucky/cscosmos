@@ -153,7 +153,7 @@ const BlockProposersViz: React.FC = () => {
                      <Sparkles size={20} />
                   </div>
                   <div className="flex-1 min-w-0">
-                     <div className="text-[8px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest truncate">Selected Proposer</div>
+                     <div className="text-[8px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest truncate">Selected Proposer</div>
                      <div className="text-sm font-black text-emerald-600 dark:text-emerald-400 uppercase truncate">{winner.name}</div>
                   </div>
                </motion.div>
@@ -175,7 +175,7 @@ const BlockProposersViz: React.FC = () => {
             >
               <div className="flex items-center justify-between">
                  <div className="w-2 h-2 rounded-full shadow-sm" style={{ backgroundColor: v.color }} />
-                 <span className="text-[8px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Weight: {v.stake}%</span>
+                 <span className="text-[8px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">Weight: {v.stake}%</span>
               </div>
               <div className="text-[10px] font-bold truncate tracking-tight uppercase">{v.name}</div>
             </div>
@@ -189,7 +189,7 @@ const BlockProposersViz: React.FC = () => {
            <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex-shrink-0 transition-colors">
               <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
            </div>
-           <p className="text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed font-bold uppercase tracking-tight">
+           <p className="text-[10px] text-gray-500 dark:text-slate-400 leading-relaxed font-bold uppercase tracking-tight">
               <span className="text-blue-600 dark:text-blue-400 mr-1 uppercase">Selection Protocol:</span>
               The lottery uses verifiable randomness (VRF) to keep selection unpredictable. While randomized, win probability is proportional to stake weight.
            </p>

@@ -44,7 +44,7 @@ const Concepts = () => {
                 className="space-y-3 text-center md:text-left"
             >
                 <h1 className="text-4xl md:text-5xl font-bold tracking-tighter">Knowledge Base</h1>
-                <p className="text-lg text-zinc-500 dark:text-zinc-400 max-w-2xl font-medium leading-relaxed">
+                <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl font-medium leading-relaxed">
                     A comprehensive guide to modern traffic distribution, from fundamental 
                     networking to complex fault-tolerant architectures.
                 </p>
@@ -148,7 +148,7 @@ const Concepts = () => {
                                                         <CardTitle className="text-lg font-bold tracking-tight group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">
                                                             {concept.title}
                                                         </CardTitle>
-                                                        <CardDescription className="text-xs font-medium leading-relaxed text-zinc-500 dark:text-zinc-400 line-clamp-2">
+                                                        <CardDescription className="text-xs font-medium leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
                                                             {concept.content}
                                                         </CardDescription>
                                                     </div>

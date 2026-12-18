@@ -62,7 +62,7 @@ export function About() {
 
         <Link
           href="/synccosmos/learn"
-          className="px-6 py-3 rounded-lg bg-[var(--sync-primary)] text-black font-semibold text-xs hover:bg-[var(--sync-primary-hover)] transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] whitespace-nowrap"
+          className="px-6 py-3 rounded-lg bg-[var(--sync-primary)] text-white dark:text-black font-semibold text-xs hover:bg-[var(--sync-primary-hover)] transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] whitespace-nowrap"
         >
           Explore Concept Map →
         </Link>

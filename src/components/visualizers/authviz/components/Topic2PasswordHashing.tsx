@@ -98,7 +98,7 @@ export function PasswordHashingSimulator() {
       <div className="space-y-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" /> Interactive Demonstration
             </span>
             <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mt-1">
@@ -121,7 +121,7 @@ export function PasswordHashingSimulator() {
             }`}
           >
             <div className="font-bold flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
               Experiment 1
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -138,7 +138,7 @@ export function PasswordHashingSimulator() {
             }`}
           >
             <div className="font-bold flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Cpu className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
               Experiment 2
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -155,7 +155,7 @@ export function PasswordHashingSimulator() {
             }`}
           >
             <div className="font-bold flex items-center gap-1.5">
-              <LogIn className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <LogIn className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
               Experiment 3
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -190,7 +190,7 @@ export function PasswordHashingSimulator() {
                 </div>
                 <button
                   onClick={() => setAliceSalt(generateRandomSalt())}
-                  className="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 font-mono"
+                  className="text-[11px] text-emerald-800 dark:text-emerald-400 hover:underline flex items-center gap-1 font-mono"
                 >
                   <RefreshCw className="w-3 h-3" /> New Salt
                 </button>
@@ -201,7 +201,7 @@ export function PasswordHashingSimulator() {
                   Password: <span className="font-bold text-zinc-900 dark:text-zinc-100">&quot;{sharedPassword}&quot;</span>
                 </div>
                 <div className="text-zinc-600 dark:text-zinc-400">
-                  Unique Salt: <span className="font-bold text-emerald-600 dark:text-emerald-400">{aliceSalt}</span>
+                  Unique Salt: <span className="font-bold text-emerald-800 dark:text-emerald-400">{aliceSalt}</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 break-all text-[11px] text-zinc-800 dark:text-zinc-200">
                   {aliceHash}
@@ -220,7 +220,7 @@ export function PasswordHashingSimulator() {
                 </div>
                 <button
                   onClick={() => setBobSalt(generateRandomSalt())}
-                  className="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 font-mono"
+                  className="text-[11px] text-emerald-800 dark:text-emerald-400 hover:underline flex items-center gap-1 font-mono"
                 >
                   <RefreshCw className="w-3 h-3" /> New Salt
                 </button>
@@ -231,7 +231,7 @@ export function PasswordHashingSimulator() {
                   Password: <span className="font-bold text-zinc-900 dark:text-zinc-100">&quot;{sharedPassword}&quot;</span>
                 </div>
                 <div className="text-zinc-600 dark:text-zinc-400">
-                  Unique Salt: <span className="font-bold text-emerald-600 dark:text-emerald-400">{bobSalt}</span>
+                  Unique Salt: <span className="font-bold text-emerald-800 dark:text-emerald-400">{bobSalt}</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 break-all text-[11px] text-zinc-800 dark:text-zinc-200">
                   {bobHash}
@@ -242,7 +242,7 @@ export function PasswordHashingSimulator() {
 
           <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-xs text-zinc-800 dark:text-zinc-200 space-y-1">
             <span className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
               Key Learning:
             </span>
             <p className="leading-relaxed">
@@ -317,7 +317,7 @@ export function PasswordHashingSimulator() {
           {/* Phase 1: Registration */}
           <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
-              <UserPlus className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <UserPlus className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
               <h4 className="text-xs font-bold uppercase font-mono text-zinc-900 dark:text-zinc-100">
                 Step 1: Registration (Creating the Hash)
               </h4>
@@ -331,7 +331,7 @@ export function PasswordHashingSimulator() {
                   onClick={() => handleRegisterNew(pwd)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-mono transition ${
                     registeredPassword === pwd
-                      ? 'bg-emerald-600 text-white font-bold'
+                      ? 'bg-emerald-700 text-white font-bold'
                       : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-800'
                   }`}
                 >
@@ -347,7 +347,7 @@ export function PasswordHashingSimulator() {
                 username: <span className="text-zinc-900 dark:text-zinc-100 font-bold">&quot;demo_student&quot;</span>
               </div>
               <div className="text-zinc-700 dark:text-zinc-300">
-                salt: <span className="text-emerald-600 dark:text-emerald-400 font-bold">&quot;{registeredSalt}&quot;</span>
+                salt: <span className="text-emerald-800 dark:text-emerald-400 font-bold">&quot;{registeredSalt}&quot;</span>
               </div>
               <div className="text-zinc-700 dark:text-zinc-300 truncate">
                 storedHash: <span className="text-zinc-900 dark:text-zinc-100 font-bold">{storedHash}</span>
@@ -382,7 +382,7 @@ export function PasswordHashingSimulator() {
                 />
                 <button
                   onClick={handleLoginAttempt}
-                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition"
+                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition"
                 >
                   Verify Submitted Password
                 </button>
@@ -410,7 +410,7 @@ export function PasswordHashingSimulator() {
                 <div className="flex items-center justify-between font-bold">
                   <div className="flex items-center gap-1.5">
                     {loginResult === 'success' ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                     )}
@@ -559,7 +559,7 @@ function Topic2KnowledgeQuiz() {
                   >
                     <span>{opt}</span>
                     {isRevealed && optIdx === q.correctIndex && (
-                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 ml-2" />
+                      <Check className="w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 ml-2" />
                     )}
                   </button>
                 );
@@ -660,7 +660,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
 
         <div className="grid sm:grid-cols-2 gap-3 pt-1">
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               1. Plaintext Password
             </span>
             <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100 font-mono">
@@ -672,7 +672,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
           </div>
 
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               2. Hash Function
             </span>
             <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
@@ -684,7 +684,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
           </div>
 
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               3. Password Hash
             </span>
             <div className="text-xs font-bold font-mono text-zinc-900 dark:text-zinc-100 truncate">
@@ -696,7 +696,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
           </div>
 
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               4. Hashing vs. Encryption
             </span>
             <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
@@ -722,7 +722,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
 
         <div className="grid sm:grid-cols-2 gap-4 pt-1">
           <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-2">
-            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+            <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-400">
               <ShieldCheck className="w-4 h-4" />
               <h3 className="text-sm font-bold font-mono uppercase text-zinc-900 dark:text-zinc-100">
                 1. Cryptographic Salt
@@ -845,7 +845,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
         <div className="grid sm:grid-cols-3 gap-3 pt-1">
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1.5">
             <div className="flex items-center gap-2">
-              <Database className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Database className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
               <span className="text-xs font-mono font-bold uppercase text-zinc-900 dark:text-zinc-100">1. Memory Cost</span>
             </div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -855,7 +855,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
 
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1.5">
             <div className="flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Cpu className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
               <span className="text-xs font-mono font-bold uppercase text-zinc-900 dark:text-zinc-100">2. Time Cost</span>
             </div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -865,7 +865,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
 
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1.5">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Layers className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
               <span className="text-xs font-mono font-bold uppercase text-zinc-900 dark:text-zinc-100">3. Parallelism</span>
             </div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -898,22 +898,22 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
 
           <div className="grid sm:grid-cols-4 gap-2.5 text-xs">
             <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-1">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">Step 1</span>
+              <span className="font-bold text-emerald-800 dark:text-emerald-400 font-mono">Step 1</span>
               <p className="text-zinc-800 dark:text-zinc-200 font-medium">Create Password</p>
               <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">User creates a password on the signup form.</p>
             </div>
             <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-1">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">Step 2</span>
+              <span className="font-bold text-emerald-800 dark:text-emerald-400 font-mono">Step 2</span>
               <p className="text-zinc-800 dark:text-zinc-200 font-medium">Generate Salt</p>
               <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">Server generates a unique random salt.</p>
             </div>
             <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-1">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">Step 3</span>
+              <span className="font-bold text-emerald-800 dark:text-emerald-400 font-mono">Step 3</span>
               <p className="text-zinc-800 dark:text-zinc-200 font-medium">Generate Hash</p>
               <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">Password-hashing library generates the password hash.</p>
             </div>
             <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-1">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">Step 4</span>
+              <span className="font-bold text-emerald-800 dark:text-emerald-400 font-mono">Step 4</span>
               <p className="text-zinc-800 dark:text-zinc-200 font-medium">Store in Database</p>
               <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">Hash and required parameters are safely stored in the database.</p>
             </div>
@@ -964,7 +964,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
             className="w-full p-5 sm:p-6 flex items-center justify-between text-left transition hover:bg-zinc-50 dark:hover:bg-zinc-900/50"
           >
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+              <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                 <Code className="w-5 h-5" />
               </div>
               <div>
@@ -1005,10 +1005,10 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
               <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed space-y-1">
                 <span className="font-bold text-zinc-900 dark:text-zinc-100">Key implementation notes:</span>
                 <p>
-                  1. The <code className="font-mono text-emerald-600 dark:text-emerald-400">hash()</code> function handles random salt generation automatically.
+                  1. The <code className="font-mono text-emerald-800 dark:text-emerald-400">hash()</code> function handles random salt generation automatically.
                 </p>
                 <p>
-                  2. Always use the library&apos;s <code className="font-mono text-emerald-600 dark:text-emerald-400">verify()</code> function. It automatically extracts parameters and compares in constant time to prevent side-channel timing attacks.
+                  2. Always use the library&apos;s <code className="font-mono text-emerald-800 dark:text-emerald-400">verify()</code> function. It automatically extracts parameters and compares in constant time to prevent side-channel timing attacks.
                 </p>
               </div>
             </div>
@@ -1019,7 +1019,7 @@ export async function verifyUserLogin(submittedPassword: string, storedHash: str
       {/* H. Knowledge Check */}
       <section className="space-y-4 pt-2">
         <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <HelpCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <HelpCircle className="w-5 h-5 text-emerald-800 dark:text-emerald-400" />
           <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
             H. Knowledge Check
           </h2>

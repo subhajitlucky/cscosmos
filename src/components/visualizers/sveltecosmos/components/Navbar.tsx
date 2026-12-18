@@ -19,14 +19,14 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--svelte-border-subtle)] bg-[var(--svelte-bg-80)] backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         {/* Left branding */}
-        <div className="flex items-center gap-6">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-6">
           <Link
-            href="/topics"
+            href="/topics" aria-label="Back to CSCosmos"
             className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-[var(--svelte-muted)] hover:text-[var(--svelte-primary)] border border-transparent hover:border-[var(--svelte-border)] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> CSCosmos
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> <span className="hidden sm:inline">CSCosmos</span>
           </Link>
           
           <Link href="/sveltecosmos" className="flex items-center gap-2.5 group">
@@ -34,10 +34,10 @@ export function Navbar() {
               <Flame className="w-4 h-4 fill-[var(--svelte-primary)]" />
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-bold text-lg tracking-tight text-[var(--svelte-text)] flex items-center gap-1">
+              <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[var(--svelte-text)] flex items-center gap-1">
                 SVELTE<span className="text-[var(--svelte-primary)] font-mono">::COSMOS</span>
               </span>
-              <span className="text-[9px] font-mono text-[var(--svelte-muted)] tracking-wider uppercase -mt-1">
+              <span className="hidden sm:block text-[9px] font-mono text-[var(--svelte-muted)] tracking-wider uppercase -mt-1">
                 Svelte 5 Runes & Compiler Engine
               </span>
             </div>
@@ -67,7 +67,7 @@ export function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

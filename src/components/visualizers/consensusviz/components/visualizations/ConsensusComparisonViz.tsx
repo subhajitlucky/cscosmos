@@ -197,7 +197,7 @@ const ConsensusComparisonViz: React.FC = () => {
            <div className="p-2 bg-gray-100 dark:bg-slate-900 rounded-lg flex-shrink-0 transition-colors">
               <Scale className="w-4 h-4 text-blue-600 dark:text-blue-400" />
            </div>
-           <p className="text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed font-bold uppercase tracking-tight transition-colors">
+           <p className="text-[10px] text-gray-500 dark:text-slate-400 leading-relaxed font-bold uppercase tracking-tight transition-colors">
               <span className="text-blue-600 dark:text-blue-400 uppercase mr-1">Final Verdict:</span>
               PoW prioritizing physical unforgeability and maximum decentralization. PoS prioritizing economic efficiency, scalability, and instant finality. Both are valid paths to trustless agreement.
            </p>
@@ -205,7 +205,7 @@ const ConsensusComparisonViz: React.FC = () => {
 
         <div className="flex items-center gap-2 bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 px-4 py-2 rounded-xl transition-colors">
            <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-           <span className="text-[9px] text-gray-400 dark:text-slate-600 font-black uppercase tracking-[0.2em]">Matrix_Live_v1.0</span>
+           <span className="text-[9px] text-gray-600 dark:text-slate-400 font-black uppercase tracking-[0.2em]">Matrix_Live_v1.0</span>
         </div>
       </div>
     </div>

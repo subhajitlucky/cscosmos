@@ -63,14 +63,14 @@ export function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Hero Copy */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--cp-border)] bg-[var(--cp-surface-2)] text-[var(--cp-primary)] text-xs font-mono font-medium">
-              <Smartphone className="w-3.5 h-3.5 text-[var(--cp-primary)]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--cp-border)] bg-[var(--cp-surface-2)] text-[var(--cp-primary-text)] text-xs font-mono font-medium">
+              <Smartphone className="w-3.5 h-3.5 text-[var(--cp-primary-text)]" />
               <span>Mobile Systems Architecture &bull; 14 Interactive Topics</span>
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-[var(--cp-text)]">
               Zero Serialization.<br />
-              <span className="text-[var(--cp-primary)]">Direct C++ Pointers.</span><br />
+              <span className="text-[var(--cp-primary-text)]">Direct C++ Pointers.</span><br />
               120 FPS Canvas.
             </h1>
 
@@ -90,7 +90,7 @@ export function Home() {
                 href="/crossplatformviz/bridge-sim"
                 className="cp-btn-secondary"
               >
-                <Activity className="w-4 h-4 text-[var(--cp-primary)]" />
+                <Activity className="w-4 h-4 text-[var(--cp-primary-text)]" />
                 Bridge vs JSI Lab
               </Link>
 
@@ -111,7 +111,7 @@ export function Home() {
               </div>
               <div className="space-y-1">
                 <span className="text-[var(--cp-muted)] text-[10px]">Learning Path</span>
-                <p className="font-bold text-[var(--cp-primary)]">Basic &rarr; Advanced</p>
+                <p className="font-bold text-[var(--cp-primary-text)]">Basic &rarr; Advanced</p>
               </div>
               <div className="space-y-1">
                 <span className="text-[var(--cp-muted)] text-[10px]">Interactive</span>
@@ -170,7 +170,7 @@ export function Home() {
                 <div className="p-4 rounded-xl bg-[var(--cp-surface-2)] border border-[var(--cp-border)] space-y-3">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="text-[var(--cp-muted)]">Thread Pipeline</span>
-                    <span className="text-[var(--cp-primary)] font-bold">
+                    <span className="text-[var(--cp-primary-text)] font-bold">
                       {selectedArch === 'legacy' && 'Async Batched JSON'}
                       {selectedArch === 'jsi' && 'Synchronous C++ Pointers'}
                       {selectedArch === 'flutter' && 'Direct GPU Rasterization'}
@@ -200,7 +200,7 @@ export function Home() {
                         <span>1. Hermes JS Engine</span>
                         <span className="text-[var(--cp-emerald)] font-bold">0ms Serialization</span>
                       </div>
-                      <div className="p-2.5 rounded bg-[var(--cp-primary-10)] border border-[var(--cp-primary-30)] flex items-center justify-between text-[var(--cp-primary)] font-bold">
+                      <div className="p-2.5 rounded bg-[var(--cp-primary-10)] border border-[var(--cp-primary-30)] flex items-center justify-between text-[var(--cp-primary-text)] font-bold">
                         <span>2. JSI C++ HostObject Pointer</span>
                         <span>Direct Memory Call</span>
                       </div>
@@ -262,7 +262,7 @@ export function Home() {
       <section className="max-w-7xl mx-auto px-6 space-y-8">
         <div className="border-b border-[var(--cp-border)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--cp-primary)] font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--cp-primary-text)] font-bold uppercase tracking-wider">
               <Compass className="w-4 h-4" /> Structured Curriculum Roadmap
             </div>
             <h2 className="font-display text-2xl md:text-4xl font-bold tracking-tight text-[var(--cp-text)] mt-1">
@@ -282,7 +282,7 @@ export function Home() {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold text-[var(--cp-primary)]">
+                  <span className="text-[11px] font-mono font-bold text-[var(--cp-primary-text)]">
                     STAGE 0{idx + 1}
                   </span>
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${group.badgeColor}`}>
@@ -302,7 +302,7 @@ export function Home() {
               <div className="pt-4 border-t border-[var(--cp-border)]">
                 <Link
                   href={`/crossplatformviz/learn`}
-                  className="text-xs font-mono text-[var(--cp-primary)] font-bold hover:underline flex items-center gap-1.5"
+                  className="text-xs font-mono text-[var(--cp-primary-text)] font-bold hover:underline flex items-center gap-1.5"
                 >
                   Explore Stage Topics <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -315,7 +315,7 @@ export function Home() {
       {/* 3-Way Architectural Comparison */}
       <section className="max-w-7xl mx-auto px-6 space-y-8">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--cp-primary)] uppercase tracking-wider font-bold">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--cp-primary-text)] uppercase tracking-wider font-bold">
             <Layers className="w-4 h-4" /> Three Engineering Philosophies
           </div>
           <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[var(--cp-text)]">
@@ -331,7 +331,7 @@ export function Home() {
           <div className="cp-card p-6 md:p-8 rounded-xl space-y-5">
             <div className="flex items-center justify-between">
               <span className="font-display font-bold text-xl text-[var(--cp-text)]">React Native JSI</span>
-              <span className="text-[10px] font-mono px-2 py-1 rounded bg-[var(--cp-primary-10)] text-[var(--cp-primary)] border border-[var(--cp-primary-30)] font-bold">
+              <span className="text-[10px] font-mono px-2 py-1 rounded bg-[var(--cp-primary-10)] text-[var(--cp-primary-text)] border border-[var(--cp-primary-30)] font-bold">
                 Real OEM Widgets
               </span>
             </div>
@@ -339,7 +339,7 @@ export function Home() {
               JSX compiles to real platform views (UIView on iOS, android.view.View on Android). Direct C++ JSI bindings eliminate bridge queues, driven by Hermes AOT bytecode.
             </p>
             <div className="p-4 rounded-lg bg-[var(--cp-surface-2)] font-mono text-[11px] text-[var(--cp-muted)] space-y-2 border border-[var(--cp-border)]">
-              <div className="text-[var(--cp-primary)] font-bold">&bull; 100% Real OEM Native Widgets</div>
+              <div className="text-[var(--cp-primary-text)] font-bold">&bull; 100% Real OEM Native Widgets</div>
               <div className="text-[var(--cp-emerald)] font-bold">&bull; JSI C++ HostObjects (0 JSON latency)</div>
               <div>&bull; Immutable Fabric Shadow Tree Layout</div>
               <div>&bull; React 18 Concurrent Rendering on Mobile</div>
@@ -390,7 +390,7 @@ export function Home() {
       <section className="max-w-7xl mx-auto px-6 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--cp-border)] pb-6">
           <div>
-            <div className="text-xs font-mono text-[var(--cp-primary)] uppercase tracking-wider font-bold">
+            <div className="text-xs font-mono text-[var(--cp-primary-text)] uppercase tracking-wider font-bold">
               Comprehensive Curriculum
             </div>
             <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--cp-text)] mt-1">
@@ -399,7 +399,7 @@ export function Home() {
           </div>
           <Link
             href="/crossplatformviz/learn"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--cp-primary)] font-bold hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--cp-primary-text)] font-bold hover:underline"
           >
             Open Interactive Concept Map <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -414,13 +414,13 @@ export function Home() {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--cp-primary)] font-bold">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--cp-primary-text)] font-bold">
                     {topic.kicker}
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-[var(--cp-muted)] group-hover:text-[var(--cp-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--cp-muted)] group-hover:text-[var(--cp-primary-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
 
-                <h3 className="font-display font-bold text-base text-[var(--cp-text)] group-hover:text-[var(--cp-primary)] transition-colors">
+                <h3 className="font-display font-bold text-base text-[var(--cp-text)] group-hover:text-[var(--cp-primary-text)] transition-colors">
                   {topic.title}
                 </h3>
 
@@ -433,7 +433,7 @@ export function Home() {
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[var(--cp-border)] text-[var(--cp-muted)]">
                   {topic.difficulty}
                 </span>
-                <span className="text-[10px] font-mono text-[var(--cp-primary)] font-medium">
+                <span className="text-[10px] font-mono text-[var(--cp-primary-text)] font-medium">
                   {topic.group.split(' ')[0]}
                 </span>
               </div>

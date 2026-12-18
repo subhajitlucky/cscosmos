@@ -30,7 +30,7 @@ const NotFound: React.FC = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="text-neutral-500 dark:text-neutral-400 text-lg max-w-md mb-10 font-medium"
+        className="text-neutral-600 dark:text-neutral-400 text-lg max-w-md mb-10 font-medium"
       >
         The cryptographic path you're looking for doesn't resolve to any known node in our trie.
       </motion.p>

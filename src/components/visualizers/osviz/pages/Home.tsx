@@ -53,7 +53,7 @@ export function Home() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={`${basePath}/learn`}
-                className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm transition-transform active:scale-95"
+                className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-[var(--os-on-primary)] shadow-sm transition-transform active:scale-95"
                 style={{ backgroundColor: 'var(--os-primary)' }}
               >
                 <BookOpen className="h-4 w-4" />
@@ -215,7 +215,7 @@ export function Home() {
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`${basePath}/learn/os-fundamentals`}
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white"
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-[var(--os-on-primary)]"
                 style={{ backgroundColor: 'var(--os-primary)' }}
               >
                 <BookOpen className="h-4 w-4" /> Chapter 01

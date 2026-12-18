@@ -9,12 +9,12 @@ export function About() {
     <div className="max-w-5xl mx-auto px-6 py-12 space-y-16">
       {/* Header */}
       <div className="space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--wasm-primary-30)] bg-[var(--wasm-primary-10)] text-[var(--wasm-primary)] text-xs font-mono">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--wasm-primary-30)] bg-[var(--wasm-primary-10)] text-[var(--wasm-primary-text)] text-xs font-mono">
           <Cpu className="w-3.5 h-3.5" /> WASM::COSMOS Systems Architecture
         </div>
 
         <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--wasm-text)]">
-          The Architecture of <span className="text-[var(--wasm-primary)] wasm-glow">Near-Native</span> Sandboxed Computing
+          The Architecture of <span className="text-[var(--wasm-primary-text)] wasm-glow">Near-Native</span> Sandboxed Computing
         </h1>
 
         <p className="text-base md:text-lg text-[var(--wasm-muted)] max-w-3xl leading-relaxed">
@@ -25,7 +25,7 @@ export function About() {
       {/* Core Principles */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="p-8 rounded-2xl border border-[var(--wasm-border-subtle)] bg-[var(--wasm-surface)] space-y-4">
-          <span className="font-mono text-xs text-[var(--wasm-primary)] font-bold">01 / STACK MACHINE</span>
+          <span className="font-mono text-xs text-[var(--wasm-primary-text)] font-bold">01 / STACK MACHINE</span>
           <h3 className="font-display font-bold text-xl text-[var(--wasm-text)]">Structured Bytecode</h3>
           <p className="text-xs text-[var(--wasm-muted)] leading-relaxed">
             By banning arbitrary goto jumps and using an abstract evaluation stack, Wasm code is statically verifiable for memory safety in a single linear pass.

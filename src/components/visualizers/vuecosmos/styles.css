@@ -9,7 +9,7 @@
   --vue-surface-2: #202029;
   --vue-ink: #f8fafc;
   --vue-muted: #94a3b8;
-  --vue-dim: #64748b;
+  --vue-dim: #94a3b8;
   --vue-line: rgba(248, 250, 252, 0.12);
   --vue-lime: #d9f95e;
   --vue-coral: #ff745d;
@@ -33,9 +33,9 @@ html:not(.dark) .vuecosmos-root,
   --vue-surface-2: #e5e2d8;
   --vue-ink: #0f172a;
   --vue-muted: #334155;
-  --vue-dim: #64748b;
+  --vue-dim: #475569;
   --vue-line: rgba(15, 23, 42, 0.13);
-  --vue-lime: #15803d;     /* Rich emerald Vue green, >5:1 contrast on #faf9f5 */
+  --vue-lime: #166534;     /* Dark emerald, >6:1 contrast on #f1efe8 and CTA surfaces */
   --vue-coral: #b91c1c;    /* Deep crimson, >5.5:1 contrast */
   --vue-sky: #0369a1;      /* Deep sky blue, >5:1 contrast */
   --vue-violet: #6d28d9;   /* Deep royal violet, >6:1 contrast */
@@ -54,7 +54,7 @@ html[data-mode='dark'] .vuecosmos-root,
   --vue-surface-2: #202029;
   --vue-ink: #f8fafc;
   --vue-muted: #94a3b8;
-  --vue-dim: #64748b;
+  --vue-dim: #94a3b8;
   --vue-line: rgba(248, 250, 252, 0.12);
   --vue-lime: #d9f95e;
   --vue-coral: #ff745d;
@@ -205,7 +205,7 @@ html:not(.dark) .vuecosmos-root .home-cta {
 html.light .vuecosmos-root .home-cta .section-index,
 html[data-theme='light'] .vuecosmos-root .home-cta .section-index,
 html:not(.dark) .vuecosmos-root .home-cta .section-index {
-  color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
 }
 html.light .vuecosmos-root .home-cta h2,
 html.light .vuecosmos-root .home-cta h2 em,

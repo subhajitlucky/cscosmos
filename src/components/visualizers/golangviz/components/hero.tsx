@@ -18,7 +18,7 @@ export function Hero() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
             href="/golangviz/playground"
-            className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white !text-white shadow-md transition hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center rounded-full bg-blue-700 px-6 py-3 text-sm font-semibold text-white !text-white shadow-md transition hover:-translate-y-0.5"
             aria-label="Open playground"
           >
             <span className="text-white drop-shadow-sm">Open playground</span>
@@ -85,10 +85,10 @@ export function Hero() {
                 <span className="text-blue-600 dark:text-blue-200">p</span> := &amp;x
               </div>
               <div>
-                <span className="text-emerald-600 dark:text-emerald-200">go</span> worker()
+                <span className="text-emerald-700 dark:text-emerald-200">go</span> worker()
               </div>
               <div>
-                <span className="text-amber-600 dark:text-amber-200">ch</span> := make(chan int, 2)
+                <span className="text-amber-700 dark:text-amber-200">ch</span> := make(chan int, 2)
               </div>
             </div>
             <p className="mt-3 text-[var(--muted)]">

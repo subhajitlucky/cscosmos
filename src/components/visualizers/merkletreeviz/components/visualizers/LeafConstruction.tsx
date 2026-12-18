@@ -62,7 +62,7 @@ export const LeafConstruction = () => {
 
         <button 
           onClick={step === 3 ? reset : next}
-          className="px-4 sm:px-8 py-2 sm:py-3 bg-primary text-primary-foreground text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all"
+          className="px-4 sm:px-8 py-2 sm:py-3 bg-blue-700 text-primary-foreground text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all"
         >
           {step === 3 ? "Reset" : "Next"}
         </button>
@@ -187,7 +187,7 @@ export const LeafConstruction = () => {
                     boxShadow: ["0 0 20px rgba(var(--primary),0.1)", "0 0 40px rgba(var(--primary),0.3)", "0 0 20px rgba(var(--primary),0.1)"]
                   }}
                   transition={{ duration: 3, repeat: Infinity }}
-                  className="w-20 h-20 sm:w-32 sm:h-32 bg-primary text-primary-foreground rounded-2xl sm:rounded-3xl flex items-center justify-center shadow-2xl relative z-10"
+                  className="w-20 h-20 sm:w-32 sm:h-32 bg-blue-700 text-primary-foreground rounded-2xl sm:rounded-3xl flex items-center justify-center shadow-2xl relative z-10"
                 >
                   <Fingerprint className="w-10 h-10 sm:w-16 sm:h-16" />
                 </motion.div>

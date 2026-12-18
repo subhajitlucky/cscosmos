@@ -113,7 +113,7 @@ const StateUpdateVisualizer: React.FC = () => {
            </div>
            
            <div className="space-y-3">
-              {history.length === 0 && <p className="text-xs text-neutral-500 italic">No transitions recorded yet.</p>}
+              {history.length === 0 && <p className="text-xs text-neutral-600 dark:text-neutral-400 italic">No transitions recorded yet.</p>}
               {history.map((h) => (
                 <motion.div 
                   key={h.step}

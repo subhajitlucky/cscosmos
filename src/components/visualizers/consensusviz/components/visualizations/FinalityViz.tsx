@@ -74,8 +74,8 @@ const FinalityViz: React.FC = () => {
                 <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-amber-500">Immutability Score</span>
              </div>
              <div className="flex items-end justify-between">
-                <div className="text-2xl font-black text-gray-800 dark:text-slate-200 transition-colors">{safetyLevel}<span className="text-[10px] text-gray-400 dark:text-slate-500">%</span></div>
-                <span className="text-[8px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-tighter">Confidence</span>
+                <div className="text-2xl font-black text-gray-800 dark:text-slate-200 transition-colors">{safetyLevel}<span className="text-[10px] text-gray-400 dark:text-slate-400">%</span></div>
+                <span className="text-[8px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-tighter">Confidence</span>
              </div>
           </div>
 
@@ -107,7 +107,7 @@ const FinalityViz: React.FC = () => {
                        b.status === 'finalized' ? "border-emerald-500/30 dark:border-emerald-500/20 shadow-emerald-500/5" : ""
                      )}
                    >
-                      <div className="text-[8px] font-black text-gray-400 dark:text-slate-600 uppercase tracking-[0.2em]">Block</div>
+                      <div className="text-[8px] font-black text-gray-600 dark:text-slate-400 uppercase tracking-[0.2em]">Block</div>
                       <div className={clsx("text-sm font-black transition-colors", b.id === 102 ? "text-blue-600 dark:text-blue-400" : "text-gray-800 dark:text-slate-300")}>#{b.id}</div>
                       
                       {b.id === 102 && (
@@ -159,7 +159,7 @@ const FinalityViz: React.FC = () => {
 
            <div className="absolute top-6 right-6 flex items-center gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[9px] text-gray-400 dark:text-slate-500 uppercase font-black tracking-widest">Settlement active</span>
+              <span className="text-[9px] text-gray-400 dark:text-slate-400 uppercase font-black tracking-widest">Settlement active</span>
            </div>
         </div>
 
@@ -171,7 +171,7 @@ const FinalityViz: React.FC = () => {
                     <AlertCircle size={14} />
                     <span className="text-[10px] font-black uppercase tracking-widest">Reversal Probability</span>
                  </div>
-                 <span className="text-[10px] font-bold text-gray-400 dark:text-slate-500 transition-colors">{Math.max(0, 100 - safetyLevel)}%</span>
+                 <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400 transition-colors">{Math.max(0, 100 - safetyLevel)}%</span>
               </div>
               <div className="h-1.5 w-full bg-gray-200 dark:bg-slate-800 rounded-full overflow-hidden transition-colors">
                  <motion.div 
@@ -188,7 +188,7 @@ const FinalityViz: React.FC = () => {
                     <ShieldCheck size={14} />
                     <span className="text-[10px] font-black uppercase tracking-widest">Safety Threshold</span>
                  </div>
-                 <span className="text-[10px] font-bold text-gray-400 dark:text-slate-500 transition-colors">{safetyLevel}%</span>
+                 <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400 transition-colors">{safetyLevel}%</span>
               </div>
               <div className="h-1.5 w-full bg-gray-200 dark:bg-slate-800 rounded-full overflow-hidden transition-colors">
                  <motion.div 
@@ -207,7 +207,7 @@ const FinalityViz: React.FC = () => {
            <div className="p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg flex-shrink-0 transition-colors">
               <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
            </div>
-           <p className="text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed font-bold uppercase tracking-tight">
+           <p className="text-[10px] text-gray-500 dark:text-slate-400 leading-relaxed font-bold uppercase tracking-tight">
               <span className="text-emerald-600 dark:text-emerald-400 uppercase mr-1">Economic Finality:</span>
               Once finalized, a block cannot be reverted without burning at least 1/3rd of the total staked ETH. This provides deterministic settlement.
            </p>

@@ -75,7 +75,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
               onClick={() => scrollToPhase(phase.id)}
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--rust-muted)] hover:text-[var(--rust-text)] hover:bg-[var(--rust-surface-2)] transition-colors"
             >
-              <span className="text-[var(--rust-primary)]">{phase.number}.</span>
+              <span className="text-[var(--rust-primary-text)]">{phase.number}.</span>
               <span>{phase.title}</span>
             </button>
           ))}
@@ -87,7 +87,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
          ========================================================================= */}
       <section id="phase-1" className="space-y-6 scroll-mt-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] text-xs font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] text-xs font-semibold">
             01
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-[var(--rust-text)] tracking-tight">
@@ -127,10 +127,10 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
           {/* Card 2: The Rust Way */}
           <div className="p-6 rounded-xl border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)]/20 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[var(--rust-primary)]">
+              <span className="text-xs font-medium text-[var(--rust-primary-text)]">
                 The Rust Way (Safe by Default)
               </span>
-              <Lock className="w-4 h-4 text-[var(--rust-primary)]" />
+              <Lock className="w-4 h-4 text-[var(--rust-primary-text)]" />
             </div>
 
             <h3 className="text-base font-medium text-[var(--rust-text)]">
@@ -141,7 +141,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
               In Rust, every variable is <span className="text-[var(--rust-text)]">immutable (locked)</span> by default. Once you write <span className="font-mono text-[var(--rust-text)]">5</span>, it is sealed. If you want permission to change it, you must explicitly add the <code className="px-1.5 py-0.5 rounded bg-[var(--rust-surface-2)] text-[var(--rust-text)] font-mono text-xs">mut</code> keyword (short for mutable).
             </p>
 
-            <div className="pt-2 border-t border-[var(--rust-primary-border)]/40 text-xs text-[var(--rust-primary)]">
+            <div className="pt-2 border-t border-[var(--rust-primary-border)]/40 text-xs text-[var(--rust-primary-text)]">
               Guarantee: 100% certainty that the value never changes unless you explicitly marked it.
             </div>
           </div>
@@ -150,7 +150,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
 
         {/* Why this matters callout */}
         <div className="p-5 rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface)] flex items-start gap-3.5">
-          <Lightbulb className="w-5 h-5 text-[var(--rust-primary)] shrink-0 mt-0.5" />
+          <Lightbulb className="w-5 h-5 text-[var(--rust-primary-text)] shrink-0 mt-0.5" />
           <div className="space-y-1.5 text-sm text-[var(--rust-muted)] leading-relaxed font-normal">
             <span className="font-medium text-[var(--rust-text)]">Why does Rust do this?</span>
             <p>
@@ -165,7 +165,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
          ========================================================================= */}
       <section id="phase-2" className="space-y-6 scroll-mt-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] text-xs font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] text-xs font-semibold">
             02
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-[var(--rust-text)] tracking-tight">
@@ -180,7 +180,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
         {/* Quick Beginner Syntax Decoder */}
         <div className="p-4 rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface)] space-y-2.5">
           <div className="flex items-center gap-2 text-xs font-medium text-[var(--rust-text)]">
-            <Code2 className="w-4 h-4 text-[var(--rust-primary)]" />
+            <Code2 className="w-4 h-4 text-[var(--rust-primary-text)]" />
             <span>Quick Syntax Decoder (New to Rust?)</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-[var(--rust-muted)] leading-relaxed">
@@ -309,7 +309,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
          ========================================================================= */}
       <section id="phase-3" className="space-y-6 scroll-mt-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] text-xs font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] text-xs font-semibold">
             03
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-[var(--rust-text)] tracking-tight">
@@ -326,7 +326,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
           {/* Rule 1: Type Constancy */}
           <div className="p-5 rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface)] flex flex-col justify-between space-y-3">
             <div className="space-y-2">
-              <span className="text-xs font-medium text-[var(--rust-primary)]">
+              <span className="text-xs font-medium text-[var(--rust-primary-text)]">
                 Rule 1 • Value vs Type
               </span>
 
@@ -412,7 +412,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
          ========================================================================= */}
       <section id="phase-4" className="space-y-5 scroll-mt-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] text-xs font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] text-xs font-semibold">
             04
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-[var(--rust-text)] tracking-tight">
@@ -455,7 +455,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
                   <td className="p-3.5 sm:px-5 font-medium text-[var(--rust-text)]">Type Annotation</td>
                   <td className="p-3.5 sm:px-5">Optional (Rust auto-detects)</td>
                   <td className="p-3.5 sm:px-5">Optional (Rust auto-detects)</td>
-                  <td className="p-3.5 sm:px-5 text-[var(--rust-primary)] font-medium">Mandatory (Must specify)</td>
+                  <td className="p-3.5 sm:px-5 text-[var(--rust-primary-text)] font-medium">Mandatory (Must specify)</td>
                   <td className="p-3.5 sm:px-5">Optional (Rust auto-detects)</td>
                 </tr>
                 <tr className="hover:bg-[var(--rust-surface-2)]/40 transition-colors">
@@ -490,7 +490,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
          ========================================================================= */}
       <section id="phase-5" className="space-y-6 scroll-mt-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] text-xs font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] text-xs font-semibold">
             05
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-[var(--rust-text)] tracking-tight">
@@ -518,7 +518,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
                 onClick={() => setMemoryState(st.id as typeof memoryState)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   memoryState === st.id
-                    ? 'bg-[var(--rust-primary)] text-white'
+                    ? 'bg-[var(--rust-primary-fill)] text-white'
                     : 'bg-[var(--rust-surface-2)] text-[var(--rust-muted)] hover:text-[var(--rust-text)]'
                 }`}
               >
@@ -534,7 +534,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
             <div className="p-5 rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface-2)]/50 space-y-3 font-mono text-xs">
               <div className="flex items-center justify-between text-[var(--rust-muted)] border-b border-[var(--rust-border)] pb-2 font-sans text-xs">
                 <span>Stack Frame [0x7fff0010]</span>
-                <span className="text-[var(--rust-primary)]">RAM Layout</span>
+                <span className="text-[var(--rust-primary-text)]">RAM Layout</span>
               </div>
 
               {memoryState === 'immutable' && (
@@ -594,7 +594,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
                     <span className="line-through">Original x : i32 = 5</span> (Shadowed / Superseded)
                   </div>
                   <div className="p-4 rounded-lg border border-[var(--rust-primary-border)] bg-[var(--rust-primary-light)]/20 space-y-2">
-                    <div className="flex items-center justify-between text-[var(--rust-primary)] font-sans">
+                    <div className="flex items-center justify-between text-[var(--rust-primary-text)] font-sans">
                       <span className="font-medium">New x : &amp;str (Text String)</span>
                       <span className="text-xs">New Stack Slot</span>
                     </div>
@@ -614,7 +614,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--rust-text)]">
-                    <Cpu className="w-4 h-4 text-[var(--rust-primary)]" />
+                    <Cpu className="w-4 h-4 text-[var(--rust-primary-text)]" />
                     <span>Hardware &amp; Assembly (Optional Peek)</span>
                   </div>
                   <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-[var(--rust-surface-2)] text-[var(--rust-muted)] border border-[var(--rust-border-subtle)]">
@@ -685,7 +685,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
          ========================================================================= */}
       <section id="phase-6" className="space-y-6 scroll-mt-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] text-xs font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] text-xs font-semibold">
             06
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-[var(--rust-text)] tracking-tight">
@@ -818,7 +818,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
          ========================================================================= */}
       <section id="phase-7" className="space-y-6 scroll-mt-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] text-xs font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] text-xs font-semibold">
             07
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-[var(--rust-text)] tracking-tight">
@@ -1095,7 +1095,7 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
          ========================================================================= */}
       <section id="phase-8" className="space-y-4 scroll-mt-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary)] border border-[var(--rust-border)] text-xs font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--rust-surface-2)] text-[var(--rust-primary-text)] border border-[var(--rust-border)] text-xs font-semibold">
             08
           </span>
           <h2 className="text-xl sm:text-2xl font-semibold text-[var(--rust-text)] tracking-tight">
@@ -1106,23 +1106,23 @@ export function VariablesAndMutabilityLesson({ concept }: { concept: RustConcept
         <div className="rounded-xl border border-[var(--rust-border)] bg-[var(--rust-surface)] p-6 space-y-3">
           <ul className="space-y-3 text-sm text-[var(--rust-muted)] font-normal leading-relaxed">
             <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary)] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary-text)] shrink-0 mt-0.5" />
               <span><span className="text-[var(--rust-text)] font-medium">Locked by default:</span> <code className="font-mono text-[var(--rust-text)]">let x = 5;</code> is immutable. It prevents accidental mutation and concurrency races across threads.</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary)] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary-text)] shrink-0 mt-0.5" />
               <span><span className="text-[var(--rust-text)] font-medium">The explicit key:</span> Add <code className="font-mono text-[var(--rust-text)]">mut</code> only when in-place modification is truly needed (loops, counters, buffers).</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary)] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary-text)] shrink-0 mt-0.5" />
               <span><span className="text-[var(--rust-text)] font-medium">Type constancy:</span> <code className="font-mono text-[var(--rust-text)]">mut</code> allows updating the value, but never changes the variable&apos;s data type.</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary)] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary-text)] shrink-0 mt-0.5" />
               <span><span className="text-[var(--rust-text)] font-medium">Constants are eternal:</span> <code className="font-mono text-[var(--rust-text)]">const</code> items are computed at compile time, hardcoded into assembly, and never allow <code className="font-mono text-[var(--rust-text)]">mut</code>.</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary)] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--rust-primary-text)] shrink-0 mt-0.5" />
               <span><span className="text-[var(--rust-text)] font-medium">Shadowing superpower:</span> Repeating <code className="font-mono text-[var(--rust-text)]">let</code> creates a new variable, allowing you to transform data types cleanly without awkward variable naming.</span>
             </li>
           </ul>

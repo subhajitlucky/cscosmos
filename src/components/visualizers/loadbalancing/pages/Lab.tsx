@@ -81,7 +81,7 @@ const Lab = () => {
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
                 <h1 className="text-3xl font-bold tracking-tight">Interactive Lab</h1>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 font-medium">Real-time control plane and traffic simulation environment.</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 font-medium">Real-time control plane and traffic simulation environment.</p>
             </div>
             <div className="flex items-center gap-2">
                 <Button variant="outline" size="sm" onClick={clearRequests} className="rounded-xl h-9 px-4 text-xs font-bold uppercase tracking-wider">

@@ -156,22 +156,17 @@ export default function HomePage() {
                        <div className="flex gap-4">
                           <span className="text-emerald-500">GET</span>
                           <span className="text-zinc-300">/dashboard</span>
-                          <span className="ml-auto text-zinc-600">200 OK</span>
+                          <span className="ml-auto text-zinc-400">200 OK</span>
                        </div>
                        <div className="space-y-2">
                           <div className="h-1.5 w-full bg-white/5 rounded" />
                           <div className="h-1.5 w-3/4 bg-white/5 rounded" />
                           <div className="h-1.5 w-5/6 bg-white/5 rounded" />
                        </div>
-                       <motion.div 
-                         initial={{ opacity: 0 }}
-                         animate={{ opacity: [0, 1, 0] }}
-                         transition={{ repeat: Infinity, duration: 2 }}
-                         className="flex gap-2 items-center text-primary"
-                       >
-                         <span className="h-2 w-2 rounded-full bg-primary" />
+                       <div className="flex gap-2 items-center text-zinc-100">
+                         <span className="h-2 w-2 rounded-full bg-emerald-400" />
                          Streaming payload...
-                       </motion.div>
+                       </div>
                     </div>
                  </div>
               </div>

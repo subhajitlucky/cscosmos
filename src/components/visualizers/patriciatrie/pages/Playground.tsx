@@ -64,12 +64,12 @@ const Playground: React.FC = () => {
       <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 flex flex-col gap-6 lg:overflow-hidden shadow-sm">
         <div>
           <h2 className="text-lg font-bold mb-1">State Controls</h2>
-          <p className="text-neutral-500 dark:text-neutral-400 text-xs">Manage the trie state.</p>
+          <p className="text-neutral-600 dark:text-neutral-400 text-xs">Manage the trie state.</p>
         </div>
 
         <form onSubmit={handleInsertWithTracking} className="space-y-4">
           <div className="space-y-2">
-            <label className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">Key</label>
+            <label className="text-[10px] font-bold text-neutral-400 dark:text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">Key</label>
             <input 
               type="text"
               value={key}
@@ -79,7 +79,7 @@ const Playground: React.FC = () => {
             />
           </div>
           <div className="space-y-2">
-            <label className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">Value</label>
+            <label className="text-[10px] font-bold text-neutral-400 dark:text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">Value</label>
             <input 
               type="text"
               value={value}
@@ -97,7 +97,7 @@ const Playground: React.FC = () => {
         </form>
 
         <div className="flex-1 lg:overflow-auto space-y-2 min-h-0 pr-2 custom-scrollbar">
-          <h3 className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest mb-2">Stored Keys</h3>
+          <h3 className="text-[10px] font-bold text-neutral-400 dark:text-neutral-600 dark:text-neutral-400 uppercase tracking-widest mb-2">Stored Keys</h3>
           {trackedKeys.length === 0 ? (
             <p className="text-neutral-400 dark:text-neutral-600 text-[10px] italic">No keys stored yet.</p>
           ) : (
@@ -116,11 +116,11 @@ const Playground: React.FC = () => {
                   
                   {item.value.length > 20 ? (
                     <Tooltip content={item.value} className="block truncate">
-                      <span className="text-neutral-500 dark:text-neutral-400 text-[10px] truncate block cursor-help">{item.value}</span>
+                      <span className="text-neutral-600 dark:text-neutral-400 text-[10px] truncate block cursor-help">{item.value}</span>
                     </Tooltip>
                   ) : (
                     <div className="block truncate">
-                      <span className="text-neutral-500 dark:text-neutral-400 text-[10px] truncate block">{item.value}</span>
+                      <span className="text-neutral-600 dark:text-neutral-400 text-[10px] truncate block">{item.value}</span>
                     </div>
                   )}
                 </div>
@@ -150,10 +150,10 @@ const Playground: React.FC = () => {
         <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 flex justify-between items-center bg-white/50 dark:bg-neutral-900/50 backdrop-blur-sm z-10">
           <div className="flex items-center gap-3">
             <div className="p-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-lg">
-              <Hash size={16} className="text-neutral-500 dark:text-neutral-400" />
+              <Hash size={16} className="text-neutral-600 dark:text-neutral-400" />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">State Root</span>
+              <span className="text-[10px] font-bold text-neutral-400 dark:text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">State Root</span>
               <p className="font-mono text-sm text-primary font-bold">{trie.rootHash || '0x00000000'}</p>
             </div>
           </div>
@@ -173,7 +173,7 @@ const Playground: React.FC = () => {
            ) : (
              <div className="h-full flex flex-col items-center justify-center text-center opacity-50">
                 <div className="w-16 h-16 border-2 border-dashed border-neutral-200 dark:border-neutral-700 rounded-2xl mb-4" />
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">The Trie is empty.</p>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400">The Trie is empty.</p>
              </div>
            )}
         </div>
@@ -193,7 +193,7 @@ const Playground: React.FC = () => {
 
       {/* Desktop Node Inspector Sidebar */}
       <div className="hidden lg:flex bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 flex-col gap-4 shadow-sm lg:overflow-hidden">
-        <h3 className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest flex items-center gap-2">
+        <h3 className="text-[10px] font-bold text-neutral-400 dark:text-neutral-600 dark:text-neutral-400 uppercase tracking-widest flex items-center gap-2">
           <Database size={12} /> Node Inspector
         </h3>
         
@@ -239,7 +239,7 @@ const Playground: React.FC = () => {
             className="fixed inset-x-0 bottom-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border-t border-neutral-200 dark:border-neutral-800 rounded-t-[32px] p-6 shadow-2xl max-h-[60vh] overflow-y-auto"
           >
             <div className="flex justify-between items-center mb-6 sticky top-0 bg-inherit z-10 pb-2">
-              <h3 className="text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest flex items-center gap-2">
+              <h3 className="text-[10px] font-bold text-neutral-400 dark:text-neutral-600 dark:text-neutral-400 uppercase tracking-widest flex items-center gap-2">
                 <Database size={12} /> Node Inspector
               </h3>
               <button 

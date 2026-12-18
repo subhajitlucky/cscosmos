@@ -93,7 +93,7 @@ export function ProblemDetail({ slug }: { slug: string }) {
             
             {/* Header Badges */}
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-mono font-bold text-[var(--rust-primary)] bg-[var(--rust-primary-light)] px-2.5 py-0.5 rounded-md border border-[var(--rust-primary-border)]">
+              <span className="text-xs font-mono font-bold text-[var(--rust-primary-text)] bg-[var(--rust-primary-light)] px-2.5 py-0.5 rounded-md border border-[var(--rust-primary-border)]">
                 Problem #{String(problem.number).padStart(3, '0')}
               </span>
               <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${difficultyColors[problem.difficulty]}`}>
@@ -151,7 +151,7 @@ export function ProblemDetail({ slug }: { slug: string }) {
           {/* Editor Header Bar */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--rust-border)] bg-[var(--rust-surface-2)]">
             <div className="flex items-center gap-2">
-              <Code2 className="w-4 h-4 text-[var(--rust-primary)]" />
+              <Code2 className="w-4 h-4 text-[var(--rust-primary-text)]" />
               <span className="text-xs font-mono font-bold text-[var(--rust-text)]">
                 solution.rs
               </span>
@@ -171,7 +171,7 @@ export function ProblemDetail({ slug }: { slug: string }) {
 
               <button
                 onClick={handleRunCode}
-                className="flex items-center gap-1 text-xs font-bold text-white bg-[var(--rust-primary)] hover:bg-[var(--rust-primary-hover)] px-3 py-1 rounded-lg transition-colors shadow-sm"
+                className="flex items-center gap-1 text-xs font-bold text-white bg-[var(--rust-primary-fill)] hover:bg-[var(--rust-primary-fill-hover)] px-3 py-1 rounded-lg transition-colors shadow-sm"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>Run Code</span>
@@ -189,7 +189,7 @@ export function ProblemDetail({ slug }: { slug: string }) {
           {/* Output / Console Window */}
           <div className="border-t border-[var(--rust-border)] bg-[var(--rust-surface-2)] p-4 space-y-2">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-[var(--rust-muted)]">
-              <Terminal className="w-3.5 h-3.5 text-[var(--rust-primary)]" />
+              <Terminal className="w-3.5 h-3.5 text-[var(--rust-primary-text)]" />
               <span>Console Output</span>
             </div>
 

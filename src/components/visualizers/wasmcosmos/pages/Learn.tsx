@@ -31,12 +31,12 @@ export function Learn() {
     <div className="max-w-7xl mx-auto px-6 py-12 space-y-16">
       {/* Header */}
       <div className="space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--wasm-primary-30)] bg-[var(--wasm-primary-10)] text-[var(--wasm-primary)] text-xs font-mono">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--wasm-primary-30)] bg-[var(--wasm-primary-10)] text-[var(--wasm-primary-text)] text-xs font-mono">
           <BookOpen className="w-3.5 h-3.5" /> WebAssembly Systems Curriculum
         </div>
 
         <h1 className="font-display text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--wasm-text)]">
-          The WebAssembly <span className="text-[var(--wasm-primary)] wasm-glow">Architecture Map</span>
+          The WebAssembly <span className="text-[var(--wasm-primary-text)] wasm-glow">Architecture Map</span>
         </h1>
 
         <p className="text-sm md:text-base text-[var(--wasm-muted)] max-w-2xl leading-relaxed">
@@ -91,7 +91,7 @@ export function Learn() {
             <div className="flex items-center justify-between border-b border-[var(--wasm-border-subtle)] pb-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-bold text-[var(--wasm-primary)]">
+                  <span className="font-mono text-xs font-bold text-[var(--wasm-primary-text)]">
                     TRACK_0{groupIdx + 1}
                   </span>
                   <h2 className="font-display text-2xl font-bold text-[var(--wasm-text)]">
@@ -117,13 +117,13 @@ export function Learn() {
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono text-[var(--wasm-primary)]">
+                      <span className="text-[10px] font-mono text-[var(--wasm-primary-text)]">
                         {topic.kicker}
                       </span>
-                      <ArrowUpRight className="w-4 h-4 text-[var(--wasm-muted)] group-hover:text-[var(--wasm-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <ArrowUpRight className="w-4 h-4 text-[var(--wasm-muted)] group-hover:text-[var(--wasm-primary-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </div>
 
-                    <h3 className="font-display font-bold text-lg text-[var(--wasm-text)] group-hover:text-[var(--wasm-primary)] transition-colors">
+                    <h3 className="font-display font-bold text-lg text-[var(--wasm-text)] group-hover:text-[var(--wasm-primary-text)] transition-colors">
                       {topic.title}
                     </h3>
 
@@ -136,7 +136,7 @@ export function Learn() {
                     <span className="text-[10px] font-mono text-[var(--wasm-muted)]">
                       {topic.difficulty}
                     </span>
-                    <span className="text-[10px] font-mono text-[var(--wasm-primary)] flex items-center gap-1">
+                    <span className="text-[10px] font-mono text-[var(--wasm-primary-text)] flex items-center gap-1">
                       Deep dive <ArrowUpRight className="w-3 h-3" />
                     </span>
                   </div>

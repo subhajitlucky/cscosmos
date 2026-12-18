@@ -146,7 +146,7 @@ export function CloudLabPage() {
         </aside>
 
         {/* Main Viewport */}
-        <main className="flex-1 glass rounded-[2.5rem] border shadow-2xl relative overflow-hidden flex flex-col min-h-[500px] lg:min-h-0 order-1 lg:order-2">
+        <section aria-label="Cloud architecture lab" className="flex-1 glass rounded-[2.5rem] border shadow-2xl relative overflow-hidden flex flex-col min-h-[500px] lg:min-h-0 order-1 lg:order-2">
           {/* Blueprint Grid Decor */}
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
           <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:32px_32px] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)]"></div>
@@ -199,7 +199,7 @@ export function CloudLabPage() {
               </div>
             </div>
           </div>
-        </main>
+        </section>
 
         {/* Right Status Panel */}
         <aside className="w-full lg:w-56 xl:w-64 flex flex-col gap-6 shrink-0 order-3">

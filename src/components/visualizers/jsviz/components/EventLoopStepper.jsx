@@ -169,7 +169,7 @@ export function EventLoopStepper() {
             <RefreshCw className="w-5 h-5 animate-spin" style={{ animationDuration: '8s' }} />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-lime-600 dark:text-lime-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-lime-300">
               Interactive JS Engine Visualizer
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -200,7 +200,7 @@ export function EventLoopStepper() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 1. Call Stack */}
         <div className="p-4 rounded-2xl bg-card border border-border space-y-3 min-h-[180px] flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-blue-500 border-b border-border pb-2">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-blue-800 dark:text-blue-300 border-b border-border pb-2">
             <span>1. Call Stack (LIFO)</span>
             <span className="text-[10px] font-mono">{currentStep.stack.length} frames</span>
           </div>
@@ -224,7 +224,7 @@ export function EventLoopStepper() {
 
         {/* 2. Web APIs */}
         <div className="p-4 rounded-2xl bg-card border border-border space-y-3 min-h-[180px] flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-purple-500 border-b border-border pb-2">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-purple-800 dark:text-purple-300 border-b border-border pb-2">
             <span>2. Web APIs (Background)</span>
             <span className="text-[10px] font-mono">{currentStep.webApi.length} active</span>
           </div>
@@ -248,7 +248,7 @@ export function EventLoopStepper() {
 
         {/* 3. Microtask Queue */}
         <div className="p-4 rounded-2xl bg-card border border-border space-y-3 min-h-[180px] flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-500 border-b border-border pb-2">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 border-b border-border pb-2">
             <span>3. Microtasks (VIP Queue)</span>
             <span className="text-[10px] font-mono">{currentStep.microtasks.length} queued</span>
           </div>
@@ -272,7 +272,7 @@ export function EventLoopStepper() {
 
         {/* 4. Macrotask (Callback) Queue */}
         <div className="p-4 rounded-2xl bg-card border border-border space-y-3 min-h-[180px] flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-500 border-b border-border pb-2">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 border-b border-border pb-2">
             <span>4. Callback Queue (Macrotasks)</span>
             <span className="text-[10px] font-mono">{currentStep.macrotasks.length} queued</span>
           </div>
@@ -311,7 +311,7 @@ export function EventLoopStepper() {
         {/* Console & Explanation */}
         <div className="space-y-3 flex flex-col justify-between">
           <div className="p-4 rounded-2xl bg-card border border-border space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-lime-600 dark:text-lime-400 flex items-center gap-1.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-lime-300 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" /> What Just Happened:
             </span>
             <p className="text-xs sm:text-sm text-foreground leading-relaxed">

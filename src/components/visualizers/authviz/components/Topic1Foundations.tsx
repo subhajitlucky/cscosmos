@@ -173,7 +173,7 @@ function WhoCanAccessWhatVisualizer() {
     <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-xl">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
         <div>
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" /> Interactive Simulation
           </span>
           <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mt-1">
@@ -202,7 +202,7 @@ function WhoCanAccessWhatVisualizer() {
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
                   isActive
-                    ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950 font-bold shadow-xs'
+                    ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-zinc-950 font-bold shadow-xs'
                     : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
                 }`}
               >
@@ -237,7 +237,7 @@ function WhoCanAccessWhatVisualizer() {
                   <Icon
                     className={`w-4 h-4 mb-1.5 ${
                       isSelected
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-emerald-800 dark:text-emerald-400'
                         : 'text-zinc-400 dark:text-zinc-500'
                     }`}
                   />
@@ -275,7 +275,7 @@ function WhoCanAccessWhatVisualizer() {
                   <Icon
                     className={`w-4 h-4 mb-1.5 ${
                       isSelected
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-emerald-800 dark:text-emerald-400'
                         : 'text-zinc-400 dark:text-zinc-500'
                     }`}
                   />
@@ -354,7 +354,7 @@ function WhoCanAccessWhatVisualizer() {
         <div className="flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800/60 pb-2 mb-2">
           <div className="flex items-center gap-2">
             {httpStatus === 200 ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
             ) : (
               <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
             )}
@@ -502,7 +502,7 @@ function KnowledgeCheckQuiz() {
                   >
                     <span>{opt}</span>
                     {isRevealed && optIdx === q.correctIndex && (
-                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 ml-2" />
+                      <Check className="w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 ml-2" />
                     )}
                   </button>
                 );
@@ -604,7 +604,7 @@ export default function Topic1Foundations() {
         </p>
 
         <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
             Example: A Company Application
           </span>
           <div className="grid sm:grid-cols-3 gap-2.5 text-xs">
@@ -826,7 +826,7 @@ export default function Topic1Foundations() {
       {/* H. Knowledge Check */}
       <section className="space-y-4 pt-2">
         <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <HelpCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <HelpCircle className="w-5 h-5 text-emerald-800 dark:text-emerald-400" />
           <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
             H. Knowledge Check
           </h2>

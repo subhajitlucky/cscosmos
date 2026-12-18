@@ -111,7 +111,7 @@ export function WiredTigerVisualizer() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs">
+            <span className="p-1.5 rounded-lg bg-emerald-700/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs">
               <Cpu className="w-4 h-4" />
             </span>
             <h3 className="text-base font-bold text-foreground">
@@ -129,7 +129,7 @@ export function WiredTigerVisualizer() {
               <button
                 type="button"
                 onClick={handleInsert}
-                className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs shadow-xs transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs shadow-xs transition-colors flex items-center gap-1.5"
               >
                 <Zap className="w-3.5 h-3.5" />
                 <span>Write Doc</span>
@@ -160,7 +160,7 @@ export function WiredTigerVisualizer() {
             <button
               type="button"
               onClick={handleRecover}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-medium text-xs hover:bg-emerald-700 shadow-xs transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-medium text-xs hover:bg-emerald-800 shadow-xs transition-colors flex items-center gap-1.5"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Replay Journal &amp; Recover</span>
@@ -194,14 +194,14 @@ export function WiredTigerVisualizer() {
         </div>
         <div className="p-3 rounded-lg border border-border bg-muted/20">
           <div className="text-[11px] text-muted-foreground font-medium">Last Checkpoint</div>
-          <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">
+          <div className="text-lg font-bold font-mono text-emerald-700 dark:text-emerald-400">
             {lastCheckpointSec}s ago
           </div>
           <div className="text-[10px] text-muted-foreground">Default period: 60s</div>
         </div>
         <div className="p-3 rounded-lg border border-border bg-muted/20">
           <div className="text-[11px] text-muted-foreground font-medium">Node State</div>
-          <div className={`text-lg font-bold font-mono ${crashed ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'}`}>
+          <div className={`text-lg font-bold font-mono ${crashed ? 'text-rose-500' : 'text-emerald-700 dark:text-emerald-400'}`}>
             {crashed ? 'CRASHED' : 'HEALTHY'}
           </div>
           <div className="text-[10px] text-muted-foreground">WiredTiger Engine</div>
@@ -277,7 +277,7 @@ export function WiredTigerVisualizer() {
               </div>
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-muted-foreground">Current LSN:</span>
-                <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">#{journalLsn}</span>
+                <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">#{journalLsn}</span>
               </div>
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-muted-foreground">Persistence guarantee:</span>

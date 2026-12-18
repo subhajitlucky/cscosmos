@@ -77,7 +77,7 @@ export function Concept7Lesson() {
       {/* SECTION 1: THE CONCURRENCY PARADOX */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -106,7 +106,7 @@ export function Concept7Lesson() {
               onClick={() => setActiveModel('nodejs')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
                 activeModel === 'nodejs'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
@@ -161,7 +161,7 @@ export function Concept7Lesson() {
 
               <div className="grid sm:grid-cols-3 gap-3 pt-1">
                 <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 space-y-1">
-                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                  <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                     1. Tiny Memory Footprint
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -169,7 +169,7 @@ export function Concept7Lesson() {
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 space-y-1">
-                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                  <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                     2. Zero Context Switching
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -177,7 +177,7 @@ export function Concept7Lesson() {
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 space-y-1">
-                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                  <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                     3. No Thread Locks
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -193,7 +193,7 @@ export function Concept7Lesson() {
       {/* SECTION 2: THE MYTH BUSTED */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -212,7 +212,7 @@ export function Concept7Lesson() {
 
           <div className="grid md:grid-cols-2 gap-4">
             <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
-              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm sm:text-base">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm sm:text-base">
                 <Cpu className="w-5 h-5" /> 1. The Main JavaScript Thread (1 Thread)
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -265,7 +265,7 @@ export function Concept7Lesson() {
       {/* SECTION 3: THE 4 RUNTIME PILLARS & PRIORITY QUEUES */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -280,7 +280,7 @@ export function Concept7Lesson() {
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2">
-              <div className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+              <div className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
                 A. The V8 Call Stack (LIFO)
               </div>
               <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base">
@@ -339,7 +339,7 @@ export function Concept7Lesson() {
             </h4>
             <div className="space-y-2 font-mono text-xs sm:text-sm">
               <div className="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <span className="w-6 h-6 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">
+                <span className="w-6 h-6 rounded-lg bg-emerald-700 text-white font-bold flex items-center justify-center shrink-0 text-xs">
                   1
                 </span>
                 <span className="font-bold text-slate-900 dark:text-slate-100">Synchronous Call Stack</span>
@@ -388,7 +388,7 @@ export function Concept7Lesson() {
       {/* SECTION 4: COMPLETE REQUEST-RESPONSE LIFECYCLE */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -405,7 +405,7 @@ export function Concept7Lesson() {
             <div className="relative group">
               <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white dark:border-slate-950" />
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                   Step 1: Network Ingress at OS Kernel
                 </span>
                 <p className="text-sm text-slate-700 dark:text-slate-300">
@@ -417,7 +417,7 @@ export function Concept7Lesson() {
             <div className="relative group">
               <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white dark:border-slate-950" />
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                   Step 2: libuv Poll Phase Wakes Up
                 </span>
                 <p className="text-sm text-slate-700 dark:text-slate-300">
@@ -429,7 +429,7 @@ export function Concept7Lesson() {
             <div className="relative group">
               <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white dark:border-slate-950" />
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                   Step 3: V8 Executes JavaScript Callback
                 </span>
                 <p className="text-sm text-slate-700 dark:text-slate-300">
@@ -441,7 +441,7 @@ export function Concept7Lesson() {
             <div className="relative group">
               <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white dark:border-slate-950" />
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                   Step 4: Asynchronous Delegation &amp; Main Thread Yield
                 </span>
                 <p className="text-sm text-slate-700 dark:text-slate-300">
@@ -453,7 +453,7 @@ export function Concept7Lesson() {
             <div className="relative group">
               <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white dark:border-slate-950" />
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                   Step 5: Database Response &amp; Completion Callback
                 </span>
                 <p className="text-sm text-slate-700 dark:text-slate-300">
@@ -468,7 +468,7 @@ export function Concept7Lesson() {
       {/* SECTION 5: INTERACTIVE CODE LAB */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             5
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -567,7 +567,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
       {/* SECTION 6: TWO PRODUCTION TRAPS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -640,7 +640,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
       <section className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">University Knowledge Assessment</h2>
@@ -654,7 +654,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 1
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -712,7 +712,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
                 </div>
                 {q1 === opt.id &&
                   (opt.id === 'C' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -745,7 +745,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 2
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -803,7 +803,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
                 </div>
                 {q2 === opt.id &&
                   (opt.id === 'B' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -836,7 +836,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 3
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -894,7 +894,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
                 </div>
                 {q3 === opt.id &&
                   (opt.id === 'A' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -946,7 +946,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -989,7 +989,7 @@ console.log("External C++:", (mem.external / 1024 / 1024).toFixed(2), "MB");`,
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

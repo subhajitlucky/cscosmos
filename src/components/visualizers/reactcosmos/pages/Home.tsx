@@ -22,7 +22,7 @@ const Home = () => {
           className="text-6xl md:text-8xl font-bold mb-10 text-foreground"
         >
           Navigate the <br /> 
-          <span className="text-muted-foreground opacity-50">Virtual Void.</span>
+          <span className="text-muted-foreground">Virtual Void.</span>
         </motion.h1>
         
         <motion.p 
@@ -120,7 +120,7 @@ const Home = () => {
                   transition={{ repeat: Infinity, duration: 4 }}
                   className="w-24 h-24 rounded-2xl bg-muted border-2 border-border flex flex-col items-center justify-center"
                 >
-                  <div className="text-[10px] font-bold opacity-30 mb-1">V-VOID</div>
+                  <div className="text-[10px] font-bold text-muted-foreground mb-1">V-VOID</div>
                   <Layers className="w-8 h-8 text-react" />
                 </motion.div>
                 
@@ -141,7 +141,7 @@ const Home = () => {
                    transition={{ repeat: Infinity, duration: 2, delay: 0.5 }}
                    className="w-24 h-24 rounded-2xl bg-foreground flex flex-col items-center justify-center shadow-2xl"
                 >
-                  <div className="text-[10px] font-bold text-background/30 mb-1">REALITY</div>
+                  <div className="text-[10px] font-bold text-background/80 mb-1">REALITY</div>
                   <Cpu className="w-8 h-8 text-background" />
                 </motion.div>
              </div>

@@ -20,14 +20,14 @@ const Home = () => {
                 transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
                 className="space-y-6"
             >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[10px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
                     <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Open Source Traffic Engine
                 </div>
                 <h1 className="text-6xl md:text-8xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
                     Routing Reimagined.
                 </h1>
-                <p className="max-w-2xl mx-auto text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
+                <p className="max-w-2xl mx-auto text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
                     A high-fidelity simulator for distributed systems. Visualize traffic patterns, 
                     experiment with algorithms, and master the art of resilience engineering.
                 </p>
@@ -57,9 +57,9 @@ const Home = () => {
                         <div className="h-3 w-3 rounded-full bg-zinc-200 dark:bg-zinc-800" />
                     </div>
                     <div className="h-4 w-[1px] bg-zinc-100 dark:bg-zinc-800 mx-2" />
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Simulation_Active: True</span>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-400">Simulation_Active: True</span>
                 </div>
-                <div className="text-[10px] font-mono text-zinc-400">v1.0.4-stable</div>
+                <div className="text-[10px] font-mono text-zinc-600 dark:text-zinc-400">v1.0.4-stable</div>
             </div>
             <TrafficVisualizer />
         </motion.div>
@@ -71,7 +71,7 @@ const Home = () => {
                     <Zap className="h-5 w-5 text-zinc-900 dark:text-zinc-100" />
                 </div>
                 <h3 className="text-lg font-bold tracking-tight">Real-time Distribution</h3>
-                <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
                     Observe how different algorithms behave under varying loads, 
                     visualizing exactly where every request is routed.
                 </p>
@@ -81,7 +81,7 @@ const Home = () => {
                     <Shield className="h-5 w-5 text-zinc-900 dark:text-zinc-100" />
                 </div>
                 <h3 className="text-lg font-bold tracking-tight">Failure Resilience</h3>
-                <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
                     Test your system's durability by simulating server crashes 
                     and observing automatic failover mechanisms.
                 </p>
@@ -91,7 +91,7 @@ const Home = () => {
                     <Globe className="h-5 w-5 text-zinc-900 dark:text-zinc-100" />
                 </div>
                 <h3 className="text-lg font-bold tracking-tight">Architectural Insight</h3>
-                <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
                     Gain a deep, intuitive understanding of L4 vs L7 switching 
                     and global traffic management patterns.
                 </p>

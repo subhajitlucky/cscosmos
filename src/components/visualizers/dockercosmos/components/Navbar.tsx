@@ -42,7 +42,7 @@ export function Navbar() {
           </Link>
 
           <Link href="/dockercosmos" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-sky-600 text-white font-mono font-extrabold flex items-center justify-center text-sm shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-lg bg-sky-700 text-white font-mono font-extrabold flex items-center justify-center text-sm shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
               <Box className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
@@ -65,7 +65,7 @@ export function Navbar() {
                 href={item.href}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   isActive
-                    ? 'bg-sky-600 text-white shadow-sm'
+                    ? 'bg-sky-700 text-white shadow-sm'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
                 }`}
               >
@@ -82,7 +82,7 @@ export function Navbar() {
               onBlur={() => setTimeout(() => setToolsOpen(false), 200)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 isToolsActive
-                  ? 'bg-sky-600/15 text-sky-600 dark:text-sky-400 border border-sky-500/30'
+                  ? 'bg-sky-700/15 text-sky-800 dark:text-sky-300 border border-sky-500/30'
                   : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
               }`}
             >
@@ -101,7 +101,7 @@ export function Navbar() {
                       href={tool.href}
                       className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition ${
                         isActive
-                          ? 'bg-sky-600 text-white'
+                          ? 'bg-sky-700 text-white'
                           : 'text-foreground hover:bg-muted/60'
                       }`}
                     >

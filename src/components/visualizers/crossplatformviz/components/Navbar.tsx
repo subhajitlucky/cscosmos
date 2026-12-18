@@ -19,25 +19,25 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--cp-border)] bg-[var(--cp-bg-80)] backdrop-blur-md transition-colors">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         {/* Left branding */}
-        <div className="flex items-center gap-6">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-6">
           <Link
-            href="/topics"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-medium text-[var(--cp-muted)] hover:text-[var(--cp-primary)] border border-transparent hover:border-[var(--cp-border)] transition-colors"
+            href="/topics" aria-label="Back to CSCosmos"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-medium text-[var(--cp-muted)] hover:text-[var(--cp-primary-text)] border border-transparent hover:border-[var(--cp-border)] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> CSCosmos
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> <span className="hidden sm:inline">CSCosmos</span>
           </Link>
 
           <Link href="/crossplatformviz" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-[var(--cp-primary-10)] border border-[var(--cp-border-accent)] flex items-center justify-center text-[var(--cp-primary)] group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-lg bg-[var(--cp-primary-10)] border border-[var(--cp-border-accent)] flex items-center justify-center text-[var(--cp-primary-text)] group-hover:scale-105 transition-transform">
               <Smartphone className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-bold text-lg tracking-tight text-[var(--cp-text)] flex items-center gap-1">
-                MOBILE<span className="text-[var(--cp-primary)] font-mono">::INTERNALS</span>
+              <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[var(--cp-text)] flex items-center gap-1">
+                MOBILE<span className="text-[var(--cp-primary-text)] font-mono">::INTERNALS</span>
               </span>
-              <span className="text-[10px] font-mono text-[var(--cp-muted)] tracking-wider uppercase -mt-1">
+              <span className="hidden sm:block text-[10px] font-mono text-[var(--cp-muted)] tracking-wider uppercase -mt-1">
                 React Native JSI &bull; Flutter &bull; KMP
               </span>
             </div>
@@ -55,7 +55,7 @@ export function Navbar() {
                 href={item.href}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-all ${
                   isActive
-                    ? 'bg-[var(--cp-primary-10)] text-[var(--cp-primary)] border border-[var(--cp-border-accent)]'
+                    ? 'bg-[var(--cp-primary-10)] text-[var(--cp-primary-text)] border border-[var(--cp-border-accent)]'
                     : 'text-[var(--cp-muted)] hover:text-[var(--cp-text)] hover:bg-[var(--cp-surface-2)]'
                 }`}
               >
@@ -67,7 +67,7 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
 
           {/* Mobile menu trigger */}
@@ -95,7 +95,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all ${
                   isActive
-                    ? 'bg-[var(--cp-primary-10)] text-[var(--cp-primary)] border border-[var(--cp-border-accent)]'
+                    ? 'bg-[var(--cp-primary-10)] text-[var(--cp-primary-text)] border border-[var(--cp-border-accent)]'
                     : 'text-[var(--cp-muted)] hover:text-[var(--cp-text)] hover:bg-[var(--cp-surface-2)]'
                 }`}
               >

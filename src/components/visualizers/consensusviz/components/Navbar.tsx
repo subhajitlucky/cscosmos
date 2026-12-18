@@ -62,7 +62,7 @@ const Navbar: React.FC = () => {
                     'relative px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] transition-all flex items-center group/nav',
                     isActive
                       ? 'text-blue-600 dark:text-blue-400'
-                      : 'text-gray-500 dark:text-slate-500 hover:text-gray-900 dark:hover:text-slate-200'
+                      : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'
                   )}
                 >
                   <span className="relative z-10">{item.label}</span>
@@ -81,7 +81,7 @@ const Navbar: React.FC = () => {
 
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl text-gray-500 dark:text-slate-500 hover:bg-gray-100 dark:hover:bg-slate-900 transition-all border border-transparent hover:border-gray-200 dark:hover:border-slate-800 shadow-inner"
+              className="p-2.5 rounded-xl text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-900 transition-all border border-transparent hover:border-gray-200 dark:hover:border-slate-800 shadow-inner"
               aria-label="Toggle theme"
             >
               <AnimatePresence mode="wait">
@@ -102,13 +102,13 @@ const Navbar: React.FC = () => {
           <div className="flex md:hidden items-center space-x-2">
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl text-gray-500 dark:text-slate-500 border border-gray-100 dark:border-slate-800"
+              className="p-2.5 rounded-xl text-gray-500 dark:text-slate-400 border border-gray-100 dark:border-slate-800"
             >
               {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
             </button>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2.5 rounded-xl text-gray-500 dark:text-slate-500 bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 transition-all active:scale-90"
+              className="p-2.5 rounded-xl text-gray-500 dark:text-slate-400 bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 transition-all active:scale-90"
             >
               {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>

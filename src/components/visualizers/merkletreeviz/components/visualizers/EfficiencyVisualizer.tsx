@@ -60,7 +60,7 @@ export const EfficiencyVisualizer = () => {
 
           <div className="absolute w-full h-4 bg-muted/20 rounded-full overflow-hidden shadow-inner border border-muted/10 peer-focus-visible:ring-4 peer-focus-visible:ring-primary/20 transition-all">
              <div 
-                className="h-full bg-primary transition-all duration-100 ease-out" 
+                className="h-full bg-blue-700 transition-all duration-100 ease-out"
                 style={{ width: `${sliderValue}%` }}
              />
           </div>
@@ -69,7 +69,7 @@ export const EfficiencyVisualizer = () => {
               className="absolute h-8 w-8 bg-background border-[3px] border-primary rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.2)] transform -translate-x-1/2 flex items-center justify-center z-10 pointer-events-none transition-transform duration-100 ease-out group-hover/slider:scale-110 peer-focus-visible:scale-125 peer-focus-visible:border-accent"
               style={{ left: `${sliderValue}%` }}
           >
-              <div className="w-2 h-2 bg-primary rounded-full" />
+              <div className="w-2 h-2 bg-blue-700 rounded-full" />
           </div>
         </div>
 

@@ -11,7 +11,7 @@ export default function InspectorPanel({ state, minimal = false }) {
         <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Active Head</span>
-            <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${head.type === 'detached' ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-600'}`}>{head.type}</span>
+            <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${head.type === 'detached' ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-800'}`}>{head.type}</span>
           </div>
           <div className="flex items-center gap-2">
             <GitBranch className="w-4 h-4 text-slate-400" />

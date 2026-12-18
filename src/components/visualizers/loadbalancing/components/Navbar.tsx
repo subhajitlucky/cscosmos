@@ -33,7 +33,7 @@ export const Navbar = () => {
           <div className="p-2 bg-zinc-950 dark:bg-zinc-800 border border-zinc-200/10 rounded-xl group-hover:scale-105 transition-transform duration-300">
             <Network className="h-5 w-5 text-white dark:text-zinc-100" />
           </div>
-          <span className="font-bold text-lg tracking-tight">LoadBalancer<span className="text-zinc-400 font-medium">.lab</span></span>
+          <span className="font-bold text-lg tracking-tight">LoadBalancer<span className="text-zinc-600 dark:text-zinc-400 font-medium">.lab</span></span>
         </Link>
         
         <nav className="hidden md:flex items-center gap-1">
@@ -49,6 +49,8 @@ export const Navbar = () => {
           <Button 
             variant="ghost" 
             size="icon" 
+            type="button"
+            aria-label={resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             onClick={toggleTheme} 
             className="rounded-full w-9 h-9 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
           >

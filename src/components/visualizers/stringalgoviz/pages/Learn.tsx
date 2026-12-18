@@ -22,7 +22,7 @@ export const Learn: React.FC = () => {
           return (
             <section key={category}>
               <h2 className="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 flex items-center gap-3">
-                <span className="w-1 h-6 sm:h-8 bg-brand-500 rounded-full"></span>
+                <span className="w-1 h-6 sm:h-8 bg-brand-700 rounded-full"></span>
                 {category}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">

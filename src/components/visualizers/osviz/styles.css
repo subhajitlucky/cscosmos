@@ -9,6 +9,7 @@
   --os-primary: #0f766e;
   --os-primary-hover: #0b5f59;
   --os-primary-soft: #dff3ef;
+  --os-on-primary: #ffffff;
   --os-accent: #b45309;
   --os-accent-soft: #fdf0dc;
   --os-code-bg: #0c1512;
@@ -34,6 +35,7 @@
   --os-primary: #5eead4;
   --os-primary-hover: #8ff5e5;
   --os-primary-soft: #0f2f2a;
+  --os-on-primary: #0a1210;
   --os-accent: #f6ad55;
   --os-accent-soft: #2b2113;
   --os-code-bg: #060c0a;

@@ -90,11 +90,11 @@ const Playground: React.FC = () => {
 
             <div className="relative z-10 mt-6 grid grid-cols-2 gap-4">
                <div className="p-3 bg-gray-50 dark:bg-slate-900/50 border border-gray-100 dark:border-slate-800 rounded-xl">
-                  <div className="text-[7px] font-black text-gray-400 dark:text-slate-600 uppercase mb-1">Inbound_Bandwidth</div>
+                  <div className="text-[7px] font-black text-gray-600 dark:text-slate-400 uppercase mb-1">Inbound_Bandwidth</div>
                   <div className="text-xs font-black">14.2 <span className="text-gray-400 uppercase text-[8px]">Mbps</span></div>
                </div>
                <div className="p-3 bg-gray-50 dark:bg-slate-900/50 border border-gray-100 dark:border-slate-800 rounded-xl">
-                  <div className="text-[7px] font-black text-gray-400 dark:text-slate-600 uppercase mb-1">Latency_Avg</div>
+                  <div className="text-[7px] font-black text-gray-600 dark:text-slate-400 uppercase mb-1">Latency_Avg</div>
                   <div className="text-xs font-black">24 <span className="text-gray-400 uppercase text-[8px]">ms</span></div>
                </div>
             </div>
@@ -141,7 +141,7 @@ const Playground: React.FC = () => {
               )}
             </div>
 
-            <p className="relative z-10 text-[8px] font-bold text-gray-400 dark:text-slate-600 uppercase tracking-tight mt-4 text-center">
+            <p className="relative z-10 text-[8px] font-bold text-gray-600 dark:text-slate-400 uppercase tracking-tight mt-4 text-center">
               Incoming transactions waiting for validator selection
             </p>
           </section>

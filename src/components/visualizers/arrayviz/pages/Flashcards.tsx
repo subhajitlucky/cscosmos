@@ -28,7 +28,7 @@ export default function Flashcards() {
   return (
     <div className="space-y-8 pb-20 max-w-4xl mx-auto px-4 sm:px-6 pt-10">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
           <LayoutGrid className="w-3.5 h-3.5" /> Spaced Recall Trainer
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
@@ -51,7 +51,7 @@ export default function Flashcards() {
             }}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
               selectedCat === cat
-                ? 'bg-emerald-600 text-white shadow-md'
+                ? 'bg-emerald-700 text-white shadow-md'
                 : 'bg-card border border-border text-foreground hover:border-emerald-500'
             }`}
           >
@@ -67,7 +67,7 @@ export default function Flashcards() {
       >
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-xs font-bold uppercase">
               {currentCard.category}
             </span>
             <span className="text-xs font-mono text-muted-foreground">{currentCard.difficulty}</span>
@@ -90,7 +90,7 @@ export default function Flashcards() {
             </div>
           ) : (
             <div className="space-y-4 animate-in fade-in">
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Answer:
               </div>
               <p className="text-sm sm:text-base text-foreground leading-relaxed font-medium">
@@ -135,7 +135,7 @@ export default function Flashcards() {
 
         <button
           onClick={handleNext}
-          className="px-6 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md flex items-center gap-1.5"
+          className="px-6 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-md flex items-center gap-1.5"
         >
           <span>Next Card</span>
           <ArrowRight className="w-4 h-4" />

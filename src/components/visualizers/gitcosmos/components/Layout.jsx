@@ -24,7 +24,7 @@ export default function Layout() {
           <div className="flex h-16 items-center justify-between">
             <Link to="/" className="flex items-center gap-2.5 group relative">
               <div className="relative">
-                <GitBranch className="w-6 h-6 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-300" />
+                <GitBranch className="w-6 h-6 text-emerald-800 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-300" />
                 <div className="absolute inset-0 bg-emerald-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               <span className="text-xl font-bold tracking-tight text-[#F05033]">
@@ -43,7 +43,7 @@ export default function Layout() {
                     className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 ${
                       isActive
                         ? 'text-white'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-emerald-800 dark:hover:text-emerald-400'
                     }`}
                   >
                     <span className="relative z-10 flex items-center gap-2">
@@ -111,7 +111,7 @@ export default function Layout() {
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center gap-4 px-4 py-3 rounded-xl text-base font-semibold transition-all duration-200 ${
                         isActive
-                          ? 'bg-emerald-500 text-white'
+                          ? 'bg-emerald-700 text-white'
                           : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900'
                       }`}
                     >
@@ -132,13 +132,13 @@ export default function Layout() {
 
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-950/50 backdrop-blur-sm py-8 relative z-10">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-400">
             © 2024 GitCosmos. Visualizing the Git universe.
           </p>
           <div className="flex items-center gap-6">
-            <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 hover:text-emerald-500 transition-colors">GitHub</a>
-            <a href="https://github.com/subhajitlucky/cscosmos#readme" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 hover:text-emerald-500 transition-colors">Documentation</a>
-            <a href="/topics" className="text-sm text-slate-500 hover:text-emerald-500 transition-colors">CSCosmos Topics</a>
+            <a href="https://github.com/subhajitlucky/cscosmos" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-400 hover:text-emerald-400 transition-colors">GitHub</a>
+            <a href="https://github.com/subhajitlucky/cscosmos#readme" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Documentation</a>
+            <a href="/topics" className="text-sm text-slate-400 hover:text-emerald-400 transition-colors">CSCosmos Topics</a>
           </div>
         </div>
       </footer>

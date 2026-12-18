@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="w-full border-t border-border/80 bg-card/40 py-8 px-4 sm:px-6 transition-colors mt-auto">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted-foreground">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
+          <div className="w-7 h-7 rounded-lg bg-emerald-700 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
             <Server className="w-4 h-4" />
           </div>
           <span className="font-semibold text-foreground text-sm">NodeCosmos</span>

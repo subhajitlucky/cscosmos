@@ -81,7 +81,7 @@ export function Concept8Lesson() {
       {/* SECTION 1: THE POLLING PROBLEM VS HARDWARE INTERRUPTS */}
       <section className="space-y-5">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             1
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -110,7 +110,7 @@ export function Concept8Lesson() {
               onClick={() => setPattern('event')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
                 pattern === 'event'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
@@ -156,7 +156,7 @@ export function Concept8Lesson() {
               </p>
 
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 space-y-2">
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">
+                <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                   Event-Driven Architecture in Node.js
                 </span>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -171,7 +171,7 @@ export function Concept8Lesson() {
       {/* SECTION 2: THE 3 CORE ACTORS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             2
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -219,7 +219,7 @@ export function Concept8Lesson() {
 
             {/* Actor 3 */}
             <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
                 <Bell className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">
@@ -239,17 +239,17 @@ export function Concept8Lesson() {
       {/* SECTION 3: UNDER THE HOOD OF EVENTEMITTER */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             3
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
-            Under the Hood of <code className="font-mono text-emerald-600 dark:text-emerald-400">EventEmitter</code>
+            Under the Hood of <code className="font-mono text-emerald-700 dark:text-emerald-400">EventEmitter</code>
           </h2>
         </div>
 
         <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
           <p>
-            In Node.js, Event-Driven Architecture is implemented in the core module <code className="font-mono font-bold bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-xs sm:text-sm">node:events</code> via the <code className="font-mono font-bold text-emerald-600 dark:text-emerald-400">EventEmitter</code> class.
+            In Node.js, Event-Driven Architecture is implemented in the core module <code className="font-mono font-bold bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-xs sm:text-sm">node:events</code> via the <code className="font-mono font-bold text-emerald-700 dark:text-emerald-400">EventEmitter</code> class.
           </p>
 
           <p>
@@ -286,7 +286,7 @@ emitter._maxListeners = 10;`}
           {/* Core EventEmitter APIs */}
           <div className="grid sm:grid-cols-2 gap-4 pt-2">
             <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1">
-              <code className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+              <code className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
                 emitter.on(event, listener)
               </code>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -295,7 +295,7 @@ emitter._maxListeners = 10;`}
             </div>
 
             <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1">
-              <code className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+              <code className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
                 emitter.once(event, listener)
               </code>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -304,7 +304,7 @@ emitter._maxListeners = 10;`}
             </div>
 
             <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1">
-              <code className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+              <code className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
                 emitter.emit(event, ...args)
               </code>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -313,7 +313,7 @@ emitter._maxListeners = 10;`}
             </div>
 
             <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1">
-              <code className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+              <code className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
                 emitter.off(event, listener)
               </code>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -333,7 +333,7 @@ emitter._maxListeners = 10;`}
 
             <div className="grid sm:grid-cols-4 gap-2.5 font-mono text-xs pt-1">
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
-                <span className="font-bold text-emerald-600 dark:text-emerald-400">Stream Subsystem</span>
+                <span className="font-bold text-emerald-700 dark:text-emerald-400">Stream Subsystem</span>
                 <p className="text-slate-600 dark:text-slate-400 font-sans text-xs">Readable, Writable, Duplex, Transform</p>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
@@ -356,7 +356,7 @@ emitter._maxListeners = 10;`}
       {/* SECTION 4: SYNCHRONOUS VS ASYNCHRONOUS EMISSION & CONSTRUCTOR TRAP */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             4
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -394,7 +394,7 @@ db.on('connected', () => {
             </div>
 
             <div className="p-6 rounded-3xl border border-emerald-200 dark:border-emerald-950/60 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-3">
-              <span className="text-xs font-mono font-bold uppercase text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400">
                 The Fix: Deferred Microtask Emission
               </span>
               <pre className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 font-mono text-xs overflow-x-auto text-slate-800 dark:text-slate-200">
@@ -422,7 +422,7 @@ db.on('connected', () => {
       {/* SECTION 5: INTERACTIVE CODE LAB */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             5
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -528,7 +528,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
       {/* SECTION 6: TWO PRODUCTION TRAPS */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
             6
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
@@ -606,7 +606,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
       <section className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400">
+            <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">
               7
             </span>
             <h2 className="text-2xl font-bold tracking-tight">University Knowledge Assessment</h2>
@@ -620,7 +620,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 1
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -678,7 +678,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
                 </div>
                 {q1 === opt.id &&
                   (opt.id === 'B' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -711,7 +711,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 2
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -769,7 +769,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
                 </div>
                 {q2 === opt.id &&
                   (opt.id === 'C' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -802,7 +802,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
         <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Question 3
               </span>
               <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -860,7 +860,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
                 </div>
                 {q3 === opt.id &&
                   (opt.id === 'A' ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                   ))}
@@ -912,7 +912,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
               onClick={() => setQ4Revealed(!q4Revealed)}
               className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 shadow-2xs"
             >
-              <Eye className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Eye className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>{q4Revealed ? 'Hide Model Answer' : 'Peek Model Answer'}</span>
             </button>
           </div>
@@ -960,7 +960,7 @@ console.log("Notice the MaxListenersExceededWarning generated in the console abo
       <section className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>

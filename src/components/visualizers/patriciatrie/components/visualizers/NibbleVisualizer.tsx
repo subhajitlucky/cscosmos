@@ -10,7 +10,7 @@ const GuideStep = ({ number, title, desc }: { number: string, title: string, des
      <div className="w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center font-black text-xs shrink-0">{number}</div>
      <div>
         <h4 className="font-bold text-xs text-neutral-900 dark:text-white uppercase mb-1">{title}</h4>
-        <p className="text-[10px] text-neutral-500 leading-tight">{desc}</p>
+        <p className="text-[10px] text-neutral-600 dark:text-neutral-400 leading-tight">{desc}</p>
      </div>
   </div>
 );
@@ -130,7 +130,7 @@ const NibbleVisualizer: React.FC = () => {
          
          <div className="relative z-10 flex flex-col gap-8">
             <div className="flex items-center justify-between">
-               <h3 className="text-xs font-black uppercase tracking-widest text-neutral-500 flex items-center gap-2">
+               <h3 className="text-xs font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400 flex items-center gap-2">
                  <Scissors size={14} className="text-orange-500" /> Nibble Splitting Process
                </h3>
             </div>
@@ -190,7 +190,7 @@ const NibbleVisualizer: React.FC = () => {
       {/* 4. HEX PREFIX ENCODING */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
          <div className="p-6 bg-white dark:bg-neutral-900 rounded-[32px] border border-neutral-200 dark:border-neutral-800 shadow-lg">
-            <h3 className="text-xs font-black uppercase tracking-widest text-neutral-500 mb-6 flex items-center gap-2">
+            <h3 className="text-xs font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400 mb-6 flex items-center gap-2">
                <Layers size={14} /> Path Context
             </h3>
             
@@ -211,7 +211,7 @@ const NibbleVisualizer: React.FC = () => {
                </div>
 
                <div className="p-4 bg-neutral-50 dark:bg-neutral-950 rounded-2xl border border-neutral-100 dark:border-neutral-800 flex justify-between items-center">
-                  <span className="text-xs font-bold text-neutral-500">Path Length</span>
+                  <span className="text-xs font-bold text-neutral-600 dark:text-neutral-400">Path Length</span>
                   <span className={`text-sm font-mono font-black ${isOdd ? 'text-orange-500' : 'text-neutral-900 dark:text-white'}`}>
                      {isOdd ? 'ODD' : 'EVEN'} ({nibbles.length})
                   </span>
@@ -225,7 +225,7 @@ const NibbleVisualizer: React.FC = () => {
             </div>
             
             <div className="relative z-10 text-center">
-               <div className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-2">Final Encoded Path</div>
+               <div className="text-[10px] font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400 mb-2">Final Encoded Path</div>
                <div className="flex items-center justify-center gap-2 mb-4">
                   <div className="flex flex-col gap-1">
                      <div className="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-2xl font-black font-mono shadow-lg shadow-orange-500/20">
@@ -243,7 +243,7 @@ const NibbleVisualizer: React.FC = () => {
                      </div>
                   ) : (
                      <div className="flex flex-col gap-1">
-                        <div className="w-12 h-12 bg-neutral-800 border border-neutral-700 rounded-xl flex items-center justify-center text-2xl font-black font-mono text-neutral-500">
+                        <div className="w-12 h-12 bg-neutral-800 border border-neutral-700 rounded-xl flex items-center justify-center text-2xl font-black font-mono text-neutral-600 dark:text-neutral-400">
                            0
                         </div>
                         <span className="text-[8px] font-black uppercase tracking-wider opacity-60">Padding</span>

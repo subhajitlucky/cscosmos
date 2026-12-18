@@ -177,7 +177,7 @@ export default function LearningPathPage() {
                                 className="font-bold text-sm sm:text-base text-[var(--foreground)] hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2 group"
                               >
                                 <span>{concept.title}</span>
-                                <span className="text-xs text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                                <span className="text-xs text-blue-700 dark:text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
                               </Link>
                             ) : (
                               <div className="font-bold text-sm sm:text-base text-[var(--foreground)]">
@@ -203,7 +203,7 @@ export default function LearningPathPage() {
                           <ul className="space-y-1.5 text-xs text-[var(--muted)]">
                             {concept.bullets.map((b, bIdx) => (
                               <li key={bIdx} className="flex items-start gap-1.5">
-                                <span className="text-blue-500 font-bold">•</span>
+                                <span className="text-blue-700 dark:text-blue-400 font-bold">•</span>
                                 <span>{b}</span>
                               </li>
                             ))}

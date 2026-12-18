@@ -87,13 +87,13 @@ export function Navbar() {
           <div className="h-4 w-[1px] bg-[var(--rust-border)]" />
           
           <Link href="/rustviz" className="flex items-center space-x-2.5 group">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--rust-primary-light)] border border-[var(--rust-primary-border)] text-[var(--rust-primary)] transition-transform group-hover:scale-105">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--rust-primary-light)] border border-[var(--rust-primary-border)] text-[var(--rust-primary-text)] transition-transform group-hover:scale-105">
               <Flame className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center space-x-1.5">
                 <span className="text-sm sm:text-base font-bold tracking-tight text-[var(--rust-text)]">RustViz</span>
-                <span className="rounded bg-[var(--rust-primary)] px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-white uppercase tracking-wider">
+                <span className="rounded bg-[var(--rust-primary-fill)] px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-white uppercase tracking-wider">
                   v1.85
                 </span>
               </div>
@@ -113,7 +113,7 @@ export function Navbar() {
                 href={link.href}
                 className={`flex items-center space-x-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
                   active
-                    ? 'bg-[var(--rust-primary-light)] text-[var(--rust-primary)] border border-[var(--rust-primary-border)] shadow-sm'
+                    ? 'bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] border border-[var(--rust-primary-border)] shadow-sm'
                     : 'text-[var(--rust-muted)] hover:bg-[var(--rust-surface-2)] hover:text-[var(--rust-text)]'
                 }`}
               >
@@ -153,12 +153,12 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between rounded-xl p-3 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-[var(--rust-primary-light)] text-[var(--rust-primary)] border border-[var(--rust-primary-border)]'
+                      ? 'bg-[var(--rust-primary-light)] text-[var(--rust-primary-text)] border border-[var(--rust-primary-border)]'
                       : 'text-[var(--rust-muted)] hover:bg-[var(--rust-surface-2)] hover:text-[var(--rust-text)]'
                   }`}
                 >
                   <div className="flex items-center space-x-2.5">
-                    <Icon className="h-4 w-4 text-[var(--rust-primary)] shrink-0" />
+                    <Icon className="h-4 w-4 text-[var(--rust-primary-text)] shrink-0" />
                     <span>{link.name}</span>
                   </div>
                   <span className="text-[10px] font-mono text-[var(--rust-muted)] px-2 py-0.5 rounded bg-[var(--rust-surface-2)]">

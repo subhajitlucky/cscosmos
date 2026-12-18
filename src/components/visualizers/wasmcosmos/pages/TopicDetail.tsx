@@ -14,7 +14,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
       {/* Back Link */}
       <Link
         href="/wasmcosmos/learn"
-        className="inline-flex items-center gap-2 text-xs font-mono text-[var(--wasm-muted)] hover:text-[var(--wasm-primary)] transition-colors"
+        className="inline-flex items-center gap-2 text-xs font-mono text-[var(--wasm-muted)] hover:text-[var(--wasm-primary-text)] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" /> Back to Architecture Map
       </Link>
@@ -23,7 +23,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-8 space-y-6">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono px-2.5 py-1 rounded bg-[var(--wasm-primary-10)] text-[var(--wasm-primary)] border border-[var(--wasm-primary-30)] font-bold">
+            <span className="text-xs font-mono px-2.5 py-1 rounded bg-[var(--wasm-primary-10)] text-[var(--wasm-primary-text)] border border-[var(--wasm-primary-30)] font-bold">
               {topic.kicker}
             </span>
             <span className="text-xs font-mono text-[var(--wasm-muted)]">
@@ -42,7 +42,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
 
         {/* Quick Info Box */}
         <div className="lg:col-span-4 p-6 rounded-2xl border border-[var(--wasm-border-subtle)] bg-[var(--wasm-surface)] space-y-4">
-          <span className="text-xs font-mono text-[var(--wasm-primary)] uppercase tracking-wider flex items-center gap-2">
+          <span className="text-xs font-mono text-[var(--wasm-primary-text)] uppercase tracking-wider flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5" /> Track Domain
           </span>
           <div className="font-display font-bold text-lg text-[var(--wasm-text)]">
@@ -56,7 +56,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
 
       {/* Physical World Analogy */}
       <section className="p-8 rounded-2xl border border-[var(--wasm-border)] bg-[var(--wasm-surface)] space-y-4">
-        <div className="flex items-center gap-2 text-xs font-mono text-[var(--wasm-primary)]">
+        <div className="flex items-center gap-2 text-xs font-mono text-[var(--wasm-primary-text)]">
           <Repeat className="w-4 h-4" /> Physical World Analogy
         </div>
         <h2 className="font-display text-2xl md:text-3xl font-bold text-[var(--wasm-text)]">
@@ -67,7 +67,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
       {/* WAT Bytecode vs JS Bridge Code Comparison */}
       <section className="space-y-6">
         <div>
-          <div className="text-xs font-mono text-[var(--wasm-primary)] uppercase tracking-wider">
+          <div className="text-xs font-mono text-[var(--wasm-primary-text)] uppercase tracking-wider">
             Virtual Machine Implementation
           </div>
           <h2 className="font-display text-2xl font-bold text-[var(--wasm-text)]">
@@ -80,10 +80,10 @@ export function TopicDetail({ topicId }: { topicId: string }) {
           <div className="lg:col-span-6 rounded-2xl border border-[var(--wasm-border-subtle)] bg-[var(--wasm-surface)] overflow-hidden flex flex-col justify-between shadow-xl">
             <div className="px-4 py-3 border-b border-[var(--wasm-border-subtle)] bg-[var(--wasm-surface-2)] flex items-center justify-between">
               <span className="text-xs font-mono text-[var(--wasm-muted)] flex items-center gap-2">
-                <Binary className="w-3.5 h-3.5 text-[var(--wasm-primary)]" />
+                <Binary className="w-3.5 h-3.5 text-[var(--wasm-primary-text)]" />
                 module.wat (S-Expressions)
               </span>
-              <span className="text-[10px] font-mono text-[var(--wasm-primary)] bg-[var(--wasm-primary-10)] px-2 py-0.5 rounded border border-[var(--wasm-primary-20)]">
+              <span className="text-[10px] font-mono text-[var(--wasm-primary-text)] bg-[var(--wasm-primary-10)] px-2 py-0.5 rounded border border-[var(--wasm-primary-20)]">
                 WAT_SOURCE
               </span>
             </div>
@@ -98,8 +98,8 @@ export function TopicDetail({ topicId }: { topicId: string }) {
           {/* JS Host Bridge */}
           <div className="lg:col-span-6 rounded-2xl border border-[var(--wasm-primary-30)] bg-[var(--wasm-surface-2)] overflow-hidden flex flex-col justify-between shadow-xl">
             <div className="px-4 py-3 border-b border-[var(--wasm-border-subtle)] bg-[var(--wasm-surface)] flex items-center justify-between">
-              <span className="text-xs font-mono text-[var(--wasm-primary)] flex items-center gap-2">
-                <Code2 className="w-3.5 h-3.5 text-[var(--wasm-primary)]" />
+              <span className="text-xs font-mono text-[var(--wasm-primary-text)] flex items-center gap-2">
+                <Code2 className="w-3.5 h-3.5 text-[var(--wasm-primary-text)]" />
                 bridge.js (Host FFI)
               </span>
               <span className="text-[10px] font-mono text-[var(--wasm-emerald)] bg-[var(--wasm-emerald-10)] px-2 py-0.5 rounded border border-[var(--wasm-emerald-20)]">
@@ -123,7 +123,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
       {/* Step Sequence */}
       <section className="p-8 rounded-2xl border border-[var(--wasm-border-subtle)] bg-[var(--wasm-surface)] space-y-6">
         <div className="space-y-1">
-          <span className="text-[10px] font-mono text-[var(--wasm-primary)] uppercase tracking-wider">
+          <span className="text-[10px] font-mono text-[var(--wasm-primary-text)] uppercase tracking-wider">
             Execution Steps
           </span>
           <h3 className="font-display font-bold text-xl text-[var(--wasm-text)]">
@@ -137,7 +137,7 @@ export function TopicDetail({ topicId }: { topicId: string }) {
               key={idx}
               className="p-4 rounded-xl border border-[var(--wasm-border-subtle)] bg-[var(--wasm-bg)] space-y-2 font-mono text-xs"
             >
-              <div className="flex items-center gap-2 text-[var(--wasm-primary)] font-bold">
+              <div className="flex items-center gap-2 text-[var(--wasm-primary-text)] font-bold">
                 <span className="px-1.5 py-0.5 rounded bg-[var(--wasm-primary-10)] border border-[var(--wasm-primary-20)] text-[10px]">
                   0{idx + 1}
                 </span>
@@ -192,13 +192,13 @@ export function TopicDetail({ topicId }: { topicId: string }) {
                 href={`/wasmcosmos/learn/${relTopic.id}`}
                 className="wasm-card p-5 rounded-xl space-y-2 group"
               >
-                <span className="text-[10px] font-mono text-[var(--wasm-primary)]">
+                <span className="text-[10px] font-mono text-[var(--wasm-primary-text)]">
                   {relTopic.kicker}
                 </span>
-                <h4 className="font-display font-bold text-base text-[var(--wasm-text)] group-hover:text-[var(--wasm-primary)] transition-colors">
+                <h4 className="font-display font-bold text-base text-[var(--wasm-text)] group-hover:text-[var(--wasm-primary-text)] transition-colors">
                   {relTopic.title}
                 </h4>
-                <span className="text-xs font-mono text-[var(--wasm-primary)] flex items-center gap-1 pt-2">
+                <span className="text-xs font-mono text-[var(--wasm-primary-text)] flex items-center gap-1 pt-2">
                   View concept <ArrowUpRight className="w-3 h-3" />
                 </span>
               </Link>

@@ -31,11 +31,11 @@ export function DynamicArrayResizingVisualizer() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <HardDrive className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-emerald-400">
               Memory Management Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -44,7 +44,7 @@ export function DynamicArrayResizingVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold">
           Size: {elements.length} / Capacity: {capacity}
         </span>
       </div>
@@ -65,10 +65,10 @@ export function DynamicArrayResizingVisualizer() {
                 className={`w-14 h-14 rounded-2xl border flex flex-col items-center justify-center transition-all ${
                   hasVal
                     ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300 shadow-md font-bold'
-                    : 'border-slate-800 bg-slate-900/50 text-slate-600 border-dashed'
+                    : 'border-slate-800 bg-slate-900/50 text-slate-400 border-dashed'
                 }`}
               >
-                <div className="text-[10px] opacity-70">[{idx}]</div>
+                <div className="text-[10px]">[{idx}]</div>
                 <div className="text-xs font-extrabold">{hasVal ? elements[idx] : '-'}</div>
               </div>
             );
@@ -95,7 +95,7 @@ export function DynamicArrayResizingVisualizer() {
         <button
           onClick={handlePush}
           disabled={capacity >= 32}
-          className="px-6 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-6 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" />
           <span>Push Random Element (push_back)</span>

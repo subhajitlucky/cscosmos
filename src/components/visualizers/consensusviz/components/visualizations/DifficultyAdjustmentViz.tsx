@@ -50,7 +50,7 @@ const DifficultyAdjustmentViz: React.FC = () => {
               <Gauge size={12} />
               <span className="text-[8px] font-black uppercase tracking-widest text-gray-400 dark:text-blue-400">Global Hashrate</span>
             </div>
-            <div className="text-lg font-black text-gray-800 dark:text-slate-200">{hashrate}.4 <span className="text-[10px] text-gray-400 dark:text-slate-500">TH/s</span></div>
+            <div className="text-lg font-black text-gray-800 dark:text-slate-200">{hashrate}.4 <span className="text-[10px] text-gray-400 dark:text-slate-400">TH/s</span></div>
           </div>
           
           <div className="bg-gray-50 dark:bg-slate-900/50 border border-gray-100 dark:border-slate-800 p-3 rounded-xl space-y-1 transition-colors">
@@ -66,7 +66,7 @@ const DifficultyAdjustmentViz: React.FC = () => {
               <Activity size={12} />
               <span className="text-[8px] font-black uppercase tracking-widest text-gray-400 dark:text-emerald-400">Block Time</span>
             </div>
-            <div className="text-lg font-black text-gray-800 dark:text-slate-200">10.0 <span className="text-[10px] text-gray-400 dark:text-slate-500">min</span></div>
+            <div className="text-lg font-black text-gray-800 dark:text-slate-200">10.0 <span className="text-[10px] text-gray-400 dark:text-slate-400">min</span></div>
           </div>
 
           <div className="bg-gray-50 dark:bg-slate-900/50 border border-gray-100 dark:border-slate-800 p-3 rounded-xl space-y-1 hidden sm:block transition-colors">
@@ -118,7 +118,7 @@ const DifficultyAdjustmentViz: React.FC = () => {
 
            <div className="absolute bottom-4 left-4 flex items-center gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[9px] text-gray-400 dark:text-slate-500 uppercase font-black tracking-widest">Scanning Search Space...</span>
+              <span className="text-[9px] text-gray-400 dark:text-slate-400 uppercase font-black tracking-widest">Scanning Search Space...</span>
            </div>
         </div>
 
@@ -127,7 +127,7 @@ const DifficultyAdjustmentViz: React.FC = () => {
           <div className="flex justify-between items-end">
              <div className="space-y-1">
                 <h4 className="text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest">Inject Network Power</h4>
-                <p className="text-[8px] text-gray-400 dark:text-slate-600 font-bold">Simulate miners joining or leaving the network</p>
+                <p className="text-[8px] text-gray-600 dark:text-slate-400 font-bold">Simulate miners joining or leaving the network</p>
              </div>
              <div className="text-right">
                 <span className={clsx(
@@ -152,7 +152,7 @@ const DifficultyAdjustmentViz: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-8 p-4 bg-gray-50/50 dark:bg-slate-900/40 border border-gray-100 dark:border-slate-800/50 rounded-xl text-[10px] text-gray-400 dark:text-slate-500 leading-relaxed italic transition-colors">
+      <div className="mt-8 p-4 bg-gray-50/50 dark:bg-slate-900/40 border border-gray-100 dark:border-slate-800/50 rounded-xl text-[10px] text-gray-400 dark:text-slate-400 leading-relaxed italic transition-colors">
          Note: As power (blue dots) increases, the protocol shrinks the target zone (emerald box) to keep blocks appearing exactly every 10 minutes.
       </div>
     </div>

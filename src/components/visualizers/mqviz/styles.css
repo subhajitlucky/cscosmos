@@ -57,7 +57,14 @@ html:not(.dark) .mqviz-root,
   --mq-border: rgba(245, 158, 11, 0.28);
   --mq-border-subtle: rgba(0, 0, 0, 0.08);
   --mq-text: #0f172a;
-  --mq-muted: #64748b;
+  --mq-muted: #475569;
+  /* Light-theme text roles tuned for AA contrast on light surfaces and tints. */
+  --mq-primary: #92400e;
+  --mq-primary-hover: #78350f;
+  --mq-cyan: #155e75;
+  --mq-emerald: #047857;
+  --mq-rose: #be123c;
+  --mq-purple: #6d28d9;
 }
 
 html.dark .mqviz-root,

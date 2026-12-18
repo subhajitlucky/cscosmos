@@ -30,7 +30,7 @@ export const MerkleRootVisualizer = () => {
           onMouseEnter={playHover}
           className={`flex items-center gap-2 px-4 py-2 rounded-full border-2 transition-all font-bold text-[10px] uppercase tracking-widest ${
             isAnalogyMode 
-              ? "bg-accent border-accent text-white shadow-lg shadow-accent/20" 
+              ? "bg-blue-700 border-accent text-white shadow-lg shadow-accent/20"
               : "bg-secondary/50 border-muted/20 text-muted-foreground hover:border-primary/40"
           }`}
         >

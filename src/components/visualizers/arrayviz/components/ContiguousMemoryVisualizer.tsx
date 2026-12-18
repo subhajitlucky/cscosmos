@@ -17,11 +17,11 @@ export function ContiguousMemoryVisualizer() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <HardDrive className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-800 dark:text-emerald-400">
               Hardware Architecture Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -30,7 +30,7 @@ export function ContiguousMemoryVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold">
           Address = Base + (i × 4 Bytes)
         </span>
       </div>
@@ -46,13 +46,13 @@ export function ContiguousMemoryVisualizer() {
               onClick={() => setSelectedIndex(idx)}
               className={`p-4 rounded-2xl border text-center transition-all ${
                 isSelected
-                  ? 'border-emerald-500 bg-emerald-500/20 text-emerald-200 shadow-md scale-105 font-bold ring-2 ring-emerald-500'
+                  ? 'border-emerald-500 bg-emerald-500/20 text-emerald-900 dark:text-emerald-100 shadow-md scale-105 font-bold ring-2 ring-emerald-500'
                   : 'bg-card border-border text-foreground hover:border-emerald-500'
               }`}
             >
               <div className="text-[10px] text-muted-foreground">Index [{idx}]</div>
               <div className="text-lg font-extrabold py-1">{val}</div>
-              <div className="text-[10px] text-emerald-600 dark:text-emerald-400">0x{addr.toString(16).toUpperCase()}</div>
+              <div className="text-[10px] text-emerald-800 dark:text-emerald-400">0x{addr.toString(16).toUpperCase()}</div>
             </button>
           );
         })}

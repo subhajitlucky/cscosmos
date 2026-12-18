@@ -38,7 +38,7 @@ export default function Home() {
         >
           Master Modern Identity
           <br />
-          <span className="text-emerald-600 dark:text-emerald-400">
+          <span className="text-emerald-800 dark:text-emerald-400">
             OAuth 2.0, JWTs &amp; Zero Trust
           </span>
         </motion.h1>
@@ -61,7 +61,7 @@ export default function Home() {
         >
           <Link
             href="/security/authviz/concepts"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-7 py-3.5 text-base font-bold text-white transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 px-7 py-3.5 text-base font-bold text-white transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
           >
             Start Curriculum <ArrowRight className="w-4 h-4" />
           </Link>
@@ -135,7 +135,7 @@ export default function Home() {
                 <h3 className="font-bold text-base text-foreground group-hover:text-emerald-500 transition-colors">
                   Practice Problems
                 </h3>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-400">
                   60 Qs
                 </span>
               </div>
@@ -197,7 +197,7 @@ export default function Home() {
         <div className="pt-2">
           <Link
             href={`/security/authviz/concepts/${AUTH_TOPICS[0].id}`}
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-sm transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
           >
             <PlayCircle className="w-5 h-5" /> Start Lesson 1: PKCE Flow
           </Link>

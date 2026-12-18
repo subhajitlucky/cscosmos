@@ -43,7 +43,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           <div className="flex items-center gap-3 sm:gap-4">
             <NextLink
               href="/web3"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               title="Return to CSCosmos Web3 Hub"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -71,7 +71,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                     "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors",
                     isActive 
                       ? "bg-primary/10 text-primary font-semibold" 
-                      : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                   )}
                 >
                   {item.label}
@@ -88,7 +88,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 href="https://github.com/subhajitlucky/cscosmos" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="p-2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+                className="p-2 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
                 title="View on GitHub"
               >
                 <Github size={20} />
@@ -98,7 +98,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             {/* Mobile Menu Toggle */}
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-colors"
+              className="md:hidden p-2 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-colors"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -134,9 +134,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   );
                 })}
                 <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between px-4">
-                   <span className="text-xs font-black uppercase tracking-widest text-neutral-400">Social</span>
+                   <span className="text-xs font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400">Social</span>
                    <div className="flex items-center gap-4">
-                      <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-primary transition-colors flex items-center gap-2">
+                      <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Patricia Trie on GitHub" className="text-neutral-400 hover:text-primary transition-colors flex items-center gap-2">
                         <span className="text-xs font-bold">GitHub</span>
                         <Github size={18} />
                       </a>
@@ -162,11 +162,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 </div>
                 <span>Patricia<span className="text-primary">Trie</span></span>
               </Link>
-              <p className="text-neutral-500 dark:text-neutral-400 text-sm leading-relaxed max-w-sm font-medium">
+              <p className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed max-w-sm font-medium">
                 An advanced educational platform dedicated to visualizing the cryptographic structures that power the Ethereum Virtual Machine. Built for developers, students, and blockchain enthusiasts.
               </p>
               <div className="flex items-center gap-4">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-primary transition-colors">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Patricia Trie on GitHub" className="text-neutral-400 hover:text-primary transition-colors">
                   <Github size={20} />
                 </a>
               </div>
@@ -177,7 +177,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               <ul className="space-y-4">
                 {navItems.map((item) => (
                   <li key={item.path}>
-                    <Link to={item.path} className="text-sm text-neutral-500 hover:text-primary transition-colors font-medium">
+                    <Link to={item.path} className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors font-medium">
                       {item.label}
                     </Link>
                   </li>
@@ -188,10 +188,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div>
               <h4 className="text-xs font-black uppercase tracking-[0.2em] text-neutral-900 dark:text-white mb-6">Stack</h4>
               <ul className="space-y-4">
-                <li className="text-sm text-neutral-500 font-medium">React 19</li>
-                <li className="text-sm text-neutral-500 font-medium">Tailwind CSS 4</li>
-                <li className="text-sm text-neutral-500 font-medium">Framer Motion</li>
-                <li className="text-sm text-neutral-500 font-medium">Vite Engine</li>
+                <li className="text-sm text-neutral-600 dark:text-neutral-400 font-medium">React 19</li>
+                <li className="text-sm text-neutral-600 dark:text-neutral-400 font-medium">Tailwind CSS 4</li>
+                <li className="text-sm text-neutral-600 dark:text-neutral-400 font-medium">Framer Motion</li>
+                <li className="text-sm text-neutral-600 dark:text-neutral-400 font-medium">Vite Engine</li>
               </ul>
             </div>
           </div>
@@ -202,12 +202,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 rolls over on a stale build, and the fix that keeps the value correct (passing
                 `year` down from the server component) would change shell markup — so the
                 mismatch is suppressed rather than the year frozen. */}
-            <p className="text-neutral-500 text-xs font-medium" suppressHydrationWarning>
+            <p className="text-neutral-600 dark:text-neutral-400 text-xs font-medium" suppressHydrationWarning>
               © {new Date().getFullYear()} PatriciaTrie Visualizer. Open Source Educational Tool.
             </p>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Status: All Systems Nominal</span>
+              <span className="text-[10px] font-black uppercase tracking-widest text-neutral-600 dark:text-neutral-400">Status: All Systems Nominal</span>
             </div>
           </div>
         </div>

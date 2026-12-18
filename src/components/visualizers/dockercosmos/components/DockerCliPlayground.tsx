@@ -50,11 +50,11 @@ export function DockerCliPlayground() {
     <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
             <Terminal className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-600 dark:text-sky-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
               Interactive Cloud Native Sandbox
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -63,7 +63,7 @@ export function DockerCliPlayground() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-300 font-mono text-xs font-bold">
           docker CLI &amp; kubectl v1.31
         </span>
       </div>
@@ -85,7 +85,7 @@ export function DockerCliPlayground() {
 
           <button
             onClick={handleRunCommand}
-            className="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+            className="px-6 py-3 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>Run</span>

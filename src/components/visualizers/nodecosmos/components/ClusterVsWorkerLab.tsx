@@ -12,11 +12,11 @@ export function ClusterVsWorkerLab() {
     <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow-md">
             <Server className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-600 dark:text-emerald-400">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-emerald-700 dark:text-emerald-400">
               Multi-Core Scale Architectures
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -36,7 +36,7 @@ export function ClusterVsWorkerLab() {
           onClick={() => setMode('cluster')}
           className={`p-4 rounded-2xl border text-left font-mono text-xs transition-all ${
             mode === 'cluster'
-              ? 'bg-emerald-600 text-white shadow-md border-emerald-500 font-bold'
+              ? 'bg-emerald-700 text-white shadow-md border-emerald-500 font-bold'
               : 'bg-card border-border text-foreground hover:border-emerald-500'
           }`}
         >
@@ -50,7 +50,7 @@ export function ClusterVsWorkerLab() {
           onClick={() => setMode('worker-threads')}
           className={`p-4 rounded-2xl border text-left font-mono text-xs transition-all ${
             mode === 'worker-threads'
-              ? 'bg-emerald-600 text-white shadow-md border-emerald-500 font-bold'
+              ? 'bg-emerald-700 text-white shadow-md border-emerald-500 font-bold'
               : 'bg-card border-border text-foreground hover:border-emerald-500'
           }`}
         >
@@ -108,7 +108,7 @@ export function ClusterVsWorkerLab() {
         {/* Characteristics Card */}
         <div className="p-6 rounded-3xl bg-card border border-border space-y-4 flex flex-col justify-between shadow-sm">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               When to Use Which:
             </span>
             <h4 className="text-lg font-bold text-foreground">

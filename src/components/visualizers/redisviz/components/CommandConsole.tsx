@@ -173,7 +173,7 @@ export function CommandConsole({
 
         <div className="rounded-xl border border-border bg-card overflow-hidden">
           <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-muted/30">
-            <Terminal className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+            <Terminal className="w-4 h-4 text-rose-700 dark:text-rose-400" />
             <span className="text-xs font-bold text-foreground">redis-cli (simulated)</span>
             <span className="ml-auto text-[10px] font-mono text-muted-foreground">127.0.0.1:6379 · in-memory sandbox</span>
           </div>
@@ -188,7 +188,7 @@ export function CommandConsole({
                   line.kind === 'cmd'
                     ? 'text-foreground font-semibold'
                     : line.kind === 'err'
-                      ? 'text-rose-600 dark:text-rose-400'
+                      ? 'text-rose-700 dark:text-rose-400'
                       : line.kind === 'note'
                         ? 'text-muted-foreground italic'
                         : 'text-foreground/80'
@@ -199,7 +199,7 @@ export function CommandConsole({
             ))}
           </div>
           <form onSubmit={handleSubmit} className="flex items-center gap-2 px-4 py-3 border-t border-border bg-muted/20">
-            <span className="font-mono text-rose-600 dark:text-rose-400 font-bold select-none">&gt;</span>
+            <span className="font-mono text-rose-700 dark:text-rose-400 font-bold select-none">&gt;</span>
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}

@@ -53,6 +53,7 @@ export function DatabaseShardingVisualizer() {
         <div className="flex gap-2">
           <input
             type="text"
+            aria-label="Test user shard key"
             value={inputUser}
             onChange={(e) => handleRoute(e.target.value)}
             className="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 text-indigo-300 font-mono text-xs border border-border outline-none shadow-inner"
@@ -75,19 +76,19 @@ export function DatabaseShardingVisualizer() {
               key={s.id}
               className={`p-5 rounded-3xl border space-y-3 transition-all ${
                 isTarget
-                  ? 'border-indigo-500 bg-indigo-500/20 text-indigo-100 ring-2 ring-indigo-400 shadow-lg scale-105 font-bold'
-                  : 'border-slate-800 bg-slate-950 text-slate-300'
+                  ? 'border-indigo-500 bg-indigo-500/20 text-indigo-900 dark:text-indigo-100 ring-2 ring-indigo-400 shadow-lg scale-105 font-bold'
+                  : 'border-border bg-card text-muted-foreground'
               }`}
             >
               <div className="flex items-center justify-between border-b border-border/40 pb-2">
                 <span className="font-extrabold text-sm text-foreground">Shard #{s.id}</span>
-                <span className="text-[10px] text-indigo-400 font-bold">{s.range}</span>
+                <span className="text-[10px] text-indigo-700 dark:text-indigo-400 font-bold">{s.range}</span>
               </div>
               <div className="text-[11px] text-muted-foreground">{s.name}</div>
               <div className="space-y-1 pt-1">
-                <span className="text-[10px] text-slate-500 block">Existing Records:</span>
+                <span className="text-[10px] text-slate-600 dark:text-slate-400 block">Existing Records:</span>
                 {s.records.map((rec, rIdx) => (
-                  <div key={rIdx} className="p-1.5 rounded-lg bg-slate-900 text-slate-400 text-[10px]">
+                  <div key={rIdx} className="p-1.5 rounded-lg bg-muted text-muted-foreground text-[10px]">
                     {rec}
                   </div>
                 ))}

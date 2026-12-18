@@ -156,7 +156,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
               onClick={() => setIsSwitcherOpen(true)}
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700/80 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition truncate cursor-pointer"
             >
-              <Compass className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <Compass className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span className="truncate">
                 #{topic.number}: {topic.title.replace(/^\d+\.\s*/, '')}
               </span>
@@ -188,7 +188,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
             {nextTopic && (
               <Link
                 href={`/nodecosmos/concepts/${nextTopic.id}`}
-                className="p-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-xs"
+                className="p-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-white transition shadow-xs"
                 title={`Next: ${nextTopic.title}`}
               >
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -228,7 +228,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
             {/* Title & Metadata */}
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
                   Module {topic.moduleNumber}: {topic.moduleName}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground text-xs font-mono font-bold">
@@ -256,9 +256,9 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
 
             {/* Coming Soon Notice */}
             <div className="p-5 rounded-2xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-3">
-              <Clock className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+              <Clock className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Roadmap 2027 &bull; In Active Authoring
                 </div>
                 <p className="text-sm text-foreground/80 leading-relaxed">
@@ -269,7 +269,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
 
             {/* Mental Model Analogy Card */}
             <div className="p-6 rounded-3xl bg-muted/40 border border-border space-y-2">
-              <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" /> Intuitive Mental Model
               </div>
               <p className="text-sm sm:text-base text-foreground font-medium leading-relaxed">
@@ -317,7 +317,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
               </div>
 
               <div className="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
-                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" /> Recommended Solution
                 </div>
                 <p className="text-sm text-emerald-900 dark:text-emerald-200 leading-relaxed font-medium">
@@ -335,7 +335,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
               href={`/nodecosmos/concepts/${prevTopic.id}`}
               className="px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm uppercase tracking-wider transition shadow-xs flex items-center gap-2.5 group"
             >
-              <ArrowLeft className="w-4 h-4 text-emerald-600 dark:text-emerald-400 group-hover:-translate-x-0.5 transition-transform" />
+              <ArrowLeft className="w-4 h-4 text-emerald-700 dark:text-emerald-400 group-hover:-translate-x-0.5 transition-transform" />
               <div className="text-left">
                 <div className="text-[10px] text-slate-500 font-normal">Previous Concept</div>
                 <span className="truncate max-w-[200px] block font-mono">
@@ -350,7 +350,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
           {nextTopic && (
             <Link
               href={`/nodecosmos/concepts/${nextTopic.id}`}
-              className="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition shadow-md hover:shadow-[0_0_20px_rgba(16,185,129,0.35)] flex items-center gap-2.5 ml-auto group"
+              className="px-5 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition shadow-md hover:shadow-[0_0_20px_rgba(16,185,129,0.35)] flex items-center gap-2.5 ml-auto group"
             >
               <div className="text-right">
                 <div className="text-[10px] text-emerald-100 font-normal">Next Concept</div>
@@ -395,7 +395,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
             {/* Modal Header */}
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold">
                   <Compass className="w-4 h-4" />
                 </div>
                 <div>
@@ -435,7 +435,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
                   onClick={() => setActiveModuleFilter('all')}
                   className={`px-3 py-1 rounded-xl transition ${
                     activeModuleFilter === 'all'
-                      ? 'bg-emerald-600 text-white font-bold'
+                      ? 'bg-emerald-700 text-white font-bold'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -445,7 +445,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
                   onClick={() => setActiveModuleFilter(1)}
                   className={`px-3 py-1 rounded-xl transition ${
                     activeModuleFilter === 1
-                      ? 'bg-emerald-600 text-white font-bold'
+                      ? 'bg-emerald-700 text-white font-bold'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -455,7 +455,7 @@ export default function ConceptDetail({ topicId }: { topicId: string }) {
                   onClick={() => setActiveModuleFilter(2)}
                   className={`px-3 py-1 rounded-xl transition ${
                     activeModuleFilter === 2
-                      ? 'bg-emerald-600 text-white font-bold'
+                      ? 'bg-emerald-700 text-white font-bold'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >

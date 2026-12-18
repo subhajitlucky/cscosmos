@@ -175,7 +175,7 @@ export function MfaExperimentsVisualizer() {
       <div className="space-y-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" /> Interactive Demonstration
             </span>
             <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mt-1">
@@ -198,7 +198,7 @@ export function MfaExperimentsVisualizer() {
             }`}
           >
             <div className="font-bold flex items-center gap-1.5">
-              <Smartphone className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Smartphone className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
               Experiment 1
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -215,7 +215,7 @@ export function MfaExperimentsVisualizer() {
             }`}
           >
             <div className="font-bold flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Clock className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
               Experiment 2
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -232,7 +232,7 @@ export function MfaExperimentsVisualizer() {
             }`}
           >
             <div className="font-bold flex items-center gap-1.5">
-              <FileText className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <FileText className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
               Experiment 3
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -262,7 +262,7 @@ export function MfaExperimentsVisualizer() {
             <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold uppercase text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                  <Send className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <Send className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
                   1. Request Verification Code
                 </span>
                 <div className="flex gap-1 text-[11px] font-mono">
@@ -274,7 +274,7 @@ export function MfaExperimentsVisualizer() {
                     }}
                     className={`px-2 py-0.5 rounded-md ${
                       otpChannel === 'sms'
-                        ? 'bg-emerald-600 text-white font-bold'
+                        ? 'bg-emerald-700 text-white font-bold'
                         : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400'
                     }`}
                   >
@@ -288,7 +288,7 @@ export function MfaExperimentsVisualizer() {
                     }}
                     className={`px-2 py-0.5 rounded-md ${
                       otpChannel === 'email'
-                        ? 'bg-emerald-600 text-white font-bold'
+                        ? 'bg-emerald-700 text-white font-bold'
                         : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400'
                     }`}
                   >
@@ -306,7 +306,7 @@ export function MfaExperimentsVisualizer() {
 
               <button
                 onClick={handleSendOtp}
-                className="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5"
+                className="w-full py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 {otpSent ? 'Resend One-Time Code' : 'Send One-Time Code'}
@@ -390,7 +390,7 @@ export function MfaExperimentsVisualizer() {
                 >
                   <div className="font-bold flex items-center gap-1.5">
                     {otpVerified === 'success' ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                     )}
@@ -430,7 +430,7 @@ export function MfaExperimentsVisualizer() {
             <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
                 <span className="text-xs font-mono font-bold uppercase text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                  <QrCode className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <QrCode className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
                   1. One-Time Setup (QR Code)
                 </span>
                 <span className="text-[10px] font-mono text-zinc-500">Shared Secret</span>
@@ -438,7 +438,7 @@ export function MfaExperimentsVisualizer() {
 
               <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1 text-xs font-mono">
                 <div className="text-zinc-500">Shared Secret Key:</div>
-                <div className="text-emerald-600 dark:text-emerald-400 font-bold text-sm tracking-wider">
+                <div className="text-emerald-800 dark:text-emerald-400 font-bold text-sm tracking-wider">
                   {totpSecret}
                 </div>
                 <p className="text-[10px] text-zinc-500 pt-1">
@@ -478,14 +478,14 @@ export function MfaExperimentsVisualizer() {
                   <Smartphone className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   2. Authenticator App Display
                 </span>
-                <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                <span className="text-[10px] font-mono text-emerald-800 dark:text-emerald-400 font-bold">
                   {totpSeconds}s remaining
                 </span>
               </div>
 
               {/* Big Display Code */}
               <div className="text-center py-2 space-y-1">
-                <div className="text-3xl sm:text-4xl font-extrabold font-mono tracking-widest text-emerald-600 dark:text-emerald-400">
+                <div className="text-3xl sm:text-4xl font-extrabold font-mono tracking-widest text-emerald-800 dark:text-emerald-400">
                   {totpCode}
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
@@ -508,7 +508,7 @@ export function MfaExperimentsVisualizer() {
                     setTotpInput(totpCode.replace(/\s+/g, ''));
                     setTotpVerifyResult('idle');
                   }}
-                  className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 hover:underline"
+                  className="text-[11px] font-mono text-emerald-800 dark:text-emerald-400 hover:underline"
                 >
                   Fill Code into Login
                 </button>
@@ -532,7 +532,7 @@ export function MfaExperimentsVisualizer() {
                   <button
                     onClick={handleVerifyTotp}
                     disabled={totpInput.length < 6}
-                    className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition disabled:opacity-50"
+                    className="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition disabled:opacity-50"
                   >
                     Verify
                   </button>
@@ -548,7 +548,7 @@ export function MfaExperimentsVisualizer() {
                   >
                     <div className="font-bold flex items-center gap-1.5">
                       {totpVerifyResult === 'success' ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
                       ) : (
                         <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                       )}
@@ -587,7 +587,7 @@ export function MfaExperimentsVisualizer() {
             <div className="p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-3">
               <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
                 <span className="text-xs font-mono font-bold uppercase text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <FileText className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
                   Your Printed Recovery Codes
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400">
@@ -618,7 +618,7 @@ export function MfaExperimentsVisualizer() {
                           setRecoveryInput(item.code);
                           setRecoveryMessage({ type: 'idle', text: '' });
                         }}
-                        className="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline"
+                        className="text-[11px] text-emerald-800 dark:text-emerald-400 hover:underline"
                       >
                         Use This Code
                       </button>
@@ -662,7 +662,7 @@ export function MfaExperimentsVisualizer() {
                   <button
                     onClick={() => handleUseBackupCode(recoveryInput.trim())}
                     disabled={!recoveryInput.trim()}
-                    className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition disabled:opacity-50"
+                    className="px-4 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition disabled:opacity-50"
                   >
                     Unlock Account
                   </button>
@@ -679,7 +679,7 @@ export function MfaExperimentsVisualizer() {
                 >
                   <div className="font-bold flex items-center gap-1.5">
                     {recoveryMessage.type === 'success' ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
                     ) : (
                       <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                     )}
@@ -834,7 +834,7 @@ function Topic9KnowledgeQuiz() {
                   >
                     <span>{opt}</span>
                     {isRevealed && optIdx === q.correctIndex && (
-                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 ml-2" />
+                      <Check className="w-4 h-4 text-emerald-800 dark:text-emerald-400 shrink-0 ml-2" />
                     )}
                   </button>
                 );
@@ -1099,7 +1099,7 @@ export function TotpInteractiveTheater() {
                 onClick={() => handleStepSelect(idx)}
                 className={`px-3 py-1.5 rounded-xl font-medium whitespace-nowrap transition-all flex items-center gap-1.5 border ${
                   isActive
-                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs shadow-emerald-600/30 font-bold'
+                    ? 'bg-emerald-700 text-white border-emerald-600 shadow-xs shadow-emerald-600/30 font-bold'
                     : isCompleted
                       ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30'
                       : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-800'
@@ -1111,7 +1111,7 @@ export function TotpInteractiveTheater() {
                     isActive
                       ? 'bg-black/20 text-white'
                       : isCompleted
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-emerald-700 text-white'
                         : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                   }`}
                 >
@@ -1132,7 +1132,7 @@ export function TotpInteractiveTheater() {
         <div className="lg:col-span-4 flex flex-col">
           <div className="flex items-center justify-between mb-2 px-1">
             <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-              <Smartphone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <Smartphone className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
               <span>Mobile Phone</span>
             </span>
             <span
@@ -1303,7 +1303,7 @@ export function TotpInteractiveTheater() {
 
                   {/* Active Rotating Gear Mixer */}
                   <div className="p-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center gap-1.5">
-                    <Cog className="w-4 h-4 text-emerald-600 dark:text-emerald-400 animate-spin" style={{ animationDuration: '3s' }} />
+                    <Cog className="w-4 h-4 text-emerald-800 dark:text-emerald-400 animate-spin" style={{ animationDuration: '3s' }} />
                     <span className="text-[10px] font-mono font-bold text-emerald-800 dark:text-emerald-300">
                       HMAC-SHA1 Mixer
                     </span>
@@ -1312,7 +1312,7 @@ export function TotpInteractiveTheater() {
 
                   {/* Generated Code */}
                   <div className="py-0.5">
-                    <div className="text-2xl font-black font-mono tracking-widest text-emerald-600 dark:text-emerald-400">
+                    <div className="text-2xl font-black font-mono tracking-widest text-emerald-800 dark:text-emerald-400">
                       482 910
                     </div>
                     <div className="flex items-center justify-center gap-1.5 text-[10px] font-mono text-zinc-600 dark:text-zinc-400">
@@ -1331,7 +1331,7 @@ export function TotpInteractiveTheater() {
                   <div className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-bold">
                     Displayed on Mobile Screen
                   </div>
-                  <div className="text-2xl font-black font-mono tracking-widest text-emerald-600 dark:text-emerald-400">
+                  <div className="text-2xl font-black font-mono tracking-widest text-emerald-800 dark:text-emerald-400">
                     482 910
                   </div>
                   <p className="text-[10px] text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -1491,7 +1491,7 @@ export function TotpInteractiveTheater() {
             <div className="space-y-3 max-w-xs">
               <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-center space-y-1.5">
                 <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
                   <span>Air-Gapped Math</span>
                 </div>
                 <div className="text-lg font-black font-mono text-emerald-700 dark:text-emerald-400 tracking-wider">
@@ -1540,7 +1540,7 @@ export function TotpInteractiveTheater() {
                     {testVerificationMode === 'invalid' ? '999111' : '482910'}&quot; {'}'}
                   </div>
                 </div>
-                <div className="flex items-center justify-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold text-xs py-0.5">
+                <div className="flex items-center justify-center gap-1 text-emerald-800 dark:text-emerald-400 font-bold text-xs py-0.5">
                   <ArrowRight className="w-4 h-4 animate-pulse" />
                   <span>Submitting Code to Server</span>
                 </div>
@@ -1617,7 +1617,7 @@ export function TotpInteractiveTheater() {
                       </span>
                       <button
                         onClick={handleCopySecret}
-                        className="text-[10px] text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-0.5 font-medium"
+                        className="text-[10px] text-emerald-800 dark:text-emerald-400 hover:underline flex items-center gap-0.5 font-medium"
                       >
                         {copiedSecret ? (
                           <>
@@ -1669,7 +1669,7 @@ export function TotpInteractiveTheater() {
                   <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 font-mono text-[11px] space-y-1.5 text-zinc-700 dark:text-zinc-300">
                     <div className="text-[10px] text-zinc-400 uppercase font-bold">Table: users_mfa</div>
                     <div>user: &quot;student@college.edu&quot;</div>
-                    <div className="text-emerald-600 dark:text-emerald-400 font-bold">
+                    <div className="text-emerald-800 dark:text-emerald-400 font-bold">
                       totp_secret: &quot;JBSWY3DPEHPK3PXP&quot;
                     </div>
                     <div>algorithm: &quot;HMAC-SHA1&quot;</div>
@@ -1713,7 +1713,7 @@ export function TotpInteractiveTheater() {
                 <div className="space-y-2 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border-2 border-emerald-500/60 shadow-lg shadow-emerald-500/10 text-center">
                   <div className="flex items-center justify-between text-[10px] font-mono">
                     <span className="font-bold text-zinc-900 dark:text-zinc-100">Server Mixer Engine</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">Window #{currentWindow}</span>
+                    <span className="text-emerald-800 dark:text-emerald-400 font-bold">Window #{currentWindow}</span>
                   </div>
 
                   {/* Funnel Inputs */}
@@ -1736,7 +1736,7 @@ export function TotpInteractiveTheater() {
 
                   {/* Active Rotating Gear Mixer */}
                   <div className="p-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center gap-1.5">
-                    <Cog className="w-4 h-4 text-emerald-600 dark:text-emerald-400 animate-spin" style={{ animationDuration: '3s' }} />
+                    <Cog className="w-4 h-4 text-emerald-800 dark:text-emerald-400 animate-spin" style={{ animationDuration: '3s' }} />
                     <span className="text-[10px] font-mono font-bold text-emerald-800 dark:text-emerald-300">
                       HMAC-SHA1 Mixer
                     </span>
@@ -1745,7 +1745,7 @@ export function TotpInteractiveTheater() {
 
                   {/* Expected Code */}
                   <div className="py-0.5">
-                    <div className="text-2xl font-black font-mono tracking-widest text-emerald-600 dark:text-emerald-400">
+                    <div className="text-2xl font-black font-mono tracking-widest text-emerald-800 dark:text-emerald-400">
                       482 910
                     </div>
                     <span className="text-[9px] text-zinc-500 dark:text-zinc-400 font-mono">Expected Code</span>
@@ -1785,7 +1785,7 @@ export function TotpInteractiveTheater() {
                   {testVerificationMode === 'valid' && (
                     <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-950 dark:text-emerald-200 text-xs text-center space-y-0.5">
                       <div className="font-bold flex items-center justify-center gap-1">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
                         <span>200 OK — Access Granted!</span>
                       </div>
                       <div className="text-[10px]">482910 matches expected server code.</div>
@@ -1808,7 +1808,7 @@ export function TotpInteractiveTheater() {
                       onClick={() => setTestVerificationMode('valid')}
                       className={`px-2 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 ${
                         testVerificationMode === 'valid'
-                          ? 'bg-emerald-600 text-white'
+                          ? 'bg-emerald-700 text-white'
                           : 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 hover:bg-emerald-100'
                       }`}
                     >
@@ -1834,11 +1834,11 @@ export function TotpInteractiveTheater() {
                   <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-1">
                     <div className="flex items-center justify-between text-[10px] font-mono">
                       <span className="text-zinc-500 dark:text-zinc-400">Server Window:</span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">#{currentWindow}</span>
+                      <span className="font-bold text-emerald-800 dark:text-emerald-400">#{currentWindow}</span>
                     </div>
                     <div className="flex items-center justify-between text-[10px] font-mono">
                       <span className="text-zinc-500 dark:text-zinc-400">Expected OTP:</span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">731 054</span>
+                      <span className="font-bold text-emerald-800 dark:text-emerald-400">731 054</span>
                     </div>
                     <div className="flex items-center justify-between text-[10px] font-mono">
                       <span className="text-zinc-500 dark:text-zinc-400">Old Code (482 910):</span>
@@ -1913,7 +1913,7 @@ export function TotpInteractiveTheater() {
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                 isPlaying
                   ? 'bg-amber-600 hover:bg-amber-700 text-white'
-                  : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  : 'bg-emerald-700 hover:bg-emerald-800 text-white'
               }`}
               aria-label={isPlaying ? 'Pause auto-play' : 'Start auto-play'}
             >
@@ -1954,7 +1954,7 @@ export function TotpInteractiveTheater() {
             <button
               onClick={handleNext}
               disabled={currentStep === 6}
-              className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
+              className="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-xs font-bold text-white transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
             >
               Next <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -2038,7 +2038,7 @@ export function generateBackupCodes(count = 8): string[] {
 
         <div className="grid sm:grid-cols-3 gap-3 pt-1 text-xs">
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1.5">
-            <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold font-mono">
+            <div className="flex items-center gap-1.5 text-emerald-800 dark:text-emerald-400 font-bold font-mono">
               <Smartphone className="w-4 h-4" /> SMS OTP
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -2080,7 +2080,7 @@ export function generateBackupCodes(count = 8): string[] {
 
         <div className="grid sm:grid-cols-3 gap-3 pt-1 text-xs">
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1">
-            <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono text-[11px] uppercase block">
+            <span className="font-bold text-emerald-800 dark:text-emerald-400 font-mono text-[11px] uppercase block">
               1. Something You Know
             </span>
             <div className="font-bold text-zinc-900 dark:text-zinc-100 text-sm">
@@ -2092,7 +2092,7 @@ export function generateBackupCodes(count = 8): string[] {
           </div>
 
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1">
-            <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono text-[11px] uppercase block">
+            <span className="font-bold text-emerald-800 dark:text-emerald-400 font-mono text-[11px] uppercase block">
               2. Something You Have
             </span>
             <div className="font-bold text-zinc-900 dark:text-zinc-100 text-sm">
@@ -2104,7 +2104,7 @@ export function generateBackupCodes(count = 8): string[] {
           </div>
 
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1">
-            <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono text-[11px] uppercase block">
+            <span className="font-bold text-emerald-800 dark:text-emerald-400 font-mono text-[11px] uppercase block">
               3. Something You Are
             </span>
             <div className="font-bold text-zinc-900 dark:text-zinc-100 text-sm">
@@ -2249,7 +2249,7 @@ export function generateBackupCodes(count = 8): string[] {
         {/* Transition to Interactive Animation */}
         <div className="pt-2">
           <div className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-            <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <Sparkles className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
             <span>Interactive Visual Simulation: Step-by-Step in Action</span>
           </div>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
@@ -2323,7 +2323,7 @@ export function generateBackupCodes(count = 8): string[] {
         <div className="grid sm:grid-cols-2 gap-3 text-xs pt-1">
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xs space-y-1.5">
             <div className="flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-100 font-mono">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" />
               Single-Use by Design
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -2351,7 +2351,7 @@ export function generateBackupCodes(count = 8): string[] {
             className="w-full p-5 sm:p-6 flex items-center justify-between text-left transition hover:bg-zinc-50 dark:hover:bg-zinc-900/50"
           >
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+              <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                 <Code className="w-5 h-5" />
               </div>
               <div>
@@ -2359,7 +2359,7 @@ export function generateBackupCodes(count = 8): string[] {
                   Developer Corner: Node.js TOTP Implementation (Optional)
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  Expandable developer reference using the standard <code className="font-mono text-emerald-600 dark:text-emerald-400">otplib</code> library
+                  Expandable developer reference using the standard <code className="font-mono text-emerald-800 dark:text-emerald-400">otplib</code> library
                 </p>
               </div>
             </div>
@@ -2395,7 +2395,7 @@ export function generateBackupCodes(count = 8): string[] {
                   1. <strong>Replay Protection:</strong> When a user logs in with a code, record that code as used for the remaining 30-second window so an eavesdropper cannot submit it a second time.
                 </p>
                 <p>
-                  2. <strong>Reputable Libraries:</strong> Always use established libraries (like <code className="font-mono text-emerald-600 dark:text-emerald-400">otplib</code>) rather than rolling your own cryptographic truncation logic.
+                  2. <strong>Reputable Libraries:</strong> Always use established libraries (like <code className="font-mono text-emerald-800 dark:text-emerald-400">otplib</code>) rather than rolling your own cryptographic truncation logic.
                 </p>
               </div>
             </div>
@@ -2406,7 +2406,7 @@ export function generateBackupCodes(count = 8): string[] {
       {/* H. Knowledge Check */}
       <section className="space-y-4 pt-2">
         <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <HelpCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <HelpCircle className="w-5 h-5 text-emerald-800 dark:text-emerald-400" />
           <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
             H. Knowledge Check
           </h2>

@@ -28,7 +28,7 @@ export function Home() {
     <div className="cviz-grid">
       <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <section className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             <div
               className="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em]"
               style={{
@@ -56,7 +56,7 @@ export function Home() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={`${basePath}/learn`}
-                className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm transition-transform active:scale-95"
+                className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-[var(--c-on-primary)] shadow-sm transition-transform active:scale-95"
                 style={{ backgroundColor: 'var(--c-primary)' }}
               >
                 <BookOpen className="h-4 w-4" />
@@ -102,7 +102,7 @@ export function Home() {
           </div>
 
           <div
-            className="rounded-2xl border p-5 shadow-sm"
+            className="min-w-0 rounded-2xl border p-5 shadow-sm"
             style={{ borderColor: 'var(--c-border-strong)', backgroundColor: 'var(--c-surface)' }}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -122,9 +122,9 @@ printf("%d", **pp);  /* 42 */`}</code>
 
             <div className="mt-4 space-y-2 font-mono text-xs" style={{ color: 'var(--c-muted)' }}>
               {[
-                ['x', '42', '#0b5cad'],
-                ['p', '&x → 0x7ffc1000', '#b45309'],
-                ['pp', '&p → 0x7ffc1008', '#157347'],
+                ['x', '42', 'var(--c-primary)'],
+                ['p', '&x → 0x7ffc1000', 'var(--c-accent)'],
+                ['pp', '&p → 0x7ffc1008', 'var(--c-ok)'],
               ].map(([name, value, color]) => (
                 <div
                   key={name}
@@ -206,7 +206,7 @@ printf("%d", **pp);  /* 42 */`}</code>
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`${basePath}/learn/c-fundamentals`}
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white"
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-[var(--c-on-primary)]"
                 style={{ backgroundColor: 'var(--c-primary)' }}
               >
                 <BookOpen className="h-4 w-4" /> Chapter 01

@@ -76,7 +76,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
       {/* Header Info */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
+          <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
             LESSON {topic.topicNumber.toString().padStart(2, '0')} / 50
           </span>
           <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-muted text-muted-foreground">
@@ -99,7 +99,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
       {/* Embedded Interactive Engine Visualizer */}
       <section className="space-y-2">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <Sparkles className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           <span>Interactive Engine Simulator</span>
         </div>
         <TopicVisualizer topic={topic} />
@@ -108,7 +108,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
       {/* Section 1: Definition */}
       <section className="space-y-3 p-5 rounded-xl border border-border bg-card">
         <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <BookOpen className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           <span>1. Formal Definition &amp; Architecture Intent</span>
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -142,7 +142,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
             <span className="text-xs font-mono font-semibold text-muted-foreground">Sample BSON Documents:</span>
             {topic.realWorldExample.sampleDocuments.map((s, idx) => (
               <div key={idx} className="p-3 rounded-lg border border-border bg-muted/10 font-mono text-xs">
-                <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">
+                <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 mb-1">
                   Collection: db.{s.collection}
                 </div>
                 <pre className="overflow-x-auto text-foreground">
@@ -185,7 +185,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
       {/* Section 5: Engineering Rules Table */}
       <section className="space-y-3 p-5 rounded-xl border border-border bg-card">
         <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           <span>5. Critical Engineering Rules</span>
         </h2>
 
@@ -245,7 +245,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
 
         <div className="grid sm:grid-cols-2 gap-4 pt-1">
           <div className="p-4 rounded-lg border border-border bg-muted/10 space-y-2">
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Advantages</span>
+            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Advantages</span>
             <ul className="space-y-1.5 text-xs text-muted-foreground">
               {topic.advantages.map((adv, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
@@ -299,7 +299,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
       {/* Section 9: Staff-Level Ready Answer */}
       <section className="space-y-3 p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
         <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-          <Brain className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <Brain className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           <span>9. Staff-Level Ready Answer</span>
         </h2>
         <p className="text-sm text-foreground leading-relaxed italic">
@@ -310,7 +310,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
       {/* Section 10: Quick Knowledge Check */}
       <section className="space-y-4 p-5 rounded-xl border border-border bg-card">
         <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           <span>10. Quick Knowledge Check</span>
         </h2>
 
@@ -356,7 +356,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
                     <span>{opt.text}</span>
                   </div>
                   {quizSubmitted && isCorrect && (
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold text-[11px]">CORRECT</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold text-[11px]">CORRECT</span>
                   )}
                   {quizSubmitted && isSelected && !isCorrect && (
                     <span className="text-rose-500 font-bold text-[11px]">INCORRECT</span>
@@ -390,7 +390,7 @@ export default function ConceptDetail({ topicId }: ConceptDetailProps) {
         {nextTopic && (
           <Link
             href={`/mongocosmos/concepts/${nextTopic.id}`}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs transition-colors"
           >
             <span>Next: {nextTopic.title}</span>
             <ChevronRight className="w-4 h-4" />
