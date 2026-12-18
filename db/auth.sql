@@ -5,6 +5,15 @@ CREATE TABLE IF NOT EXISTS cscosmos_users (
   last_login_at TIMESTAMPTZ
 );
 
+-- Google OAuth subject id, linked on first verified Google sign-in with the
+-- same email. Existing magic-link users keep working.
+ALTER TABLE cscosmos_users
+  ADD COLUMN IF NOT EXISTS google_sub TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS cscosmos_users_google_sub_idx
+  ON cscosmos_users (google_sub)
+  WHERE google_sub IS NOT NULL;
+
 CREATE TABLE IF NOT EXISTS cscosmos_login_tokens (
   id BIGSERIAL PRIMARY KEY,
   email TEXT NOT NULL,

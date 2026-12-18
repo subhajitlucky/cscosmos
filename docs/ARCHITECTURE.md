@@ -93,13 +93,19 @@ to sync.
 
 ## Authentication
 
-Passwordless magic links, isolated from ContestRadar with `cscosmos_` table prefixes:
+Google OAuth and optional passwordless magic links, isolated from ContestRadar with
+`cscosmos_` table prefixes:
 
-1. `/api/auth/request` hashes a random token and emails the link through Resend.
-2. `/api/auth/verify` consumes the token, upserts the user, and sets an HttpOnly session.
-3. `getSessionUser()` resolves the session for progress, certificates, leaderboard, and
+1. `GET /api/auth/google` starts OAuth 2.0 Authorization Code + PKCE with a random state
+   stored in an HttpOnly cookie scoped to `/api/auth/google`.
+2. `GET /api/auth/google/callback` verifies state, exchanges the code server-side, requires
+   a verified Google email, links `cscosmos_users.google_sub` (or creates the user), and
+   creates a session.
+3. `/api/auth/request` hashes a random magic-link token and emails the link through Resend;
+   `/api/auth/verify` consumes the token, upserts the user, and sets an HttpOnly session.
+4. `getSessionUser()` resolves the session for progress, certificates, leaderboard, and
    comments.
-4. Sessions expire after 30 days.
+5. Sessions expire after 30 days.
 
 ## Feature modules
 

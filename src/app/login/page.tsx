@@ -2,14 +2,34 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LogIn } from "lucide-react";
 import { getSessionUser } from "@/lib/auth-server";
+import { isDatabaseConfigured } from "@/lib/db";
+import { googleAuthConfigured } from "@/lib/google-auth";
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
   title: "Sign in - CSCosmos",
-  description: "Passwordless sign-in for CSCosmos learning sync.",
+  description: "Sign in with Google or an email link to sync your CSCosmos learning progress.",
 };
 
 export const dynamic = "force-dynamic";
+
+function errorMessage(code: string | undefined): string | null {
+  if (!code) return null;
+  switch (code) {
+    case "expired":
+      return "That sign-in link expired or was already used.";
+    case "google_unavailable":
+      return "Google sign-in isn't configured yet.";
+    case "google_cancelled":
+      return "Google sign-in was cancelled.";
+    case "google_email_unverified":
+      return "Google did not return a verified email address.";
+    case "google_failed":
+      return "Could not complete Google sign-in. Try again.";
+    default:
+      return "That sign-in link is invalid.";
+  }
+}
 
 export default async function LoginPage({
   searchParams,
@@ -17,12 +37,9 @@ export default async function LoginPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const [user, params] = await Promise.all([getSessionUser(), searchParams]);
-  const error =
-    params.error === "expired"
-      ? "That sign-in link expired or was already used."
-      : params.error
-        ? "That sign-in link is invalid."
-        : null;
+  const error = errorMessage(params.error);
+  const googleEnabled = isDatabaseConfigured() && googleAuthConfigured();
+  const magicLinkEnabled = Boolean(process.env.RESEND_API_KEY && process.env.ALERT_FROM_EMAIL);
 
   return (
     <div className="py-16 md:py-24">
@@ -36,8 +53,8 @@ export default async function LoginPage({
             Sync your learning.
           </h1>
           <p className="text-muted-foreground">
-            Passwordless email links. Progress, bookmarks, and notes follow you across
-            devices.
+            Use Google or a one-time email link. Progress, bookmarks, and notes follow you
+            across devices.
           </p>
         </header>
 
@@ -66,11 +83,32 @@ export default async function LoginPage({
           ) : (
             <>
               {error && (
-                <p className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-500">
+                <p
+                  role="alert"
+                  className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-500"
+                >
                   {error}
                 </p>
               )}
-              <LoginForm />
+              {googleEnabled || magicLinkEnabled ? (
+                <LoginForm
+                  googleEnabled={googleEnabled}
+                  magicLinkEnabled={magicLinkEnabled}
+                />
+              ) : (
+                <div className="space-y-3">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Account sign-in is not configured on this deployment yet. Your progress
+                    still saves locally in this browser.
+                  </p>
+                  <Link
+                    href="/progress"
+                    className="inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-foreground hover:bg-secondary/40"
+                  >
+                    Back to progress
+                  </Link>
+                </div>
+              )}
             </>
           )}
         </div>

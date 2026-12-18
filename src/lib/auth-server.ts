@@ -90,6 +90,82 @@ async function sendMagicLinkEmail(email: string, link: string): Promise<void> {
   }
 }
 
+export async function createSession(userId: string): Promise<void> {
+  if (!isDatabaseConfigured()) {
+    throw new Error("Auth database is not configured");
+  }
+  const pool = getPool();
+  const sessionToken = randomBytes(32).toString("hex");
+  const sessionExpires = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
+  await pool.query(
+    "INSERT INTO cscosmos_sessions (user_id, token_hash, expires_at) VALUES ($1, $2, $3)",
+    [userId, hashToken(sessionToken), sessionExpires]
+  );
+  const store = await cookies();
+  store.set(SESSION_COOKIE, sessionToken, cookieOptions(SESSION_DAYS * 24 * 60 * 60));
+}
+
+function isUniqueViolation(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  return (error as { code?: unknown }).code === "23505";
+}
+
+export async function signInWithGoogle(sub: string, email: string): Promise<SessionUser> {
+  if (!isDatabaseConfigured()) {
+    throw new Error("Auth database is not configured");
+  }
+  const pool = getPool();
+  const existing = await pool.query<SessionUser & { google_sub: string | null }>(
+    `SELECT id, email, google_sub
+       FROM cscosmos_users
+      WHERE google_sub = $1 OR email = $2
+      ORDER BY (google_sub = $1) DESC, id ASC
+      LIMIT 1`,
+    [sub, email]
+  );
+
+  let user: SessionUser | undefined = existing.rows[0];
+  if (user) {
+    await pool.query(
+      `UPDATE cscosmos_users
+          SET google_sub = COALESCE(google_sub, $2), last_login_at = NOW()
+        WHERE id = $1`,
+      [user.id, sub]
+    );
+  } else {
+    try {
+      const inserted = await pool.query<SessionUser>(
+        `INSERT INTO cscosmos_users (email, google_sub, last_login_at)
+         VALUES ($1, $2, NOW())
+         RETURNING id, email`,
+        [email, sub]
+      );
+      user = inserted.rows[0];
+    } catch (error) {
+      if (!isUniqueViolation(error)) throw error;
+      const retry = await pool.query<SessionUser>(
+        `SELECT id, email
+           FROM cscosmos_users
+          WHERE google_sub = $1 OR email = $2
+          ORDER BY (google_sub = $1) DESC, id ASC
+          LIMIT 1`,
+        [sub, email]
+      );
+      user = retry.rows[0];
+      if (!user) throw error;
+      await pool.query(
+        `UPDATE cscosmos_users
+            SET google_sub = COALESCE(google_sub, $2), last_login_at = NOW()
+          WHERE id = $1`,
+        [user.id, sub]
+      );
+    }
+  }
+
+  await createSession(String(user.id));
+  return user;
+}
+
 export async function requestMagicLink(email: string, requestUrl: string): Promise<void> {
   if (!isDatabaseConfigured()) throw new Error("Auth database is not configured");
 
