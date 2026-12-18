@@ -1,13 +1,14 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Search, Sparkles, X } from 'lucide-react';
 import clsx from 'clsx';
 import { topics } from '../data/topics';
-import useStore from '../store/useStore';
-import { getJsvizBase } from '../constants';
+import { getJsvizBase, JSVIZ_TOPIC_SLUG } from '../constants';
+import { useJsvizConceptProgress } from '../hooks/useJsvizConceptProgress';
+import { setTopicCompleted } from '@/lib/local-learning';
 
 const levelBadgeClass = (level = '') => {
   const value = level.toLowerCase();
@@ -38,14 +39,16 @@ const levelLabel = (level = '') => {
 export default function Learn() {
   const pathname = usePathname() || '';
   const base = getJsvizBase(pathname);
-  const { progress } = useStore();
+  const { mounted, isComplete, completedCount } = useJsvizConceptProgress();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeModule, setActiveModule] = useState('all');
 
-  const completedTopics = progress?.completedTopics ?? [];
   const allItems = useMemo(() => topics.flatMap((module) => module.items), []);
-  const allIds = useMemo(() => new Set(allItems.map((item) => item.id)), [allItems]);
-  const completedCount = completedTopics.filter((id) => allIds.has(id)).length;
+  useEffect(() => {
+    if (mounted && completedCount >= allItems.length) {
+      setTopicCompleted(JSVIZ_TOPIC_SLUG, true);
+    }
+  }, [allItems.length, completedCount, mounted]);
   const completionPercent = Math.round((completedCount / allItems.length) * 100);
   const normalizedSearch = searchQuery.trim().toLowerCase();
 
@@ -192,7 +195,7 @@ export default function Learn() {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {module.items.map((topic) => {
-                  const isCompleted = completedTopics.includes(topic.id);
+                  const isCompleted = mounted && isComplete(topic.id);
                   return (
                     <Link
                       key={topic.id}

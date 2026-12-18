@@ -31,6 +31,8 @@ const MOBILE_ROUTES = [
   { name: 'memory-allocators lesson', path: '/corecs/memory-allocators/learn/heap-anatomy' },
   { name: 'jsviz home', path: '/fullstack/jsviz' },
   { name: 'jsviz learn', path: '/fullstack/jsviz/learn' },
+  { name: 'jsviz topic', path: '/fullstack/jsviz/topic/variables-var-let-const' },
+  { name: 'jsviz closures', path: '/fullstack/jsviz/topic/closures-lexical-environment' },
   { name: 'jsviz playground', path: '/fullstack/jsviz/playground' },
   { name: 'digital-logic lab', path: '/corecs/digital-logic/lab' },
   { name: 'computer-architecture lab', path: '/corecs/computer-architecture/lab' },

@@ -10,6 +10,8 @@ const ROUTES = [
   { name: 'memory-allocators', path: '/corecs/memory-allocators' },
   { name: 'jsviz', path: '/fullstack/jsviz' },
   { name: 'jsviz-learn', path: '/fullstack/jsviz/learn' },
+  { name: 'jsviz-topic', path: '/fullstack/jsviz/topic/variables-var-let-const' },
+  { name: 'jsviz-closures', path: '/fullstack/jsviz/topic/closures-lexical-environment' },
   { name: 'websecurity', path: '/security/websecurity' },
   { name: 'atlas', path: '/atlas' },
   { name: 'calibration', path: '/calibrate' },

@@ -72,7 +72,7 @@ See [`NAMING.md`](./NAMING.md) for the vocabulary used across the codebase.
 - Registered module landing pages are pre-rendered; catalog topic landings and module views render on demand and are cached by the platform.
 - Visualizer engines are client components and must not touch `window` at module scope.
 - Rebuilt guided engines (Web Protocols, HTML & Accessibility, CSS Visualizer) share `LessonToc`, `LessonCodeBlock`, and `LessonStudyPanel` from `src/components/learning/`. CSS Visualizer keeps its 41 lessons in `src/components/visualizers/cssviz/data/lessons/` with a shared HTML/CSS sandbox and `csscosmos:concepts:v1` local progress.
-- JSViz Phase 1 adds a scoped `.jsviz-shell` theme bridge, base-path-aware Navbar/Footer, and rebuilt Home/Learn pages; its 100 concept lessons remain on the legacy bespoke/generic components until Phase 2.
+- JSViz uses a scoped `.jsviz-shell` theme bridge and a unified guided reader across all 100 concepts (`pages/Topic.jsx`, `JsvizLessonSandbox`, `JsvizLessonChecks`, `JsvizMarkdown`) backed by `data/topics/contents/`. Progress lives in `jsviz:concepts:v1`, with one-time migration from legacy `jsviz-storage` completed topics.
 - Embed mode hides site chrome with `?embed=1` and a global `data-embed` flag.
 - Account, leaderboard, certificate, and progress pages are request-time rendered because
   they read cookies or Postgres.

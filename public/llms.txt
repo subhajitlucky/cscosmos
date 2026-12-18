@@ -33,6 +33,7 @@ CSCosmos is designed as a long-running platform for visual, first-principles com
 - `/fullstack/webprotocols` - 23 guided Web Protocols modules, 135-question practice bank, and protocol playground
 - `/fullstack/html-cosmos` - 55 guided HTML & Accessibility concepts, 50 challenges, and starter accessibility checks
 - `/fullstack/css-cosmos` - 41 guided CSS concepts across 9 tracks, editable HTML/CSS sandbox on every lesson, 100 challenges, and the CSS Tinker Lab
+- `/fullstack/jsviz` - 100 guided JavaScript concepts across 10 modules, live JS sandbox with console, 10-question knowledge checks, event-loop/V8 simulators, and 50 practice challenges
 - `/atlas` - interactive Skill Atlas
 - `/calibrate` - adaptive placement calibration
 - `/tutor` - zero-key Guided Tutor

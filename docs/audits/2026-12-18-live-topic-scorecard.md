@@ -4,7 +4,7 @@ Date: 2026-12-18
 Scope: all **57 live topics** (canonical `/[domain]/[topicSlug]` landing pages) across 8 domains, audited on the local production build (`cc501be`) after the CSS Visualizer rebuild.
 Method: Playwright + axe-core (WCAG 2.0/2.1 A/AA tags) in dark and light themes at 1366×900, mobile overflow at 390×844, page structure (H1 count, `<main>` count), visible word count, console page errors, and HTTP status. Pages with an active guided reader were marked **Guided ✓** (Web Protocols, HTML & Accessibility, CSS Visualizer).
 
-> Update: JSViz Phase 1 (scoped shell, single `<main>`, hydration fix, rebuilt Home + Learn) shipped after this scan. JSViz concept pages (`/topic/*`) remain on the legacy lesson components until Phase 2; see `docs/audits/2026-12-18-jsviz-audit.md`.
+> Update: JSViz Phases 1 and 2 shipped after this scan — scoped shell, single `<main>`, hydration fix, rebuilt Home + Learn, and all 100 concept pages migrated to a unified guided reader with live sandbox and progress migration (all 100 pass axe light/dark and 390px overflow sweeps). Playground/problem contrast polish remains; see `docs/audits/2026-12-18-jsviz-audit.md`.
 
 ## Headline results
 

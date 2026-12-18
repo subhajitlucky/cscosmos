@@ -1,55 +1,72 @@
-# JavaScript Visualizer (`jsviz`) Audit — Phase 1
+# JavaScript Visualizer (`jsviz`) Audit — Phases 1 & 2
 
 Date: 2026-12-18
 Engine source: `src/components/visualizers/jsviz/`
 Canonical URL: `/fullstack/jsviz`
-Status: Phase 1 implemented and verified (uncommitted at time of writing); lesson-reader migration remains Phase 2.
+Status: Implemented and verified (uncommitted at time of writing)
 
 ## Scope
 
-Audited the JSViz shell and public routes: home, curriculum library (`/learn`), 100 concept pages (`/topic/<id>`), playground (`/playground` — event loop stepper, V8 GC simulator, code sandbox), practice list (`/practice`, 50 challenges), and problem solver pages. Checked dark/light themes, 390px mobile, axe-core, hydration errors, and page structure.
+Audited the JSViz shell and routes: home, curriculum library (`/learn`), 100 concept pages (`/topic/<id>`), playground (`/playground`), practice list (`/practice`, 50 challenges), and problem solver pages. Checked dark/light themes, 390px mobile, axe-core, hydration errors, progress persistence, and page structure.
 
 ## Baseline findings
 
 | Area | Finding |
 | :--- | :--- |
-| Architecture | 100 concepts across 10 modules, all with existing structured content (definition, syntax, 4–7 examples, use cases, memory model, and a 10-question quiz). 7 concepts use bespoke lesson components; the remaining 93 use `JsConceptLesson`. |
-| Hydration | Home threw React error #418 (HTML mismatch) in the browser because the navbar read theme state inconsistently between server and client. |
+| Architecture | 100 concepts across 10 modules, all with structured content (definition, syntax, 4–7 examples, use cases, memory model, and a 10-question quiz). 7 concepts used bespoke lesson components; the remaining 93 used `JsConceptLesson`. |
+| Hydration | Home threw React error #418 in the browser because the navbar read theme state inconsistently between server and client. |
 | Landmarks | Route wrapper rendered a nested `<main>` inside the global CSCosmos main on every page. |
-| Home | Only 87 visible words, fake/meaningless metrics (“0ms latency”), neon pulse animations, no clear explanation of how lessons work, no link to Practice in the hero. |
-| Learn | Light-theme contrast failures (11 axe nodes), glowing progress bar and module dots, dense 5-column cards with 10–12px text, no labelled search/module controls, footer and navbar links hardcoded to `/jsviz` instead of the canonical base. |
-| Concept pages | Generic lesson: 27 serious/critical contrast nodes in light and dark; Closures bespoke lesson: 54 contrast nodes. Two different visual languages between bespoke and generic lessons. |
-| Playground / Practice | Playground had 4 contrast failures; Practice passed axe but used dense uppercase table labels and unlabelled inputs. |
-| Shared shell | Navbar/Footer used inline JS variables and uppercase mono labels; no base-path handling (`/fullstack/jsviz` vs `/jsviz`); mobile menu lacked a clear active state. |
+| Home / Learn | Home had only 87 visible words plus fake metrics (“0ms latency”); Learn failed light-theme contrast (11 nodes) and lacked labelled search/module controls. Navbar/Footer hardcoded `/jsviz` paths. |
+| Concept pages | Generic lesson had 27 serious/critical contrast nodes; Closures bespoke lesson had 54. Two bespoke lesson systems produced inconsistent reading experiences, and no shared completion flow existed. |
+| Quizzes | All 1,000 quiz questions listed the correct option first (always “A”), making the knowledge checks trivial. |
+| Playground / Practice | Playground had contrast failures; Practice passed axe but used dense uppercase labels and unlabelled inputs. |
 
-## Phase 1 — delivered
+## Phase 1 — shell and curriculum browser
 
-- Added `jsviz/styles.css` with a scoped `.jsviz-shell` theme bridge: accessible emerald primary in light mode, lime primary in dark mode, Lumen-compatible surface/text/border tokens, focus-visible ring, and reader text-wrap rules.
-- Route wrapper now imports the scoped styles, renders a single `<div>` content region instead of a nested `<main>`, and applies the shell variables so legacy pages also pick up the improved theme tokens.
-- Rebuilt `Navbar` on Lumen tokens: base-path-aware links, `aria-current`, accessible theme toggle label, mobile menu with `aria-expanded`/`aria-controls`, and a consistent mount effect that removes the hydration mismatch.
-- Rebuilt `Footer` with dynamic counts (100 concepts, 10 modules, 50 challenges), canonical-base links, and no hardcoded `/jsviz` paths.
-- Rebuilt **Home** as a clear learning overview: 735 visible words, real counts, how the curriculum works, first six beginner concepts, all 10 modules, and direct links to Learn, Playground, and Practice. No hydration errors; 0 axe serious/critical in dark and light; zero mobile overflow.
-- Rebuilt **Learn** as a searchable curriculum browser: labelled search input, labelled module `<select>`, live result count, accessible level badges, persisted completion state, responsive 1/2/3-column cards, empty state, and reset controls. 0 axe serious/critical in dark and light; zero mobile overflow.
-- Added `e2e/jsviz.spec.ts` (home, curriculum filters, mobile menu) and extended accessibility/mobile route lists with `/fullstack/jsviz/learn`.
-- Updated the dark visual-regression snapshot for the new Home.
+- Added `jsviz/styles.css` with a scoped `.jsviz-shell` theme bridge (accessible emerald primary in light, lime primary in dark, Lumen-compatible tokens) and reader text-wrap rules.
+- Route wrapper imports the stylesheet, renders a single content region (no nested `<main>`), and applies the shell variables.
+- Rebuilt Navbar and Footer: canonical base-path handling, `aria-current`, labelled theme toggle, mobile menu with `aria-expanded`/`aria-controls`, and a mount-gated theme read that removes the hydration mismatch.
+- Rebuilt Home (735 visible words, real counts, how the curriculum works, Module 01 starting points, all 10 modules, tools links).
+- Rebuilt Learn: labelled search, labelled module filter, live result counts, accessible level badges, persisted completion, responsive 1/2/3-column cards, empty state.
+- Added `e2e/jsviz.spec.ts` and visual-regression snapshot update.
 
-## Verification (Phase 1)
+## Phase 2 — unified guided reader, sandbox, and progress migration
+
+- Replaced all 7 bespoke lessons and the generic lesson with one guided reader (`pages/Topic.jsx`) used by all 100 concepts:
+  - Header with module, level, reading time, concept index, title, and description.
+  - **The big idea** (existing definition rendered via `JsvizMarkdown`).
+  - **By the end of this concept you can** (topic-specific use cases/guidelines).
+  - **Mark concept complete** card gated by all 10 knowledge-check answers; completion stored in `jsviz:concepts:v1` and synced to catalog completion.
+  - **Syntax at a glance** copyable code block.
+  - **Worked examples**: all 4–7 examples with derived titles, explanations, and copyable code blocks.
+  - **Try it yourself**: new `JsvizLessonSandbox` with editable JavaScript, Run code (Ctrl/⌘+Enter), Reset, Copy, error handling, async log capture, and a live `role="log"` console.
+  - **How it works** when the content provides an explanation, plus **Under the hood** memory-model markdown.
+  - **Check your understanding**: `JsvizLessonChecks` showing all 10 quiz questions with instant feedback, “Try this question again” on wrong answers, retry/reset, and completion gating.
+  - Sticky desktop TOC/progress/sidebar, single-column mobile reading, notes/related/comments panel, and prev/next navigation.
+- Added deterministic seeded option shuffling (`lib/quiz.ts`): all 1,000 questions now distribute correct answers evenly across A–D (previously 100% A) while staying stable per topic/question.
+- Added `react-markdown`-based `JsvizMarkdown` for definitions, use cases, explanations, and memory models with accessible code/list/heading styles.
+- Added progress migration (`lib/jsvizProgress.ts`, `hooks/useJsvizConceptProgress.ts`):
+  - Reads legacy `jsviz-storage` `state.progress.completedTopics`.
+  - Merges into versioned `jsviz:concepts:v1` once (marker `jsviz:concepts:migrated:v1`).
+  - Learn and Topic share the new hook; legacy zustand store remains for solved practice problems.
+- Deleted 9 old lesson components, the closures lesson subtree, unused `VisualizerCanvas`, unused `Sidebar`, and the old Home stub.
+- Fixed mobile overflow on long prev/next titles by constraining nav links with `min-w-0 overflow-hidden`.
+
+## Verification
 
 | Check | Result |
 | :--- | :--- |
-| TypeScript | pass |
-| ESLint (`npm run lint`) | 0 errors, existing warnings |
-| Vitest | 1,004 passed across 79 files (unchanged; JSViz content/unit tests to be added in Phase 2) |
+| TypeScript | clean |
+| ESLint (`npm run lint`) | 0 errors, 86 warnings |
+| Vitest | 1,113 passed across 82 files (adds 109 JSViz tests: content invariants, quiz shuffle/migration) |
 | Production build | pass, 244 static pages, sitemap 4,850 URLs |
 | Bundle budget | pass |
-| Axe | JSViz home + Learn pass light/dark; new E2E tests pass |
-| Mobile 390px | home, Learn, playground zero overflow; mobile menu usable |
+| Playwright E2E | full suite pass; `e2e/jsviz.spec.ts` adds 7 tests (home, curriculum, guided reader, quiz gating, sandbox, migration, mobile nav) |
+| Axe accessibility | all **100** topic pages pass serious/critical in dark and light; JSViz home, Learn, and 2 representative topics in permanent regression list |
+| Mobile 390px | all **100** topic pages + home/Learn/playground have zero horizontal overflow |
 
-## Phase 2 — next for JSViz
+## Follow-ups
 
-1. **Unified guided lesson reader for all 100 concepts** using the existing structured content (definition → big idea, syntax, examples, use cases, memory model, 10-question quiz) plus a per-topic enrichment layer for analogies, key terms, objectives, and pitfalls.
-2. **Interactive lesson sandbox** with a consistent accessible editor and console (replacing the mixed bespoke/generic lesson UIs).
-3. **Progress migration** from the legacy `jsviz-storage` zustand key to a versioned concept-completion store that syncs catalog completion.
-4. **Playground cleanup**: fix remaining contrast failures, label controls, and align the Event Loop/GC simulators with Lumen tokens.
-5. **Practice/solver cleanup**: accessible labels, lighter editor surface, proofread challenge validation, and consistent 50-challenge navigation.
-6. Remove legacy bespoke lesson components and unused visualizers once the 100-concept guided reader is live.
+- Playground still has 4 dark-theme contrast nodes; problem solver has 1 dark-theme Monaco token contrast node (both pass in light theme except playground’s light theme nodes). Align both with Lumen tokens next.
+- A few topic-to-legacy-content mappings are loose (for example `what-is-javascript-history-evolution-ecmascript` still uses legacy-syntax reading content and `javascript-runtime-environments-browser-vs-nodejs` uses browser-storage content). Add curated content overrides for those concepts.
+- Review generated quiz wording for some auto-generated knowledge checks and review challenge validators.

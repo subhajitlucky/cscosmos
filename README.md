@@ -16,7 +16,7 @@ CSCosmos is an interactive computer science learning platform that combines a cu
 - **Web Protocols** flagship: 23 guided modules, 135-question practice bank, interactive playground, mastery-review sync.
 - **HTML & Accessibility** guided engine: 55 concept lessons, 50 practice challenges, 6 starter accessibility checks, interactive box-model visualizer.
 - **CSS Visualizer** guided engine: 41 concept lessons across 9 tracks, editable HTML/CSS sandbox on every lesson, 100 practice challenges, and 9 interactive Tinker Lab presets.
-- **JavaScript Visualizer** Phase 1: rebuilt Lumen shell, hydration fix, searchable 100-concept curriculum browser, and a site-wide live-topic audit scorecard.
+- **JavaScript Visualizer** guided engine: 100 concepts across 10 modules, unified guided reader with live JS sandbox, deterministic 10-question knowledge checks, legacy progress migration, 50 coding challenges, and event-loop/V8 simulators.
 - **4,850 URLs** in the generated sitemap and 244 statically pre-rendered pages at last production build.
 - **Interview Prep:** 25 deep-dive questions across 5 categories with step-by-step animated walkthroughs.
 - **Learning OS:** adaptive calibration (`/calibrate`), Skill Atlas (`/atlas`), zero-key Guided Tutor (`/tutor`), path composer/roadmap (`/roadmap`), revision sheets (`/revision`), mastery review, notes, bookmarks, and progress tracking.
@@ -68,6 +68,7 @@ Rebuilt flagship engines:
 - **Web Protocols** (`/fullstack/webprotocols`): 23 modules, lesson-specific labs, 135 practice questions, protocol playground, mastery sync.
 - **HTML & Accessibility** (`/fullstack/html-cosmos`): 55 concepts, per-lesson live sandbox, box-model visualizer, 50 challenges, and six starter accessibility checks in the playground.
 - **CSS Visualizer** (`/fullstack/css-cosmos`): 41 concepts across 9 tracks (selectors, layout, values, visual styling, typography, responsive, motion, engine internals), per-lesson HTML/CSS sandbox, quick-check completion tracking, 100 challenges, and the CSS Tinker Lab with lesson-draft handoff.
+- **JavaScript Visualizer** (`/fullstack/jsviz`): 100 concepts across 10 modules on a unified guided reader, live JavaScript sandbox with console output, 10-question knowledge checks per concept, migrated `jsviz:concepts:v1` progress, and 50 practice challenges.
 
 ## Product Features
 
@@ -164,6 +165,7 @@ CSCosmos uses the Next.js App Router. The public URL is always the canonical top
 - `/fullstack/webprotocols` — Web Protocols engine (lessons at `/topics/[id]`, `/playground`, `/problems`)
 - `/fullstack/html-cosmos` — HTML & Accessibility engine (lessons at `/learn/[id]`, `/playground`, `/problems`)
 - `/fullstack/css-cosmos` — CSS Visualizer engine (lessons at `/topics/[slug]`, `/concepts`, `/lab`, `/problems`)
+- `/fullstack/jsviz` — JavaScript Visualizer engine (lessons at `/topic/[id]`, `/learn`, `/playground`, `/practice`, `/problem/[id]`)
 - `/atlas`, `/calibrate`, `/tutor`, `/revision`, `/roadmap`, `/mastery`, `/review`, `/progress`, `/notes`, `/bookmarks` — Learning OS
 - `/interview`, `/interview/[category]`, `/interview/[category]/[questionSlug]` — Interview Prep
 - `/learn/[topicSlug]` — Permanent redirect alias to the canonical topic URL
@@ -231,7 +233,7 @@ npm run deploy:prune:team
 npm run storage:check
 ```
 
-- `npm test` runs the Vitest suite (1,004 tests across 79 files).
+- `npm test` runs the Vitest suite (1,113 tests across 82 files).
 - `npm run test:e2e` builds the app and runs Playwright against the production server on its configured test port; `npm run test:e2e:ci` runs the same suite without rebuilding.
 - `npm run bundle:check` verifies the gzipped JS chunk budgets after a build.
 - `npm run deploy:prune` keeps the 3 newest CSCosmos deployments and removes older ones that do not hold an active alias. `npm run deploy:prune:team` prunes across team projects.
@@ -247,8 +249,8 @@ npm run storage:check
 
 ## Roadmap
 
-- Continue **JSViz Phase 2**: move all 100 JavaScript concepts onto a unified guided lesson reader with an accessible live sandbox and migrated progress.
 - Port the guided lesson standard to the next live fullstack topics: React Visualizer, Node.js Runtime, and SQL Visualizer.
+- Polish remaining JSViz playground/problem contrast, add curated content overrides for a few loosely mapped JS concepts, and review generated quiz wording.
 - Continue catalog cleanup and metadata repair for planned topics in AI, DSA, Web3, DevOps, Security, and Advanced Systems (proposal documented in the catalog audit).
 - Complete the topic-catalog audit follow-ups and refresh legacy engine shells to Lumen tokens.
 - Connect optional Neon-backed progress sync once account usage justifies it.
