@@ -35,7 +35,13 @@ const MOBILE_ROUTES = [
   { name: 'computer-architecture lab', path: '/corecs/computer-architecture/lab' },
   { name: 'websecurity lab', path: '/security/websecurity/lab' },
   { name: 'tsviz playground', path: '/fullstack/tsviz/playground' },
+  { name: 'css-cosmos home', path: '/fullstack/css-cosmos' },
+  { name: 'css-cosmos concepts', path: '/fullstack/css-cosmos/concepts' },
   { name: 'css-cosmos lab', path: '/fullstack/css-cosmos/lab' },
+  { name: 'css-cosmos lesson', path: '/fullstack/css-cosmos/topics/flexbox' },
+  { name: 'css-cosmos grid lesson', path: '/fullstack/css-cosmos/topics/grid' },
+  { name: 'css-cosmos problems', path: '/fullstack/css-cosmos/problems' },
+  { name: 'css-cosmos challenge', path: '/fullstack/css-cosmos/problems/1' },
   { name: 'solidityviz playground', path: '/web3/solidityviz/playground' },
 ] as const;
 

@@ -1,9 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Sparkles, ArrowLeft } from 'lucide-react';
-import { Button } from '../ui/Button';
+import { ArrowLeft, Menu, Palette, X } from 'lucide-react';
 import ThemeToggle from '../ui/ThemeToggle';
 import { cn } from '../../utils/cn';
 
@@ -18,6 +18,11 @@ const links = [
 
 const Navbar = () => {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   const isLinkActive = (href: string) => {
     const normPath = (pathname || '').replace(/^\/fullstack/, '');
@@ -26,36 +31,50 @@ const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-white/10 bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl transition-colors duration-300">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-4">
-          <Link href="/topics" className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-full transition-all">
-            <ArrowLeft size={14} />
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-xl transition-colors duration-300">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-3">
+          <Link
+            href="/topics"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <ArrowLeft size={14} aria-hidden="true" />
             <span>CSCosmos</span>
           </Link>
-          <Link href={BASE} className="group flex items-center gap-3 text-slate-900 dark:text-white transition-colors">
-            <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl bg-amber-500 shadow-sm">
-              <Sparkles className="h-5 w-5 text-slate-900" />
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">CSS Universe</p>
-              <p className="text-lg font-semibold leading-tight">Visual Learning</p>
-            </div>
+          <Link
+            href={BASE}
+            className="group flex items-center gap-2.5 rounded-xl text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C2410C] text-white">
+              <Palette className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-lg font-extrabold leading-tight tracking-tight sm:text-xl">
+                CSS<span className="text-primary">Cosmos</span>
+              </span>
+              <span className="hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground -mt-0.5 sm:block">
+                CSS Universe
+              </span>
+            </span>
           </Link>
         </div>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 p-1 text-sm backdrop-blur-lg transition-colors lg:flex">
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-1 rounded-full border border-border bg-muted/60 p-1.5 text-sm lg:flex"
+        >
           {links.map((link) => {
             const isActive = isLinkActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'rounded-full px-4 py-1.5 text-xs font-medium transition-colors',
+                  'rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                   isActive
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white',
+                    ? 'bg-primary font-bold text-primary-foreground'
+                    : 'text-muted-foreground hover:bg-card hover:text-foreground',
                 )}
               >
                 {link.label}
@@ -64,19 +83,56 @@ const Navbar = () => {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button
-            as={Link}
+          <Link
             href={`${BASE}/lab`}
-            size="sm"
-            variant="secondary"
-            className="hidden sm:inline-flex"
+            className="hidden items-center rounded-xl border border-border bg-card px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"
           >
             Open Lab
-          </Button>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="rounded-full border border-border bg-muted p-2.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="csscosmos-mobile-nav"
+          >
+            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav
+          id="csscosmos-mobile-nav"
+          aria-label="Mobile primary"
+          className="border-b border-border bg-background px-4 py-4 lg:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-2">
+            {links.map((link) => {
+              const isActive = isLinkActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={cn(
+                    'flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    isActive
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

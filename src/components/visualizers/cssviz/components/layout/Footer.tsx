@@ -1,32 +1,58 @@
 'use client';
 
 import Link from 'next/link';
-import { Github, Twitter } from 'lucide-react';
-import { topics } from '../../data/topics';
+import { ArrowLeft, Code2, ExternalLink } from 'lucide-react';
+import { CSS_CURRICULUM } from '../../data/curriculum';
+import { cssProblems } from '../../data/problems';
 
 const BASE = '/fullstack/css-cosmos';
 
 const Footer = () => {
-  const quickLinks = topics.slice(0, 6);
+  const quickLinks = CSS_CURRICULUM.slice(0, 6);
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-glass bg-surface/85 backdrop-blur-xl transition-colors duration-300">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4 sm:px-6 lg:px-8">
-        <div className="space-y-3">
-          <p className="text-xs uppercase tracking-[0.25em] text-primary">CSS Universe</p>
-          <p className="text-lg font-semibold text-body-text">Learn visually, build confidently.</p>
-          <p className="text-sm text-muted-text">
-            Modern CSS architecture with real-time interactive editors, live sandbox previews, and 100 practical engineering challenges.
+    <footer className="mt-16 border-t border-border bg-card text-foreground">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C2410C] text-white">
+              <Code2 className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-lg font-extrabold leading-tight tracking-tight">
+                CSS<span className="text-primary">Cosmos</span>
+              </p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">CSS Universe</p>
+            </div>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            {CSS_CURRICULUM.length} guided CSS concepts with plain-English explanations, editable live previews, and {cssProblems.length} hands-on challenges. Free and natively part of CSCosmos.
           </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Link
+              href="/topics"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <ArrowLeft size={12} aria-hidden="true" />
+              CSCosmos topics
+            </Link>
+            <Link
+              href="/fullstack"
+              className="inline-flex items-center rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Full Stack hub
+            </Link>
+          </div>
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-body-text">Popular Topics</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted-text">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">Popular topics</h2>
+          <ul className="mt-3 space-y-2.5 text-sm text-muted-foreground">
             {quickLinks.map((topic) => (
               <li key={topic.path}>
-                <Link className="transition hover:text-body-text" href={`${BASE}/topics${topic.path}`}>
-                  {topic.name}
+                <Link className="transition-colors hover:text-foreground" href={`${BASE}/topics${topic.path}`}>
+                  {topic.label}
                 </Link>
               </li>
             ))}
@@ -34,44 +60,81 @@ const Footer = () => {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-body-text">Hands-On & Practice</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted-text">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">Hands-on &amp; practice</h2>
+          <ul className="mt-3 space-y-2.5 text-sm text-muted-foreground">
             <li>
-              <Link className="transition hover:text-body-text" href={`${BASE}/lab`}>
+              <Link className="transition-colors hover:text-foreground" href={`${BASE}/concepts`}>
+                All {CSS_CURRICULUM.length} concepts
+              </Link>
+            </li>
+            <li>
+              <Link className="transition-colors hover:text-foreground" href={`${BASE}/lab`}>
                 CSS Tinker Lab
               </Link>
             </li>
             <li>
-              <Link className="transition hover:text-body-text" href={`${BASE}/problems`}>
-                100 CSS Challenges
+              <Link className="transition-colors hover:text-foreground" href={`${BASE}/problems`}>
+                {cssProblems.length} CSS challenges
               </Link>
             </li>
             <li>
-              <Link className="transition hover:text-body-text" href={`${BASE}/concepts`}>
-                Core Concepts
+              <Link className="transition-colors hover:text-foreground" href={`${BASE}/topics/flexbox`}>
+                Flexbox lesson
               </Link>
             </li>
             <li>
-              <Link className="transition hover:text-body-text" href={`${BASE}/topics/flexbox`}>
-                Flexbox Lab
+              <Link className="transition-colors hover:text-foreground" href={`${BASE}/topics/grid`}>
+                CSS Grid lesson
               </Link>
             </li>
           </ul>
         </div>
 
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-body-text">Connect</h3>
-          <div className="flex items-center gap-3 text-muted-text">
-            <Link
-              className="flex items-center gap-2 rounded-full border border-glass px-3 py-1.5 transition hover:border-slate-300 dark:hover:border-white/30 hover:text-body-text"
-              href="/topics"
-            >
-              <span>CSCosmos Topics</span>
-            </Link>
-          </div>
-          <p className="text-xs text-muted-text">
-            CSCosmos CSS Visualizer Engine.
+        <div>
+          <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">Standards &amp; related</h2>
+          <ul className="mt-3 space-y-2.5 text-sm text-muted-foreground">
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+              >
+                MDN CSS documentation
+                <ExternalLink size={12} className="opacity-70" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.w3.org/Style/CSS/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+              >
+                W3C CSS standards
+                <ExternalLink size={12} className="opacity-70" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <Link className="transition-colors hover:text-foreground" href="/fullstack/html-cosmos">
+                HTMLCosmos engine
+              </Link>
+            </li>
+            <li>
+              <Link className="transition-colors hover:text-foreground" href="/fullstack/jsviz">
+                JavaScript Runtime engine
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
+          <p>
+            © {currentYear} <span className="font-semibold text-foreground">CSCosmos</span>. Free computer science education.
           </p>
+          <p className="font-mono">{CSS_CURRICULUM.length} concepts · {cssProblems.length} challenges · Free</p>
         </div>
       </div>
     </footer>

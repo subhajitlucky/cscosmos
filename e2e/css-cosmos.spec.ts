@@ -99,3 +99,127 @@ test.describe('css-cosmos fullstack smoke', () => {
     await expect(page.getByText('.title { color: red; }')).toBeVisible();
   });
 });
+
+test.describe('css-cosmos guided lessons', () => {
+  test('lesson page follows the guided reading structure', async ({ page }) => {
+    await page.goto(`${BASE}/topics/flexbox`);
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Flexbox Layout' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The big idea' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /By the end of this concept you can/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'A simple analogy' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Try it yourself' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Example code' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Axes and alignment' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Check your understanding' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Key terms in plain words' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Common mistakes' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Go deeper' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'On this page' })).toBeVisible();
+    await expect(page.getByText('Concept 10 of 41')).toBeVisible();
+    await expect(page.getByLabel('CSS editor')).toBeVisible();
+    await expect(page.getByRole('link', { name: /MDN · Basic concepts of Flexbox/i })).toBeVisible();
+
+    // A non-visualizer topic still gets the full reader and sandbox.
+    await page.goto(`${BASE}/topics/rendering`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Browser Rendering Pipeline' })).toBeVisible();
+    await expect(page.getByLabel('CSS editor')).toBeVisible();
+    await expect(page.getByText('Concept 34 of 41')).toBeVisible();
+  });
+
+  test('quick checks gate concept completion and persist progress', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        window.localStorage.removeItem('csscosmos:concepts:v1');
+      } catch {
+        // storage may be unavailable
+      }
+    });
+    await page.goto(`${BASE}/topics/flexbox`);
+
+    const completeButton = page.getByRole('button', { name: 'Mark concept complete' });
+    await expect(completeButton).toBeDisabled();
+    await expect(page.getByText(/Unlocks after both Quick check answers are correct/i)).toBeVisible();
+
+    await page
+      .getByRole('group', { name: 'Answer options for question 1' })
+      .getByRole('button', { name: /align-items: center/ })
+      .click();
+    await expect(page.getByText(/Not quite\./)).toBeVisible();
+    await expect(completeButton).toBeDisabled();
+
+    await page.locator('#check').getByRole('button', { name: 'Reset', exact: true }).click();
+    await page
+      .getByRole('group', { name: 'Answer options for question 1' })
+      .getByRole('button', { name: /justify-content: center/ })
+      .click();
+    await page
+      .getByRole('group', { name: 'Answer options for question 2' })
+      .getByRole('button', { name: /starting basis 180px/ })
+      .click();
+
+    await expect(completeButton).toBeEnabled();
+    await completeButton.click();
+
+    await expect(page.getByRole('button', { name: 'Completed' })).toBeVisible();
+    await expect(page.getByText(/1 of 41 concepts complete/)).toBeVisible();
+    await expect(page.getByText('1/41')).toBeVisible();
+    await expect
+      .poll(async () => page.evaluate(() => window.localStorage.getItem('csscosmos:concepts:v1') ?? ''))
+      .toContain('"/flexbox":true');
+  });
+
+  test('lesson sandbox edits update the preview and hand off to the Tinker Lab', async ({ page }) => {
+    await page.goto(`${BASE}/topics/flexbox`);
+
+    const cssEditor = page.getByLabel('CSS editor');
+    await cssEditor.fill('.toolbar { display: flex; flex-direction: column; gap: 8px; }');
+    await expect(page.getByText('Press Run preview to update')).toBeVisible();
+    await page.getByRole('button', { name: 'Run preview' }).click();
+    await expect(page.getByText('Up to date')).toBeVisible();
+
+    const frame = page.frameLocator('iframe[title="Live preview of Flexbox Layout"]');
+    await expect(frame.getByText('Item 1')).toBeVisible();
+    await expect
+      .poll(async () => frame.locator('.toolbar').evaluate((el) => getComputedStyle(el).flexDirection))
+      .toBe('column');
+
+    // Expand the HTML editor and change the structure as well.
+    await page.getByText('Edit HTML structure', { exact: true }).click();
+    await page.getByLabel(/HTML editor for Flexbox Layout/i).fill('<div class="toolbar"><div class="item">Alpha</div></div>');
+    await page.getByRole('button', { name: 'Run preview' }).click();
+    await expect(frame.getByText('Alpha')).toBeVisible();
+
+    // Hand the draft to the Tinker Lab.
+    await page.getByRole('link', { name: /Open Tinker Lab/i }).click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}/lab$`));
+    await expect(page.getByText('Your lesson sandbox draft is loaded.')).toBeVisible();
+    await expect(page.getByText('Custom draft from a lesson')).toBeVisible();
+
+    // Picking a preset exits draft mode and restores the guided controls.
+    await page.getByRole('button', { name: /Bento Grid/i }).click();
+    await expect(page.getByText('Your lesson sandbox draft is loaded.')).toHaveCount(0);
+  });
+
+  test('mobile menu opens and lesson pages hide the desktop sidebar', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}/topics/grid`, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { level: 1, name: 'CSS Grid' })).toBeVisible();
+
+    await expect(page.getByRole('navigation', { name: 'On this page' })).toBeHidden();
+
+    const menuButton = page.locator('button[aria-controls="csscosmos-mobile-nav"]');
+    await expect(menuButton).toHaveAttribute('aria-label', 'Open navigation menu');
+    await menuButton.click();
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(menuButton).toHaveAttribute('aria-label', 'Close navigation menu');
+
+    const mobileNav = page.getByRole('navigation', { name: 'Mobile primary' });
+    await expect(mobileNav.getByRole('link', { name: 'Concepts' })).toBeVisible();
+    await mobileNav.getByRole('link', { name: 'Concepts' }).click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}/concepts$`));
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+});

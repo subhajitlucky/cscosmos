@@ -1,12 +1,24 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Trophy, CheckCircle2, Search, ArrowRight, Sparkles, Filter } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Search, Trophy, X } from 'lucide-react';
+import clsx from 'clsx';
 import { cssProblems, type CssProblem } from '../data/problems';
-import PageTransition from '../components/common/PageTransition';
-import SectionHeader from '../components/common/SectionHeader';
-import { cn } from '../utils/cn';
+import { BASE } from '../constants';
+
+function difficultyBadgeClass(diff: CssProblem['difficulty']) {
+  switch (diff) {
+    case 'Easy':
+      return 'text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 border-emerald-600/30';
+    case 'Medium':
+      return 'text-amber-800 dark:text-amber-300 bg-amber-500/10 border-amber-600/30';
+    case 'Hard':
+      return 'text-red-800 dark:text-red-300 bg-red-500/10 border-red-600/30';
+    default:
+      return 'text-muted-foreground bg-muted border-border';
+  }
+}
 
 export default function ProblemList() {
   const [filterDifficulty, setFilterDifficulty] = useState<string>('All');
@@ -18,223 +30,237 @@ export default function ProblemList() {
     try {
       const stored = localStorage.getItem('cscosmos_solved_css_problems');
       if (stored) {
-        setSolvedIds(JSON.parse(stored));
+        const parsed = JSON.parse(stored) as unknown;
+        if (Array.isArray(parsed)) {
+          setSolvedIds(parsed.filter((id): id is number => typeof id === 'number'));
+        }
       }
     } catch {
-      // Ignore
+      // Ignore unavailable or malformed local progress.
     }
   }, []);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
-    cssProblems.forEach((p) => set.add(p.category));
+    cssProblems.forEach((problem) => set.add(problem.category));
     return ['All', ...Array.from(set)];
   }, []);
 
+  const difficultyCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: cssProblems.length, Easy: 0, Medium: 0, Hard: 0 };
+    cssProblems.forEach((problem) => {
+      counts[problem.difficulty] += 1;
+    });
+    return counts;
+  }, []);
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+
   const filteredProblems = useMemo(() => {
-    return cssProblems.filter((p) => {
-      const matchDiff = filterDifficulty === 'All' || p.difficulty === filterDifficulty;
-      const matchCat = filterCategory === 'All' || p.category === filterCategory;
+    return cssProblems.filter((problem) => {
+      const matchDiff = filterDifficulty === 'All' || problem.difficulty === filterDifficulty;
+      const matchCat = filterCategory === 'All' || problem.category === filterCategory;
       const matchQuery =
-        !searchQuery ||
-        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        String(p.id) === searchQuery.trim();
+        !normalizedSearch ||
+        problem.title.toLowerCase().includes(normalizedSearch) ||
+        problem.description.toLowerCase().includes(normalizedSearch) ||
+        problem.category.toLowerCase().includes(normalizedSearch) ||
+        String(problem.id) === normalizedSearch;
       return matchDiff && matchCat && matchQuery;
     });
-  }, [filterDifficulty, filterCategory, searchQuery]);
+  }, [filterCategory, filterDifficulty, normalizedSearch]);
 
-  const solvedCount = solvedIds.length;
+  const solvedCount = solvedIds.filter((id) => cssProblems.some((problem) => problem.id === id)).length;
   const progressPercent = Math.round((solvedCount / cssProblems.length) * 100);
+  const hasFilters = filterDifficulty !== 'All' || filterCategory !== 'All' || Boolean(normalizedSearch);
 
-  const getDifficultyBadge = (diff: CssProblem['difficulty']) => {
-    switch (diff) {
-      case 'Easy':
-        return 'text-emerald-700 bg-emerald-50 border-emerald-300 dark:text-emerald-400 dark:bg-emerald-500/10 dark:border-emerald-500/30';
-      case 'Medium':
-        return 'text-amber-700 bg-amber-50 border-amber-300 dark:text-amber-400 dark:bg-amber-500/10 dark:border-amber-500/30';
-      case 'Hard':
-        return 'text-rose-700 bg-rose-50 border-rose-300 dark:text-rose-400 dark:bg-rose-500/10 dark:border-rose-500/30';
-    }
+  const clearFilters = () => {
+    setFilterDifficulty('All');
+    setFilterCategory('All');
+    setSearchQuery('');
   };
 
   return (
-    <PageTransition>
-      <div className="max-w-7xl mx-auto space-y-8 py-4">
-        {/* Header & Stats */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 dark:border-slate-800 pb-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold">
-              <Trophy className="h-4 w-4" />
-              <span>Practice Arena · 100 CSS Problems</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-              CSS Code Challenges
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-              Master CSS from beginner syntax to advanced 3D transforms, container queries, and subgrid with interactive, hands-on coding problems.
-            </p>
-          </div>
-
-          {/* Progress Card */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:min-w-[260px] space-y-2 shrink-0 shadow-xs">
-            <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-slate-500 dark:text-slate-400">Progress</span>
-              <span className="font-bold text-slate-900 dark:text-white">
-                {solvedCount} / {cssProblems.length} Solved ({progressPercent}%)
-              </span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-              <div
-                className="h-full bg-amber-500 transition-all duration-500 rounded-full"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-          </div>
+    <div className="mx-auto max-w-6xl space-y-6 py-4">
+      <div className="flex flex-col gap-5 border-b border-border pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-[64ch]">
+          <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary">
+            <Trophy className="h-4 w-4" aria-hidden="true" />
+            Practice arena · {cssProblems.length} CSS problems
+          </p>
+          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            CSS Code Challenges
+          </h1>
+          <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+            Practise selectors, layout, colour, responsive design, and modern CSS with a live editor, preview, hints, and instant checks.
+          </p>
         </div>
 
-        {/* Filters and Search Bar */}
-        <div className="space-y-3">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            {/* Search Box */}
-            <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search challenges by name, number, or keyword..."
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-10 pr-4 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-              />
-            </div>
-
-            {/* Difficulty Tabs */}
-            <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start sm:self-auto overflow-x-auto max-w-full shadow-xs">
-              {['All', 'Easy', 'Medium', 'Hard'].map((diff) => {
-                const count =
-                  diff === 'All'
-                    ? cssProblems.length
-                    : cssProblems.filter((p) => p.difficulty === diff).length;
-                return (
-                  <button
-                    key={diff}
-                    onClick={() => setFilterDifficulty(diff)}
-                    className={cn(
-                      'px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap',
-                      filterDifficulty === diff
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                    )}
-                  >
-                    {diff} ({count})
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Category Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-            <span className="text-slate-500 dark:text-slate-400 text-[11px] font-mono uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
-              <Filter className="h-3 w-3" /> Topic:
+        <div className="w-full shrink-0 space-y-2 rounded-2xl border border-border bg-card p-4 lg:w-72">
+          <div className="flex items-center justify-between gap-2 text-xs font-mono">
+            <span className="font-bold uppercase tracking-wider text-muted-foreground">Progress</span>
+            <span className="font-bold text-foreground">
+              {solvedCount} / {cssProblems.length} Solved ({progressPercent}%)
             </span>
-            {categories.map((cat) => (
+          </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
+            <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${progressPercent}%` }} />
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative w-full lg:max-w-md">
+            <label htmlFor="css-problem-search" className="sr-only">
+              Search challenges
+            </label>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <input
+              id="css-problem-search"
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search challenges by name, number, or keyword..."
+              className="w-full rounded-xl border border-border bg-card py-2.5 pl-10 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+            {searchQuery && (
               <button
-                key={cat}
-                onClick={() => setFilterCategory(cat)}
-                className={cn(
-                  'px-2.5 py-1 rounded-md text-xs transition-colors shrink-0 border',
-                  filterCategory === cat
-                    ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-950 font-bold shadow-xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                )}
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear challenge search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                {cat}
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
-            ))}
+            )}
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2">
+              <label htmlFor="css-problem-category" className="shrink-0 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Topic
+              </label>
+              <select
+                id="css-problem-category"
+                value={filterCategory}
+                onChange={(event) => setFilterCategory(event.target.value)}
+                className="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary sm:w-auto"
+              >
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat === 'All' ? 'All topics' : cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-1 rounded-xl border border-border bg-card p-1" role="group" aria-label="Filter by difficulty">
+              {(['All', 'Easy', 'Medium', 'Hard'] as const).map((diff) => (
+                <button
+                  key={diff}
+                  type="button"
+                  onClick={() => setFilterDifficulty(diff)}
+                  aria-pressed={filterDifficulty === diff}
+                  className={clsx(
+                    'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    filterDifficulty === diff
+                      ? 'bg-primary font-bold text-primary-foreground'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                  )}
+                >
+                  {diff} ({difficultyCounts[diff]})
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Problems Grid / List */}
-        <div className="space-y-2.5">
-          {filteredProblems.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border bg-surface p-12 text-center space-y-2">
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                No challenges found matching your filters.
-              </p>
-              <button
-                onClick={() => {
-                  setFilterDifficulty('All');
-                  setFilterCategory('All');
-                  setSearchQuery('');
-                }}
-                className="text-xs text-primary hover:underline font-mono"
-              >
-                Clear all filters
-              </button>
-            </div>
-          ) : (
-            filteredProblems.map((problem) => {
-              const isSolved = solvedIds.includes(problem.id);
-              return (
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs font-mono text-muted-foreground" role="status" aria-live="polite">
+            Showing {filteredProblems.length} of {cssProblems.length} challenges
+            {hasFilters ? ' matching your filters' : ''}
+          </p>
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="rounded-lg px-2 py-1 text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Reset filters
+            </button>
+          )}
+        </div>
+      </div>
+
+      {filteredProblems.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
+          <h2 className="text-xl font-bold text-foreground">No challenges match those filters</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Try another difficulty, topic, or search term.
+          </p>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Clear all filters
+          </button>
+        </div>
+      ) : (
+        <ul className="space-y-3">
+          {filteredProblems.map((problem) => {
+            const isSolved = solvedIds.includes(problem.id);
+            return (
+              <li key={problem.id}>
                 <Link
-                  key={problem.id}
-                  href={`/fullstack/css-cosmos/problems/${problem.id}`}
-                  className="flex items-center justify-between gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-400 dark:hover:border-slate-600 transition-all group hover:shadow-xs"
+                  href={`${BASE}/problems/${problem.id}`}
+                  className="group flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-row sm:items-center sm:justify-between sm:p-5"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div
-                      className={cn(
-                        'w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0 border',
+                  <div className="flex min-w-0 items-start gap-3.5">
+                    <span
+                      className={clsx(
+                        'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold',
                         isSolved
-                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                          : 'border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:text-amber-600 dark:group-hover:text-amber-400 group-hover:border-amber-500/40'
+                          ? 'border-emerald-600/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                          : 'border-border bg-muted text-muted-foreground group-hover:border-primary/40 group-hover:text-primary',
                       )}
                     >
-                      {isSolved ? (
-                        <CheckCircle2 className="h-4 w-4" />
-                      ) : (
-                        `#${String(problem.id).padStart(2, '0')}`
-                      )}
-                    </div>
+                      {isSolved ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : `#${String(problem.id).padStart(2, '0')}`}
+                    </span>
 
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors truncate">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-base font-bold text-foreground transition-colors group-hover:text-primary">
                           {problem.title}
-                        </h3>
+                        </h2>
                         {isSolved && (
-                          <span className="hidden sm:inline text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.2 rounded border border-emerald-500/20">
-                            SOLVED
+                          <span className="rounded-full border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                            Solved
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-xl">
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                         {problem.description}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="hidden md:inline-block px-2.5 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+                  <div className="flex shrink-0 items-center gap-2.5 pl-[54px] sm:pl-0">
+                    <span className="hidden rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground md:inline">
                       {problem.category}
                     </span>
-                    <span
-                      className={cn(
-                        'px-2.5 py-0.5 rounded text-[11px] font-bold font-mono border',
-                        getDifficultyBadge(problem.difficulty)
-                      )}
-                    >
+                    <span className={clsx('rounded-full border px-2.5 py-0.5 text-xs font-semibold', difficultyBadgeClass(problem.difficulty))}>
                       {problem.difficulty}
                     </span>
-                    <ArrowRight className="h-4 w-4 text-slate-400 group-hover:translate-x-1 group-hover:text-primary transition-transform" />
+                    <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
                   </div>
                 </Link>
-              );
-            })
-          )}
-        </div>
-      </div>
-    </PageTransition>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }

@@ -27,7 +27,6 @@ import {
 } from 'lucide-react';
 import PageTransition from '../components/common/PageTransition';
 import { cn } from '../utils/cn';
-import { useTheme } from '@/components/visualizers/cssviz/theme/ThemeProvider';
 
 interface Preset {
   id: string;
@@ -556,9 +555,6 @@ const PRESETS: Preset[] = [
 ];
 
 export default function CssLab() {
-  const { theme } = useTheme();
-  const monacoTheme = theme === 'dark' ? 'vs-dark' : 'vs';
-
   const [activePreset, setActivePreset] = useState<string>('flexbox');
   const [activeTab, setActiveTab] = useState<'css' | 'html'>('css');
   const [cssCode, setCssCode] = useState<string>(PRESETS[0].css);
@@ -566,6 +562,7 @@ export default function CssLab() {
   const [viewportWidth, setViewportWidth] = useState<'100%' | '768px' | '375px'>('100%');
   const [previewBg, setPreviewBg] = useState<'light' | 'dark'>('light');
   const [copied, setCopied] = useState<boolean>(false);
+  const [isDraft, setIsDraft] = useState<boolean>(false);
 
   // ==========================================
   // TINKER SLIDERS & BUTTONS STATE
@@ -617,8 +614,27 @@ export default function CssLab() {
   // 9. Fluid clamp() state
   const [fluidStageWidth, setFluidStageWidth] = useState<number>(600);
 
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem('csscosmos:lab:draft');
+      if (!raw) return;
+      window.sessionStorage.removeItem('csscosmos:lab:draft');
+      const draft = JSON.parse(raw) as { html?: unknown; css?: unknown };
+      if (typeof draft.html === 'string' && typeof draft.css === 'string') {
+        setCssCode(draft.css);
+        setHtmlCode(draft.html);
+        setActiveTab('css');
+        setActivePreset('draft');
+        setIsDraft(true);
+      }
+    } catch {
+      // Ignore invalid or unavailable draft storage and keep the default preset.
+    }
+  }, []);
+
   // Load a preset and reset its tinker controls to initial defaults
   const loadPreset = (preset: Preset) => {
+    setIsDraft(false);
     setActivePreset(preset.id);
     setCssCode(preset.css);
     setHtmlCode(preset.html);
@@ -1133,22 +1149,22 @@ export default function CssLab() {
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold">
+            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-amber-800 dark:text-amber-300 font-bold">
               <FlaskConical className="h-4 w-4" />
               <span>CSS Tinker Lab · Live Playground</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
               Interactive CSS Sandbox
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Tinker with modern CSS properties in real-time. Drag range bars, click buttons, or edit code directly!
+            <p className="max-w-[64ch] text-sm leading-relaxed text-muted-foreground">
+              Edit the CSS or HTML directly, adjust the tinker controls for a preset, and preview the result in real time.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => loadPreset(currentPreset)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-white transition-colors shadow-xs"
               title="Reset code to default preset"
             >
               <RotateCcw className="h-3 w-3" />
@@ -1157,7 +1173,7 @@ export default function CssLab() {
 
             <button
               onClick={copyCss}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-white transition-colors shadow-xs"
             >
               {copied ? (
                 <>
@@ -1176,7 +1192,7 @@ export default function CssLab() {
 
         {/* Preset Selector Chips */}
         <div className="space-y-1.5">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-bold">
             Interactive Presets:
           </span>
           <div className="mobile-scroll-x flex min-w-0 items-center gap-2 overflow-x-auto pb-1">
@@ -1188,7 +1204,7 @@ export default function CssLab() {
                   'px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors shrink-0 text-left flex items-center gap-2',
                   activePreset === p.id
                     ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-950 font-bold shadow-xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-white'
                 )}
               >
                 <span>{p.name}</span>
@@ -1205,12 +1221,18 @@ export default function CssLab() {
             <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">
               <Sliders className="w-4 h-4 text-amber-500" />
               <span>Live Property Tinker Bar:</span>
-              <span className="text-primary font-semibold">{currentPreset.name}</span>
+              <span className="text-primary font-semibold">{isDraft ? 'Custom draft from a lesson' : currentPreset.name}</span>
             </div>
-            <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
+            <span className="text-[11px] font-mono text-muted-foreground hidden sm:inline">
               ⚡ Moving sliders or clicking buttons regenerates CSS &amp; live preview instantly
             </span>
           </div>
+
+          {isDraft && (
+            <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm leading-relaxed text-muted-foreground">
+              Your lesson sandbox draft is loaded. Edit the code below, or choose a preset above to return to the guided tinker controls.
+            </p>
+          )}
 
           {/* PRESET 1: FLEXBOX CONTROLS */}
           {activePreset === 'flexbox' && (
@@ -1218,9 +1240,9 @@ export default function CssLab() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* flex-direction */}
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
+                  <span className="text-[11px] font-semibold text-muted-foreground block mb-1">
                     flex-direction
-                  </label>
+                  </span>
                   <div className="flex rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-0.5 text-xs">
                     {(['row', 'column', 'row-reverse'] as const).map((dir) => (
                       <button
@@ -1233,7 +1255,7 @@ export default function CssLab() {
                           'flex-1 py-1 rounded text-center transition-all font-mono',
                           flexDir === dir
                             ? 'bg-white dark:bg-slate-800 text-primary font-bold shadow-xs'
-                            : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                            : 'text-muted-foreground hover:text-foreground'
                         )}
                       >
                         {dir}
@@ -1244,10 +1266,11 @@ export default function CssLab() {
 
                 {/* justify-content */}
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
+                  <label htmlFor="lab-flex-justify" className="text-[11px] font-semibold text-muted-foreground block mb-1">
                     justify-content (Main Axis)
                   </label>
                   <select
+                    id="lab-flex-justify"
                     value={flexJustify}
                     onChange={(e) => {
                       const v = e.target.value as any;
@@ -1266,10 +1289,11 @@ export default function CssLab() {
 
                 {/* align-items */}
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
+                  <label htmlFor="lab-flex-align" className="text-[11px] font-semibold text-muted-foreground block mb-1">
                     align-items (Cross Axis)
                   </label>
                   <select
+                    id="lab-flex-align"
                     value={flexAlign}
                     onChange={(e) => {
                       const v = e.target.value as any;
@@ -1295,6 +1319,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="flex gap"
                     min={0}
                     max={48}
                     value={flexGap}
@@ -1314,6 +1339,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="flex padding"
                     min={8}
                     max={48}
                     value={flexPadding}
@@ -1334,9 +1360,9 @@ export default function CssLab() {
             <div className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
+                  <span className="text-[11px] font-semibold text-muted-foreground block mb-1">
                     grid-template-columns
-                  </label>
+                  </span>
                   <div className="flex rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-0.5 text-xs">
                     {[
                       { label: '3 Columns (1fr)', val: 'repeat(3, 1fr)' },
@@ -1353,7 +1379,7 @@ export default function CssLab() {
                           'flex-1 py-1 rounded text-center transition-all font-mono truncate px-2',
                           gridTemplate === g.val
                             ? 'bg-white dark:bg-slate-800 text-primary font-bold shadow-xs'
-                            : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                            : 'text-muted-foreground hover:text-foreground'
                         )}
                       >
                         {g.label}
@@ -1363,10 +1389,11 @@ export default function CssLab() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
+                  <label htmlFor="lab-grid-align" className="text-[11px] font-semibold text-muted-foreground block mb-1">
                     align-items
                   </label>
                   <select
+                    id="lab-grid-align"
                     value={gridAlign}
                     onChange={(e) => {
                       const v = e.target.value;
@@ -1389,6 +1416,7 @@ export default function CssLab() {
                 </div>
                 <input
                   type="range"
+                  aria-label="grid gap"
                   min={8}
                   max={40}
                   value={gridGap}
@@ -1408,9 +1436,9 @@ export default function CssLab() {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex-1">
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
+                  <span className="text-[11px] font-semibold text-muted-foreground block mb-1">
                     box-sizing Mode
-                  </label>
+                  </span>
                   <div className="flex rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-0.5 text-xs max-w-xs">
                     {(['border-box', 'content-box'] as const).map((bs) => (
                       <button
@@ -1423,7 +1451,7 @@ export default function CssLab() {
                           'flex-1 py-1 rounded text-center transition-all font-mono',
                           boxSizing === bs
                             ? 'bg-white dark:bg-slate-800 text-primary font-bold shadow-xs'
-                            : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                            : 'text-muted-foreground hover:text-foreground'
                         )}
                       >
                         {bs}
@@ -1432,7 +1460,7 @@ export default function CssLab() {
                   </div>
                 </div>
 
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 p-2 rounded-lg border border-slate-200 dark:border-slate-800 max-w-sm">
+                <div className="text-[11px] text-muted-foreground bg-slate-50 dark:bg-slate-950 p-2 rounded-lg border border-slate-200 dark:border-slate-800 max-w-sm">
                   💡 <strong>border-box</strong> retains fixed width (200px) when padding/border grow.
                 </div>
               </div>
@@ -1445,6 +1473,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="box padding"
                     min={8}
                     max={48}
                     value={boxPadding}
@@ -1464,6 +1493,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="box border width"
                     min={1}
                     max={16}
                     value={boxBorder}
@@ -1483,6 +1513,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="box outline offset"
                     min={0}
                     max={16}
                     value={boxOutlineOffset}
@@ -1502,6 +1533,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="box border radius"
                     min={0}
                     max={32}
                     value={boxRadius}
@@ -1528,6 +1560,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="translateX"
                     min={-60}
                     max={60}
                     value={transX}
@@ -1547,6 +1580,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="translateY"
                     min={-60}
                     max={60}
                     value={transY}
@@ -1566,6 +1600,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="scale"
                     min={0.7}
                     max={1.4}
                     step={0.05}
@@ -1586,6 +1621,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="rotate"
                     min={-45}
                     max={45}
                     value={transRotate}
@@ -1612,6 +1648,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="animation duration"
                     min={0.5}
                     max={3.0}
                     step={0.1}
@@ -1632,6 +1669,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="bounce height"
                     min={-160}
                     max={-50}
                     value={bounceApex}
@@ -1645,10 +1683,11 @@ export default function CssLab() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
+                  <label htmlFor="lab-timing-function" className="text-[11px] font-semibold text-muted-foreground block mb-1">
                     timing-function
                   </label>
                   <select
+                    id="lab-timing-function"
                     value={timingFunc}
                     onChange={(e) => {
                       const v = e.target.value;
@@ -1677,6 +1716,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="flip angle"
                     min={0}
                     max={180}
                     value={flipAngle}
@@ -1687,7 +1727,7 @@ export default function CssLab() {
                     }}
                     className="w-full accent-primary cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                  <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
                     <span>0° (Front)</span>
                     <span>180° (Back)</span>
                   </div>
@@ -1700,6 +1740,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="perspective"
                     min={400}
                     max={1600}
                     step={50}
@@ -1720,6 +1761,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="transition duration"
                     min={0.2}
                     max={1.5}
                     step={0.1}
@@ -1747,6 +1789,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="backdrop blur"
                     min={0}
                     max={30}
                     value={glassBlur}
@@ -1766,6 +1809,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="background opacity"
                     min={0.05}
                     max={0.5}
                     step={0.05}
@@ -1786,6 +1830,7 @@ export default function CssLab() {
                   </div>
                   <input
                     type="range"
+                    aria-label="glass border radius"
                     min={8}
                     max={36}
                     value={glassRadius}
@@ -1812,6 +1857,7 @@ export default function CssLab() {
               </div>
               <input
                 type="range"
+                aria-label="container width"
                 min={280}
                 max={600}
                 value={containerWidth}
@@ -1822,7 +1868,7 @@ export default function CssLab() {
                 }}
                 className="w-full accent-primary cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] font-mono text-slate-400">
+              <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
                 <span>&lt; 400px: Stacked Column Mode</span>
                 <span className="font-bold text-emerald-600 dark:text-emerald-400">
                   {containerWidth >= 400 ? '✅ Horizontal Row Mode (@container Triggered!)' : '⏳ Stacked Mode'}
@@ -1843,6 +1889,7 @@ export default function CssLab() {
               </div>
               <input
                 type="range"
+                aria-label="stage width"
                 min={320}
                 max={1000}
                 value={fluidStageWidth}
@@ -1853,7 +1900,7 @@ export default function CssLab() {
                 }}
                 className="w-full accent-primary cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] font-mono text-slate-400">
+              <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
                 <span>Narrow (1.5rem minimum)</span>
                 <span className="text-primary font-semibold">Scaling smoothly via clamp()</span>
                 <span>Wide (3.5rem maximum)</span>
@@ -1865,16 +1912,16 @@ export default function CssLab() {
         {/* Workspace: Left Editor, Right Live Preview */}
         <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           {/* Left Column (6 cols): Editor */}
-          <div className="lg:col-span-6 min-w-0 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#1e1e1e] overflow-hidden shadow-sm flex flex-col">
+          <div className="lg:col-span-6 min-w-0 rounded-xl border border-slate-700 bg-[#1e1e1e] text-slate-100 overflow-hidden flex flex-col">
             {/* Editor Toolbar with Tabs */}
-            <div className="min-h-10 bg-slate-100 dark:bg-[#18181b] border-b border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 px-3 py-1 text-xs font-mono">
+            <div className="min-h-10 bg-[#18181b] border-b border-slate-700 flex flex-wrap items-center justify-between gap-2 px-3 py-1 text-xs font-mono">
               <div className="flex flex-wrap items-center gap-1">
                 <button
                   onClick={() => setActiveTab('css')}
                   className={cn(
                     'px-3 py-1 rounded-md transition-colors flex items-center gap-1.5',
                     activeTab === 'css'
-                      ? 'bg-white dark:bg-zinc-800 text-amber-600 dark:text-amber-400 font-bold border border-slate-200 dark:border-transparent shadow-xs'
+                      ? 'bg-white dark:bg-zinc-800 text-amber-800 dark:text-amber-300 font-bold border border-slate-200 dark:border-transparent shadow-xs'
                       : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
                   )}
                 >
@@ -1887,8 +1934,8 @@ export default function CssLab() {
                   className={cn(
                     'px-3 py-1 rounded-md transition-colors flex items-center gap-1.5',
                     activeTab === 'html'
-                      ? 'bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 font-bold border border-slate-200 dark:border-transparent shadow-xs'
-                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                      ? 'bg-zinc-800 text-sky-300 font-bold border border-zinc-700'
+                      : 'text-slate-300 hover:text-white'
                   )}
                 >
                   <Layout className="h-3.5 w-3.5" />
@@ -1896,7 +1943,7 @@ export default function CssLab() {
                 </button>
               </div>
 
-              <span className="hidden text-[11px] text-slate-500 dark:text-zinc-500 sm:inline">Live Hot-Reload</span>
+              <span className="hidden text-[11px] text-slate-300 sm:inline">Live Hot-Reload</span>
             </div>
 
             {/* Monaco Editor */}
@@ -1907,7 +1954,7 @@ export default function CssLab() {
                   language="css"
                   value={cssCode}
                   onChange={(val) => setCssCode(val || '')}
-                  theme={monacoTheme}
+                  theme="vs-dark"
                   options={{
                     minimap: { enabled: false },
                     fontSize: 13,
@@ -1924,7 +1971,7 @@ export default function CssLab() {
                   language="html"
                   value={htmlCode}
                   onChange={(val) => setHtmlCode(val || '')}
-                  theme={monacoTheme}
+                  theme="vs-dark"
                   options={{
                     minimap: { enabled: false },
                     fontSize: 13,
@@ -1944,7 +1991,7 @@ export default function CssLab() {
             {/* Viewport Control Bar */}
             <div className="min-h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs shadow-xs">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px] uppercase tracking-wider">
+                <span className="text-muted-foreground font-mono text-[11px] uppercase tracking-wider">
                   Viewport:
                 </span>
                 <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-800">
@@ -1954,7 +2001,7 @@ export default function CssLab() {
                       'px-2 py-1 rounded text-xs flex items-center gap-1 font-mono transition-colors',
                       viewportWidth === '100%'
                         ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        : 'text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-white'
                     )}
                     title="Desktop 100%"
                   >
@@ -1968,7 +2015,7 @@ export default function CssLab() {
                       'px-2 py-1 rounded text-xs flex items-center gap-1 font-mono transition-colors',
                       viewportWidth === '768px'
                         ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        : 'text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-white'
                     )}
                     title="Tablet 768px"
                   >
@@ -1982,7 +2029,7 @@ export default function CssLab() {
                       'px-2 py-1 rounded text-xs flex items-center gap-1 font-mono transition-colors',
                       viewportWidth === '375px'
                         ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        : 'text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-white'
                     )}
                     title="Mobile 375px"
                   >

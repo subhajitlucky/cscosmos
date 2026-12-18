@@ -1,0 +1,32 @@
+/* CSSVisualizer theme bridge — aligns controls with the CSCosmos Lumen tokens. */
+.csscosmos-shell {
+  --primary: 28 85% 30%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 28 85% 40%;
+}
+
+.dark .csscosmos-shell {
+  --primary: 40 94% 62%;
+  --primary-foreground: 30 35% 8%;
+  --ring: 40 94% 62%;
+}
+
+.csscosmos-shell :focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.csscosmos-reader p,
+.csscosmos-reader li {
+  text-wrap: pretty;
+}
+
+.csscosmos-reader h1,
+.csscosmos-reader h2,
+.csscosmos-reader h3 {
+  text-wrap: balance;
+}
+
+.csscosmos-lab textarea {
+  tab-size: 2;
+}

@@ -71,7 +71,7 @@ See [`NAMING.md`](./NAMING.md) for the vocabulary used across the codebase.
 - The site is static-first via Next.js App Router and `generateStaticParams`.
 - Registered module landing pages are pre-rendered; catalog topic landings and module views render on demand and are cached by the platform.
 - Visualizer engines are client components and must not touch `window` at module scope.
-- Rebuilt guided engines (Web Protocols, HTML & Accessibility) share `LessonToc`, `LessonCodeBlock`, and `LessonStudyPanel` from `src/components/learning/`.
+- Rebuilt guided engines (Web Protocols, HTML & Accessibility, CSS Visualizer) share `LessonToc`, `LessonCodeBlock`, and `LessonStudyPanel` from `src/components/learning/`. CSS Visualizer keeps its 41 lessons in `src/components/visualizers/cssviz/data/lessons/` with a shared HTML/CSS sandbox and `csscosmos:concepts:v1` local progress.
 - Embed mode hides site chrome with `?embed=1` and a global `data-embed` flag.
 - Account, leaderboard, certificate, and progress pages are request-time rendered because
   they read cookies or Postgres.
