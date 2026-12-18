@@ -87,18 +87,14 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             <footer className="py-6 md:px-8 md:py-0">
                 <div className="container flex flex-col items-center justify-center gap-4 md:h-24 md:flex-row">
                     <p className="text-balance text-center text-sm leading-loose text-muted-foreground">
-                        Built by{" "}
-                        <span className="font-medium">Antigravity</span>
-                        . The source code is available on{" "}
+                        TSViz — Type Blueprint for{" "}
                         <a
-                            href="https://github.com/subhajitlucky/tsviz"
-                            target="_blank"
-                            rel="noreferrer"
+                            href="/topics"
                             className="font-medium underline underline-offset-4"
                         >
-                            GitHub
+                            CSCosmos
                         </a>
-                        .
+                        . Part of a free, no-paywall learning library.
                     </p>
                 </div>
             </footer>

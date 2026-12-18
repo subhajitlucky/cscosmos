@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Home as HomeIcon, Map, Terminal, ChevronRight, Play, Info, ArrowLeft, BookOpen, GitBranch, Database, Lock, Network, Bookmark, ClipboardCheck } from 'lucide-react';
+import { Home as HomeIcon, Map, Terminal, ChevronRight, Play, Info, ArrowLeft, BookOpen, GitBranch, Database, Lock, Network, Bookmark, ClipboardCheck, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -14,6 +14,7 @@ interface LayoutProps {
 
 export function Layout({ children }: LayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const rawPathname = usePathname() || '';
   // Under canonical rewrites `/fullstack/apiviz/...` -> `/apiviz/...` the
   // server can see the destination path while the client sees the canonical
@@ -42,18 +43,33 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="apiviz-root flex min-h-screen overflow-hidden bg-[#05070f] text-[#d6f5f5] font-mono crt grid-bg relative selection:bg-cyan-500 selection:text-black">
+      {/* Mobile sidebar backdrop */}
+      {mobileOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setMobileOpen(false)}
+          className="fixed inset-0 z-30 bg-black/70 md:hidden"
+        />
+      )}
+
       {/* Sidebar */}
       <AnimatePresence mode="wait">
-        {isSidebarOpen && (
-          <motion.aside 
+        {(isSidebarOpen || mobileOpen) && (
+          <motion.aside
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: 300, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
             transition={{ type: "tween", duration: 0.3 }}
-            className="flex-shrink-0 z-40 border-r-2 border-cyan-500/20 bg-black/70 backdrop-blur-md flex flex-col min-h-screen max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:w-[300px]"
+            className={cn(
+              "flex-shrink-0 z-40 w-[300px] border-r-2 border-cyan-500/20 bg-black/90 md:bg-black/70 backdrop-blur-md flex-col min-h-screen md:static md:inset-auto",
+              mobileOpen ? "flex fixed inset-y-0 left-0" : "hidden",
+              isSidebarOpen ? "md:flex" : "md:hidden"
+            )}
           >
             <div className="p-8 border-b-2 border-cyan-500/20 bg-cyan-500/5">
-              <Link href="/apiviz" className="flex items-center gap-3 group cursor-pointer">
+              <div className="flex items-start justify-between gap-3">
+              <Link href="/apiviz" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 group cursor-pointer">
                 <div className="w-10 h-10 border-2 border-cyan-400 flex items-center justify-center bg-cyan-400/10 shadow-[0_0_15px_rgba(0,255,255,0.2)] group-hover:scale-110 transition-transform">
                   <Terminal className="w-6 h-6 text-cyan-400" />
                 </div>
@@ -65,6 +81,15 @@ export function Layout({ children }: LayoutProps) {
                   </div>
                 </div>
               </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="md:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center border border-cyan-500/30 text-cyan-300 hover:border-cyan-400"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              </div>
             </div>
 
             <nav className="flex-grow px-4 space-y-1 py-8 overflow-y-auto custom-scrollbar">
@@ -77,6 +102,7 @@ export function Layout({ children }: LayoutProps) {
                   <Link
                     key={item.id}
                     href={item.path}
+                    onClick={() => setMobileOpen(false)}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
                       "w-full flex items-center gap-4 px-4 py-3 transition-all duration-200 group relative overflow-hidden",
@@ -103,6 +129,7 @@ export function Layout({ children }: LayoutProps) {
                   <Link
                     key={item.path}
                     href={item.path}
+                    onClick={() => setMobileOpen(false)}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
                       "w-full flex items-center gap-3 px-4 py-2.5 transition-colors",
@@ -124,6 +151,7 @@ export function Layout({ children }: LayoutProps) {
                   <Link
                     key={item.path}
                     href={item.path}
+                    onClick={() => setMobileOpen(false)}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
                       "w-full flex items-center gap-3 px-4 py-2.5 transition-colors",
@@ -138,8 +166,9 @@ export function Layout({ children }: LayoutProps) {
             </nav>
 
             <div className="p-6 border-t-2 border-cyan-500/20 bg-cyan-500/5 flex flex-col gap-3">
-              <Link 
+              <Link
                 href="/topics"
+                onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-between p-3 border border-cyan-500/20 hover:border-cyan-500/50 hover:bg-cyan-500/10 text-[10px] font-bold text-cyan-300 uppercase tracking-widest transition-all"
               >
                 <span className="flex items-center gap-2">
@@ -161,14 +190,20 @@ export function Layout({ children }: LayoutProps) {
       <div className="flex-grow flex flex-col min-w-0 h-screen overflow-y-auto">
         <header className="h-20 border-b-2 border-cyan-500/20 px-8 flex items-center justify-between bg-black/20 backdrop-blur-sm sticky top-0 z-30">
           <div className="flex items-center gap-4">
-            <button 
+            <button
               type="button"
-              aria-label={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
-              aria-expanded={isSidebarOpen}
-              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              aria-label="Toggle navigation sidebar"
+              aria-expanded={mobileOpen || isSidebarOpen}
+              onClick={() => {
+                if (typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches) {
+                  setIsSidebarOpen((open) => !open);
+                } else {
+                  setMobileOpen((open) => !open);
+                }
+              }}
               className="p-2 border border-cyan-500/20 hover:border-cyan-400 hover:text-cyan-400 transition-colors"
             >
-              <ChevronRight className={cn("w-4 h-4 transition-transform text-cyan-400", isSidebarOpen && "rotate-180")} />
+              <ChevronRight className={cn("w-4 h-4 transition-transform text-cyan-400", (mobileOpen || isSidebarOpen) && "rotate-180")} />
             </button>
             <div className="h-4 w-px bg-cyan-500/20" />
             <div className="flex items-center gap-2 text-[10px] font-bold text-cyan-400/40 uppercase tracking-[0.2em]">

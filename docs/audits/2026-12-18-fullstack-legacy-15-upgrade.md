@@ -137,3 +137,8 @@ Total sitemap URLs after build: **5,078** (was 4,850).
 - `nodecosmos` contains 268 “coming soon” concept stubs in its 280-topic roadmap catalog; the new `/learn` path intentionally links only the 12 fully authored runtime lessons plus labs so it does not send learners into empty placeholders. Authoring the remaining stubs is a content project, not a shell fix.
 - `vuecosmos` still falls back to a generated detail template for topics without hand-written `topicDetails`; practice clinics now cover the reactivity/code debugging gap.
 - Visual regression snapshots were not regenerated because the three snapshot routes (`topics`, `memory-allocators`, `jsviz`) were not visually altered.
+
+## Follow-up pass
+
+- **Apiviz mobile navigation:** the sidebar was previously rendered as a fixed overlay on small screens with no mobile-aware close path. It now defaults to hidden below `md`, opens from the header toggle as an overlay with a backdrop and in-drawer close button, closes after navigation, and collapses independently on desktop. Verified at 390×844: drawer hidden initially → opens → closes, no horizontal overflow, no page errors.
+- **Tsviz footer:** removed leftover boilerplate credit and replaced with a truthful CSCosmos link.
