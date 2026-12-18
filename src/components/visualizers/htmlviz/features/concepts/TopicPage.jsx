@@ -142,33 +142,43 @@ export default function TopicPage({ topicId: propTopicId }) {
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_252px] lg:items-start">
         <article className="min-w-0 space-y-10">
-          <header id="overview" className="scroll-mt-32 space-y-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
-                {tagData.category}
-              </span>
-              <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-bold capitalize text-foreground">
-                {lesson.difficulty}
-              </span>
-              <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-bold text-muted-foreground">
-                {lesson.minutes} min read
-              </span>
+          <header id="overview" className="scroll-mt-32 overflow-hidden rounded-2xl border border-border border-t-4 border-t-[#C2410C] bg-card">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-5 py-2.5 font-mono text-[11px] text-muted-foreground">
+              <span className="font-bold uppercase tracking-[0.14em] text-orange-800 dark:text-orange-300">Element specimen</span>
+              <span>{tagData.level || 'HTML'} · {tagData.category}</span>
             </div>
-
-            <div className="flex items-start gap-4">
-              {Icon && (
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
-              )}
-              <div className="min-w-0">
-                <h1 className="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-foreground">
-                  {tagData.tag}
-                </h1>
-                <p className="mt-2 max-w-[62ch] text-lg leading-[1.6] text-muted-foreground sm:text-xl">
-                  {tagData.description}
-                </p>
+            <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_170px] md:items-start">
+              <div className="min-w-0 space-y-4">
+                <div className="flex items-start gap-4">
+                  {Icon && (
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#C2410C] text-white">
+                      <Icon className="h-7 w-7" aria-hidden="true" />
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <h1 className="htmlcosmos-display text-[clamp(2.3rem,4.8vw,3.8rem)] font-semibold leading-[1.0] tracking-tight text-foreground">
+                      {tagData.tag}
+                    </h1>
+                    <p className="mt-2 max-w-[58ch] text-lg leading-[1.6] text-muted-foreground sm:text-xl">
+                      {tagData.description}
+                    </p>
+                  </div>
+                </div>
               </div>
+              <dl className="grid grid-cols-3 gap-4 border-t border-border pt-4 font-mono text-[11px] md:grid-cols-1 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+                <div>
+                  <dt className="uppercase tracking-wider text-muted-foreground">Category</dt>
+                  <dd className="mt-1 font-bold text-foreground">{tagData.category}</dd>
+                </div>
+                <div>
+                  <dt className="uppercase tracking-wider text-muted-foreground">Level</dt>
+                  <dd className="mt-1 font-bold capitalize text-foreground">{lesson.difficulty}</dd>
+                </div>
+                <div>
+                  <dt className="uppercase tracking-wider text-muted-foreground">Read time</dt>
+                  <dd className="mt-1 font-bold text-foreground">{lesson.minutes} min</dd>
+                </div>
+              </dl>
             </div>
           </header>
 
@@ -176,9 +186,9 @@ export default function TopicPage({ topicId: propTopicId }) {
           <section
             id="big-idea"
             aria-labelledby="big-idea-heading"
-            className="scroll-mt-32 rounded-2xl border border-primary/30 border-l-4 border-l-primary bg-primary/[0.06] p-5 sm:p-6"
+            className="scroll-mt-32 rounded-2xl border border-orange-700/25 border-l-4 border-l-[#C2410C] bg-orange-500/[0.06] p-5 sm:p-6 dark:border-orange-300/25 dark:border-l-orange-400"
           >
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">In plain English</p>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-orange-800 dark:text-orange-300">In plain English</p>
             <h2 id="big-idea-heading" className="mt-2 text-xl font-bold tracking-tight text-foreground">
               The big idea
             </h2>
@@ -293,7 +303,7 @@ export default function TopicPage({ topicId: propTopicId }) {
           <section id="example" aria-labelledby="example-heading" className="scroll-mt-32 space-y-3">
             <div className="flex items-center gap-2">
               <Terminal className="h-4 w-4 text-primary" aria-hidden="true" />
-              <h2 id="example-heading" className="text-2xl font-bold tracking-tight text-foreground">
+              <h2 id="example-heading" className="htmlcosmos-display text-[1.8rem] font-semibold leading-tight tracking-tight text-foreground">
                 Example markup
               </h2>
             </div>
@@ -316,7 +326,7 @@ export default function TopicPage({ topicId: propTopicId }) {
                   <span className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h2 id={`section-heading-${index}`} className="text-2xl font-bold tracking-tight text-foreground">
+                  <h2 id={`section-heading-${index}`} className="htmlcosmos-display text-[1.8rem] font-semibold leading-tight tracking-tight text-foreground">
                     {section.title}
                   </h2>
                 </div>

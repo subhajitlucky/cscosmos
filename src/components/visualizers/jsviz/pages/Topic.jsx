@@ -162,25 +162,28 @@ export default function Topic({ topicId: propTopicId }) {
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_252px] lg:items-start">
         <article className="min-w-0 space-y-10">
-          <header id="overview" className="scroll-mt-32 space-y-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
-                {topic.category || 'Core JavaScript'}
+          <header id="overview" className="scroll-mt-32 overflow-hidden rounded-xl border border-slate-700 bg-slate-950 text-slate-100">
+            <div className="jsviz-mono flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900/70 px-5 py-2.5 text-[11px] text-slate-300">
+              <span className="truncate">
+                <span className="text-lime-300">~/jsviz/topic/</span>
+                {topic.id}
               </span>
-              <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-bold text-foreground">
-                {levelLabel(topic.level)}
-              </span>
-              <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-bold text-muted-foreground">
-                {estimatedMinutes} min read
-              </span>
+              <span>concept {String(currentIndex + 1).padStart(2, '0')} · {levelLabel(topic.level)}</span>
             </div>
-
-            <h1 className="max-w-[26ch] text-[clamp(2rem,4.2vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-foreground">
-              {topic.title}
-            </h1>
-            <p className="max-w-[64ch] text-lg leading-[1.65] text-muted-foreground sm:text-xl">
-              {topic.description}
-            </p>
+            <div className="space-y-4 p-5 sm:p-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="jsviz-mono rounded-md border border-lime-300/40 bg-lime-300/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-lime-300">
+                  {topic.category || 'Core JavaScript'}
+                </span>
+                <span className="jsviz-mono text-[11px] text-slate-300">{estimatedMinutes} min read</span>
+              </div>
+              <h1 className="jsviz-display max-w-[26ch] text-[clamp(2rem,4.2vw,3.25rem)] font-bold leading-[1.04] tracking-tight text-white">
+                {topic.title}
+              </h1>
+              <p className="max-w-[62ch] text-lg leading-[1.65] text-slate-200 sm:text-xl">
+                {topic.description}
+              </p>
+            </div>
           </header>
 
           {/* Big idea */}
@@ -190,7 +193,7 @@ export default function Topic({ topicId: propTopicId }) {
             className="scroll-mt-32 rounded-2xl border border-primary/30 border-l-4 border-l-primary bg-primary/[0.06] p-5 sm:p-6"
           >
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">In plain English</p>
-            <h2 id="big-idea-heading" className="mt-2 text-xl font-bold tracking-tight text-foreground">
+            <h2 id="big-idea-heading" className="jsviz-display mt-2 text-xl font-bold tracking-tight text-foreground">
               The big idea
             </h2>
             <div className="mt-2 max-w-[68ch]">
@@ -201,7 +204,7 @@ export default function Topic({ topicId: propTopicId }) {
           {/* What you'll learn */}
           {useCases.length > 0 && (
             <section id="use-cases" aria-labelledby="use-cases-heading" className="scroll-mt-32 rounded-2xl border border-border bg-card p-5 sm:p-6">
-              <h2 id="use-cases-heading" className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+              <h2 id="use-cases-heading" className="jsviz-display font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
                 By the end of this concept you can
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -264,7 +267,7 @@ export default function Topic({ topicId: propTopicId }) {
           <section id="syntax" aria-labelledby="syntax-heading" className="scroll-mt-32 space-y-3">
             <div className="flex items-center gap-2">
               <Terminal className="h-4 w-4 text-primary" aria-hidden="true" />
-              <h2 id="syntax-heading" className="text-2xl font-bold tracking-tight text-foreground">
+              <h2 id="syntax-heading" className="jsviz-display text-2xl font-bold tracking-tight text-foreground">
                 Syntax at a glance
               </h2>
             </div>
@@ -278,7 +281,7 @@ export default function Topic({ topicId: propTopicId }) {
           {examples.length > 0 && (
             <section id="examples" aria-labelledby="examples-heading" className="scroll-mt-32 space-y-4">
               <div>
-                <h2 id="examples-heading" className="text-2xl font-bold tracking-tight text-foreground">
+                <h2 id="examples-heading" className="jsviz-display text-2xl font-bold tracking-tight text-foreground">
                   Worked examples
                 </h2>
                 <p className="mt-1 max-w-[66ch] text-sm leading-relaxed text-muted-foreground">
@@ -307,7 +310,7 @@ export default function Topic({ topicId: propTopicId }) {
                   <MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" />
                   Hands-on
                 </p>
-                <h2 id="lab-heading" className="mt-1.5 text-2xl font-bold tracking-tight text-foreground">
+                <h2 id="lab-heading" className="jsviz-display mt-1.5 text-2xl font-bold tracking-tight text-foreground">
                   Try it yourself
                 </h2>
                 <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
@@ -334,7 +337,7 @@ export default function Topic({ topicId: propTopicId }) {
             <section id="explanation" aria-labelledby="explanation-heading" className="scroll-mt-32 space-y-4">
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary">01</span>
-                <h2 id="explanation-heading" className="text-2xl font-bold tracking-tight text-foreground">
+                <h2 id="explanation-heading" className="jsviz-display text-2xl font-bold tracking-tight text-foreground">
                   How it works
                 </h2>
               </div>
@@ -349,7 +352,7 @@ export default function Topic({ topicId: propTopicId }) {
             <section id="under-the-hood" aria-labelledby="under-the-hood-heading" className="scroll-mt-32 space-y-4">
               <div className="flex items-center gap-2">
                 <Lightbulb className="h-4 w-4 text-primary" aria-hidden="true" />
-                <h2 id="under-the-hood-heading" className="text-2xl font-bold tracking-tight text-foreground">
+                <h2 id="under-the-hood-heading" className="jsviz-display text-2xl font-bold tracking-tight text-foreground">
                   Under the hood
                 </h2>
               </div>

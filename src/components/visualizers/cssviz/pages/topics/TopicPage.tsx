@@ -97,7 +97,7 @@ const TopicPage = ({ topic }: { topic: Topic }) => {
   };
 
   return (
-    <div className="csscosmos-reader mx-auto w-full max-w-[1180px] pb-16">
+    <div className="csscosmos-reader mx-auto w-full max-w-[1180px] pb-16" data-track={navItem.trackId}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <Link
           href={`${BASE}/concepts`}
@@ -129,35 +129,57 @@ const TopicPage = ({ topic }: { topic: Topic }) => {
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_252px] lg:items-start">
         <article className="min-w-0 space-y-10">
-          <header id="overview" className="scroll-mt-32 space-y-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
-                {navItem.trackName}
-              </span>
-              <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-bold capitalize text-foreground">
-                {lesson.difficulty}
-              </span>
-              <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-bold text-muted-foreground">
-                {lesson.minutes} min read
-              </span>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="max-w-[24ch] text-[clamp(2rem,4.2vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-foreground">
-                {navItem.label}
-              </h1>
-              <p className="max-w-[64ch] text-lg leading-[1.65] text-muted-foreground sm:text-xl">
-                {topic.summary}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {topic.tags.map((tag) => (
+          <header id="overview" className="scroll-mt-32 overflow-hidden rounded-[2rem] border border-border bg-card">
+            <div className="h-2 w-full" style={{ backgroundColor: 'var(--track-accent)' }} aria-hidden="true" />
+            <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_150px] lg:items-start">
+              <div className="min-w-0 space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
-                    key={tag}
-                    className="rounded-lg border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+                    className="rounded-full border bg-background px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em]"
+                    style={{ borderColor: 'var(--track-accent)', color: 'var(--track-accent)' }}
                   >
-                    #{tag}
+                    {navItem.trackName}
                   </span>
-                ))}
+                  <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-bold capitalize text-foreground">
+                    {lesson.difficulty}
+                  </span>
+                  <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-bold text-muted-foreground">
+                    {lesson.minutes} min read
+                  </span>
+                </div>
+
+                <h1 className="csscosmos-display max-w-[22ch] text-[clamp(2.2rem,4.6vw,3.6rem)] font-extrabold leading-[0.96] tracking-tight text-foreground">
+                  {navItem.label}
+                </h1>
+                <p className="max-w-[62ch] text-lg leading-[1.65] text-muted-foreground sm:text-xl">
+                  {topic.summary}
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {topic.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-lg border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="hidden grid-cols-2 gap-2 self-start lg:grid" aria-hidden="true">
+                <div
+                  className="col-span-2 flex h-24 flex-col justify-between rounded-2xl p-3 font-mono text-[11px] font-bold"
+                  style={{ backgroundColor: 'var(--track-accent)', color: 'var(--track-on)' }}
+                >
+                  <span>TRACK {navItem.trackNumber}</span>
+                  <span className="csscosmos-display text-2xl font-extrabold leading-none">
+                    {String(currentIndex + 1).padStart(2, '0')} / {CSS_CURRICULUM.length}
+                  </span>
+                </div>
+                <span className="h-12 rounded-xl bg-[#0f766e]" />
+                <span className="h-12 rounded-xl bg-amber-300" />
+                <span className="h-12 rounded-xl bg-rose-600" />
+                <span className="h-12 rounded-xl bg-indigo-900" />
               </div>
             </div>
           </header>
@@ -166,9 +188,10 @@ const TopicPage = ({ topic }: { topic: Topic }) => {
           <section
             id="big-idea"
             aria-labelledby="big-idea-heading"
-            className="scroll-mt-32 rounded-2xl border border-primary/30 border-l-4 border-l-primary bg-primary/[0.06] p-5 sm:p-6"
+            className="scroll-mt-32 rounded-2xl border border-border border-l-4 bg-muted/20 p-5 sm:p-6"
+            style={{ borderLeftColor: 'var(--track-accent)' }}
           >
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">In plain English</p>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--track-accent)' }}>In plain English</p>
             <h2 id="big-idea-heading" className="mt-2 text-xl font-bold tracking-tight text-foreground">
               The big idea
             </h2>
@@ -251,14 +274,14 @@ const TopicPage = ({ topic }: { topic: Topic }) => {
           </section>
 
           {/* Interactive lab */}
-          <section id="lab" aria-labelledby="lab-heading" className="scroll-mt-32 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-7">
+          <section id="lab" aria-labelledby="lab-heading" className="scroll-mt-32 rounded-3xl border border-border border-t-4 bg-card p-5 shadow-sm sm:p-7" style={{ borderTopColor: 'var(--track-accent)' }}>
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-5">
               <div>
                 <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                   <MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" />
                   Hands-on
                 </p>
-                <h2 id="lab-heading" className="mt-1.5 text-2xl font-bold tracking-tight text-foreground">
+                <h2 id="lab-heading" className="csscosmos-display mt-1.5 text-[1.8rem] font-extrabold tracking-tight text-foreground">
                   Try it yourself
                 </h2>
                 <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
@@ -285,7 +308,7 @@ const TopicPage = ({ topic }: { topic: Topic }) => {
           <section id="example" aria-labelledby="example-heading" className="scroll-mt-32 space-y-4">
             <div className="flex items-center gap-2">
               <Terminal className="h-4 w-4 text-primary" aria-hidden="true" />
-              <h2 id="example-heading" className="text-2xl font-bold tracking-tight text-foreground">
+              <h2 id="example-heading" className="csscosmos-display text-[1.8rem] font-extrabold tracking-tight text-foreground">
                 Example code
               </h2>
             </div>
@@ -308,10 +331,10 @@ const TopicPage = ({ topic }: { topic: Topic }) => {
                 className="scroll-mt-32 space-y-4"
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary">
+                  <span className="font-mono text-[11px] font-bold tracking-[0.14em]" style={{ color: 'var(--track-accent)' }}>
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h2 id={`section-heading-${index}`} className="text-2xl font-bold tracking-tight text-foreground">
+                  <h2 id={`section-heading-${index}`} className="csscosmos-display text-[1.8rem] font-extrabold tracking-tight text-foreground">
                     {section.title}
                   </h2>
                 </div>

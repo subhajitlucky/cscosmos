@@ -20,7 +20,7 @@ CSCosmos is an interactive computer science learning platform that combines a cu
 - **4,850 URLs** in the generated sitemap and 244 statically pre-rendered pages at last production build.
 - **Interview Prep:** 25 deep-dive questions across 5 categories with step-by-step animated walkthroughs.
 - **Learning OS:** adaptive calibration (`/calibrate`), Skill Atlas (`/atlas`), zero-key Guided Tutor (`/tutor`), path composer/roadmap (`/roadmap`), revision sheets (`/revision`), mastery review, notes, bookmarks, and progress tracking.
-- **Lumen design system:** dark-first theme with full light support, flat surfaces, solid accents, no gradients, WCAG AA contrast targets, and responsive layouts down to 390px.
+- **Lumen design system:** dark-first theme with full light support, flat surfaces, solid accents, no gradients, WCAG AA contrast targets, and responsive layouts down to 390px. Each guided engine keeps its own identity within that system: Web Protocols (protocol field guide), HTMLCosmos (editorial element specimen), CSS Visualizer (colour-coded bento playground), and JSViz (terminal/runtime inspector) — see `docs/audits/2026-12-18-guided-engine-identities.md`.
 - **Free:** no paywalls or required account. Progress, notes, and bookmarks are local-first; optional passwordless accounts can sync progress across devices.
 
 ## Why This Exists

@@ -42,3 +42,11 @@
 .jsviz-reader h3 {
   text-wrap: balance;
 }
+
+.jsviz-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.jsviz-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}

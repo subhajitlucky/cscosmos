@@ -15,7 +15,23 @@ const CodeEditor = ({ initialCode = '', onRun, readOnly = false, className = '' 
     const isDark = mounted
         ? (resolvedTheme === 'dark' || (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')))
         : resolvedTheme === 'dark';
-    const monacoTheme = isDark ? 'vs-dark' : 'vs';
+    const monacoTheme = isDark ? 'jsviz-dark' : 'vs';
+
+    const handleBeforeMount = (monaco) => {
+        monaco.editor.defineTheme('jsviz-dark', {
+            base: 'vs-dark',
+            inherit: true,
+            rules: [
+                { token: 'comment', foreground: '9fd39b' },
+                { token: 'string', foreground: 'ce9178' },
+                { token: 'keyword', foreground: 'c586c0' },
+            ],
+            colors: {
+                'editor.background': '#1e1e1e',
+                'editor.foreground': '#e5e7eb',
+            },
+        });
+    };
 
     const [code, setCode] = useState(initialCode);
     const outputRef = useRef(null);
@@ -163,6 +179,7 @@ const CodeEditor = ({ initialCode = '', onRun, readOnly = false, className = '' 
                             defaultLanguage="javascript"
                             value={code}
                             theme={monacoTheme}
+                            beforeMount={handleBeforeMount}
                             onChange={handleEditorChange}
                             options={{
                                 minimap: { enabled: false },

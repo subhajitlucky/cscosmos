@@ -53,15 +53,15 @@ const Navbar = () => {
             href={base}
             className="flex items-center gap-2.5 rounded-xl text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C2410C] text-white">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-lime-300">
               <Braces className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="min-w-0">
-              <span className="block text-lg font-extrabold leading-tight tracking-tight sm:text-xl">
+            <span className="min-w-0 jsviz-mono">
+              <span className="block text-lg font-bold leading-tight tracking-tight sm:text-xl">
                 JS<span className="text-primary">Viz</span>
               </span>
-              <span className="-mt-0.5 hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground sm:block">
-                JavaScript Runtime
+              <span className="-mt-0.5 hidden text-[10px] font-medium text-muted-foreground sm:block">
+                // javascript runtime
               </span>
             </span>
           </Link>
@@ -69,7 +69,7 @@ const Navbar = () => {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1 rounded-full border border-border bg-muted/60 p-1.5 text-sm md:flex"
+          className="hidden items-center gap-1 rounded-lg border border-border bg-card p-1 text-sm md:flex"
         >
           {navLinks.map((link) => {
             const isActive = link.match(pathname);

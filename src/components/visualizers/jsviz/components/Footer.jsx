@@ -18,14 +18,14 @@ const Footer = () => {
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C2410C] text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-lime-300">
               <Braces className="h-5 w-5" aria-hidden="true" />
             </span>
-            <div>
-              <p className="text-lg font-extrabold leading-tight tracking-tight">
+            <div className="jsviz-mono">
+              <p className="text-lg font-bold leading-tight tracking-tight">
                 JS<span className="text-primary">Viz</span>
               </p>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">JavaScript Runtime</p>
+              <p className="text-[10px] font-medium text-muted-foreground">// javascript runtime</p>
             </div>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">

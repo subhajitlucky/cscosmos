@@ -26,7 +26,7 @@ Audited the JSViz shell and routes: home, curriculum library (`/learn`), 100 con
 - Added `jsviz/styles.css` with a scoped `.jsviz-shell` theme bridge (accessible emerald primary in light, lime primary in dark, Lumen-compatible tokens) and reader text-wrap rules.
 - Route wrapper imports the stylesheet, renders a single content region (no nested `<main>`), and applies the shell variables.
 - Rebuilt Navbar and Footer: canonical base-path handling, `aria-current`, labelled theme toggle, mobile menu with `aria-expanded`/`aria-controls`, and a mount-gated theme read that removes the hydration mismatch.
-- Rebuilt Home (735 visible words, real counts, how the curriculum works, Module 01 starting points, all 10 modules, tools links).
+- Rebuilt Home (real counts, starting points, module map, tools links). In the later identity pass it was restyled as a terminal/runtime inspector layout with Space Grotesk + JetBrains Mono, a call-stack/heap/event-loop panel, and lime accents.
 - Rebuilt Learn: labelled search, labelled module filter, live result counts, accessible level badges, persisted completion, responsive 1/2/3-column cards, empty state.
 - Added `e2e/jsviz.spec.ts` and visual-regression snapshot update.
 
@@ -62,7 +62,7 @@ Audited the JSViz shell and routes: home, curriculum library (`/learn`), 100 con
 | Production build | pass, 244 static pages, sitemap 4,850 URLs |
 | Bundle budget | pass |
 | Playwright E2E | full suite pass; `e2e/jsviz.spec.ts` adds 7 tests (home, curriculum, guided reader, quiz gating, sandbox, migration, mobile nav) |
-| Axe accessibility | all **100** topic pages pass serious/critical in dark and light; JSViz home, Learn, and 2 representative topics in permanent regression list |
+| Axe accessibility | all **100** topic pages pass serious/critical in dark and light; JSViz home, Learn, and 2 representative topics in permanent regression list. Problem/playground contrast follow-ups were fixed for the solver; Monaco dark comments now use a high-contrast custom theme. |
 | Mobile 390px | all **100** topic pages + home/Learn/playground have zero horizontal overflow |
 
 ## Follow-ups

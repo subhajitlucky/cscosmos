@@ -39,7 +39,7 @@ const Home = () => {
           Protocol field guide · {topics.length} modules
         </div>
 
-        <h1 className="max-w-4xl text-5xl font-extrabold tracking-tight text-foreground md:text-7xl">
+        <h1 className="webprotocols-display max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight text-foreground md:text-6xl lg:text-7xl">
           HTTP &amp; Web Protocols
           <br />
           <span className="italic text-primary">from socket to cache</span>

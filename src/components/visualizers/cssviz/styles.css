@@ -30,3 +30,81 @@
 .csscosmos-lab textarea {
   tab-size: 2;
 }
+
+.csscosmos-display {
+  font-family: 'Syne', 'Space Grotesk', sans-serif;
+}
+
+/* Track color system — accessible text accents in both themes. */
+.csscosmos-shell [data-track="selectors-cascade"] {
+  --track-accent: #065f46;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="selectors-cascade"] {
+  --track-accent: #6ee7b7;
+  --track-on: #052e16;
+}
+.csscosmos-shell [data-track="box-model"] {
+  --track-accent: #9a3412;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="box-model"] {
+  --track-accent: #fdba74;
+  --track-on: #431407;
+}
+.csscosmos-shell [data-track="flexbox-grid"] {
+  --track-accent: #9f1239;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="flexbox-grid"] {
+  --track-accent: #fda4af;
+  --track-on: #4c0519;
+}
+.csscosmos-shell [data-track="units-math"] {
+  --track-accent: #92400e;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="units-math"] {
+  --track-accent: #fcd34d;
+  --track-on: #451a03;
+}
+.csscosmos-shell [data-track="visual-styling"] {
+  --track-accent: #5b21b6;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="visual-styling"] {
+  --track-accent: #c4b5fd;
+  --track-on: #2e1065;
+}
+.csscosmos-shell [data-track="typography"] {
+  --track-accent: #115e59;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="typography"] {
+  --track-accent: #5eead4;
+  --track-on: #042f2e;
+}
+.csscosmos-shell [data-track="responsive"] {
+  --track-accent: #1e40af;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="responsive"] {
+  --track-accent: #93c5fd;
+  --track-on: #172554;
+}
+.csscosmos-shell [data-track="transitions-motion"] {
+  --track-accent: #86198f;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="transitions-motion"] {
+  --track-accent: #f0abfc;
+  --track-on: #4a044e;
+}
+.csscosmos-shell [data-track="internals-architecture"] {
+  --track-accent: #155e75;
+  --track-on: #ffffff;
+}
+.dark .csscosmos-shell [data-track="internals-architecture"] {
+  --track-accent: #67e8f9;
+  --track-on: #083344;
+}

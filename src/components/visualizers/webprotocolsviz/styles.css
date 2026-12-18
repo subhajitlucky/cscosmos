@@ -10,3 +10,7 @@
   --primary-foreground: 230 45% 6%;
   --ring: 187 90% 67%;
 }
+
+.webprotocols-display {
+  font-family: 'Fraunces', Georgia, serif;
+}

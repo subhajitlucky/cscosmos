@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Code2, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { CSS_CURRICULUM } from '../../data/curriculum';
 import { cssProblems } from '../../data/problems';
 
@@ -16,11 +16,14 @@ const Footer = () => {
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C2410C] text-white">
-              <Code2 className="h-5 w-5" aria-hidden="true" />
+            <span className="grid h-10 w-10 grid-cols-2 gap-0.5 rounded-2xl bg-slate-950 p-1.5" aria-hidden="true">
+              <span className="rounded-sm bg-amber-300" />
+              <span className="rounded-sm bg-rose-500" />
+              <span className="rounded-sm bg-emerald-400" />
+              <span className="rounded-sm bg-indigo-400" />
             </span>
             <div>
-              <p className="text-lg font-extrabold leading-tight tracking-tight">
+              <p className="csscosmos-display text-lg font-extrabold leading-tight tracking-tight">
                 CSS<span className="text-primary">Cosmos</span>
               </p>
               <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">CSS Universe</p>

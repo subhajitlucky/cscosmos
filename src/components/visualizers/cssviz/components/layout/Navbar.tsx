@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, Menu, Palette, X } from 'lucide-react';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 import ThemeToggle from '../ui/ThemeToggle';
 import { cn } from '../../utils/cn';
 
@@ -45,11 +45,14 @@ const Navbar = () => {
             href={BASE}
             className="group flex items-center gap-2.5 rounded-xl text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C2410C] text-white">
-              <Palette className="h-5 w-5" aria-hidden="true" />
+            <span className="grid h-10 w-10 shrink-0 grid-cols-2 gap-0.5 rounded-2xl bg-slate-950 p-1.5" aria-hidden="true">
+              <span className="rounded-sm bg-amber-300" />
+              <span className="rounded-sm bg-rose-500" />
+              <span className="rounded-sm bg-emerald-400" />
+              <span className="rounded-sm bg-indigo-400" />
             </span>
             <span className="min-w-0">
-              <span className="block text-lg font-extrabold leading-tight tracking-tight sm:text-xl">
+              <span className="csscosmos-display block text-lg font-extrabold leading-tight tracking-tight sm:text-xl">
                 CSS<span className="text-primary">Cosmos</span>
               </span>
               <span className="hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground -mt-0.5 sm:block">
@@ -61,7 +64,7 @@ const Navbar = () => {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1 rounded-full border border-border bg-muted/60 p-1.5 text-sm lg:flex"
+          className="hidden items-center gap-1 rounded-2xl border border-border bg-muted/60 p-1.5 text-sm lg:flex"
         >
           {links.map((link) => {
             const isActive = isLinkActive(link.href);
@@ -71,7 +74,7 @@ const Navbar = () => {
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                  'rounded-xl px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                   isActive
                     ? 'bg-primary font-bold text-primary-foreground'
                     : 'text-muted-foreground hover:bg-card hover:text-foreground',
@@ -120,7 +123,7 @@ const Navbar = () => {
                   onClick={() => setMenuOpen(false)}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    'flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                     isActive
                       ? 'bg-primary text-primary-foreground'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground',

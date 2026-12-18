@@ -222,10 +222,10 @@ export default function Concepts() {
       ) : (
         <div className="space-y-8">
           {filteredTracks.map((track) => (
-            <section key={track.id} aria-labelledby={`track-${track.id}`} className="space-y-4">
+            <section key={track.id} aria-labelledby={`track-${track.id}`} data-track={track.id} className="space-y-4">
               <div className="flex flex-col gap-2 border-b border-border pb-3 sm:flex-row sm:items-end sm:justify-between">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 font-mono text-xs font-bold text-primary" aria-hidden="true">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold" style={{ backgroundColor: 'var(--track-accent)', color: 'var(--track-on)' }} aria-hidden="true">
                     {track.number}
                   </span>
                   <div>
