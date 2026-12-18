@@ -1,258 +1,234 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { ArrowRight, CheckCircle2, Search, Sparkles, X } from 'lucide-react';
+import clsx from 'clsx';
 import { topics } from '../data/topics';
-import { CheckSquare, Search, ArrowRight, Sparkles, BookOpen, Layers } from 'lucide-react';
 import useStore from '../store/useStore';
+import { getJsvizBase } from '../constants';
 
-const MODULE_SHORT_NAMES = [
-    { id: 'all', label: 'All Modules (100)' },
-    { id: 'Module 01: JavaScript Foundations & Environment', label: '01: Foundations' },
-    { id: 'Module 02: Values, Operators & Control Flow', label: '02: Values & Flow' },
-    { id: 'Module 03: Data Structures & Programming Fundamentals', label: '03: Fundamentals' },
-    { id: 'Module 04: Functions & Execution Model', label: '04: Functions' },
-    { id: 'Module 05: Scope, Closures & this Binding', label: '05: Scopes & this' },
-    { id: 'Module 06: Objects & Prototypal Inheritance', label: '06: Objects & OOP' },
-    { id: 'Module 07: Collections, Iteration & Modules', label: '07: Collections' },
-    { id: 'Module 08: Advanced JavaScript & Metaprogramming', label: '08: Advanced' },
-    { id: 'Module 09: Asynchronous JavaScript & Browser APIs', label: '09: Async & APIs' },
-    { id: 'Module 10: JavaScript Engine, Memory, Performance & Security', label: '10: Engine & Memory' },
-];
-
-const getLevelBadge = (level) => {
-    if (!level) return null;
-    const l = level.toLowerCase();
-    if (l.includes('beginner') || l.includes('level 1')) {
-        return {
-            label: 'Beginner',
-            className: 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
-        };
-    }
-    if (l.includes('intermediate') || l.includes('level 2')) {
-        return {
-            label: 'Intermediate',
-            className: 'text-sky-700 dark:text-sky-400 bg-sky-500/10 border-sky-500/20'
-        };
-    }
-    if (l.includes('advanced') || l.includes('level 3')) {
-        return {
-            label: 'Advanced',
-            className: 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/20'
-        };
-    }
-    if (l.includes('expert') || l.includes('level 4')) {
-        return {
-            label: 'Expert',
-            className: 'text-purple-700 dark:text-purple-400 bg-purple-500/10 border-purple-500/20'
-        };
-    }
-    return {
-        label: level,
-        className: 'text-zinc-600 dark:text-zinc-400 bg-zinc-500/10 border-zinc-500/20'
-    };
+const levelBadgeClass = (level = '') => {
+  const value = level.toLowerCase();
+  if (value.includes('beginner') || value.includes('level 1')) {
+    return 'text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 border-emerald-600/30';
+  }
+  if (value.includes('intermediate') || value.includes('level 2')) {
+    return 'text-sky-800 dark:text-sky-300 bg-sky-500/10 border-sky-600/30';
+  }
+  if (value.includes('advanced') || value.includes('level 3')) {
+    return 'text-amber-800 dark:text-amber-300 bg-amber-500/10 border-amber-600/30';
+  }
+  if (value.includes('expert') || value.includes('level 4')) {
+    return 'text-purple-800 dark:text-purple-300 bg-purple-500/10 border-purple-600/30';
+  }
+  return 'text-muted-foreground bg-muted border-border';
 };
 
-const Learn = () => {
-    const pathname = usePathname() || '';
-    const basePath = pathname.startsWith('/fullstack/jsviz') ? '/fullstack/jsviz' : '/jsviz';
-    const { progress } = useStore();
-    const [searchQuery, setSearchQuery] = useState('');
-    const [activeCategory, setActiveCategory] = useState('all');
+const levelLabel = (level = '') => {
+  const value = level.toLowerCase();
+  if (value.includes('beginner') || value.includes('level 1')) return 'Beginner';
+  if (value.includes('intermediate') || value.includes('level 2')) return 'Intermediate';
+  if (value.includes('advanced') || value.includes('level 3')) return 'Advanced';
+  if (value.includes('expert') || value.includes('level 4')) return 'Expert';
+  return level || 'Core';
+};
 
-    const completedCount = progress.completedTopics ? progress.completedTopics.length : 0;
-    const completionPercentage = Math.round((completedCount / 100) * 100);
+export default function Learn() {
+  const pathname = usePathname() || '';
+  const base = getJsvizBase(pathname);
+  const { progress } = useStore();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeModule, setActiveModule] = useState('all');
 
-    const filteredTopics = topics
-        .filter(category => activeCategory === 'all' || category.title === activeCategory)
-        .map(category => ({
-            ...category,
-            items: category.items.filter(item =>
-                item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                (item.description && item.description.toLowerCase().includes(searchQuery.toLowerCase()))
-            )
-        }))
-        .filter(category => category.items.length > 0);
+  const completedTopics = progress?.completedTopics ?? [];
+  const allItems = useMemo(() => topics.flatMap((module) => module.items), []);
+  const allIds = useMemo(() => new Set(allItems.map((item) => item.id)), [allItems]);
+  const completedCount = completedTopics.filter((id) => allIds.has(id)).length;
+  const completionPercent = Math.round((completedCount / allItems.length) * 100);
+  const normalizedSearch = searchQuery.trim().toLowerCase();
 
-    return (
-        <div className="min-h-screen pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto space-y-8">
-                {/* Header Strip */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end pb-6 border-b border-zinc-200 dark:border-zinc-800 gap-6">
-                    <div className="space-y-3">
-                        <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-brand-lime bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-1.5">
-                                <Sparkles size={12} /> JavaScript Curriculum 2027
-                            </span>
-                            <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                                ECMA-262 Living Standard
-                            </span>
-                        </div>
+  const filteredModules = useMemo(() => {
+    return topics
+      .filter((module) => activeModule === 'all' || module.title === activeModule)
+      .map((module) => ({
+        ...module,
+        items: module.items.filter((item) => {
+          if (!normalizedSearch) return true;
+          return [item.title, item.description, item.id, levelLabel(item.level), module.title]
+            .join(' ')
+            .toLowerCase()
+            .includes(normalizedSearch);
+        }),
+      }))
+      .filter((module) => module.items.length > 0);
+  }, [activeModule, normalizedSearch]);
 
-                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-main)]">
-                            JavaScript Interactive Cosmos
-                        </h1>
+  const filteredCount = filteredModules.reduce((sum, module) => sum + module.items.length, 0);
+  const hasFilters = activeModule !== 'all' || Boolean(normalizedSearch);
 
-                        <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-                            Master JavaScript from fundamentals to engine internals with 100 deep-dive visual lessons, live memory studio simulations, and 1,000 tailored quiz scenarios.
-                        </p>
+  const clearFilters = () => {
+    setSearchQuery('');
+    setActiveModule('all');
+  };
 
-                        {/* Progress Bar & Stats */}
-                        <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 max-w-xl">
-                            <div className="flex-1 space-y-1.5">
-                                <div className="flex items-center justify-between text-xs font-mono">
-                                    <span className="text-zinc-600 dark:text-zinc-400 font-medium">Curriculum Progress</span>
-                                    <span className="font-bold text-emerald-700 dark:text-brand-lime">
-                                        {completedCount} / 100 ({completionPercentage}%)
-                                    </span>
-                                </div>
-                                <div className="w-full h-2 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden border border-zinc-200/80 dark:border-zinc-700/50">
-                                    <div 
-                                        className="h-full bg-emerald-600 dark:bg-brand-lime transition-all duration-300 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.4)] dark:shadow-[0_0_8px_rgba(204,255,0,0.3)]"
-                                        style={{ width: `${completionPercentage}%` }}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Search Field */}
-                    <div className="w-full md:w-80">
-                        <div className="relative">
-                            <Search className="absolute left-3.5 top-3 text-zinc-400" size={16} />
-                            <input
-                                type="text"
-                                placeholder="Search 100 concepts..."
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 pl-10 pr-4 py-2.5 text-xs font-mono focus:outline-none focus:border-emerald-500 dark:focus:border-brand-lime focus:ring-1 focus:ring-emerald-500/30 dark:focus:ring-brand-lime/30 transition-all shadow-xs"
-                            />
-                        </div>
-                    </div>
-                </div>
-
-                {/* Quick-Jump / Module Filter Pills */}
-                <div className="space-y-2">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold flex items-center gap-1.5">
-                        <Layers size={13} /> Filter By Module:
-                    </div>
-                    <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-thin">
-                        {MODULE_SHORT_NAMES.map(mod => {
-                            const isActive = activeCategory === mod.id;
-                            return (
-                                <button
-                                    key={mod.id}
-                                    type="button"
-                                    onClick={() => setActiveCategory(mod.id)}
-                                    className={`px-3.5 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap transition-all border cursor-pointer ${
-                                        isActive
-                                            ? 'border-emerald-600 dark:border-brand-lime bg-emerald-600 text-white dark:bg-brand-lime dark:text-black font-bold shadow-xs'
-                                            : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900'
-                                    }`}
-                                >
-                                    {mod.label}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* Modules & Concept Cards Grid */}
-                <div className="space-y-12">
-                    {filteredTopics.map((category) => (
-                        <div key={category.title} className="space-y-4">
-                            {/* Module Section Header */}
-                            <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800/80">
-                                <div className="flex items-center gap-2.5">
-                                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-600 dark:bg-brand-lime shadow-[0_0_8px_rgba(16,185,129,0.5)] dark:shadow-[0_0_8px_rgba(204,255,0,0.4)]"></div>
-                                    <h2 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
-                                        {category.title}
-                                    </h2>
-                                </div>
-                                <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 font-semibold px-2.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-                                    {category.items.length} Concepts
-                                </span>
-                            </div>
-
-                            {/* Responsive Card Grid */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-3.5">
-                                {category.items.map((topic, index) => {
-                                    const isCompleted = progress.completedTopics.includes(topic.id);
-                                    const displayNum = topic.number || index + 1;
-                                    const badge = getLevelBadge(topic.level);
-
-                                    return (
-                                        <Link
-                                            key={topic.id}
-                                            href={`${basePath}/topic/${topic.id}`}
-                                            className={`group p-3.5 sm:p-4 rounded-xl border transition-all duration-200 flex flex-col justify-between min-h-[115px] gap-2.5 relative overflow-hidden ${
-                                                isCompleted
-                                                    ? 'border-emerald-500/40 bg-emerald-50/30 dark:bg-emerald-950/20 dark:border-emerald-500/40 hover:border-emerald-600 dark:hover:border-emerald-400 shadow-xs'
-                                                    : 'border-zinc-200/90 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/50 hover:border-emerald-500/60 dark:hover:border-brand-lime/60 hover:bg-zinc-50/80 dark:hover:bg-zinc-850/60 hover:shadow-md hover:-translate-y-0.5'
-                                            }`}
-                                        >
-                                            {/* Card Top: Number & Level Badge + Title */}
-                                            <div className="space-y-1.5">
-                                                <div className="flex items-center justify-between gap-2">
-                                                    <span className="font-mono text-xs font-bold text-zinc-500 dark:text-zinc-400 group-hover:text-emerald-700 dark:group-hover:text-brand-lime transition-colors">
-                                                        #{String(displayNum).padStart(2, '0')}
-                                                    </span>
-
-                                                    {badge && (
-                                                        <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${badge.className}`}>
-                                                            {badge.label}
-                                                        </span>
-                                                    )}
-                                                </div>
-
-                                                {/* Concept Title */}
-                                                <h3 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-700 dark:group-hover:text-brand-lime transition-colors leading-snug line-clamp-2">
-                                                    {topic.title}
-                                                </h3>
-                                            </div>
-
-                                            {/* Card Bottom Row: Features & Action */}
-                                            <div className="flex items-center justify-between pt-2.5 border-t border-zinc-100 dark:border-zinc-800/60 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                                                <span className="flex items-center gap-1.5">
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-brand-lime"></span>
-                                                    10 MCQs
-                                                </span>
-
-                                                <span className="flex items-center gap-1 font-semibold group-hover:text-emerald-700 dark:group-hover:text-brand-lime transition-colors">
-                                                    {isCompleted ? (
-                                                        <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-bold">
-                                                            <CheckSquare size={13} /> Done
-                                                        </span>
-                                                    ) : (
-                                                        <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                                                            Open <ArrowRight size={11} />
-                                                        </span>
-                                                    )}
-                                                </span>
-                                            </div>
-                                        </Link>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    ))}
-
-                    {filteredTopics.length === 0 && (
-                        <div className="py-20 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 p-8 space-y-3">
-                            <BookOpen className="w-8 h-8 text-zinc-400 mx-auto" />
-                            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 font-mono">
-                                NO_CONCEPTS_MATCHED
-                            </h3>
-                            <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
-                                No concepts found matching &quot;{searchQuery}&quot;. Try searching another keyword or clearing filters.
-                            </p>
-                        </div>
-                    )}
-                </div>
-            </div>
+  return (
+    <div className="mx-auto max-w-7xl space-y-7 px-4 pb-16 pt-24 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-5 border-b border-border pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-[64ch]">
+          <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary">
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            JavaScript curriculum · ECMA-262
+          </p>
+          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            JavaScript curriculum
+          </h1>
+          <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+            {allItems.length} structured concepts across {topics.length} modules, from variables and scope to the event loop, V8 memory, and security.
+          </p>
         </div>
-    );
-};
 
-export default Learn;
+        <div className="w-full shrink-0 space-y-2 rounded-2xl border border-border bg-card p-4 lg:w-72">
+          <div className="flex items-center justify-between gap-2 text-xs font-mono">
+            <span className="font-bold uppercase tracking-wider text-muted-foreground">Progress</span>
+            <span className="font-bold text-foreground">{completedCount} / {allItems.length} ({completionPercent}%)</span>
+          </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
+            <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: `${completionPercent}%` }} />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="relative w-full sm:max-w-md">
+          <label htmlFor="jsviz-concept-search" className="sr-only">Search concepts</label>
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <input
+            id="jsviz-concept-search"
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Search concepts (closures, promises, hoisting...)"
+            className="w-full rounded-xl border border-border bg-card py-2.5 pl-10 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear concept search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <label htmlFor="jsviz-module-filter" className="shrink-0 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            Module
+          </label>
+          <select
+            id="jsviz-module-filter"
+            value={activeModule}
+            onChange={(event) => setActiveModule(event.target.value)}
+            className="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary sm:w-80"
+          >
+            <option value="all">All modules ({topics.length})</option>
+            {topics.map((module, index) => (
+              <option key={module.title} value={module.title}>
+                {String(index + 1).padStart(2, '0')}: {module.title.replace(/^Module \d+:\s*/, '')}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs font-mono text-muted-foreground" role="status" aria-live="polite">
+          Showing {filteredCount} of {allItems.length} concepts
+          {hasFilters ? ' matching your filters' : ''}
+        </p>
+        {hasFilters && (
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="rounded-lg px-2 py-1 text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Reset filters
+          </button>
+        )}
+      </div>
+
+      {filteredModules.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
+          <h2 className="text-xl font-bold text-foreground">No concepts match those filters</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Try a term like “closures”, “promises”, or “hoisting”, or choose a different module.
+          </p>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Clear search and module
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-10">
+          {filteredModules.map((module) => (
+            <section key={module.title} aria-labelledby={`jsviz-${module.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`} className="space-y-4">
+              <div className="flex flex-col gap-2 border-b border-border pb-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 id={`jsviz-${module.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`} className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
+                    {module.title}
+                  </h2>
+                  <p className="mt-0.5 max-w-[70ch] text-sm leading-relaxed text-muted-foreground">{module.description}</p>
+                </div>
+                <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                  {module.items.length} {module.items.length === 1 ? 'concept' : 'concepts'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {module.items.map((topic) => {
+                  const isCompleted = completedTopics.includes(topic.id);
+                  return (
+                    <Link
+                      key={topic.id}
+                      href={`${base}/topic/${topic.id}`}
+                      className="group flex flex-col rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <div className="mb-2 flex items-start justify-between gap-2">
+                        <span className="font-mono text-[11px] font-bold text-muted-foreground">
+                          #{String(topic.number).padStart(2, '0')}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          {isCompleted && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                              <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> Done
+                            </span>
+                          )}
+                          <span className={clsx('rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider', levelBadgeClass(topic.level))}>
+                            {levelLabel(topic.level)}
+                          </span>
+                        </span>
+                      </div>
+                      <h3 className="text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+                        {topic.title}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{topic.description}</p>
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">
+                        Open lesson <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

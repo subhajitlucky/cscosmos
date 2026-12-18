@@ -16,6 +16,7 @@ CSCosmos is an interactive computer science learning platform that combines a cu
 - **Web Protocols** flagship: 23 guided modules, 135-question practice bank, interactive playground, mastery-review sync.
 - **HTML & Accessibility** guided engine: 55 concept lessons, 50 practice challenges, 6 starter accessibility checks, interactive box-model visualizer.
 - **CSS Visualizer** guided engine: 41 concept lessons across 9 tracks, editable HTML/CSS sandbox on every lesson, 100 practice challenges, and 9 interactive Tinker Lab presets.
+- **JavaScript Visualizer** Phase 1: rebuilt Lumen shell, hydration fix, searchable 100-concept curriculum browser, and a site-wide live-topic audit scorecard.
 - **4,850 URLs** in the generated sitemap and 244 statically pre-rendered pages at last production build.
 - **Interview Prep:** 25 deep-dive questions across 5 categories with step-by-step animated walkthroughs.
 - **Learning OS:** adaptive calibration (`/calibrate`), Skill Atlas (`/atlas`), zero-key Guided Tutor (`/tutor`), path composer/roadmap (`/roadmap`), revision sheets (`/revision`), mastery review, notes, bookmarks, and progress tracking.
@@ -246,7 +247,8 @@ npm run storage:check
 
 ## Roadmap
 
-- Port the guided lesson standard to the next live fullstack topics: JavaScript Runtime, React Visualizer, Node.js Runtime, and SQL Visualizer.
+- Continue **JSViz Phase 2**: move all 100 JavaScript concepts onto a unified guided lesson reader with an accessible live sandbox and migrated progress.
+- Port the guided lesson standard to the next live fullstack topics: React Visualizer, Node.js Runtime, and SQL Visualizer.
 - Continue catalog cleanup and metadata repair for planned topics in AI, DSA, Web3, DevOps, Security, and Advanced Systems (proposal documented in the catalog audit).
 - Complete the topic-catalog audit follow-ups and refresh legacy engine shells to Lumen tokens.
 - Connect optional Neon-backed progress sync once account usage justifies it.

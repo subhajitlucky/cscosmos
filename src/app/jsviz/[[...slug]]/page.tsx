@@ -14,6 +14,7 @@ import { topics, getTopicById } from '@/components/visualizers/jsviz/data/topics
 import { problems, getProblemById } from '@/components/visualizers/jsviz/data/problems';
 import { engineRoutes } from '@/data/engine-routes';
 import { topics as catalogTopics } from '@/data/topics';
+import '@/components/visualizers/jsviz/styles.css';
 
 const JSVIZ_ROUTE = engineRoutes.find((route) => route.engineDir === 'jsviz');
 const CANONICAL_BASE = JSVIZ_ROUTE
@@ -153,11 +154,11 @@ export default async function JsVizPage({ params }: { params: Promise<{ slug?: s
     }
 
     return (
-        <div className="min-h-screen flex flex-col transition-colors duration-300" style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)' }}>
+        <div className="jsviz-shell min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300" style={{ backgroundColor: 'var(--bg-main)', color: 'var(--text-main)' }}>
             <Navbar />
-            <main className="flex-grow">
+            <div className="flex-grow">
                 {content}
-            </main>
+            </div>
             <Footer />
         </div>
     );

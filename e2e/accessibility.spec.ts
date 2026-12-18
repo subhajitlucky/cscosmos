@@ -9,6 +9,7 @@ const ROUTES = [
   { name: 'corecs-hub', path: '/corecs' },
   { name: 'memory-allocators', path: '/corecs/memory-allocators' },
   { name: 'jsviz', path: '/fullstack/jsviz' },
+  { name: 'jsviz-learn', path: '/fullstack/jsviz/learn' },
   { name: 'websecurity', path: '/security/websecurity' },
   { name: 'atlas', path: '/atlas' },
   { name: 'calibration', path: '/calibrate' },

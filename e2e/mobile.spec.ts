@@ -30,6 +30,7 @@ const MOBILE_ROUTES = [
   { name: 'memory-allocators lab', path: '/corecs/memory-allocators/lab' },
   { name: 'memory-allocators lesson', path: '/corecs/memory-allocators/learn/heap-anatomy' },
   { name: 'jsviz home', path: '/fullstack/jsviz' },
+  { name: 'jsviz learn', path: '/fullstack/jsviz/learn' },
   { name: 'jsviz playground', path: '/fullstack/jsviz/playground' },
   { name: 'digital-logic lab', path: '/corecs/digital-logic/lab' },
   { name: 'computer-architecture lab', path: '/corecs/computer-architecture/lab' },
@@ -182,15 +183,15 @@ test.describe('mobile layout at 390x844', () => {
   test('jsviz mobile menu and playground Run Code are tappable and usable', async ({ page }) => {
     await page.goto('/fullstack/jsviz', { waitUntil: 'load' });
     await expect(
-      page.getByRole('heading', { level: 1, name: /VISUALIZE\. EXECUTE\./i }),
+      page.getByRole('heading', { level: 1, name: /Learn JavaScript by seeing how it runs/i }),
     ).toBeVisible();
 
-    const menuButton = page.getByRole('button', { name: /Open menu/i });
+    const menuButton = page.getByRole('button', { name: /Open navigation menu/i });
     await expectUsableControl(menuButton, { square: true });
     await menuButton.click();
     const mobileNav = page.locator('#jsviz-mobile-nav');
     await expect(mobileNav).toBeVisible();
-    await expectUsableControl(mobileNav.getByRole('link', { name: 'PRACTICE' }));
+    await expectUsableControl(mobileNav.getByRole('link', { name: 'Practice' }));
     await expectNoHorizontalOverflow(page, 'jsviz mobile nav');
 
     await page.goto('/fullstack/jsviz/playground', { waitUntil: 'load' });
