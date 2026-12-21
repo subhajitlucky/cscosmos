@@ -1,21 +1,24 @@
 'use client';
 
 import React from 'react';
+import { LabFrame } from '../components/LabFrame';
 import { CgroupsV2Visualizer } from '../components/CgroupsV2Visualizer';
 
 export default function CgroupsLab() {
   return (
-    <div className="space-y-8 pb-20 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-          cgroups v2 &amp; OOM Killer Lab
-        </h1>
-        <p className="text-muted-foreground text-sm sm:text-base">
-          Interactive evaluation of CPU CFS quotas, memory.max limits, and Linux Kernel Exit Code 137 OOM termination.
-        </p>
-      </div>
-
+    <LabFrame
+      labId="cgroups"
+      title="cgroups v2 & OOM Killer Lab"
+      summary="Push memory toward memory.max, trigger the kernel OOM killer, and simulate CFS CPU throttling."
+      objective="Connect Exit Code 137 to SIGKILL from the OOM killer and explain how cpu.max throttling differs from memory termination."
+      steps={[
+        'Allocate +180MB repeatedly until the container crosses the 512MB memory.max.',
+        'Confirm the container is marked OOMKilled and reports Exit Code 137.',
+        'Toggle CPU throttling, read the CFS quota explanation, then reset.',
+      ]}
+      conceptId="cgroups-v2-resource-limits"
+    >
       <CgroupsV2Visualizer />
-    </div>
+    </LabFrame>
   );
 }

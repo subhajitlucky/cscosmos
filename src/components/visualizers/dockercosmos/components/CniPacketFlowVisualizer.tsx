@@ -9,14 +9,14 @@ export function CniPacketFlowVisualizer() {
   const [cni, setCni] = useState<CniType>('cilium-ebpf');
 
   return (
-    <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
+    <div className="rounded-3xl border border-[var(--dc-primary-line)] bg-[var(--dc-primary-tint)] dark:bg-[var(--dc-primary-tint)] p-6 sm:p-8 space-y-6 shadow-xl my-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dc-primary-line)] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[var(--dc-primary-soft)] text-white flex items-center justify-center font-bold shadow-md">
             <Network className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-[var(--dc-primary-ink)]">
               Container Network Interface (CNI)
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -42,8 +42,8 @@ export function CniPacketFlowVisualizer() {
             onClick={() => setCni(item.id)}
             className={`p-3.5 rounded-2xl border text-left font-mono text-xs transition-all ${
               cni === item.id
-                ? 'bg-sky-700 text-white shadow-md border-sky-500 font-bold'
-                : 'bg-card border-border text-foreground hover:border-sky-500'
+                ? 'bg-[var(--dc-primary-soft)] text-white shadow-md border-[var(--dc-primary-solid)] font-bold'
+                : 'bg-card border-border text-foreground hover:border-[var(--dc-primary-solid)]'
             }`}
           >
             <div className="font-bold">{item.name}</div>
@@ -61,13 +61,13 @@ export function CniPacketFlowVisualizer() {
       <div className="p-6 rounded-3xl bg-slate-950 text-slate-100 border border-slate-800 space-y-4 font-mono text-xs shadow-inner">
         <div className="text-slate-400 text-[11px] border-b border-slate-800 pb-2 flex items-center justify-between">
           <span>Cross-Node Journey: Pod A (10.244.1.5) ➔ Pod B (10.244.2.8)</span>
-          <span className="text-sky-400 font-bold uppercase">{cni}</span>
+          <span className="text-[var(--dc-code-accent)] font-bold uppercase">{cni}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
           {/* Worker Node 1 */}
           <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-            <span className="text-sky-400 font-bold block">Worker Node 1 (192.168.1.10)</span>
+            <span className="text-[var(--dc-code-accent)] font-bold block">Worker Node 1 (192.168.1.10)</span>
             <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] space-y-1">
               <div>• Source: Pod A (IP: 10.244.1.5)</div>
               <div>• Packet egresses container via veth0 pair</div>

@@ -1,7 +1,7 @@
 # CSCosmos — Live Topic Theme Registry
 
-Status: **Active — Full Stack baseline 2026-12-18; first Security identity 2026-12-21**
-Scope: **all 19 Full Stack live topics + Supply Chain Security (`/security/supplychain`)**
+Status: **Active — Full Stack baseline 2026-12-18; Security identity 2026-12-21; DevOps Docker identity 2026-12-21**
+Scope: **all 19 Full Stack live topics + Supply Chain Security (`/security/supplychain`) + Docker & Containers (`/devops/dockercosmos`)**
 Rule: **Every live topic keeps its own visual identity and subject-native interactions.** Shared learning mechanics and accessibility standards are allowed; shared palettes, layout archetypes, and signature motifs are not.
 
 This file is the source of truth before any topic redesign. If a topic is not listed here, add its theme row and check it against all existing rows before changing UI.
@@ -66,6 +66,16 @@ All 15 were audited individually on 2026-12-18 (see `docs/audits/2026-12-18-full
 | `/security/supplychain` (cross-listed at `/devops/supplychain`) | **Provenance Seal / custody docket** | Aubergine ink `#160f1d` / pale lilac paper `#f6f2f7`; wax-seal ochre `#f2b75b` (text-safe `#7a4504` light), evidence mint `#86e3bf` (text-safe `#0f5f47` light), broken-seal crimson `#ff9b99` (text-safe `#9f1239` light); stamped docket rules and seal-chain rail | Syne display + Plus Jakarta Sans body + Fira Code mono | Continuous seal-chain strip from source → dependencies → build → signature → deploy; custom wax-seal marks and “SEALED / BROKEN SEAL” stamps; `/learn` 4-phase custody path with local review log and phase gates; `/concepts` searchable evidence catalog + 12 concept dossiers with bespoke interactive widgets; `/lab` Provenance Forge (pipeline toggles, SLSA level, tamper test, verification bundle); `/problems` + `/problems/[id]` incident docket with shared local progress; `/cheatsheet` copy-ready verification recipes | Not a terminal window, not a blueprint drafting sheet, not a warm cream editorial page, not a transit map, not a constellation/orbit field, not a ledger archive, not a harbour grid, not a bento tile wall |
 
 **Do not reuse:** aubergine + ochre + mint "wax seal" palette, seal-chain rail with stamped custody marks, or docket-style provenance cards on any other topic.
+
+---
+
+## DevOps — implemented identity (2026-12-21)
+
+| Topic | Theme name | Implemented palette / material | Typography | Signature UI/UX and current surfaces | Must not look like |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/devops/dockercosmos` (cross-listed at `/fullstack/dockercosmos`) | **Container Yard / stencil stack** | Cool concrete `#edf2f2` / deep engine-slate `#0b1318`; Docker cobalt `#174f8c` (text-safe `#15528f` light / `#7db7ff` dark), industrial lime signal `#4f6200` (dark `#bfd45a`), verification teal `#0b6b63` (dark `#7fe0d2`), alert crimson `#9f1239`; stencilled crate rails, layer-stack cards, port-tag badges | Bricolage Grotesque display + Plus Jakarta Sans body + JetBrains Mono | `/learn` 4-phase engine path with local review log + phase gates; `/concepts` searchable container catalog + 12 dossiers with live namespace/cgroup/overlay/runtime/network/security/signal/compose widgets; `/labs` hub + Namespaces, OverlayFS, cgroups, BuildKit cache and CLI sandbox labs; `/problems` + `/problems/[id]` container incident docket with shared local progress; `/flashcards` keyboard-flip drill deck; `/cheatsheet` Docker ops recipes; `/k8s-lab` bridge to K8sCosmos | Not a harbour/paper blue theme, not Node's charcoal-jade reactor, not Rust's iron schematic, not Supply Chain's aubergine wax-seal docket, not a terminal-only shell, not a Kubernetes curriculum |
+
+**Do not reuse:** cool concrete + cobalt + industrial-lime "container yard" palette, stencilled layer-stack rails, or Docker crate-tag cards on any other topic.
 
 ---
 

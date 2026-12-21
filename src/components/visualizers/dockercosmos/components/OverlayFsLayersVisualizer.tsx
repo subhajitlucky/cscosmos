@@ -18,14 +18,14 @@ export function OverlayFsLayersVisualizer() {
   };
 
   return (
-    <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
+    <div className="rounded-3xl border border-[var(--dc-primary-line)] bg-[var(--dc-primary-tint)] dark:bg-[var(--dc-primary-tint)] p-6 sm:p-8 space-y-6 shadow-xl my-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dc-primary-line)] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[var(--dc-primary-soft)] text-white flex items-center justify-center font-bold shadow-md">
             <Layers className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-[var(--dc-primary-ink)]">
               Storage Driver Architecture
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -34,7 +34,7 @@ export function OverlayFsLayersVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-[var(--dc-primary-tint)] text-[var(--dc-primary-ink)] font-mono text-xs font-bold">
           lowerdir + upperdir = merged
         </span>
       </div>
@@ -65,9 +65,9 @@ export function OverlayFsLayersVisualizer() {
         </div>
 
         {/* Tier 2: Layer 3 (COPY app.js) */}
-        <div className="p-3.5 rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-200">
-          <div className="flex items-center justify-between text-[11px] pb-1 border-b border-sky-500/20">
-            <span className="font-bold text-sky-400">Image Layer #3 (lowerdir) [sha256:4f8e...]</span>
+        <div className="p-3.5 rounded-2xl border border-[var(--dc-code-panel-line)] bg-[var(--dc-code-panel)] text-[var(--dc-code-accent)]">
+          <div className="flex items-center justify-between text-[11px] pb-1 border-b border-[var(--dc-code-panel-line)]">
+            <span className="font-bold text-[var(--dc-code-accent)]">Image Layer #3 (lowerdir) [sha256:4f8e...]</span>
             <span className="text-emerald-400">Read-Only Immutable</span>
           </div>
           <div className="pt-1.5 text-slate-300">
@@ -76,9 +76,9 @@ export function OverlayFsLayersVisualizer() {
         </div>
 
         {/* Tier 3: Layer 2 (RUN apk add nodejs) */}
-        <div className="p-3.5 rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-200">
-          <div className="flex items-center justify-between text-[11px] pb-1 border-b border-sky-500/20">
-            <span className="font-bold text-sky-400">Image Layer #2 (lowerdir) [sha256:91bc...]</span>
+        <div className="p-3.5 rounded-2xl border border-[var(--dc-code-panel-line)] bg-[var(--dc-code-panel)] text-[var(--dc-code-accent)]">
+          <div className="flex items-center justify-between text-[11px] pb-1 border-b border-[var(--dc-code-panel-line)]">
+            <span className="font-bold text-[var(--dc-code-accent)]">Image Layer #2 (lowerdir) [sha256:91bc...]</span>
             <span className="text-emerald-400">Read-Only Immutable</span>
           </div>
           <div className="pt-1.5 text-slate-300">
@@ -87,9 +87,9 @@ export function OverlayFsLayersVisualizer() {
         </div>
 
         {/* Tier 4: Base Image (FROM alpine:latest) */}
-        <div className="p-3.5 rounded-2xl border border-sky-500/30 bg-sky-500/10 text-sky-200">
-          <div className="flex items-center justify-between text-[11px] pb-1 border-b border-sky-500/20">
-            <span className="font-bold text-sky-400">Base Image Layer #1 (lowerdir) [sha256:3a11...]</span>
+        <div className="p-3.5 rounded-2xl border border-[var(--dc-code-panel-line)] bg-[var(--dc-code-panel)] text-[var(--dc-code-accent)]">
+          <div className="flex items-center justify-between text-[11px] pb-1 border-b border-[var(--dc-code-panel-line)]">
+            <span className="font-bold text-[var(--dc-code-accent)]">Base Image Layer #1 (lowerdir) [sha256:3a11...]</span>
             <span className="text-emerald-400">Read-Only Immutable</span>
           </div>
           <div className="pt-1.5 text-slate-300">
@@ -100,7 +100,7 @@ export function OverlayFsLayersVisualizer() {
 
       {/* Log Box */}
       <div className="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 space-y-1">
-        <span className="text-sky-400 font-bold">Storage Engine Log:</span>
+        <span className="text-[var(--dc-code-accent)] font-bold">Storage Engine Log:</span>
         <p className="text-slate-300 leading-relaxed">{log}</p>
       </div>
 
@@ -109,7 +109,7 @@ export function OverlayFsLayersVisualizer() {
         <button
           onClick={handleModifyFile}
           disabled={appModified}
-          className="px-5 py-2.5 rounded-2xl bg-sky-700 hover:bg-sky-800 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-5 py-2.5 rounded-2xl bg-[var(--dc-primary-soft)] hover:bg-[var(--dc-primary-hover)] disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <Zap className="w-4 h-4 fill-current" />
           <span>Simulate Editing /app/app.js (Trigger CoW)</span>

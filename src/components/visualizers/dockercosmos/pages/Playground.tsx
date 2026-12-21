@@ -1,21 +1,24 @@
 'use client';
 
 import React from 'react';
+import { LabFrame } from '../components/LabFrame';
 import { DockerCliPlayground } from '../components/DockerCliPlayground';
 
 export default function Playground() {
   return (
-    <div className="space-y-8 pb-20 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-          Docker &amp; Kubernetes CLI Simulator
-        </h1>
-        <p className="text-muted-foreground text-sm sm:text-base">
-          Explore recorded docker and kubectl output in an in-browser terminal simulator — no real CLI runs and no cluster is contacted.
-        </p>
-      </div>
-
+    <LabFrame
+      labId="cli-sandbox"
+      title="Docker CLI Simulator"
+      summary="Practice evidence-first Docker commands in a safe in-browser sandbox. No real daemon runs and no host is touched."
+      objective="Use state, logs, inspect, network, and stats commands to gather evidence before changing a container."
+      steps={[
+        'Run each preset command and compare the output shape.',
+        'Try `docker ps -a`, `docker logs api`, `docker inspect api`, and `docker stats`.',
+        'Use the output to explain one failure from the incident docket.',
+      ]}
+      conceptId="container-debugging-observability"
+    >
       <DockerCliPlayground />
-    </div>
+    </LabFrame>
   );
 }

@@ -8,14 +8,14 @@ export function MultiStageCacheVisualizer() {
   const [modifiedFile, setModifiedFile] = useState<'none' | 'package.json' | 'source_code'>('source_code');
 
   return (
-    <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
+    <div className="rounded-3xl border border-[var(--dc-primary-line)] bg-[var(--dc-primary-tint)] dark:bg-[var(--dc-primary-tint)] p-6 sm:p-8 space-y-6 shadow-xl my-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dc-primary-line)] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[var(--dc-primary-soft)] text-white flex items-center justify-center font-bold shadow-md">
             <Layers className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-[var(--dc-primary-ink)]">
               BuildKit &amp; Image Optimization
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -42,8 +42,8 @@ export function MultiStageCacheVisualizer() {
               onClick={() => setBuildType('single-stage')}
               className={`p-3 rounded-2xl border text-left transition-all ${
                 buildType === 'single-stage'
-                  ? 'bg-sky-700 text-white font-bold shadow-md border-sky-500'
-                  : 'bg-card border-border text-foreground hover:border-sky-500'
+                  ? 'bg-[var(--dc-primary-soft)] text-white font-bold shadow-md border-[var(--dc-primary-solid)]'
+                  : 'bg-card border-border text-foreground hover:border-[var(--dc-primary-solid)]'
               }`}
             >
               Single-Stage Build (1.2GB)
@@ -52,8 +52,8 @@ export function MultiStageCacheVisualizer() {
               onClick={() => setBuildType('multi-stage')}
               className={`p-3 rounded-2xl border text-left transition-all ${
                 buildType === 'multi-stage'
-                  ? 'bg-sky-700 text-white font-bold shadow-md border-sky-500'
-                  : 'bg-card border-border text-foreground hover:border-sky-500'
+                  ? 'bg-[var(--dc-primary-soft)] text-white font-bold shadow-md border-[var(--dc-primary-solid)]'
+                  : 'bg-card border-border text-foreground hover:border-[var(--dc-primary-solid)]'
               }`}
             >
               Multi-Stage Build (48MB)
@@ -75,7 +75,7 @@ export function MultiStageCacheVisualizer() {
                 className={`p-2.5 rounded-xl border text-center text-[11px] transition-all ${
                   modifiedFile === item.id
                     ? 'border-emerald-500 bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold'
-                    : 'bg-card border-border text-foreground hover:border-sky-500'
+                    : 'bg-card border-border text-foreground hover:border-[var(--dc-primary-solid)]'
                 }`}
               >
                 {item.label}
@@ -89,7 +89,7 @@ export function MultiStageCacheVisualizer() {
       <div className="p-6 rounded-3xl bg-slate-950 text-slate-100 border border-slate-800 space-y-3 font-mono text-xs shadow-inner">
         <div className="text-slate-400 text-[11px] border-b border-slate-800 pb-2 flex items-center justify-between">
           <span>BuildKit Layer Execution Trace:</span>
-          <span className="text-sky-400 font-bold">
+          <span className="text-[var(--dc-code-accent)] font-bold">
             {modifiedFile === 'source_code' ? '⚡ 90% Cache Reused (1.2s Build)' : modifiedFile === 'package.json' ? '⚠️ Dependencies Rebuilt (45s Build)' : '⚡ 100% Fully Cached (0.3s Build)'}
           </span>
         </div>

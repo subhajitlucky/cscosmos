@@ -124,8 +124,8 @@ const TOPIC_OVERRIDES: Record<string, Partial<TopicMeta>> = {
   },
   dockercosmos: {
     difficulty: 'intermediate',
-    estimatedMinutes: 55,
-    tags: ['docker', 'namespaces', 'cgroups'],
+    estimatedMinutes: 60,
+    tags: ['docker', 'containers', 'namespaces', 'cgroups', 'overlayfs', 'oci', 'networking'],
     prerequisites: ['operating-systems'],
     related: ['k8scosmos', 'cloudcosmos', 'loadbalancing'],
   },

@@ -10836,6 +10836,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/build-cache-lab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/devops/dockercosmos/cgroups-lab</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -10856,27 +10861,42 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/container-debugging-observability</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/container-networking-dns</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/container-runtime-oci</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/container-security-hardening</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/container-volumes-storage</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/docker-compose-multicontainer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/docker-networking-bridge-iptables</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/k8s-control-plane-architecture</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/k8s-ingress-controllers</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/k8s-pod-lifecycle-probes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/k8s-services-kube-proxy-iptables</loc>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/dockerfile-build-cache</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -10891,12 +10911,27 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/concepts/signals-exit-codes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://cscosmos.vercel.app/devops/dockercosmos/flashcards</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/devops/dockercosmos/k8s-lab</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/labs</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/learn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10914,6 +10949,71 @@
     <loc>https://cscosmos.vercel.app/devops/dockercosmos/playground</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-01-pid-visibility</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-02-exit-137</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-03-shim-failure</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-04-layer-bloat</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-05-cache-bust</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-06-data-lost</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-07-port-not-reachable</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-08-dns-failure</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-09-privileged-container</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-10-stop-timeout</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-11-compose-race</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://cscosmos.vercel.app/devops/dockercosmos/problems/dp-12-distroless-debug</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/devops/ebpf-and-low-level-observability-kernel-hooks-sandboxing</loc>

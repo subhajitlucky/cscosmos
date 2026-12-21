@@ -123,6 +123,22 @@ const fullstackLegacyRedirects = [
 
 canonicalRedirects.push(...fullstackLegacyRedirects);
 
+// DockerCosmos refocused on Docker/Linux containers (2026-12-21): the
+// Kubernetes concepts moved out of the Docker curriculum. Keep old concept
+// links working by sending them to the owning K8s dossier or the bridge lab.
+const dockerLegacyK8sConceptRedirects = [
+  ['k8s-control-plane-architecture', '/devops/k8scosmos/concepts/control-plane'],
+  ['k8s-pod-lifecycle-probes', '/devops/k8scosmos/concepts/pod'],
+  ['k8s-services-kube-proxy-iptables', '/devops/dockercosmos/k8s-lab'],
+  ['k8s-ingress-controllers', '/devops/dockercosmos/k8s-lab'],
+].flatMap(([oldSlug, destination]) => [
+  { source: `/dockercosmos/concepts/${oldSlug}`, destination, permanent: true },
+  { source: `/devops/dockercosmos/concepts/${oldSlug}`, destination, permanent: true },
+  { source: `/fullstack/dockercosmos/concepts/${oldSlug}`, destination, permanent: true },
+]);
+
+canonicalRedirects.push(...dockerLegacyK8sConceptRedirects);
+
 // Supply Chain Security (2026-12-21): shortened the long catalog name and
 // slug to "Supply Chain Security" / "supplychain". Keep every old link working.
 canonicalRedirects.push(

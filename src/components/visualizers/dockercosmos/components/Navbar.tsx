@@ -1,125 +1,161 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowLeft, Bookmark, BookOpen, Box, ChevronDown, Cpu, HardDrive, HelpCircle, Layers, Network, Server, Sparkles, Terminal } from 'lucide-react';
-import { ThemeToggle } from '@/components/ThemeToggle';
+import {
+  ArrowLeft,
+  BookMarked,
+  BookOpen,
+  CircleCheck,
+  Compass,
+  Container,
+  FlaskConical,
+  Menu,
+  Moon,
+  Sun,
+  X,
+} from 'lucide-react';
+import { useTheme } from '@/context/useTheme';
+
+const NAV_ITEMS = [
+  { href: '/dockercosmos/learn', label: 'Learn', icon: Compass },
+  { href: '/dockercosmos/concepts', label: 'Concepts', icon: BookOpen },
+  { href: '/dockercosmos/labs', label: 'Labs', icon: FlaskConical },
+  { href: '/dockercosmos/problems', label: 'Problems', icon: CircleCheck },
+  { href: '/dockercosmos/cheatsheet', label: 'Recipes', icon: BookMarked },
+] as const;
+
+function isActive(pathname: string | null, href: string) {
+  if (!pathname) return false;
+  if (href === '/dockercosmos') return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function Navbar() {
   const pathname = usePathname();
-  const [toolsOpen, setToolsOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const primaryLinks = [
-    { label: 'Concepts', href: '/dockercosmos/concepts', icon: BookOpen },
-    { label: 'Namespaces Lab', href: '/dockercosmos/namespaces-lab', icon: Box },
-    { label: 'OverlayFS Layers', href: '/dockercosmos/overlayfs-lab', icon: Layers },
-    { label: 'cgroups & OOM', href: '/dockercosmos/cgroups-lab', icon: Cpu },
-    { label: 'K8s Pod & Service Lab', href: '/dockercosmos/k8s-lab', icon: Network },
-    { label: 'CLI Sandbox', href: '/dockercosmos/playground', icon: Terminal },
-  ];
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
-  const toolsLinks = [
-    { label: 'Senior Flashcards', href: '/dockercosmos/flashcards', icon: HelpCircle },
-    { label: 'Docker & K8s Production Cheat Sheet', href: '/dockercosmos/cheatsheet', icon: Bookmark },
-  ];
-
-  const isToolsActive = toolsLinks.some(
-    (t) => pathname === t.href || pathname?.startsWith(t.href + '/')
-  );
+  const isDark = resolvedTheme === 'dark';
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 backdrop-blur-md transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        {/* Left: Hub backlink & Logo */}
-        <div className="flex items-center gap-4">
-          <Link
-            href="/topics"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/80 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">CSCosmos</span>
+    <header className="dc-nav">
+      <div className="dc-nav-inner">
+        <div className="dc-nav-left">
+          <Link href="/topics" className="dc-back-link" aria-label="Back to CSCosmos topics">
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="dc-back-label">CSCosmos</span>
           </Link>
 
-          <Link href="/dockercosmos" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-sky-700 text-white font-mono font-extrabold flex items-center justify-center text-sm shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
-              <Box className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-sm tracking-tight text-foreground flex items-center gap-1">
-                DockerCosmos <Sparkles className="w-3 h-3 text-sky-500" />
-              </span>
-              <span className="text-[10px] font-mono text-muted-foreground -mt-0.5">Containers &amp; Kubernetes</span>
-            </div>
+          <Link href="/dockercosmos" className="dc-brand">
+            <span className="dc-brand-mark" aria-hidden="true">
+              <Container className="h-5 w-5" />
+            </span>
+            <span className="dc-brand-text">
+              <span className="dc-brand-title">DockerCosmos</span>
+              <span className="dc-brand-sub">Containers · images · OCI</span>
+            </span>
+            <span className="dc-visually-hidden"> home</span>
           </Link>
         </div>
 
-        {/* Center: Nav links */}
-        <nav className="hidden md:flex items-center gap-1.5">
-          {primaryLinks.map((item) => {
+        <nav className="dc-nav-links" aria-label="Primary">
+          {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive = pathname === item.href || pathname?.startsWith(item.href + '/');
+            const active = isActive(pathname, item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                  isActive
-                    ? 'bg-sky-700 text-white shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
-                }`}
+                className="dc-nav-link"
+                aria-current={active ? 'page' : undefined}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             );
           })}
-
-          {/* Tools Dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setToolsOpen((prev) => !prev)}
-              onBlur={() => setTimeout(() => setToolsOpen(false), 200)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                isToolsActive
-                  ? 'bg-sky-700/15 text-sky-800 dark:text-sky-300 border border-sky-500/30'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
-              }`}
-            >
-              <span>Practice &amp; Tools</span>
-              <ChevronDown className="w-3.5 h-3.5" />
-            </button>
-
-            {toolsOpen && (
-              <div className="absolute right-0 mt-2 w-56 p-2 rounded-2xl bg-card border border-border shadow-xl space-y-1 z-50 animate-in fade-in slide-in-from-top-1">
-                {toolsLinks.map((tool) => {
-                  const Icon = tool.icon;
-                  const isActive = pathname === tool.href;
-                  return (
-                    <Link
-                      key={tool.href}
-                      href={tool.href}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition ${
-                        isActive
-                          ? 'bg-sky-700 text-white'
-                          : 'text-foreground hover:bg-muted/60'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                      <span>{tool.label}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
         </nav>
 
-        {/* Right: Theme Toggle */}
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
+        <div className="dc-nav-right">
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            className="dc-icon-btn"
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={isDark}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+          </button>
+
+          <button
+            type="button"
+            className="dc-mobile-toggle"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="dockercosmos-mobile-nav"
+          >
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <div id="dockercosmos-mobile-nav" className="dc-mobile-panel">
+          <nav aria-label="Mobile primary">
+            <Link
+              href="/dockercosmos"
+              className="dc-mobile-link"
+              aria-current={pathname === '/dockercosmos' ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              <Container className="h-4 w-4" aria-hidden="true" />
+              <span>Overview</span>
+            </Link>
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="dc-mobile-link"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+            <Link
+              href="/dockercosmos/flashcards"
+              className="dc-mobile-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              <BookMarked className="h-4 w-4" aria-hidden="true" />
+              <span>Flashcards</span>
+            </Link>
+            <Link
+              href="/dockercosmos/k8s-lab"
+              className="dc-mobile-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Container className="h-4 w-4" aria-hidden="true" />
+              <span>K8s bridge</span>
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
+
+export default Navbar;

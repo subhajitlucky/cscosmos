@@ -16,14 +16,14 @@ const PHASES: PodPhase[] = [
     name: '1. Pending & Scheduling',
     sub: 'kube-scheduler binds Pod to Node',
     status: 'Pending',
-    color: 'border-blue-500 bg-blue-500/10 text-blue-700 dark:text-blue-300',
+    color: 'border-[var(--dc-primary-line)] bg-[var(--dc-primary-tint)] text-[var(--dc-primary-ink)]',
     description: 'The Pod is accepted by kube-apiserver. kube-scheduler inspects CPU/Memory requests and assigns the Pod to worker-node-02.'
   },
   {
     name: '2. Init Containers',
     sub: 'Sequential Pre-flight Tasks',
     status: 'Init',
-    color: 'border-purple-500 bg-purple-500/10 text-purple-700 dark:text-purple-300',
+    color: 'border-[var(--dc-lime-border)] bg-[var(--dc-lime-bg)] text-[var(--dc-lime)]',
     description: 'Init containers run to completion one-by-one (e.g. database schema migrations, vault secret fetching) before main app starts.'
   },
   {
@@ -71,14 +71,14 @@ export function K8sPodLifecycleVisualizer() {
   };
 
   return (
-    <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
+    <div className="rounded-3xl border border-[var(--dc-primary-line)] bg-[var(--dc-primary-tint)] dark:bg-[var(--dc-primary-tint)] p-6 sm:p-8 space-y-6 shadow-xl my-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dc-primary-line)] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[var(--dc-primary-soft)] text-white flex items-center justify-center font-bold shadow-md">
             <Network className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-[var(--dc-primary-ink)]">
               Kubernetes Orchestration Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -116,7 +116,7 @@ export function K8sPodLifecycleVisualizer() {
             className={`p-3 rounded-2xl border text-left font-mono text-xs transition-all ${
               !isCrashed && phaseIdx === idx
                 ? `${p.color} font-bold shadow-md scale-105 border-2`
-                : 'bg-card border-border text-foreground hover:border-sky-500'
+                : 'bg-card border-border text-foreground hover:border-[var(--dc-primary-solid)]'
             }`}
           >
             <div className="text-[10px]">Step {idx + 1}</div>
@@ -128,7 +128,7 @@ export function K8sPodLifecycleVisualizer() {
       {/* Active Phase Card */}
       <div className="p-6 rounded-3xl bg-card border border-border space-y-4 shadow-sm font-mono text-xs">
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--dc-primary-ink)]">
             Lifecycle Stage Analysis:
           </span>
           <h4 className="text-lg font-bold text-foreground">{!isCrashed ? currentPhase.name : 'CrashLoopBackOff State'}</h4>
@@ -163,7 +163,7 @@ export function K8sPodLifecycleVisualizer() {
         <button
           onClick={handleNext}
           disabled={phaseIdx >= PHASES.length - 1 || isCrashed}
-          className="px-6 py-2.5 rounded-2xl bg-sky-700 hover:bg-sky-800 disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-6 py-2.5 rounded-2xl bg-[var(--dc-primary-soft)] hover:bg-[var(--dc-primary-hover)] disabled:opacity-50 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <span>Next Lifecycle Step</span>
           <ChevronRight className="w-4 h-4" />

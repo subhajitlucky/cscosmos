@@ -1,146 +1,196 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Box, CheckCircle2, HelpCircle, Lightbulb, RotateCcw } from 'lucide-react';
-import { DOCKER_FLASHCARDS, type DockerFlashcard } from '../data/flashcards';
+import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookMarked,
+  CircleCheck,
+  HelpCircle,
+  Lightbulb,
+  RotateCcw,
+} from 'lucide-react';
+import {
+  DOCKER_FLASHCARDS,
+  DOCKER_FLASHCARD_CATEGORIES,
+  type DockerFlashcardCategory,
+} from '../data/flashcards';
 
 export default function Flashcards() {
+  const [selectedCat, setSelectedCat] = useState<'All' | DockerFlashcardCategory>('All');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [selectedCat, setSelectedCat] = useState<string>('All');
 
-  const filteredCards = selectedCat === 'All'
-    ? DOCKER_FLASHCARDS
-    : DOCKER_FLASHCARDS.filter((c) => c.category === selectedCat);
+  const filteredCards = useMemo(
+    () =>
+      selectedCat === 'All'
+        ? DOCKER_FLASHCARDS
+        : DOCKER_FLASHCARDS.filter((card) => card.category === selectedCat),
+    [selectedCat],
+  );
+  const currentCard = filteredCards[currentIndex] ?? filteredCards[0];
 
-  const currentCard = filteredCards[currentIndex] || filteredCards[0];
-
-  const handleNext = () => {
+  function chooseCategory(category: 'All' | DockerFlashcardCategory) {
+    setSelectedCat(category);
+    setCurrentIndex(0);
     setIsFlipped(false);
-    setCurrentIndex((prev) => (prev < filteredCards.length - 1 ? prev + 1 : 0));
-  };
+  }
 
-  const handlePrev = () => {
+  function nextCard() {
     setIsFlipped(false);
-    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : filteredCards.length - 1));
-  };
+    setCurrentIndex((previous) => (previous < filteredCards.length - 1 ? previous + 1 : 0));
+  }
+
+  function prevCard() {
+    setIsFlipped(false);
+    setCurrentIndex((previous) => (previous > 0 ? previous - 1 : filteredCards.length - 1));
+  }
 
   return (
-    <div className="space-y-8 pb-20 max-w-4xl mx-auto px-4 sm:px-6 pt-10">
-      <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-800 dark:text-sky-300 text-xs font-bold uppercase tracking-widest">
-          <Box className="w-3.5 h-3.5" /> Spaced Recall Trainer
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-          Docker &amp; Kubernetes Senior Interview Flashcards
-        </h1>
-        <p className="text-muted-foreground text-sm sm:text-base">
-          Master tough DevOps, SRE &amp; Platform Engineer interview questions covering Namespaces, Exit Code 137, OverlayFS, and IPVS.
-        </p>
+    <div className="dc-container dc-container-narrow dc-stack" style={{ gap: '1.1rem' }}>
+      <div className="dc-between">
+        <Link href="/dockercosmos/labs" className="dc-back-link">
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Labs &amp; tools
+        </Link>
+        <span className="dc-badge">Keyboard accessible · Enter / Space flips</span>
       </div>
 
-      {/* Category Chips */}
-      <div className="flex flex-wrap justify-center gap-2">
-        {['All', 'Linux Namespaces & Cgroups', 'Storage & OverlayFS', 'Docker Networking', 'Kubernetes Architecture'].map((cat) => (
+      <header className="dc-stack" style={{ gap: '0.55rem' }}>
+        <div className="dc-row">
+          <span className="dc-badge dc-badge-primary">
+            <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+            Spaced recall trainer
+          </span>
+          <span className="dc-badge">{DOCKER_FLASHCARDS.length} container interview cards</span>
+        </div>
+        <h1 className="dc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 2.85rem)' }}>
+          Container interview flashcards
+        </h1>
+        <p className="dc-lede">
+          Recall the exact mechanism behind namespaces, cgroups, runtime layers, OverlayFS, DNS,
+          hardening, exit codes, Compose readiness, and distroless debugging.
+        </p>
+      </header>
+
+      <div className="dc-filter-row" role="group" aria-label="Filter flashcards by category">
+        <button
+          type="button"
+          className="dc-pill"
+          aria-pressed={selectedCat === 'All'}
+          onClick={() => chooseCategory('All')}
+        >
+          All ({DOCKER_FLASHCARDS.length})
+        </button>
+        {DOCKER_FLASHCARD_CATEGORIES.map((category) => (
           <button
-            key={cat}
-            onClick={() => {
-              setSelectedCat(cat);
-              setCurrentIndex(0);
-              setIsFlipped(false);
-            }}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
-              selectedCat === cat
-                ? 'bg-sky-700 text-white shadow-md'
-                : 'bg-card border border-border text-foreground hover:border-sky-500'
-            }`}
+            key={category}
+            type="button"
+            className="dc-pill"
+            aria-pressed={selectedCat === category}
+            onClick={() => chooseCategory(category)}
           >
-            {cat}
+            {category} ({DOCKER_FLASHCARDS.filter((card) => card.category === category).length})
           </button>
         ))}
       </div>
 
-      {/* Interactive Card */}
       <div
-        onClick={() => setIsFlipped((prev) => !prev)}
-        className="min-h-[360px] p-8 rounded-3xl border border-border bg-card hover:border-sky-500/50 shadow-xl cursor-pointer transition-all flex flex-col justify-between select-none relative group"
+        className="dc-flashcard"
+        role="button"
+        tabIndex={0}
+        onClick={() => setIsFlipped((previous) => !previous)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setIsFlipped((previous) => !previous);
+          }
+        }}
+        aria-pressed={isFlipped}
       >
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-800 dark:text-sky-300 text-xs font-bold uppercase">
-              {currentCard.category}
-            </span>
-            <span className="text-xs font-mono text-muted-foreground">{currentCard.difficulty}</span>
-          </div>
-          <span className="text-xs font-mono text-muted-foreground">
+        <span className="dc-visually-hidden">
+          {isFlipped ? 'Hide answer for:' : 'Reveal answer for:'}
+        </span>
+        <span className="dc-flashcard-top" style={{ width: '100%' }}>
+          <span className="dc-row">
+            <span className="dc-badge dc-badge-primary">{currentCard.category}</span>
+            <span className="dc-badge">{currentCard.difficulty}</span>
+          </span>
+          <span className="dc-mono-label">
             Card {currentIndex + 1} of {filteredCards.length}
           </span>
-        </div>
+        </span>
 
-        {/* Card Content */}
-        <div className="py-6 space-y-4">
+        <span className="dc-flashcard-body" style={{ width: '100%' }}>
           {!isFlipped ? (
-            <div className="space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <HelpCircle className="w-4 h-4 text-sky-500" /> Question:
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-foreground leading-relaxed">
-                {currentCard.question}
-              </h2>
-            </div>
+            <>
+              <span className="dc-mono-label">
+                <HelpCircle className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
+                Question
+              </span>
+              <span className="dc-flashcard-question">{currentCard.question}</span>
+            </>
           ) : (
-            <div className="space-y-4 animate-in fade-in">
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-800 dark:text-emerald-400" /> Answer:
-              </div>
-              <p className="text-sm sm:text-base text-foreground leading-relaxed font-medium">
-                {currentCard.answer}
-              </p>
+            <>
+              <span className="dc-mono-label" style={{ color: 'var(--dc-teal)' }}>
+                <CircleCheck className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
+                Answer
+              </span>
+              <span className="dc-flashcard-answer">{currentCard.answer}</span>
               {currentCard.code && (
-                <pre className="p-3.5 rounded-2xl bg-slate-950 text-sky-300 font-mono text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed">
-                  {currentCard.code}
-                </pre>
+                <span className="dc-code" style={{ display: 'block' }}>
+                  <pre style={{ margin: 0 }}>{currentCard.code}</pre>
+                </span>
               )}
-              <div className="p-3 rounded-xl bg-muted/40 border border-border text-xs text-muted-foreground flex items-start gap-2">
-                <Lightbulb className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span><strong>Pro Tip:</strong> {currentCard.tip}</span>
-              </div>
-            </div>
+              <span className="dc-callout dc-callout-primary" style={{ display: 'block' }}>
+                <span className="dc-row" style={{ alignItems: 'flex-start' }}>
+                  <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="dc-small">
+                    <strong>Pro tip:</strong> {currentCard.tip}
+                  </span>
+                </span>
+              </span>
+            </>
           )}
-        </div>
+        </span>
 
-        <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-          <span>Click anywhere on card to {isFlipped ? 'flip back' : 'reveal answer'}</span>
-          <span className="text-sky-500 font-bold group-hover:underline">Flip Card 🔄</span>
-        </div>
+        <span className="dc-flashcard-foot" style={{ width: '100%' }}>
+          <span>{isFlipped ? 'Click or press Enter to flip back' : 'Click or press Enter to reveal answer'}</span>
+          <span style={{ color: 'var(--dc-primary)', fontWeight: 700 }}>
+            {isFlipped ? 'Show question' : 'Flip card'}
+          </span>
+        </span>
       </div>
 
-      {/* Navigation Controls */}
-      <div className="flex items-center justify-between gap-4 pt-2">
-        <button
-          onClick={handlePrev}
-          className="px-5 py-2.5 rounded-2xl border border-border hover:bg-card text-foreground text-xs font-bold transition flex items-center gap-1.5"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Previous Card</span>
+      <div className="dc-flashcard-controls">
+        <button type="button" onClick={prevCard} className="dc-btn dc-btn-sm">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Previous card
         </button>
-
         <button
+          type="button"
           onClick={() => setIsFlipped(false)}
-          className="px-4 py-2.5 rounded-2xl border border-border hover:bg-card text-foreground text-xs font-bold transition flex items-center gap-1.5"
+          className="dc-btn dc-btn-ghost dc-btn-sm"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
-          <span>Reset</span>
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          Show question
         </button>
-
-        <button
-          onClick={handleNext}
-          className="px-6 py-2.5 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition shadow-md flex items-center gap-1.5"
-        >
-          <span>Next Card</span>
-          <ArrowRight className="w-4 h-4" />
+        <button type="button" onClick={nextCard} className="dc-btn dc-btn-primary dc-btn-sm">
+          Next card
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
+
+      <section className="dc-card dc-card-flat dc-between">
+        <p className="dc-small dc-muted" style={{ margin: 0 }}>
+          Want command references alongside the cards?
+        </p>
+        <Link href="/dockercosmos/cheatsheet" className="dc-btn dc-btn-sm">
+          Open Docker ops recipes
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      </section>
     </div>
   );
 }

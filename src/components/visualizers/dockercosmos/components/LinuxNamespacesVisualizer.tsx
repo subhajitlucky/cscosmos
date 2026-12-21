@@ -74,14 +74,14 @@ export function LinuxNamespacesVisualizer() {
   const [activeNs, setActiveNs] = useState<NamespaceDetail>(NAMESPACES[0]);
 
   return (
-    <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
+    <div className="rounded-3xl border border-[var(--dc-primary-line)] bg-[var(--dc-primary-tint)] dark:bg-[var(--dc-primary-tint)] p-6 sm:p-8 space-y-6 shadow-xl my-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dc-primary-line)] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[var(--dc-primary-soft)] text-white flex items-center justify-center font-bold shadow-md">
             <Box className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-[var(--dc-primary-ink)]">
               Linux Kernel Isolation Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -90,7 +90,7 @@ export function LinuxNamespacesVisualizer() {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-300 font-mono text-xs font-bold">
+        <span className="px-3 py-1 rounded-full bg-[var(--dc-primary-tint)] text-[var(--dc-primary-ink)] font-mono text-xs font-bold">
           Syscall: {activeNs.flag}
         </span>
       </div>
@@ -103,8 +103,8 @@ export function LinuxNamespacesVisualizer() {
             onClick={() => setActiveNs(ns)}
             className={`p-3 rounded-2xl border text-left font-mono text-xs transition-all ${
               activeNs.id === ns.id
-                ? 'bg-sky-700 text-white font-bold shadow-md scale-105 border-sky-500'
-                : 'bg-card border-border text-foreground hover:border-sky-500'
+                ? 'bg-[var(--dc-primary-soft)] text-white font-bold shadow-md scale-105 border-[var(--dc-primary-solid)]'
+                : 'bg-card border-border text-foreground hover:border-[var(--dc-primary-solid)]'
             }`}
           >
             <div className="text-[10px]">Namespace</div>
@@ -127,10 +127,10 @@ export function LinuxNamespacesVisualizer() {
         </div>
 
         {/* Container Perspective */}
-        <div className="p-5 rounded-3xl bg-sky-500/10 border border-sky-500/30 space-y-3 shadow-sm">
-          <div className="flex items-center justify-between border-b border-sky-500/20 text-sky-800 dark:text-sky-200 font-bold">
-            <span className="flex items-center gap-1.5"><Box className="w-4 h-4 text-sky-500" /> Container Perspective (Isolated)</span>
-            <span className="text-xs font-bold text-sky-800 dark:text-sky-300">Private Illusion</span>
+        <div className="p-5 rounded-3xl bg-[var(--dc-primary-tint)] border border-[var(--dc-primary-line)] space-y-3 shadow-sm">
+          <div className="flex items-center justify-between border-b border-[var(--dc-primary-line)] text-[var(--dc-primary-ink)] font-bold">
+            <span className="flex items-center gap-1.5"><Box className="w-4 h-4 text-[var(--dc-primary)]" /> Container Perspective (Isolated)</span>
+            <span className="text-xs font-bold text-[var(--dc-primary-ink)]">Private Illusion</span>
           </div>
           <p className="text-xs text-foreground leading-relaxed">
             {activeNs.containerView}
@@ -140,7 +140,7 @@ export function LinuxNamespacesVisualizer() {
 
       {/* Explanation Banner */}
       <div className="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 space-y-1">
-        <span className="text-sky-400 font-bold">Kernel Architectural Role:</span>
+        <span className="text-[var(--dc-code-accent)] font-bold">Kernel Architectural Role:</span>
         <p className="text-slate-300 leading-relaxed">{activeNs.description}</p>
       </div>
     </div>

@@ -312,7 +312,7 @@ export const topics: Topic[] = [
     createTopic("Formal Methods & TLA+ (The Math of Correctness)", "corecs", { slug: 'formal-methods' }),
 
     // DevOps / Cloud / Engineering
-    createTopic("Docker & Kubernetes Visualizer (Containers, Pods)", "devops", { status: 'active', slug: 'dockercosmos', crossListedDomains: ['fullstack'] }),
+    createTopic("Docker & Containers (Namespaces, Images, Networking)", "devops", { status: 'active', slug: 'dockercosmos', crossListedDomains: ['fullstack'] }),
     createTopic("Git & Version Control (Commits, Branches)", "devops" , { status: 'active', slug: 'gitcosmos', crossListedDomains: ['fullstack'] }),
     createTopic("Kubernetes & Orchestration (Scheduling)", "devops" , { status: 'active', slug: 'k8scosmos' }),
     createTopic("Cloud Architecture Visualizer (AWS, Scaling)", "devops" , { status: 'active', slug: 'cloudcosmos' }),

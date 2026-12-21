@@ -39,14 +39,14 @@ export function CgroupsV2Visualizer() {
   };
 
   return (
-    <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
+    <div className="rounded-3xl border border-[var(--dc-primary-line)] bg-[var(--dc-primary-tint)] dark:bg-[var(--dc-primary-tint)] p-6 sm:p-8 space-y-6 shadow-xl my-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dc-primary-line)] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[var(--dc-primary-soft)] text-white flex items-center justify-center font-bold shadow-md">
             <Cpu className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-[var(--dc-primary-ink)]">
               Linux Resource Enforcement
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -70,7 +70,7 @@ export function CgroupsV2Visualizer() {
         <div className="p-5 rounded-3xl bg-card border border-border space-y-3 shadow-sm">
           <div className="flex items-center justify-between border-b border-border pb-2">
             <span className="font-bold text-sm text-foreground flex items-center gap-2">
-              <HardDrive className="w-4 h-4 text-sky-500" /> memory.max (Hard Limit)
+              <HardDrive className="w-4 h-4 text-[var(--dc-primary)]" /> memory.max (Hard Limit)
             </span>
             <span className="text-xs font-mono text-muted-foreground">{memoryMb} MB / {memoryLimit} MB</span>
           </div>
@@ -80,7 +80,7 @@ export function CgroupsV2Visualizer() {
             <div className="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
-                  status === 'oom-killed' ? 'bg-rose-500' : 'bg-sky-500'
+                  status === 'oom-killed' ? 'bg-rose-500' : 'bg-[var(--dc-primary-soft)]'
                 }`}
                 style={{ width: `${(memoryMb / memoryLimit) * 100}%` }}
               />
@@ -95,7 +95,7 @@ export function CgroupsV2Visualizer() {
         <div className="p-5 rounded-3xl bg-card border border-border space-y-3 shadow-sm">
           <div className="flex items-center justify-between border-b border-border pb-2">
             <span className="font-bold text-sm text-foreground flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-purple-500" /> cpu.max (CFS Quota: 0.5 CPU)
+              <Cpu className="w-4 h-4 text-[var(--dc-primary)]" /> cpu.max (CFS Quota: 0.5 CPU)
             </span>
             <span className={`text-xs font-mono font-bold ${cpuThrottled ? 'text-amber-500' : 'text-emerald-800 dark:text-emerald-400'}`}>
               {cpuThrottled ? 'THROTTLED (50ms wait)' : '100% RESPONSIVE'}
@@ -109,7 +109,7 @@ export function CgroupsV2Visualizer() {
 
       {/* Log Box */}
       <div className="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 space-y-1">
-        <span className="text-sky-400 font-bold">cgroups Engine Log:</span>
+        <span className="text-[var(--dc-code-accent)] font-bold">cgroups Engine Log:</span>
         <p className="text-slate-300 leading-relaxed">{log}</p>
       </div>
 
@@ -126,7 +126,7 @@ export function CgroupsV2Visualizer() {
 
         <button
           onClick={handleToggleCpuThrottle}
-          className="px-5 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
+          className="px-5 py-2.5 rounded-2xl bg-[var(--dc-primary-soft)] hover:bg-[var(--dc-primary-hover)] text-white font-extrabold text-xs transition shadow-md flex items-center gap-1.5"
         >
           <Zap className="w-4 h-4" />
           <span>{cpuThrottled ? 'Release CPU Burst' : 'Simulate CPU Throttling'}</span>

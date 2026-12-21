@@ -1,106 +1,173 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Bookmark, Box, Check, Copy, Search, Server, Terminal } from 'lucide-react';
-import { DOCKER_CHEATSHEET } from '../data/cheatsheet';
+import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  BookMarked,
+  Check,
+  Copy,
+  FlaskConical,
+  Search,
+  Terminal,
+} from 'lucide-react';
+import {
+  DOCKER_CHEATSHEET,
+  DOCKER_CHEATSHEET_COUNT,
+} from '../data/cheatsheet';
 
 export default function CheatSheet() {
   const [search, setSearch] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const handleCopy = (code: string, id: string) => {
-    navigator.clipboard.writeText(code);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
+  const filteredSections = useMemo(() => {
+    const needle = search.trim().toLowerCase();
+    return DOCKER_CHEATSHEET.map((section) => ({
+      ...section,
+      snippets: section.snippets.filter(
+        (snippet) =>
+          needle.length === 0 ||
+          [snippet.title, snippet.description, snippet.code, snippet.tip]
+            .join(' ')
+            .toLowerCase()
+            .includes(needle),
+      ),
+    })).filter((section) => section.snippets.length > 0);
+  }, [search]);
 
-  const filteredSections = DOCKER_CHEATSHEET.map((sec) => ({
-    ...sec,
-    snippets: sec.snippets.filter(
-      (s) =>
-        s.title.toLowerCase().includes(search.toLowerCase()) ||
-        s.description.toLowerCase().includes(search.toLowerCase()) ||
-        s.code.toLowerCase().includes(search.toLowerCase())
-    )
-  })).filter((sec) => sec.snippets.length > 0);
+  const shown = filteredSections.reduce((total, section) => total + section.snippets.length, 0);
+
+  async function handleCopy(code: string, uniqueId: string) {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedId(uniqueId);
+      window.setTimeout(() => {
+        setCopiedId((current) => (current === uniqueId ? null : current));
+      }, 1800);
+    } catch {
+      // Clipboard access may be blocked; the code block remains selectable.
+    }
+  }
 
   return (
-    <div className="space-y-8 pb-20 max-w-6xl mx-auto px-4 sm:px-6 pt-10">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-800 dark:text-sky-300 text-xs font-bold uppercase tracking-widest">
-          <Bookmark className="w-3.5 h-3.5" /> Production Operations Vault
+    <div className="dc-container dc-stack" style={{ gap: '1.15rem' }}>
+      <div className="dc-between">
+        <Link href="/dockercosmos/labs" className="dc-back-link">
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Labs &amp; tools
+        </Link>
+        <span className="dc-badge">{DOCKER_CHEATSHEET_COUNT} copy-ready recipes</span>
+      </div>
+
+      <header className="dc-stack" style={{ gap: '0.55rem' }}>
+        <div className="dc-row">
+          <span className="dc-badge dc-badge-primary">
+            <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+            Docker production command deck
+          </span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-          Docker &amp; Kubernetes Production Cheat Sheet
+        <h1 className="dc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 2.85rem)' }}>
+          Docker ops recipes
         </h1>
-        <p className="text-muted-foreground text-sm sm:text-base">
-          Production debugging recipes for cgroup resource limits, CrashLoopBackOff diagnostics, and ephemeral debug containers.
+        <p className="dc-lede">
+          Copy-ready commands for resource limits, state inspection, layers and volumes, bridge DNS,
+          hardening, signals, and evidence-first debugging. Examples use fictional containers.
         </p>
-      </div>
+        <div className="dc-actions">
+          <Link href="/dockercosmos/labs" className="dc-btn dc-btn-primary">
+            <FlaskConical className="h-4 w-4" aria-hidden="true" />
+            Practice in labs
+          </Link>
+          <Link href="/dockercosmos/problems" className="dc-btn">
+            <Terminal className="h-4 w-4" aria-hidden="true" />
+            Incident docket
+          </Link>
+        </div>
+      </header>
 
-      {/* Search Bar */}
-      <div className="relative">
-        <Search className="w-4 h-4 text-muted-foreground absolute left-4 top-1/2 -translate-y-1/2" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search recipes (e.g. memory limit, kubectl logs, debug, OOMKilled)..."
-          className="w-full pl-11 pr-4 py-3 rounded-2xl bg-card border border-border text-sm text-foreground focus:border-sky-500 outline-none shadow-sm"
-        />
-      </div>
+      <section className="dc-card dc-card-flat">
+        <div className="dc-row" style={{ alignItems: 'flex-end' }}>
+          <div className="dc-search">
+            <Search className="h-4 w-4" aria-hidden="true" />
+            <label htmlFor="dockercosmos-recipe-search" className="dc-visually-hidden">
+              Search Docker ops recipes
+            </label>
+            <input
+              id="dockercosmos-recipe-search"
+              type="search"
+              className="dc-input"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search limits, inspect, OOM, volume, DNS, compose…"
+            />
+          </div>
+          {search && (
+            <button type="button" className="dc-btn dc-btn-ghost dc-btn-sm" onClick={() => setSearch('')}>
+              Clear search
+            </button>
+          )}
+        </div>
+        <p className="dc-small dc-muted" style={{ margin: '0.6rem 0 0' }} role="status" aria-live="polite">
+          Showing {shown} of {DOCKER_CHEATSHEET_COUNT} recipes
+          {search.trim() ? ` matching “${search.trim()}”` : ''}.
+        </p>
+      </section>
 
-      {/* Sections */}
-      <div className="space-y-8">
-        {filteredSections.map((sec) => (
-          <div key={sec.id} className="space-y-4">
-            <h2 className="text-lg font-bold text-foreground border-b border-border pb-2 flex items-center gap-2">
-              <Box className="w-4 h-4 text-sky-500" />
-              <span>{sec.title}</span>
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-4">
-              {sec.snippets.map((snip, idx) => {
-                const uniqueId = `${sec.id}-${idx}`;
+      {filteredSections.length === 0 ? (
+        <div className="dc-empty">
+          No recipe matches that search.
+          <div style={{ marginTop: '0.7rem' }}>
+            <button type="button" className="dc-btn dc-btn-sm" onClick={() => setSearch('')}>
+              Reset search
+            </button>
+          </div>
+        </div>
+      ) : (
+        filteredSections.map((section) => (
+          <section key={section.id} className="dc-section">
+            <div className="dc-section-head">
+              <div>
+                <p className="dc-kicker">{section.category}</p>
+                <h2 className="dc-h2" style={{ fontSize: '1.35rem' }}>{section.title}</h2>
+              </div>
+            </div>
+            <div className="dc-cheat-grid">
+              {section.snippets.map((snippet, index) => {
+                const uniqueId = `${section.id}-${index}`;
                 return (
-                  <div key={idx} className="p-5 rounded-3xl bg-card border border-border space-y-3 flex flex-col justify-between shadow-sm">
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-sm font-bold text-foreground">{snip.title}</h3>
-                        <button
-                          onClick={() => handleCopy(snip.code, uniqueId)}
-                          className="p-1.5 rounded-lg border border-border hover:bg-muted/50 text-muted-foreground hover:text-foreground text-xs flex items-center gap-1 transition"
-                        >
-                          {copiedId === uniqueId ? (
-                            <>
-                              <Check className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400" />
-                              <span className="text-[11px] text-emerald-800 dark:text-emerald-400 font-bold">Copied</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3.5 h-3.5" />
-                              <span className="text-[11px]">Copy</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                      <p className="text-xs text-muted-foreground">{snip.description}</p>
+                  <article key={uniqueId} className="dc-cheat-card">
+                    <div className="dc-between">
+                      <h3>{snippet.title}</h3>
+                      <button
+                        type="button"
+                        className="dc-btn dc-btn-sm"
+                        onClick={() => handleCopy(snippet.code, uniqueId)}
+                        aria-label={`Copy recipe: ${snippet.title}`}
+                      >
+                        {copiedId === uniqueId ? (
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        {copiedId === uniqueId ? 'Copied' : 'Copy'}
+                      </button>
                     </div>
-
-                    <pre className="p-3.5 rounded-2xl bg-slate-950 text-sky-300 font-mono text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed shadow-inner">
-                      {snip.code}
-                    </pre>
-
-                    <div className="p-2.5 rounded-xl bg-muted/40 border border-border text-[11px] text-muted-foreground">
-                      <strong>Pro Tip:</strong> {snip.tip}
+                    <p>{snippet.description}</p>
+                    <div className="dc-code">
+                      <pre tabIndex={0}>
+                        <code>{snippet.code}</code>
+                      </pre>
                     </div>
-                  </div>
+                    <p style={{ fontSize: '0.71rem' }}>
+                      <strong style={{ color: 'var(--dc-ink)' }}>Pro tip:</strong> {snippet.tip}
+                    </p>
+                  </article>
                 );
               })}
             </div>
-          </div>
-        ))}
-      </div>
+          </section>
+        ))
+      )}
     </div>
   );
 }

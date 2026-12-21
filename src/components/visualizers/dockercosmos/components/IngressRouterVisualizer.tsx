@@ -35,14 +35,14 @@ export function IngressRouterVisualizer() {
   const [selectedRule, setSelectedRule] = useState<RouteRule>(RULES[0]);
 
   return (
-    <div className="rounded-3xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-6 sm:p-8 space-y-6 shadow-xl my-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/20 pb-4">
+    <div className="rounded-3xl border border-[var(--dc-primary-line)] bg-[var(--dc-primary-tint)] dark:bg-[var(--dc-primary-tint)] p-6 sm:p-8 space-y-6 shadow-xl my-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--dc-primary-line)] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[var(--dc-primary-soft)] text-white flex items-center justify-center font-bold shadow-md">
             <Globe className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs uppercase font-extrabold tracking-wider text-sky-800 dark:text-sky-300">
+            <div className="text-xs uppercase font-extrabold tracking-wider text-[var(--dc-primary-ink)]">
               Layer-7 Edge Routing Engine
             </div>
             <h3 className="text-xl font-bold text-foreground">
@@ -64,13 +64,13 @@ export function IngressRouterVisualizer() {
             onClick={() => setSelectedRule(r)}
             className={`p-3.5 rounded-2xl border text-left font-mono text-xs transition-all ${
               selectedRule.path === r.path && selectedRule.host === r.host
-                ? 'bg-sky-700 text-white shadow-md border-sky-500 font-bold'
-                : 'bg-card border-border text-foreground hover:border-sky-500'
+                ? 'bg-[var(--dc-primary-soft)] text-white shadow-md border-[var(--dc-primary-solid)] font-bold'
+                : 'bg-card border-border text-foreground hover:border-[var(--dc-primary-solid)]'
             }`}
           >
             <div className="text-[10px]">{r.host}</div>
             <div className="text-xs font-bold truncate">https://{r.host}{r.path}</div>
-            <div className={`text-[10px] pt-1 ${selectedRule.path === r.path ? 'text-white' : 'text-sky-800 dark:text-sky-300'}`}>
+            <div className={`text-[10px] pt-1 ${selectedRule.path === r.path ? 'text-white' : 'text-[var(--dc-primary-ink)]'}`}>
               ➔ {r.targetService.split(' ')[0]}
             </div>
           </button>
@@ -86,17 +86,17 @@ export function IngressRouterVisualizer() {
 
         <div className="grid sm:grid-cols-3 gap-4 text-center">
           {/* Step 1: Ingress Controller */}
-          <div className="p-4 rounded-2xl border border-sky-500/40 bg-sky-500/10 space-y-1">
-            <span className="text-sky-400 font-bold block">1. Ingress Controller (Nginx / Envoy)</span>
+          <div className="p-4 rounded-2xl border border-[var(--dc-code-panel-line)] bg-[var(--dc-code-panel)] space-y-1">
+            <span className="text-[var(--dc-code-accent)] font-bold block">1. Ingress Controller (Nginx / Envoy)</span>
             <div className="text-[10px] text-slate-300">
-              Matches Host: <code className="text-sky-300">{selectedRule.host}</code><br/>
-              Matches Path: <code className="text-sky-300">{selectedRule.path}</code>
+              Matches Host: <code className="text-[var(--dc-code-accent)]">{selectedRule.host}</code><br/>
+              Matches Path: <code className="text-[var(--dc-code-accent)]">{selectedRule.path}</code>
             </div>
           </div>
 
           {/* Step 2: Cluster Service */}
-          <div className="p-4 rounded-2xl border border-purple-500/40 bg-purple-500/10 space-y-1">
-            <span className="text-purple-400 font-bold block">2. ClusterIP Service</span>
+          <div className="p-4 rounded-2xl border border-[var(--dc-code-panel-line)] bg-[var(--dc-code-panel)] space-y-1">
+            <span className="text-[var(--dc-code-lime)] font-bold block">2. ClusterIP Service</span>
             <div className="text-[10px] text-slate-300">
               {selectedRule.targetService}<br/>
               <span className="text-slate-400">Virtual internal IP routing</span>

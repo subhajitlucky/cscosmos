@@ -60,6 +60,16 @@ const ROUTES = [
   { name: 'supplychain-problems', path: '/security/supplychain/problems' },
   { name: 'supplychain-problem', path: '/security/supplychain/problems/p-06-pae-bug' },
   { name: 'supplychain-cheatsheet', path: '/security/supplychain/cheatsheet' },
+  { name: 'dockercosmos-home', path: '/devops/dockercosmos' },
+  { name: 'dockercosmos-learn', path: '/devops/dockercosmos/learn' },
+  { name: 'dockercosmos-concepts', path: '/devops/dockercosmos/concepts' },
+  { name: 'dockercosmos-concept', path: '/devops/dockercosmos/concepts/container-security-hardening' },
+  { name: 'dockercosmos-labs', path: '/devops/dockercosmos/labs' },
+  { name: 'dockercosmos-build-cache-lab', path: '/devops/dockercosmos/build-cache-lab' },
+  { name: 'dockercosmos-problems', path: '/devops/dockercosmos/problems' },
+  { name: 'dockercosmos-problem', path: '/devops/dockercosmos/problems/dp-02-exit-137' },
+  { name: 'dockercosmos-flashcards', path: '/devops/dockercosmos/flashcards' },
+  { name: 'dockercosmos-cheatsheet', path: '/devops/dockercosmos/cheatsheet' },
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {

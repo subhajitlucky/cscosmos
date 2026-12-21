@@ -1,21 +1,24 @@
 'use client';
 
 import React from 'react';
+import { LabFrame } from '../components/LabFrame';
 import { OverlayFsLayersVisualizer } from '../components/OverlayFsLayersVisualizer';
 
 export default function OverlayFsLab() {
   return (
-    <div className="space-y-8 pb-20 max-w-7xl mx-auto px-4 sm:px-6 pt-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-          OverlayFS Layered Storage Driver Lab
-        </h1>
-        <p className="text-muted-foreground text-sm sm:text-base">
-          Interactive simulation of lowerdir image layers, upperdir container layers, and Copy-on-Write (CoW).
-        </p>
-      </div>
-
+    <LabFrame
+      labId="overlayfs"
+      title="OverlayFS Layer & Copy-on-Write Lab"
+      summary="See read-only image layers (lowerdir), the writable container layer (upperdir), and Copy-on-Write in action."
+      objective="Trigger a write to an immutable image file and trace how the kernel copies the whole file up to upperdir while leaving lowerdir untouched."
+      steps={[
+        'Read the three read-only image layers and the empty container upperdir.',
+        'Trigger “Simulate Editing /app/app.js” to fire Copy-on-Write.',
+        'Point out where the modified file lives and reset the container layer.',
+      ]}
+      conceptId="overlayfs-union-layers"
+    >
       <OverlayFsLayersVisualizer />
-    </div>
+    </LabFrame>
   );
 }
