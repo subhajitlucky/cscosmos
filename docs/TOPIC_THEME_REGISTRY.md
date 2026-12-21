@@ -1,7 +1,7 @@
 # CSCosmos — Live Topic Theme Registry
 
-Status: **Active — implemented baseline 2026-12-18**  
-Scope: **Full Stack domain — all 19 live topics** (4 guided + 15 legacy engines)  
+Status: **Active — Full Stack baseline 2026-12-18; first Security identity 2026-12-21**
+Scope: **all 19 Full Stack live topics + Supply Chain Security (`/security/supplychain`)**
 Rule: **Every live topic keeps its own visual identity and subject-native interactions.** Shared learning mechanics and accessibility standards are allowed; shared palettes, layout archetypes, and signature motifs are not.
 
 This file is the source of truth before any topic redesign. If a topic is not listed here, add its theme row and check it against all existing rows before changing UI.
@@ -56,6 +56,16 @@ All 15 were audited individually on 2026-12-18 (see `docs/audits/2026-12-18-full
 | `/fullstack/golangviz` | **Gopher Harbor / goroutine ferry** | Harbor paper `#f5efe2` / deep navy `#071a26`, Go blue `#00add8`/`#006c8f`, seafoam `#0b5f59`, harbor grid | Space Grotesk + Fira Code + Inter | Scoped Harbor tokens; home CTAs; 70-concept `/path` 16-level roadmap, labs, playground, cheatsheet, flashcards, pitfalls; new `/problems` 12 Harbor Drills (channel ownership, scheduler spins, leaks, map races, slice aliasing) with local progress | Not Next.js emerald cockpit or Node jade reactor; maritime/blueprint light feel |
 | `/fullstack/rustviz` | **Oxide Schematic / ownership forge** | Iron graphite `#0d1117`, rust amber `#f15a24`/`#a63a0c`/`#fb923c`, pale steel, cyan/emerald lab accents | Plus Jakarta Sans + Fira Code | Oxide schematic grid; new `/learn` 4-stage pathway through all 100 concepts with local blueprint log + lab/practice links; fixed 5 broken lab lesson links; 100 concepts, 6 labs, 100 problems + detail, 100 interview + detail, pitfalls, flashcards, cheatsheet | Not Svelte’s vermilion/mint forge; Rust is schematic line-art with amber/cyan on iron |
 | `/fullstack/fastapicosmos` | **ASGI Transit / dependency line** | Petrol `#072a2e` / warm white `#fffdf8`, teal `#10b981`/`#34d399`, violet, rose, sky; transit line map | Bricolage Grotesque + DM Mono + Inter | Scoped transit tokens; home ASGI pipeline; 10-topic concept map + detail pages, DI Graph Lab, AsyncIO Lab; new `/problems` 12 ASGI Transit dispatcher drills with progress and reroute playbooks; new `/cheatsheet` searchable copy-ready recipes | Not purple/cyan browser observatory or Next.js emerald cockpit; petrol + teal + transit map is unique |
+
+---
+
+## Security — implemented identity (2026-12-21)
+
+| Topic | Theme name | Implemented palette / material | Typography | Signature UI/UX and current surfaces | Must not look like |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/security/supplychain` (cross-listed at `/devops/supplychain`) | **Provenance Seal / custody docket** | Aubergine ink `#160f1d` / pale lilac paper `#f6f2f7`; wax-seal ochre `#f2b75b` (text-safe `#7a4504` light), evidence mint `#86e3bf` (text-safe `#0f5f47` light), broken-seal crimson `#ff9b99` (text-safe `#9f1239` light); stamped docket rules and seal-chain rail | Syne display + Plus Jakarta Sans body + Fira Code mono | Continuous seal-chain strip from source → dependencies → build → signature → deploy; custom wax-seal marks and “SEALED / BROKEN SEAL” stamps; `/learn` 4-phase custody path with local review log and phase gates; `/concepts` searchable evidence catalog + 12 concept dossiers with bespoke interactive widgets; `/lab` Provenance Forge (pipeline toggles, SLSA level, tamper test, verification bundle); `/problems` + `/problems/[id]` incident docket with shared local progress; `/cheatsheet` copy-ready verification recipes | Not a terminal window, not a blueprint drafting sheet, not a warm cream editorial page, not a transit map, not a constellation/orbit field, not a ledger archive, not a harbour grid, not a bento tile wall |
+
+**Do not reuse:** aubergine + ochre + mint "wax seal" palette, seal-chain rail with stamped custody marks, or docket-style provenance cards on any other topic.
 
 ---
 

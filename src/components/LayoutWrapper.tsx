@@ -53,6 +53,7 @@ const SELF_CONTAINED_SUBSITE_ROUTES = new Set([
   '/solidityviz',
   '/sqlcosmos',
   '/stringalgoviz',
+  '/supplychain',
   '/sveltecosmos',
   '/synccosmos',
   '/systemdesignviz',

@@ -123,6 +123,17 @@ const fullstackLegacyRedirects = [
 
 canonicalRedirects.push(...fullstackLegacyRedirects);
 
+// Supply Chain Security (2026-12-21): shortened the long catalog name and
+// slug to "Supply Chain Security" / "supplychain". Keep every old link working.
+canonicalRedirects.push(
+  ...[
+    { source: '/security/software-supply-chain-security-sbom-sigstore-slsa', destination: '/security/supplychain' },
+    { source: '/security/software-supply-chain-security-sbom-sigstore-slsa/:path*', destination: '/security/supplychain/:path*' },
+    { source: '/devops/software-supply-chain-security-sbom-sigstore-slsa', destination: '/security/supplychain' },
+    { source: '/devops/software-supply-chain-security-sbom-sigstore-slsa/:path*', destination: '/security/supplychain/:path*' },
+  ].map((redirect) => ({ ...redirect, permanent: true })),
+);
+
 const seenEnginePaths = new Set<string>();
 
 for (const route of engineRoutes) {

@@ -175,6 +175,13 @@ const TOPIC_OVERRIDES: Record<string, Partial<TopicMeta>> = {
     prerequisites: ['websecurity'],
     related: ['websecurity', 'apiviz', 'zero-trust-architecture-and-iam'],
   },
+  supplychain: {
+    difficulty: 'advanced',
+    estimatedMinutes: 65,
+    tags: ['supply-chain', 'sbom', 'sigstore', 'slsa', 'provenance', 'ci-cd'],
+    prerequisites: ['websecurity'],
+    related: ['websecurity', 'dockercosmos', 'systemdesignviz', 'authviz'],
+  },
   rustviz: {
     difficulty: 'advanced',
     estimatedMinutes: 70,

@@ -170,7 +170,7 @@ export const topics: Topic[] = [
     createTopic("Reverse Engineering & Assembly (Low-Level Code)", "security", { slug: 'reverse-engineering-and-assembly-low-level-code', crossListedDomains: ['advanced'] }),
     createTopic("Hardware Security & Side-Channel Attacks (Spectre, Meltdown)", "security", { slug: 'hardware-security-and-side-channel-attacks-spectre-meltdown', crossListedDomains: ['advanced'] }),
     createTopic("Zero Trust Architecture & IAM", "security", { slug: 'zero-trust-architecture-and-iam' }),
-    createTopic("Software Supply Chain Security (SBOM, Sigstore, SLSA)", "security", { crossListedDomains: ['devops'] }),
+    createTopic("Supply Chain Security", "security", { status: 'active', slug: 'supplychain', crossListedDomains: ['devops'] }),
     createTopic("Security Engineering (Threat Models)", "security", { slug: 'security-engineering-threat-models', crossListedDomains: ['advanced'] }),
 
     // Artificial Intelligence

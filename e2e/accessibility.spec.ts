@@ -52,6 +52,14 @@ const ROUTES = [
   { name: 'golangviz-problems', path: '/fullstack/golangviz/problems' },
   { name: 'rustviz-learn', path: '/fullstack/rustviz/learn' },
   { name: 'fastapicosmos-problems', path: '/fullstack/fastapicosmos/problems' },
+  { name: 'supplychain-home', path: '/security/supplychain' },
+  { name: 'supplychain-learn', path: '/security/supplychain/learn' },
+  { name: 'supplychain-concepts', path: '/security/supplychain/concepts' },
+  { name: 'supplychain-concept', path: '/security/supplychain/concepts/sigstore-keyless' },
+  { name: 'supplychain-lab', path: '/security/supplychain/lab' },
+  { name: 'supplychain-problems', path: '/security/supplychain/problems' },
+  { name: 'supplychain-problem', path: '/security/supplychain/problems/p-06-pae-bug' },
+  { name: 'supplychain-cheatsheet', path: '/security/supplychain/cheatsheet' },
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {
