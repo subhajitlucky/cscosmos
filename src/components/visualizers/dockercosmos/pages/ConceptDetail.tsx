@@ -3,10 +3,12 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Circle,
   CircleCheck,
   ClipboardCheck,
@@ -15,8 +17,11 @@ import {
   FlaskConical,
   ShieldCheck,
   Sparkles,
+  Target,
+  Wrench,
 } from 'lucide-react';
 import {
+  DOCKER_PHASE_TOPICS,
   DOCKER_TOPICS,
   getDockerPhase,
   getDockerTopic,
@@ -24,335 +29,273 @@ import {
 import { DockerWidget } from '../components/ConceptWidgets';
 import { usePracticeProgress } from '../../shared/usePracticeProgress';
 
+const BASE = '/devops/dockercosmos';
 const STORAGE_KEY = 'dockercosmos_learn_progress';
 
 export default function ConceptDetail({ topicId }: { topicId: string }) {
   const topic = getDockerTopic(topicId);
   const { solved, toggleSolved, markSolved } = usePracticeProgress(STORAGE_KEY);
   const [copied, setCopied] = useState(false);
-  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [checkVerdict, setCheckVerdict] = useState<'correct' | 'wrong' | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [verdict, setVerdict] = useState<'correct' | 'wrong' | null>(null);
 
   useEffect(() => {
     setCopied(false);
-    setSelectedAnswer(null);
-    setCheckVerdict(null);
+    setSelected(null);
+    setVerdict(null);
   }, [topicId]);
 
   if (!topic) {
     return (
-      <div className="dc-container dc-container-narrow">
-        <div className="dc-empty">
-          <h1 className="dc-h2">Dossier not found</h1>
-          <p>That concept is not in the Docker &amp; Containers curriculum.</p>
-          <Link href="/dockercosmos/concepts" className="dc-btn dc-btn-primary">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to dossiers
+      <div className="dd-container dd-page">
+        <div className="dd-empty">
+          <h1 className="dd-h2">Plate not found</h1>
+          <p>That plate is not in the Docker &amp; Containers manual.</p>
+          <Link href={`${BASE}/concepts`} className="dd-btn dd-btn-blue">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Drawing register
           </Link>
         </div>
       </div>
     );
   }
 
-  const activeTopic = topic;
-  const phase = getDockerPhase(activeTopic.phase);
-  const currentIndex = DOCKER_TOPICS.findIndex((item) => item.id === activeTopic.id);
-  const previous = currentIndex > 0 ? DOCKER_TOPICS[currentIndex - 1] : null;
-  const next =
-    currentIndex < DOCKER_TOPICS.length - 1 ? DOCKER_TOPICS[currentIndex + 1] : null;
-  const reviewed = Boolean(solved[activeTopic.id]);
-  const relatedTopics = activeTopic.related
-    .map((id) => getDockerTopic(id))
-    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const active = topic;
+  const phase = getDockerPhase(active.phase);
+  const chapterPlates = DOCKER_PHASE_TOPICS.find((item) => item.phase.id === phase.id)?.topics ?? [];
+  const index = DOCKER_TOPICS.findIndex((item) => item.id === active.id);
+  const previous = index > 0 ? DOCKER_TOPICS[index - 1] : null;
+  const next = index < DOCKER_TOPICS.length - 1 ? DOCKER_TOPICS[index + 1] : null;
+  const reviewed = Boolean(solved[active.id]);
+  const related = active.related.map((id) => getDockerTopic(id)).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   async function copyArtifact() {
     try {
-      await navigator.clipboard.writeText(activeTopic.artifact.code);
+      await navigator.clipboard.writeText(active.artifact.code);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard may be unavailable; snippet stays selectable.
+      // Clipboard unavailable; snippet stays selectable.
     }
   }
 
   function checkAnswer() {
-    if (selectedAnswer === null) return;
-    const correct = selectedAnswer === activeTopic.check.correctIndex;
-    setCheckVerdict(correct ? 'correct' : 'wrong');
-    if (correct) markSolved(activeTopic.id);
+    if (selected === null) return;
+    const correct = selected === active.check.correctIndex;
+    setVerdict(correct ? 'correct' : 'wrong');
+    if (correct) markSolved(active.id);
   }
 
   return (
-    <div className="dc-container dc-stack" style={{ gap: '1.15rem' }}>
-      <div className="dc-between">
-        <Link href="/dockercosmos/concepts" className="dc-back-link">
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          All {DOCKER_TOPICS.length} dossiers
+    <div className="dd-container dd-page dd-plate-page">
+      <div className="dd-topline">
+        <Link href={`${BASE}/concepts`} className="dd-back-link">
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Drawing register
         </Link>
-        <div className="dc-row">
-          <Link href={`/dockercosmos/learn#phase-${phase.id}`} className="dc-badge dc-badge-primary" style={{ textDecoration: 'none' }}>
-            {phase.number} · {phase.name}
-          </Link>
-          <span className="dc-badge">
-            {String(activeTopic.number).padStart(2, '0')} / {DOCKER_TOPICS.length}
-          </span>
-        </div>
+        <span className="dd-topline-label">Chapter {phase.number} · {phase.name}</span>
+        <span className="dd-topline-label">Plate {String(active.number).padStart(2, '0')} / {DOCKER_TOPICS.length}</span>
       </div>
 
-      <div className="dc-detail-grid">
-        <div className="dc-stack" style={{ gap: '0.95rem' }}>
-          <header className="dc-detail-header">
-            <div className="dc-detail-meta">
-              <span className="dc-badge dc-badge-primary">{activeTopic.kicker}</span>
-              <span className="dc-badge">{activeTopic.difficulty}</span>
-              <span className="dc-badge">{activeTopic.minutes} min</span>
-              {reviewed && (
-                <span className="dc-badge dc-badge-teal">
-                  <CircleCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  Reviewed locally
-                </span>
-              )}
-            </div>
-            <h1 className="dc-h1" style={{ fontSize: 'clamp(1.9rem, 4.4vw, 3rem)' }}>
-              {activeTopic.title}
-            </h1>
-            <p className="dc-lede">{activeTopic.summary}</p>
-          </header>
+      <header className="dd-plate-head">
+        <div className="dd-plate-head-copy">
+          <div className="dd-plate-head-meta">
+            <span className="dd-fig-tag">FIG. {String(active.number).padStart(2, '0')}</span>
+            <span>{active.kicker}</span>
+            <span>{active.category}</span>
+            <span>{active.difficulty} · {active.minutes} min</span>
+            {reviewed && <span className="dd-status-ok"><CircleCheck className="h-3 w-3" aria-hidden="true" /> Reviewed locally</span>}
+          </div>
+          <h1 className="dd-h1 dd-h1-plate">{active.title}</h1>
+          <p className="dd-lede">{active.summary}</p>
+        </div>
+        <div className="dd-plate-head-actions">
+          <button
+            type="button"
+            className={`dd-btn ${reviewed ? 'dd-btn-teal' : 'dd-btn-blue'}`}
+            onClick={() => toggleSolved(active.id)}
+            aria-pressed={reviewed}
+          >
+            {reviewed ? <CircleCheck className="h-4 w-4" aria-hidden="true" /> : <ClipboardCheck className="h-4 w-4" aria-hidden="true" />}
+            {reviewed ? 'Reviewed · click to undo' : 'Mark plate reviewed'}
+          </button>
+          <Link href={`${BASE}/labs`} className="dd-btn dd-btn-outline">
+            <FlaskConical className="h-4 w-4" aria-hidden="true" /> Test bays
+          </Link>
+        </div>
+      </header>
 
-          <section className="dc-callout dc-callout-primary" aria-label="Mental model">
-            <div className="dc-callout-title">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              Mental model
+      <div className="dd-plate-layout">
+        <aside className="dd-plate-rail">
+          <div className="dd-plate-rail-sticky">
+            <span className="dd-micro">Chapter {phase.number} · {phase.name}</span>
+            <ol className="dd-plate-rail-list">
+              {chapterPlates.map((plate) => {
+                const current = plate.id === active.id;
+                const done = Boolean(solved[plate.id]);
+                return (
+                  <li key={plate.id}>
+                    <Link href={`${BASE}/concepts/${plate.id}`} className={current ? 'is-current' : ''} aria-current={current ? 'page' : undefined}>
+                      <span>{String(plate.number).padStart(2, '0')}</span>
+                      <strong>{plate.title}</strong>
+                      {done && <Check className="h-3 w-3" aria-hidden="true" />}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="dd-rail-rule" />
+            <span className="dd-micro">Related plates</span>
+            <div className="dd-rail-related">
+              {related.map((item) => (
+                <Link key={item.id} href={`${BASE}/concepts/${item.id}`}>
+                  {String(item.number).padStart(2, '0')} · {item.title}
+                </Link>
+              ))}
             </div>
-            <p>{activeTopic.mentalModel}</p>
+            <div className="dd-rail-rule" />
+            <div className="dd-rail-links">
+              <Link href={`${BASE}/learn#chapter-${phase.id}`}>Manual chapter</Link>
+              <Link href={`${BASE}/problems`}>Breakdown tickets</Link>
+              <Link href={`${BASE}/cheatsheet`}>Ops recipes</Link>
+            </div>
+          </div>
+        </aside>
+
+        <article className="dd-sheet">
+          <section className="dd-sheet-callout">
+            <span className="dd-callout-label"><Sparkles className="h-4 w-4" aria-hidden="true" /> Working model</span>
+            <p>{active.mentalModel}</p>
           </section>
 
-          <section className="dc-card dc-card-flat dc-stack" style={{ gap: '0.6rem' }}>
-            <h2 className="dc-h2" style={{ fontSize: '1.28rem' }}>What it means</h2>
-            <p className="dc-prose">{activeTopic.definition}</p>
-            <p className="dc-prose">{activeTopic.whyItMatters}</p>
+          <section className="dd-sheet-section">
+            <header><span>01</span><h2>Specification</h2></header>
+            <p className="dd-prose">{active.definition}</p>
+            <div className="dd-sheet-note">
+              <span className="dd-micro">Why it matters on the floor</span>
+              <p>{active.whyItMatters}</p>
+            </div>
           </section>
 
-          <section className="dc-card dc-card-flat dc-stack" style={{ gap: '0.55rem' }}>
-            <h2 className="dc-h2" style={{ fontSize: '1.28rem' }}>Container checks</h2>
-            <ul className="dc-stack" style={{ gap: '0.5rem', listStyle: 'none', margin: 0, padding: 0 }}>
-              {activeTopic.controls.map((control) => (
-                <li key={control} className="dc-row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-                  <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--dc-teal)' }} aria-hidden="true" />
-                  <span className="dc-small" style={{ color: 'var(--dc-ink-soft)' }}>{control}</span>
+          <section className="dd-sheet-section">
+            <header><span>02</span><h2>Sequence of operations</h2></header>
+            <ol className="dd-sequence">
+              {active.steps.map((step, stepIndex) => (
+                <li key={step.title}>
+                  <span className="dd-sequence-no">{String(stepIndex + 1).padStart(2, '0')}</span>
+                  <div>
+                    <strong>{step.title}</strong>
+                    <p>{step.detail}</p>
+                  </div>
                 </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="dd-sheet-section dd-sheet-bench">
+            <header><span>03</span><h2>Bench model</h2></header>
+            <DockerWidget widget={active.widget} />
+          </section>
+
+          <section className="dd-sheet-section">
+            <header><span>04</span><h2>Artifact</h2></header>
+            <div className="dd-code">
+              <div className="dd-code-top">
+                <span><Code2 className="h-3.5 w-3.5" aria-hidden="true" /> {active.artifact.label} · {active.artifact.language}</span>
+                <button type="button" onClick={copyArtifact} aria-label={`Copy artifact: ${active.artifact.label}`}>
+                  {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+              <pre tabIndex={0} aria-label={`${active.title} artifact example`}><code>{active.artifact.code}</code></pre>
+            </div>
+          </section>
+
+          <section className="dd-sheet-section">
+            <header><span>05</span><h2>Fault &amp; correction</h2></header>
+            <div className="dd-fault-table">
+              <div className="dd-fault-cell is-fault">
+                <span className="dd-callout-label"><AlertTriangle className="h-4 w-4" aria-hidden="true" /> Common failure</span>
+                <p>{active.pitfall.mistake}</p>
+              </div>
+              <div className="dd-fault-cell is-fix">
+                <span className="dd-callout-label"><Wrench className="h-4 w-4" aria-hidden="true" /> Correction</span>
+                <p>{active.pitfall.fix}</p>
+              </div>
+            </div>
+            <ul className="dd-inspection-list">
+              {active.controls.map((control) => (
+                <li key={control}><ShieldCheck className="h-4 w-4" aria-hidden="true" /><span>{control}</span></li>
               ))}
             </ul>
           </section>
 
-          <section className="dc-stack" style={{ gap: '0.55rem' }}>
-            <h2 className="dc-h2" style={{ fontSize: '1.28rem' }}>How it works under the hood</h2>
-            {activeTopic.steps.map((step, index) => (
-              <div key={step.title} className={`dc-layer-card${index % 2 === 0 ? '' : ' layer-teal'}`}>
-                <div className="dc-row" style={{ alignItems: 'baseline' }}>
-                  <span className="dc-phase-num">0{index + 1}</span>
-                  <h3 className="dc-h3">{step.title}</h3>
-                </div>
-                <p className="dc-small dc-muted" style={{ margin: '0.3rem 0 0' }}>{step.detail}</p>
-              </div>
-            ))}
-          </section>
-
-          <DockerWidget widget={activeTopic.widget} />
-
-          <section className="dc-code">
-            <div className="dc-code-head">
-              <span className="dc-row" style={{ gap: '0.35rem' }}>
-                <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-                {activeTopic.artifact.label} · {activeTopic.artifact.language}
-              </span>
-              <button
-                type="button"
-                className="dc-code-copy"
-                onClick={copyArtifact}
-                aria-label={`Copy artifact snippet: ${activeTopic.artifact.label}`}
-              >
-                {copied ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
-                {copied ? 'Copied' : 'Copy'}
-              </button>
-            </div>
-            <pre tabIndex={0} aria-label={`${activeTopic.title} artifact example`}>
-              <code>{activeTopic.artifact.code}</code>
-            </pre>
-          </section>
-
-          <div className="dc-grid-2">
-            <section className="dc-callout dc-callout-alert">
-              <div className="dc-callout-title">Common failure</div>
-              <p>{activeTopic.pitfall.mistake}</p>
-            </section>
-            <section className="dc-callout dc-callout-teal">
-              <div className="dc-callout-title">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                Better control
-              </div>
-              <p>{activeTopic.pitfall.fix}</p>
-            </section>
-          </div>
-
-          <section className="dc-card dc-card-flat dc-stack" style={{ gap: '0.6rem' }}>
-            <div className="dc-between">
-              <h2 className="dc-h2" style={{ fontSize: '1.22rem' }}>Quick check</h2>
-              <span className="dc-badge">No account needed</span>
-            </div>
-            <p className="dc-small" style={{ margin: 0, color: 'var(--dc-ink)', fontWeight: 700 }}>
-              {activeTopic.check.question}
-            </p>
-            <fieldset className="dc-option-list">
-              <legend className="dc-visually-hidden">Choose an answer</legend>
-              {activeTopic.check.options.map((option, index) => {
-                const isSelected = selectedAnswer === index;
-                const showCorrect = checkVerdict !== null && isSelected && index === activeTopic.check.correctIndex;
-                const showWrong = checkVerdict === 'wrong' && isSelected;
-                const revealCorrect = checkVerdict === 'wrong' && index === activeTopic.check.correctIndex;
+          <section className="dd-sheet-section dd-acceptance">
+            <header>
+              <span>06</span>
+              <h2>Acceptance test</h2>
+              <span className="dd-micro"><Target className="h-3 w-3" /> No account needed</span>
+            </header>
+            <p className="dd-acceptance-question">{active.check.question}</p>
+            <fieldset className="dd-options">
+              <legend className="dd-visually-hidden">Choose the best answer</legend>
+              {active.check.options.map((option, optionIndex) => {
+                const isSelected = selected === optionIndex;
+                const correct = (verdict === 'correct' && isSelected) || (verdict === 'wrong' && optionIndex === active.check.correctIndex);
+                const wrong = verdict === 'wrong' && isSelected;
                 return (
-                  <label
-                    key={option}
-                    className={`dc-option${showCorrect || revealCorrect ? ' is-correct' : ''}${showWrong ? ' is-wrong' : ''}`}
-                  >
+                  <label key={option} className={`dd-option${correct ? ' is-correct' : ''}${wrong ? ' is-wrong' : ''}`}>
                     <input
                       type="radio"
-                      name={`concept-check-${activeTopic.id}`}
+                      name={`dd-check-${active.id}`}
                       checked={isSelected}
-                      onChange={() => {
-                        setSelectedAnswer(index);
-                        setCheckVerdict(null);
-                      }}
+                      onChange={() => { setSelected(optionIndex); setVerdict(null); }}
                     />
+                    <span className="dd-option-key">{String.fromCharCode(65 + optionIndex)}</span>
                     <span>{option}</span>
                   </label>
                 );
               })}
             </fieldset>
-            <div className="dc-row">
-              <button
-                type="button"
-                className="dc-btn dc-btn-primary dc-btn-sm"
-                onClick={checkAnswer}
-                disabled={selectedAnswer === null}
-              >
-                Check answer
+            <div className="dd-acceptance-actions">
+              <button type="button" className="dd-btn dd-btn-orange" onClick={checkAnswer} disabled={selected === null}>
+                Run acceptance check
               </button>
-              {checkVerdict === 'wrong' && (
-                <button
-                  type="button"
-                  className="dc-btn dc-btn-ghost dc-btn-sm"
-                  onClick={() => {
-                    setSelectedAnswer(null);
-                    setCheckVerdict(null);
-                  }}
-                >
+              {verdict !== null && (
+                <button type="button" className="dd-btn dd-btn-ghost" onClick={() => { setSelected(null); setVerdict(null); }}>
                   Try again
                 </button>
               )}
             </div>
-            {checkVerdict && (
-              <div
-                className={`dc-feedback${checkVerdict === 'correct' ? ' is-correct' : ' is-wrong'}`}
-                role="status"
-                aria-live="polite"
-              >
-                {checkVerdict === 'correct' ? (
-                  <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                ) : (
-                  <Circle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                )}
+            {verdict && (
+              <div className={`dd-feedback${verdict === 'correct' ? ' is-correct' : ' is-wrong'}`} role="status" aria-live="polite">
+                {verdict === 'correct' ? <CircleCheck className="h-4 w-4 shrink-0" aria-hidden="true" /> : <Circle className="h-4 w-4 shrink-0" aria-hidden="true" />}
                 <div>
-                  <strong>{checkVerdict === 'correct' ? 'Correct — evidence aligns' : 'Not quite — check the highlighted answer'}</strong>
-                  <p>{activeTopic.check.explanation}</p>
+                  <strong>{verdict === 'correct' ? 'Accepted — evidence matches' : 'Rejected — revisit the highlighted line'}</strong>
+                  <p>{active.check.explanation}</p>
                 </div>
               </div>
             )}
           </section>
 
-          <div className="dc-prev-next">
+          <nav className="dd-plate-nav" aria-label="Plate navigation">
             {previous ? (
-              <Link href={`/dockercosmos/concepts/${previous.id}`} className="dc-btn dc-btn-sm">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                {String(previous.number).padStart(2, '0')} · {previous.title}
+              <Link href={`${BASE}/concepts/${previous.id}`} className="dd-plate-nav-card">
+                <span><ChevronLeft className="h-3.5 w-3.5" /> Previous plate</span>
+                <strong>{String(previous.number).padStart(2, '0')} · {previous.title}</strong>
               </Link>
-            ) : (
-              <span />
-            )}
+            ) : <span />}
             {next ? (
-              <Link href={`/dockercosmos/concepts/${next.id}`} className="dc-btn dc-btn-primary dc-btn-sm">
-                {String(next.number).padStart(2, '0')} · {next.title}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Link href={`${BASE}/concepts/${next.id}`} className="dd-plate-nav-card is-next">
+                <span>Next plate <ChevronRight className="h-3.5 w-3.5" /></span>
+                <strong>{String(next.number).padStart(2, '0')} · {next.title}</strong>
               </Link>
             ) : (
-              <Link href="/dockercosmos/problems" className="dc-btn dc-btn-primary dc-btn-sm">
-                Practice the incident docket
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Link href={`${BASE}/problems`} className="dd-plate-nav-card is-next">
+                <span>End of register <ChevronRight className="h-3.5 w-3.5" /></span>
+                <strong>Open breakdown tickets</strong>
               </Link>
             )}
-          </div>
-        </div>
-
-        <aside className="dc-detail-aside dc-stack" style={{ gap: '0.8rem' }}>
-          <section className="dc-card">
-            <div className="dc-between">
-              <p className="dc-mono-label">Dossier status</p>
-              <span className={reviewed ? 'dc-stamp' : 'dc-badge'}>{reviewed ? 'Reviewed' : 'Unmarked'}</span>
-            </div>
-            <p className="dc-small dc-muted" style={{ marginTop: '0.5rem' }}>
-              Log this dossier in the local engine path after reviewing the model, artifact, and
-              quick check.
-            </p>
-            <button
-              type="button"
-              className={reviewed ? 'dc-btn dc-btn-lime' : 'dc-btn dc-btn-primary'}
-              onClick={() => toggleSolved(activeTopic.id)}
-              aria-pressed={reviewed}
-              style={{ width: '100%', marginTop: '0.6rem' }}
-            >
-              {reviewed ? (
-                <>
-                  <CircleCheck className="h-4 w-4" aria-hidden="true" />
-                  Reviewed — click to undo
-                </>
-              ) : (
-                <>
-                  <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
-                  Mark dossier reviewed
-                </>
-              )}
-            </button>
-          </section>
-
-          <section className="dc-card dc-card-flat">
-            <p className="dc-mono-label">Related dossiers</p>
-            <div className="dc-stack" style={{ gap: '0.4rem', marginTop: '0.5rem' }}>
-              {relatedTopics.map((related) => (
-                <Link key={related.id} href={`/dockercosmos/concepts/${related.id}`} className="dc-link dc-small">
-                  {String(related.number).padStart(2, '0')} · {related.title}
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          <section className="dc-card dc-card-flat">
-            <p className="dc-mono-label">Keep going</p>
-            <div className="dc-stack" style={{ gap: '0.45rem', marginTop: '0.5rem' }}>
-              <Link href="/dockercosmos/learn" className="dc-btn dc-btn-sm">
-                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                Engine path
-              </Link>
-              <Link href="/dockercosmos/labs" className="dc-btn dc-btn-sm">
-                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-                Open labs
-              </Link>
-              <Link href="/dockercosmos/problems" className="dc-btn dc-btn-sm">
-                <CircleCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Incident docket
-              </Link>
-            </div>
-          </section>
-        </aside>
+          </nav>
+        </article>
       </div>
     </div>
   );

@@ -6,177 +6,111 @@ import {
   ArrowRight,
   BookMarked,
   Box,
-  CircleCheck,
-  Container,
+  Check,
   Cpu,
   FlaskConical,
   HardDrive,
   Layers,
-  Network,
   Terminal,
   Workflow,
 } from 'lucide-react';
 import { usePracticeProgress } from '../../shared/usePracticeProgress';
 
+const BASE = '/devops/dockercosmos';
 const STORAGE_KEY = 'dockercosmos_lab_progress';
 
-const DOCKER_LABS = [
-  {
-    labId: 'namespaces',
-    href: '/dockercosmos/namespaces-lab',
-    title: 'Linux Namespaces Isolation Lab',
-    copy: 'Inspect PID, NET, MNT, UTS, IPC, and USER namespace boundaries side-by-side with the host kernel view.',
-    icon: Box,
-    badge: 'Engine',
-  },
-  {
-    labId: 'overlayfs',
-    href: '/dockercosmos/overlayfs-lab',
-    title: 'OverlayFS Layer & Copy-on-Write Lab',
-    copy: 'Edit a file from a read-only image layer and watch it copy up into the container upperdir.',
-    icon: Layers,
-    badge: 'Layers',
-  },
-  {
-    labId: 'cgroups',
-    href: '/dockercosmos/cgroups-lab',
-    title: 'cgroups v2 & OOM Killer Lab',
-    copy: 'Push a container past memory.max, trigger the OOM killer, and simulate CFS CPU throttling.',
-    icon: Cpu,
-    badge: 'Limits',
-  },
-  {
-    labId: 'build-cache',
-    href: '/dockercosmos/build-cache-lab',
-    title: 'BuildKit Multi-Stage Cache Lab',
-    copy: 'Compare single-stage vs multi-stage images and see which Dockerfile layer gets busted by each edit.',
-    icon: HardDrive,
-    badge: 'Build',
-  },
-  {
-    labId: 'cli-sandbox',
-    href: '/dockercosmos/playground',
-    title: 'Docker CLI Sandbox',
-    copy: 'Simulate docker ps, inspect, logs, stats, network and volume commands without running a real daemon.',
-    icon: Terminal,
-    badge: 'CLI',
-  },
+const BAYS = [
+  { labId: 'namespaces', code: 'B.01', href: `${BASE}/namespaces-lab`, title: 'Namespaces Isolation Bay', copy: 'Compare host and container views across PID, NET, MNT, UTS, IPC, and USER namespaces.', icon: Box, spec: '6 namespace probes' },
+  { labId: 'overlayfs', code: 'B.02', href: `${BASE}/overlayfs-lab`, title: 'OverlayFS Copy-on-Write Bay', copy: 'Edit a lowerdir file and watch the kernel copy the whole file into upperdir.', icon: Layers, spec: '3 lower layers + upperdir' },
+  { labId: 'cgroups', code: 'B.03', href: `${BASE}/cgroups-lab`, title: 'cgroups v2 & OOM Bay', copy: 'Push past memory.max, trigger the kernel OOM killer, and simulate CFS throttling.', icon: Cpu, spec: '512MB ceiling · exit 137' },
+  { labId: 'build-cache', code: 'B.04', href: `${BASE}/build-cache-lab`, title: 'BuildKit Cache Bay', copy: 'Compare single-stage vs multi-stage images and see which layer each edit invalidates.', icon: HardDrive, spec: '1.2GB → 48MB' },
+  { labId: 'cli-sandbox', code: 'B.05', href: `${BASE}/playground`, title: 'Docker CLI Bench', copy: 'Run simulated daemon commands: ps, inspect, logs, stats, network, images, volume.', icon: Terminal, spec: 'No host daemon attached' },
+];
+
+const TOOLS = [
+  { href: `${BASE}/flashcards`, title: 'Cargo tag cards', copy: '12 keyboard-flip recall cards across runtime, storage, networking, signals, and Compose.', icon: BookMarked, code: 'T.01' },
+  { href: `${BASE}/cheatsheet`, title: 'Ops recipe wall', copy: '13 copy-ready Docker commands with field notes on limits, volumes, DNS, and cleanup.', icon: Terminal, code: 'T.02' },
+  { href: `${BASE}/k8s-lab`, title: 'Kubernetes bridge', copy: 'Pod lifecycle, Service, Ingress and CNI visualizers handed off to K8sCosmos.', icon: Workflow, code: 'T.03' },
 ];
 
 export default function Labs() {
   const { solved } = usePracticeProgress(STORAGE_KEY);
-  const completed = DOCKER_LABS.filter((lab) => Boolean(solved[lab.labId])).length;
+  const completed = BAYS.filter((bay) => Boolean(solved[bay.labId])).length;
 
   return (
-    <div className="dc-container dc-stack" style={{ gap: '1.3rem' }}>
-      <section className="dc-stack" style={{ gap: '0.6rem' }}>
-        <div className="dc-row">
-          <span className="dc-badge dc-badge-primary">
-            <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-            Container labs
-          </span>
-          <span className="dc-badge">{completed}/{DOCKER_LABS.length} labs completed locally</span>
+    <div className="dd-container dd-page">
+      <header className="dd-page-head">
+        <div>
+          <p className="dd-kicker">Test bay floor · 5 live benches</p>
+          <h1 className="dd-h1 dd-h1-sm">Break the engine on purpose.</h1>
+          <p className="dd-lede">
+            Each bay hands you a real kernel or runtime model to push until it reveals its rules:
+            namespace walls, copy-up, OOM kills, cache eviction, and the daemon API. Nothing runs on
+            your host.
+          </p>
         </div>
-        <h1 className="dc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 2.95rem)' }}>
-          Break the engine safely.
-        </h1>
-        <p className="dc-lede">
-          Each lab has an objective, a short sequence to try, and local completion tracking. The
-          visualizers are the raw models — push the controls until the kernel reveals its rules.
-        </p>
-      </section>
+        <div className="dd-bay-counter">
+          <span className="dd-micro">Bays signed off locally</span>
+          <strong>{completed}<small> / {BAYS.length}</small></strong>
+          <div className="dd-segment-bar" aria-hidden="true">
+            {BAYS.map((bay) => <span key={bay.labId} className={solved[bay.labId] ? 'is-on' : ''} />)}
+          </div>
+        </div>
+      </header>
 
-      <div className="dc-card-grid">
-        {DOCKER_LABS.map((lab) => {
-          const Icon = lab.icon;
-          const done = Boolean(solved[lab.labId]);
+      <section className="dd-bay-list" aria-label="Test bays">
+        {BAYS.map((bay) => {
+          const Icon = bay.icon;
+          const done = Boolean(solved[bay.labId]);
           return (
-            <Link key={lab.labId} href={lab.href} className="dc-concept-card">
-              <div className="dc-concept-card-top">
-                <span className="dc-badge dc-badge-primary">
-                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  {lab.badge}
-                </span>
-                {done ? (
-                  <span className="dc-badge dc-badge-teal">
-                    <CircleCheck className="h-3 w-3" aria-hidden="true" />
-                    Completed
-                  </span>
-                ) : (
-                  <span className="dc-badge">Lab</span>
-                )}
-              </div>
-              <h2>{lab.title}</h2>
-              <p>{lab.copy}</p>
-              <div className="dc-concept-foot">
-                <span>Objective · sequence · reset controls</span>
-                <span className="dc-row" style={{ gap: '0.25rem', color: 'var(--dc-primary)' }}>
-                  Open lab <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </div>
+            <Link key={bay.labId} href={bay.href} className={`dd-bay-row${done ? ' is-done' : ''}`}>
+              <span className="dd-bay-code">{bay.code}</span>
+              <span className="dd-bay-icon" aria-hidden="true"><Icon className="h-5 w-5" /></span>
+              <span className="dd-bay-copy">
+                <strong>{bay.title}</strong>
+                <p>{bay.copy}</p>
+              </span>
+              <span className="dd-bay-spec">{bay.spec}</span>
+              <span className={`dd-bay-status${done ? ' is-done' : ''}`}>
+                {done ? <><Check className="h-3.5 w-3.5" aria-hidden="true" /> Signed off</> : <><FlaskConical className="h-3.5 w-3.5" aria-hidden="true" /> Open bay</>}
+              </span>
+              <span className="dd-bay-arrow" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
             </Link>
           );
         })}
-      </div>
-
-      <section className="dc-section">
-        <div className="dc-section-head">
-          <div>
-            <p className="dc-kicker">Tools &amp; bridges</p>
-            <h2 className="dc-h2">Recall, recipes, and the Kubernetes handoff</h2>
-          </div>
-        </div>
-        <div className="dc-grid-3">
-          <Link href="/dockercosmos/flashcards" className="dc-card dc-phase-link">
-            <span className="dc-badge dc-badge-primary" style={{ alignSelf: 'flex-start' }}>
-              <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
-              Recall
-            </span>
-            <h3 className="dc-h3">Container interview flashcards</h3>
-            <p className="dc-small dc-muted" style={{ margin: 0 }}>
-              12 keyboard-friendly cards on namespaces, cgroups, runtime layers, DNS, hardening, signals, and Compose.
-            </p>
-            <span className="dc-link dc-small" style={{ marginTop: 'auto' }}>Open deck →</span>
-          </Link>
-
-          <Link href="/dockercosmos/cheatsheet" className="dc-card dc-phase-link">
-            <span className="dc-badge dc-badge-primary" style={{ alignSelf: 'flex-start' }}>
-              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-              Recipes
-            </span>
-            <h3 className="dc-h3">Docker production recipes</h3>
-            <p className="dc-small dc-muted" style={{ margin: 0 }}>
-              Copy-ready commands for limits, inspect, volumes, user-defined networks, hardening, and graceful stops.
-            </p>
-            <span className="dc-link dc-small" style={{ marginTop: 'auto' }}>Open command deck →</span>
-          </Link>
-
-          <Link href="/dockercosmos/k8s-lab" className="dc-card dc-phase-link">
-            <span className="dc-badge dc-badge-lime" style={{ alignSelf: 'flex-start' }}>
-              <Workflow className="h-3.5 w-3.5" aria-hidden="true" />
-              Bridge
-            </span>
-            <h3 className="dc-h3">Kubernetes networking bridge</h3>
-            <p className="dc-small dc-muted" style={{ margin: 0 }}>
-              Pod lifecycle, Service routing, Ingress, and CNI visualizers preserved as a bridge into the separate K8sCosmos topic.
-            </p>
-            <span className="dc-link dc-small" style={{ marginTop: 'auto' }}>Cross the bridge →</span>
-          </Link>
-        </div>
       </section>
 
-      <section className="dc-layer-card layer-teal dc-between">
+      <section className="dd-tool-row">
+        {TOOLS.map((tool) => {
+          const Icon = tool.icon;
+          return (
+            <Link key={tool.href} href={tool.href} className="dd-tool-block">
+              <div className="dd-tool-block-top">
+                <span className="dd-tool-code">{tool.code}</span>
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <h2>{tool.title}</h2>
+              <p>{tool.copy}</p>
+              <span className="dd-tool-open">Open <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
+            </Link>
+          );
+        })}
+      </section>
+
+      <section className="dd-next-panel">
         <div>
-          <p className="dc-mono-label">Kubernetes is its own topic</p>
-          <p className="dc-small dc-muted" style={{ margin: '0.3rem 0 0' }}>
-            Orchestration, scheduling, probes, and cluster architecture live in K8sCosmos. DockerCosmos stays focused on containers.
-          </p>
+          <p className="dd-kicker">Hard hat required</p>
+          <h2 className="dd-h2">Then read the maintenance tickets.</h2>
+          <p>Every lab failure maps to a real breakdown ticket with evidence and a repair.</p>
         </div>
-        <Link href="/devops/k8scosmos" className="dc-btn dc-btn-sm">
-          <Container className="h-3.5 w-3.5" aria-hidden="true" />
-          Open K8sCosmos
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
+        <div className="dd-actions">
+          <Link href={`${BASE}/problems`} className="dd-btn dd-btn-orange">
+            Open breakdown tickets <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link href={`${BASE}/concepts`} className="dd-btn dd-btn-outline">
+            Drawing register
+          </Link>
+        </div>
       </section>
     </div>
   );

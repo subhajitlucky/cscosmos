@@ -2,172 +2,150 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { ArrowRight, Check, Circle, CircleCheck, Filter, Search, X } from 'lucide-react';
 import {
-  ArrowRight,
-  BookOpen,
-  CircleCheck,
-  Search,
-  SlidersHorizontal,
-  X,
-} from 'lucide-react';
-import {
-  DOCKER_TOPICS,
   DOCKER_PHASES,
+  DOCKER_TOPICS,
+  type DockerDifficulty,
   type DockerPhaseId,
 } from '../data/topics';
 import { usePracticeProgress } from '../../shared/usePracticeProgress';
 
+const BASE = '/devops/dockercosmos';
 const STORAGE_KEY = 'dockercosmos_learn_progress';
+const LEVELS: ('all' | DockerDifficulty)[] = ['all', 'starter', 'intermediate', 'advanced'];
 
 export default function Concepts() {
-  const { solved } = usePracticeProgress(STORAGE_KEY);
+  const { solved, toggleSolved } = usePracticeProgress(STORAGE_KEY);
   const [query, setQuery] = useState('');
-  const [phaseFilter, setPhaseFilter] = useState<'all' | DockerPhaseId>('all');
+  const [phase, setPhase] = useState<'all' | DockerPhaseId>('all');
+  const [level, setLevel] = useState<'all' | DockerDifficulty>('all');
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return DOCKER_TOPICS.filter((topic) => {
-      const matchesPhase = phaseFilter === 'all' || topic.phase === phaseFilter;
-      const matchesQuery =
+      const inPhase = phase === 'all' || topic.phase === phase;
+      const inLevel = level === 'all' || topic.difficulty === level;
+      const inQuery =
         needle.length === 0 ||
-        [topic.title, topic.summary, topic.definition, topic.mentalModel, topic.category]
+        [topic.title, topic.summary, topic.category, topic.kicker, topic.phase]
           .join(' ')
           .toLowerCase()
           .includes(needle);
-      return matchesPhase && matchesQuery;
+      return inPhase && inLevel && inQuery;
     });
-  }, [phaseFilter, query]);
+  }, [level, phase, query]);
 
-  const doneCount = DOCKER_TOPICS.filter((topic) => Boolean(solved[topic.id])).length;
+  const reviewed = DOCKER_TOPICS.filter((topic) => Boolean(solved[topic.id])).length;
 
   return (
-    <div className="dc-container dc-stack" style={{ gap: '1.15rem' }}>
-      <section className="dc-stack" style={{ gap: '0.6rem' }}>
-        <div className="dc-row">
-          <span className="dc-badge dc-badge-primary">
-            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            Container yard catalog
-          </span>
-          <span className="dc-badge">{doneCount}/{DOCKER_TOPICS.length} reviewed locally</span>
+    <div className="dd-container dd-page">
+      <header className="dd-page-head dd-concepts-head">
+        <div>
+          <p className="dd-kicker">Drawing register · 12 exploded plates</p>
+          <h1 className="dd-h1 dd-h1-sm">The container parts index.</h1>
+          <p className="dd-lede">
+            Every plate is a numbered teardown: what the mechanism means, how the loop runs under the
+            hood, a real artifact, a live bench model, a failure signature, and an acceptance test.
+          </p>
         </div>
-        <h1 className="dc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 2.95rem)' }}>
-          Container dossiers
-        </h1>
-        <p className="dc-lede">
-          Twelve working dossiers from Linux isolation and cgroups to OverlayFS, BuildKit, Docker
-          networking, hardening, signals, Compose, and evidence-first debugging. Search by term or
-          filter by engine phase.
-        </p>
-      </section>
+        <div className="dd-register-stamp">
+          <span className="dd-micro">Register status</span>
+          <strong>{reviewed}<small> / {DOCKER_TOPICS.length} reviewed</small></strong>
+          <div className="dd-segment-bar" aria-hidden="true">
+            {DOCKER_TOPICS.map((topic) => <span key={topic.id} className={solved[topic.id] ? 'is-on' : ''} />)}
+          </div>
+        </div>
+      </header>
 
-      <section className="dc-card dc-card-flat">
-        <div className="dc-row" style={{ alignItems: 'flex-end' }}>
-          <div className="dc-search">
-            <Search className="h-4 w-4" aria-hidden="true" />
-            <label htmlFor="dockercosmos-concept-search" className="dc-visually-hidden">
-              Search container dossiers
-            </label>
-            <input
-              id="dockercosmos-concept-search"
-              type="search"
-              className="dc-input"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search OOM, OverlayFS, veth, DNS, PID 1, Compose…"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="dc-btn dc-btn-ghost dc-btn-sm"
-                style={{ position: 'absolute', right: '0.25rem', top: '50%', transform: 'translateY(-50%)' }}
-                aria-label="Clear concept search"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-          <div className="dc-filter-row" aria-label="Filter dossiers by phase">
-            <SlidersHorizontal className="h-4 w-4 dc-muted" aria-hidden="true" />
-            <button
-              type="button"
-              className="dc-pill"
-              aria-pressed={phaseFilter === 'all'}
-              onClick={() => setPhaseFilter('all')}
-            >
-              All ({DOCKER_TOPICS.length})
+      <section className="dd-register-filter" aria-label="Drawing register filters">
+        <div className="dd-search">
+          <Search className="h-4 w-4" aria-hidden="true" />
+          <label htmlFor="dd-concept-search" className="dd-visually-hidden">Search plates</label>
+          <input
+            id="dd-concept-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search OOM, OverlayFS, veth, PID 1, signal, volume…"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery('')} aria-label="Clear plate search">
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
-            {DOCKER_PHASES.map((phase) => (
-              <button
-                key={phase.id}
-                type="button"
-                className="dc-pill"
-                aria-pressed={phaseFilter === phase.id}
-                onClick={() => setPhaseFilter(phase.id)}
-              >
-                {phase.name} ({DOCKER_TOPICS.filter((topic) => topic.phase === phase.id).length})
-              </button>
-            ))}
-          </div>
+          )}
         </div>
-        <p className="dc-small dc-muted" style={{ margin: '0.6rem 0 0' }} role="status" aria-live="polite">
-          Showing {filtered.length} of {DOCKER_TOPICS.length} dossiers
-          {phaseFilter !== 'all'
-            ? ` in ${DOCKER_PHASES.find((phase) => phase.id === phaseFilter)?.name}`
-            : ''}
-          {query.trim() ? ` matching “${query.trim()}”` : ''}.
-        </p>
+        <div className="dd-filter-chips" role="group" aria-label="Filter by chapter">
+          <Filter className="h-3.5 w-3.5" aria-hidden="true" />
+          <button type="button" className={phase === 'all' ? 'is-active' : ''} aria-pressed={phase === 'all'} onClick={() => setPhase('all')}>All chapters</button>
+          {DOCKER_PHASES.map((item) => (
+            <button key={item.id} type="button" className={phase === item.id ? 'is-active' : ''} aria-pressed={phase === item.id} onClick={() => setPhase(item.id)}>
+              {item.number} · {item.name}
+            </button>
+          ))}
+        </div>
+        <div className="dd-filter-chips" role="group" aria-label="Filter by difficulty">
+          {LEVELS.map((item) => (
+            <button key={item} type="button" className={level === item ? 'is-active' : ''} aria-pressed={level === item} onClick={() => setLevel(item)}>
+              {item === 'all' ? 'All levels' : item}
+            </button>
+          ))}
+        </div>
+        <div className="dd-register-count" role="status" aria-live="polite">
+          <span>{filtered.length} / {DOCKER_TOPICS.length} plates drawn</span>
+          {(query || phase !== 'all' || level !== 'all') && (
+            <button type="button" className="dd-text-btn" onClick={() => { setQuery(''); setPhase('all'); setLevel('all'); }}>Clear filters</button>
+          )}
+        </div>
       </section>
 
       {filtered.length === 0 ? (
-        <div className="dc-empty">
-          No dossier matches those filters. Try “OOM”, “overlay”, “DNS”, or clear the search.
-          <div style={{ marginTop: '0.7rem' }}>
-            <button
-              type="button"
-              className="dc-btn dc-btn-sm"
-              onClick={() => {
-                setQuery('');
-                setPhaseFilter('all');
-              }}
-            >
-              Reset filters
-            </button>
-          </div>
+        <div className="dd-empty">
+          <h2>No plate matches those filters.</h2>
+          <p>Try a mechanism like “OOM”, “overlay”, “DNS” or clear the register filters.</p>
+          <button type="button" className="dd-btn dd-btn-outline" onClick={() => { setQuery(''); setPhase('all'); setLevel('all'); }}>Reset register</button>
         </div>
       ) : (
-        <div className="dc-card-grid">
+        <div className="dd-plate-grid">
           {filtered.map((topic) => {
             const done = Boolean(solved[topic.id]);
-            const phase = DOCKER_PHASES.find((item) => item.id === topic.phase);
+            const chapter = DOCKER_PHASES.find((item) => item.id === topic.phase);
             return (
-              <Link
-                key={topic.id}
-                href={`/dockercosmos/concepts/${topic.id}`}
-                className={`dc-concept-card${done ? ' is-done' : ''}`}
-              >
-                <div className="dc-concept-card-top">
-                  <span className="dc-concept-number">
-                    {String(topic.number).padStart(2, '0')} / {phase?.name ?? topic.phase}
-                  </span>
-                  {done ? (
-                    <span className="dc-badge dc-badge-teal">
-                      <CircleCheck className="h-3 w-3" aria-hidden="true" />
-                      Reviewed
-                    </span>
-                  ) : (
-                    <span className="dc-badge">{topic.difficulty}</span>
-                  )}
+              <article key={topic.id} className={`dd-plate-card${done ? ' is-done' : ''}`}>
+                <div className="dd-plate-card-band">
+                  <span className="dd-plate-fig">FIG. {String(topic.number).padStart(2, '0')}</span>
+                  <span>{chapter?.number} / {chapter?.name}</span>
+                  {done && <span className="dd-plate-reviewed"><CircleCheck className="h-3 w-3" aria-hidden="true" /> Reviewed</span>}
                 </div>
-                <h2>{topic.title}</h2>
-                <p>{topic.summary}</p>
-                <div className="dc-concept-foot">
-                  <span>{topic.minutes} min · {topic.kicker}</span>
-                  <span className="dc-row" style={{ gap: '0.25rem', color: 'var(--dc-primary)' }}>
-                    Open dossier <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
+                <div className="dd-plate-card-body">
+                  <div className="dd-plate-tags">
+                    <span>{topic.category}</span>
+                    <span>{topic.difficulty}</span>
+                    <span>{topic.minutes} min</span>
+                  </div>
+                  <h2><Link href={`${BASE}/concepts/${topic.id}`}>{topic.title}</Link></h2>
+                  <p>{topic.summary}</p>
+                  <div className="dd-plate-card-foot">
+                    <div className="dd-plate-taglist">
+                      {[topic.category, topic.phase, topic.difficulty].map((tag) => <code key={tag}>{tag}</code>)}
+                    </div>
+                    <div className="dd-plate-card-actions">
+                      <button
+                        type="button"
+                        className="dd-check-square"
+                        onClick={() => toggleSolved(topic.id)}
+                        aria-pressed={done}
+                        aria-label={`${done ? 'Mark plate unreviewed' : 'Mark plate reviewed'}: ${topic.title}`}
+                      >
+                        {done ? <Check className="h-4 w-4" aria-hidden="true" /> : <Circle className="h-4 w-4" aria-hidden="true" />}
+                      </button>
+                      <Link href={`${BASE}/concepts/${topic.id}`} className="dd-plate-open" aria-label={`Open plate: ${topic.title}`}>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-              </Link>
+              </article>
             );
           })}
         </div>

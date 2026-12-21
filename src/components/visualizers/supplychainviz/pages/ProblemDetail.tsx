@@ -5,224 +5,166 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
-  ClipboardCheck,
+  Check,
+  CircleCheck,
   RotateCcw,
-  ShieldCheck,
   XCircle,
 } from 'lucide-react';
 import { SUPPLY_PROBLEMS, getSupplyProblem } from '../data/problems';
 import { getSupplyConcept } from '../data/concepts';
 import { usePracticeProgress } from '../../shared/usePracticeProgress';
 
+const BASE = '/security/supplychain';
 const STORAGE_KEY = 'supplychain_practice_progress';
 
 export default function ProblemDetail({ problemId }: { problemId: string }) {
   const problem = getSupplyProblem(problemId);
   const { solved, markSolved, toggleSolved } = usePracticeProgress(STORAGE_KEY);
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
   const [verdict, setVerdict] = useState<'idle' | 'correct' | 'wrong'>('idle');
 
   useEffect(() => {
-    setSelectedOption(null);
+    setSelected(null);
     setVerdict('idle');
   }, [problemId]);
 
   if (!problem) {
     return (
-      <div className="sc-container sc-container-narrow">
-        <div className="sc-empty">
-          <h1 className="sc-h2">Incident not found</h1>
-          <p>That case is not in the incident docket.</p>
-          <Link href="/supplychain/problems" className="sc-btn sc-btn-primary">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to incident docket
-          </Link>
+      <div className="ev-container ev-page">
+        <div className="ev-empty">
+          <h1 className="ev-h2">Incident file not found</h1>
+          <p>That incident is not in the Supply Chain Security docket.</p>
+          <Link href={`${BASE}/problems`} className="ev-btn ev-btn-red"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Incident files</Link>
         </div>
       </div>
     );
   }
 
-  const index = SUPPLY_PROBLEMS.findIndex((item) => item.id === problem.id);
+  const active = problem;
+  const index = SUPPLY_PROBLEMS.findIndex((item) => item.id === active.id);
   const previous = index > 0 ? SUPPLY_PROBLEMS[index - 1] : null;
   const next = index < SUPPLY_PROBLEMS.length - 1 ? SUPPLY_PROBLEMS[index + 1] : null;
-  const activeProblem = problem;
-  const concept = getSupplyConcept(activeProblem.conceptId);
-  const done = Boolean(solved[activeProblem.id]);
+  const concept = getSupplyConcept(active.conceptId);
+  const closed = Boolean(solved[active.id]);
 
-  function checkAnswer() {
-    if (selectedOption === null) return;
-    if (selectedOption === activeProblem.answer) {
+  function submit() {
+    if (selected === null) return;
+    if (selected === active.answer) {
       setVerdict('correct');
-      markSolved(activeProblem.id);
+      markSolved(active.id);
     } else {
       setVerdict('wrong');
     }
   }
 
-  function resetAnswer() {
-    setSelectedOption(null);
-    setVerdict('idle');
-  }
-
   return (
-    <div className="sc-container sc-container-narrow sc-stack" style={{ gap: '1rem' }}>
-      <div className="sc-row" style={{ justifyContent: 'space-between' }}>
-        <Link href="/supplychain/problems" className="sc-back-link">
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Incident docket
-        </Link>
-        <span className="sc-badge">
-          Case {String(problem.number).padStart(2, '0')} / {SUPPLY_PROBLEMS.length}
-        </span>
+    <div className="ev-container ev-page">
+      <div className="ev-file-topline">
+        <Link href={`${BASE}/problems`} className="ev-text-link"><ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Incident files</Link>
+        <span className="ev-mono-label">FILE {String(active.number).padStart(2, '0')} / {SUPPLY_PROBLEMS.length}</span>
+        <span className="ev-mono-label">{active.category}</span>
       </div>
 
-      <article className="sc-problem-stage" aria-label={`Scenario ${problem.number}`}>
-        <div className="sc-between">
-          <div className="sc-problem-meta">
-            <span className="sc-badge sc-badge-ochre">
-              <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              {problem.category}
-            </span>
-            <span className="sc-badge">{problem.difficulty}</span>
-            <span className="sc-badge">{problem.minutes} min</span>
-            {done && (
-              <span className="sc-badge sc-badge-mint">
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Solved locally
-              </span>
-            )}
+      <article className="ev-case-file ev-case-file-standalone">
+        <header className="ev-case-head">
+          <div>
+            <div className="ev-file-tags">
+              <span className="ev-stamp-dark">INCIDENT FILE {String(active.number).padStart(2, '0')}</span>
+              <span>{active.category}</span>
+              <span>{active.difficulty}</span>
+              <span>{active.minutes} min</span>
+              {closed && <span className="ev-verified"><CircleCheck className="h-3 w-3" aria-hidden="true" /> Closed locally</span>}
+            </div>
+            <h1 className="ev-h1 ev-h1-dossier">{active.title}</h1>
+            <p>{active.situation}</p>
           </div>
-          <button
-            type="button"
-            className="sc-btn sc-btn-ghost sc-btn-sm"
-            onClick={() => toggleSolved(problem.id)}
-            aria-pressed={done}
-          >
-            {done ? 'Mark unsolved' : 'Mark solved'}
+          <button type="button" className="ev-btn ev-btn-outline ev-btn-sm" onClick={() => toggleSolved(active.id)} aria-pressed={closed}>
+            {closed ? 'Reopen file' : 'Mark closed'}
           </button>
+        </header>
+
+        <div className="ev-evidence">
+          <span className="ev-mono-label">{active.evidenceLabel}</span>
+          <pre tabIndex={0} aria-label={`Evidence for incident file ${active.number}`}>{active.evidence}</pre>
         </div>
 
-        <h1 className="sc-h1" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.4rem)' }}>
-          {problem.title}
-        </h1>
-        <p className="sc-problem-situation">{problem.situation}</p>
-
-        <div>
-          <p className="sc-mono-label" style={{ marginBottom: '0.35rem' }}>
-            Evidence · {problem.evidenceLabel}
-          </p>
-          <pre className="sc-evidence">{problem.evidence}</pre>
-        </div>
-
-        <p className="sc-small" style={{ margin: 0, color: 'var(--sc-ink)', fontWeight: 700 }}>
-          {problem.question}
-        </p>
-
-        <fieldset className="sc-option-list">
-          <legend className="sc-visually-hidden">Choose the best response</legend>
-          {problem.options.map((option, optionIndex) => {
-            const isSelected = selectedOption === optionIndex;
-            const showCorrect = verdict === 'correct' && isSelected;
-            const showWrong = verdict === 'wrong' && isSelected;
-            const revealCorrect = verdict === 'wrong' && optionIndex === problem.answer;
+        <p className="ev-question">{active.question}</p>
+        <fieldset className="ev-options">
+          <legend className="ev-visually-hidden">Choose the best control</legend>
+          {active.options.map((option, optionIndex) => {
+            const isSelected = selected === optionIndex;
+            const correct = (verdict === 'correct' && isSelected) || (verdict === 'wrong' && optionIndex === active.answer);
+            const wrong = verdict === 'wrong' && isSelected;
             return (
-              <label
-                key={option}
-                className={`sc-option${showCorrect || revealCorrect ? ' is-correct' : ''}${showWrong ? ' is-wrong' : ''}`}
-              >
-                <input
-                  type="radio"
-                  name={`standalone-problem-${problem.id}`}
-                  checked={isSelected}
-                  onChange={() => {
-                    setSelectedOption(optionIndex);
-                    setVerdict('idle');
-                  }}
-                />
+              <label key={option} className={`ev-option${correct ? ' is-correct' : ''}${wrong ? ' is-wrong' : ''}`}>
+                <input type="radio" name={`ev-standalone-${active.id}`} checked={isSelected} onChange={() => { setSelected(optionIndex); setVerdict('idle'); }} />
+                <span className="ev-option-key">{String.fromCharCode(65 + optionIndex)}</span>
                 <span>{option}</span>
               </label>
             );
           })}
         </fieldset>
 
-        <div className="sc-row">
-          <button
-            type="button"
-            className="sc-btn sc-btn-primary"
-            onClick={checkAnswer}
-            disabled={selectedOption === null}
-          >
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            Check diagnosis
+        <div className="ev-gate-actions">
+          <button type="button" className="ev-btn ev-btn-red" onClick={submit} disabled={selected === null}>
+            <Check className="h-4 w-4" aria-hidden="true" /> File diagnosis
           </button>
           {verdict !== 'idle' && (
-            <button type="button" className="sc-btn sc-btn-ghost sc-btn-sm" onClick={resetAnswer}>
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Try again
+            <button type="button" className="ev-btn ev-btn-ghost" onClick={() => { setSelected(null); setVerdict('idle'); }}>
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Try again
             </button>
           )}
         </div>
 
         {verdict === 'correct' && (
-          <div className="sc-feedback is-correct" role="status" aria-live="polite">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <div className="ev-feedback is-correct" role="status" aria-live="polite">
+            <CircleCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
-              <strong>Root cause confirmed</strong>
-              <p>{problem.explanation}</p>
-              <p>
-                <strong style={{ display: 'inline', fontFamily: 'inherit' }}>Fix:</strong> {problem.fix}
-              </p>
+              <strong>Diagnosis entered into the record</strong>
+              <p>{active.explanation}</p>
+              <p className="ev-fix-line"><strong>Control:</strong> {active.fix}</p>
             </div>
           </div>
         )}
-
         {verdict === 'wrong' && (
-          <div className="sc-feedback is-wrong" role="status" aria-live="polite">
-            <XCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <div className="ev-feedback is-wrong" role="status" aria-live="polite">
+            <XCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
-              <strong>Not the strongest control</strong>
-              <p>
-                Re-read the evidence and ask what the control actually proves. The highlighted option
-                is the one that makes the artifact or trust decision verifiable.
-              </p>
+              <strong>The record does not support that control</strong>
+              <p>Trace the evidence back to the exact handoff that failed. The highlighted option closes that handoff.</p>
             </div>
           </div>
         )}
 
         {concept && (
-          <div className="sc-callout sc-callout-mint">
-            <div className="sc-callout-title">Related dossier</div>
-            <p>
-              {concept.summary}{' '}
-              <Link href={`/supplychain/concepts/${concept.id}`} className="sc-link">
-                Open {concept.title}
-              </Link>
-            </p>
+          <div className="ev-case-callout">
+            <span className="ev-mono-label">RELATED DOSSIER</span>
+            <p>{concept.summary}</p>
+            <Link href={`${BASE}/concepts/${concept.id}`} className="ev-btn ev-btn-outline ev-btn-sm">
+              Open dossier {String(concept.number).padStart(2, '0')} · {concept.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
         )}
 
-        <div className="sc-prev-next">
+        <nav className="ev-dossier-nav" aria-label="Incident file navigation">
           {previous ? (
-            <Link href={`/supplychain/problems/${previous.id}`} className="sc-btn sc-btn-sm">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Case {String(previous.number).padStart(2, '0')} · {previous.title}
+            <Link href={`${BASE}/problems/${previous.id}`} className="ev-dossier-nav-card">
+              <span><ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous file</span>
+              <strong>{String(previous.number).padStart(2, '0')} · {previous.title}</strong>
             </Link>
-          ) : (
-            <span />
-          )}
+          ) : <span />}
           {next ? (
-            <Link href={`/supplychain/problems/${next.id}`} className="sc-btn sc-btn-primary sc-btn-sm">
-              Case {String(next.number).padStart(2, '0')} · {next.title}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <Link href={`${BASE}/problems/${next.id}`} className="ev-dossier-nav-card is-next">
+              <span>Next file <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
+              <strong>{String(next.number).padStart(2, '0')} · {next.title}</strong>
             </Link>
           ) : (
-            <Link href="/supplychain/cheatsheet" className="sc-btn sc-btn-primary sc-btn-sm">
-              Grab verification recipes
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <Link href={`${BASE}/cheatsheet`} className="ev-dossier-nav-card is-next">
+              <span>End of docket <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
+              <strong>Open verification recipes</strong>
             </Link>
           )}
-        </div>
+        </nav>
       </article>
     </div>
   );

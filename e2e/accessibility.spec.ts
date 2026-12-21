@@ -70,6 +70,18 @@ const ROUTES = [
   { name: 'dockercosmos-problem', path: '/devops/dockercosmos/problems/dp-02-exit-137' },
   { name: 'dockercosmos-flashcards', path: '/devops/dockercosmos/flashcards' },
   { name: 'dockercosmos-cheatsheet', path: '/devops/dockercosmos/cheatsheet' },
+  { name: 'k8scosmos-home', path: '/devops/k8scosmos' },
+  { name: 'k8scosmos-learn', path: '/devops/k8scosmos/learn' },
+  { name: 'k8scosmos-concepts', path: '/devops/k8scosmos/concepts' },
+  { name: 'k8scosmos-concept', path: '/devops/k8scosmos/concepts/taints-tolerations' },
+  { name: 'k8scosmos-concept-preemption', path: '/devops/k8scosmos/concepts/preemption' },
+  { name: 'k8scosmos-labs', path: '/devops/k8scosmos/labs' },
+  { name: 'k8scosmos-lab', path: '/devops/k8scosmos/lab' },
+  { name: 'k8scosmos-playground', path: '/devops/k8scosmos/playground' },
+  { name: 'k8scosmos-problems', path: '/devops/k8scosmos/problems' },
+  { name: 'k8scosmos-problem', path: '/devops/k8scosmos/problems/kp-09-pvc-topology' },
+  { name: 'k8scosmos-flashcards', path: '/devops/k8scosmos/flashcards' },
+  { name: 'k8scosmos-cheatsheet', path: '/devops/k8scosmos/cheatsheet' },
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {

@@ -1,50 +1,47 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, PackageCheck } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 
-const FOOTER_LINKS = [
-  { href: '/supplychain/learn', label: 'Custody path' },
-  { href: '/supplychain/concepts', label: 'Concepts' },
-  { href: '/supplychain/lab', label: 'Provenance Forge' },
-  { href: '/supplychain/problems', label: 'Incident docket' },
-  { href: '/supplychain/cheatsheet', label: 'Recipes' },
-];
+const BASE = '/security/supplychain';
 
 export function Footer() {
   return (
-    <footer className="sc-footer">
-      <div className="sc-footer-inner">
-        <div className="sc-footer-brand">
-          <span className="sc-brand-mark" aria-hidden="true">
-            <PackageCheck className="h-5 w-5" />
-          </span>
+    <footer className="ev-footer">
+      <div className="ev-footer-top">
+        <div className="ev-footer-brand">
+          <span className="ev-brand-mark" aria-hidden="true"><BadgeCheck className="h-5 w-5" /></span>
           <div>
-            <div className="sc-footer-title">Supply Chain Security</div>
-            <p className="sc-footer-copy">
-              A provenance docket for SBOMs, in-toto attestations, Sigstore keyless signing, SLSA
-              builds, and verification policy. Progress and notes stay in this browser.
+            <strong>Supply Chain Security</strong>
+            <p>
+              An evidence ledger for software provenance: map every handoff, inventory what shipped,
+              prove how it was built, and enforce policy before deployment.
             </p>
           </div>
         </div>
-
-        <div className="sc-footer-links">
-          {FOOTER_LINKS.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/topics" className="inline-flex items-center gap-1">
-            <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-            CSCosmos catalog
-          </Link>
+        <div className="ev-footer-cols">
+          <div>
+            <span className="ev-mono-label">Read</span>
+            <Link href={`${BASE}/learn`}>Custody path</Link>
+            <Link href={`${BASE}/concepts`}>12 dossiers</Link>
+            <Link href={`${BASE}/cheatsheet`}>Verification recipes</Link>
+          </div>
+          <div>
+            <span className="ev-mono-label">Act</span>
+            <Link href={`${BASE}/lab`}>Provenance Forge</Link>
+            <Link href={`${BASE}/problems`}>Incident files</Link>
+            <Link href="/devops/dockercosmos">DockerCosmos</Link>
+          </div>
+          <div>
+            <span className="ev-mono-label">Ecosystem</span>
+            <Link href="/devops/k8scosmos">K8sCosmos</Link>
+            <Link href="/topics">CSCosmos catalog</Link>
+            <Link href="/">CSCosmos home</Link>
+          </div>
         </div>
-
-        <div className="sc-footer-bottom">
-          <span>Supply Chain Security · Provenance Seal</span>
-          <span>Free forever · local-first</span>
-        </div>
+      </div>
+      <div className="ev-footer-bottom">
+        <span>THE EVIDENCE LEDGER · PROVENANCE SEAL</span>
+        <span>Free forever · local-first progress · no account</span>
       </div>
     </footer>
   );

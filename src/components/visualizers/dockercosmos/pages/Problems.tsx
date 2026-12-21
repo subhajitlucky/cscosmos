@@ -4,59 +4,53 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  Check,
   CircleCheck,
-  Circle,
-  ClipboardCheck,
-  FlaskConical,
+  ClipboardList,
   RotateCcw,
   Search,
   ShieldCheck,
+  Terminal,
+  X,
   XCircle,
 } from 'lucide-react';
 import { DOCKER_PROBLEMS, type DockerProblem } from '../data/problems';
 import { DOCKER_PHASES, getDockerTopic, type DockerPhaseId } from '../data/topics';
 import { usePracticeProgress } from '../../shared/usePracticeProgress';
 
+const BASE = '/devops/dockercosmos';
 const STORAGE_KEY = 'dockercosmos_practice_progress';
 
 export default function Problems() {
-  const { solved, hydrated, markSolved, resetProgress, solvedCount } =
-    usePracticeProgress(STORAGE_KEY);
-  const [phaseFilter, setPhaseFilter] = useState<'all' | DockerPhaseId>('all');
+  const { solved, hydrated, markSolved, toggleSolved, resetProgress, solvedCount } = usePracticeProgress(STORAGE_KEY);
   const [query, setQuery] = useState('');
+  const [phase, setPhase] = useState<'all' | DockerPhaseId>('all');
   const [activeId, setActiveId] = useState(DOCKER_PROBLEMS[0].id);
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
   const [verdict, setVerdict] = useState<'idle' | 'correct' | 'wrong'>('idle');
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return DOCKER_PROBLEMS.filter((problem) => {
-      const matchesPhase = phaseFilter === 'all' || problem.phase === phaseFilter;
-      const matchesQuery =
-        needle.length === 0 ||
-        [problem.title, problem.category, problem.situation, problem.evidence]
-          .join(' ')
-          .toLowerCase()
-          .includes(needle);
-      return matchesPhase && matchesQuery;
+      const inPhase = phase === 'all' || problem.phase === phase;
+      const inQuery = needle.length === 0 || [problem.title, problem.category, problem.situation, problem.evidence].join(' ').toLowerCase().includes(needle);
+      return inPhase && inQuery;
     });
-  }, [phaseFilter, query]);
+  }, [phase, query]);
 
-  const active: DockerProblem | null =
-    filtered.find((problem) => problem.id === activeId) ?? filtered[0] ?? null;
+  const active: DockerProblem | null = filtered.find((problem) => problem.id === activeId) ?? filtered[0] ?? null;
   const activeSolved = active ? Boolean(solved[active.id]) : false;
-  const percent = Math.round((solvedCount / Math.max(DOCKER_PROBLEMS.length, 1)) * 100);
   const activeTopic = active ? getDockerTopic(active.conceptId) : undefined;
 
-  function chooseProblem(id: string) {
+  function pick(id: string) {
     setActiveId(id);
-    setSelectedOption(null);
+    setSelected(null);
     setVerdict('idle');
   }
 
-  function submitDiagnosis() {
-    if (!active || selectedOption === null) return;
-    if (selectedOption === active.answer) {
+  function submit() {
+    if (!active || selected === null) return;
+    if (selected === active.answer) {
       setVerdict('correct');
       markSolved(active.id);
     } else {
@@ -66,137 +60,79 @@ export default function Problems() {
 
   function nextUnsolved() {
     if (!active) return;
-    const currentIndex = filtered.findIndex((problem) => problem.id === active.id);
-    const next =
-      filtered.slice(currentIndex + 1).find((problem) => !solved[problem.id]) ??
-      filtered.find((problem) => !solved[problem.id]) ??
-      filtered[(currentIndex + 1) % Math.max(filtered.length, 1)];
-    if (next) chooseProblem(next.id);
+    const index = filtered.findIndex((problem) => problem.id === active.id);
+    const next = filtered.slice(index + 1).find((problem) => !solved[problem.id]) ?? filtered.find((problem) => !solved[problem.id]) ?? filtered[(index + 1) % Math.max(1, filtered.length)];
+    if (next) pick(next.id);
   }
 
   return (
-    <div className="dc-container dc-stack" style={{ gap: '1.15rem' }}>
-      <section className="dc-card">
-        <div className="dc-between" style={{ alignItems: 'flex-start' }}>
-          <div className="dc-stack" style={{ gap: '0.6rem', maxWidth: '48rem' }}>
-            <div className="dc-row">
-              <span className="dc-badge dc-badge-primary">
-                <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Container incident docket
-              </span>
-              <span className="dc-badge">{DOCKER_PROBLEMS.length} evidence scenarios</span>
-            </div>
-            <h1 className="dc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 2.95rem)' }}>
-              Read the container evidence first.
-            </h1>
-            <p className="dc-lede">
-              Twelve production-style Docker incidents. Inspect the exit code, inspect output, logs,
-              or config, then choose the repair that addresses the real layer — namespace, cgroup,
-              runtime, filesystem, network, or signal. Progress stays in this browser.
-            </p>
-            <div className="dc-actions">
-              <Link href="/dockercosmos/labs" className="dc-btn dc-btn-primary">
-                <FlaskConical className="h-4 w-4" aria-hidden="true" />
-                Open labs
-              </Link>
-              <Link href="/dockercosmos/concepts" className="dc-btn dc-btn-ghost">
-                Review dossiers
-              </Link>
-            </div>
-          </div>
-
-          <div className="dc-progress" style={{ width: 'min(100%, 270px)', flex: '1 1 230px' }}>
-            <div className="dc-progress-head">
-              <span>Incident progress</span>
-              <strong>{hydrated ? `${solvedCount}/${DOCKER_PROBLEMS.length}` : '—'}</strong>
-            </div>
-            <div className="dc-progress-track" aria-hidden="true">
-              <div
-                className="dc-progress-bar dc-progress-bar-teal"
-                style={{ width: `${hydrated ? percent : 0}%` }}
-              />
-            </div>
-            <div className="dc-row dc-small dc-muted" style={{ justifyContent: 'space-between' }}>
-              <span>{hydrated ? `${percent}% diagnosed` : 'Loading local docket…'}</span>
-              {hydrated && solvedCount > 0 && (
-                <button type="button" className="dc-btn dc-btn-ghost dc-btn-sm" onClick={resetProgress}>
-                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                  Reset
-                </button>
-              )}
-            </div>
+    <div className="dd-container dd-page">
+      <header className="dd-page-head">
+        <div>
+          <p className="dd-kicker">Breakdown tickets · 12 maintenance reports</p>
+          <h1 className="dd-h1 dd-h1-sm">Read the exit code first.</h1>
+          <p className="dd-lede">
+            Twelve production-style container failures. Inspect the inspect output, exit code, logs,
+            or config, then pick the repair that fixes the layer that actually broke. Progress stays
+            in this browser and syncs with standalone tickets.
+          </p>
+          <div className="dd-actions">
+            <Link href={`${BASE}/labs`} className="dd-btn dd-btn-outline">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Test bays
+            </Link>
+            <Link href={`${BASE}/cheatsheet`} className="dd-btn dd-btn-ghost">
+              <Terminal className="h-4 w-4" aria-hidden="true" /> Ops recipes
+            </Link>
           </div>
         </div>
-      </section>
+        <aside className="dd-workorder dd-workorder-compact">
+          <div className="dd-workorder-top">
+            <span className="dd-micro">Ticket progress</span>
+            <strong>{hydrated ? `${solvedCount}/${DOCKER_PROBLEMS.length}` : '—'}</strong>
+          </div>
+          <div className="dd-segment-bar" aria-hidden="true">
+            {DOCKER_PROBLEMS.map((problem) => <span key={problem.id} className={solved[problem.id] ? 'is-on' : ''} />)}
+          </div>
+          <div className="dd-workorder-meta">
+            <span>{hydrated ? `${Math.round((solvedCount / DOCKER_PROBLEMS.length) * 100)}% diagnosed` : 'Loading…'}</span>
+            {hydrated && solvedCount > 0 && (
+              <button type="button" className="dd-text-btn" onClick={resetProgress}><RotateCcw className="h-3 w-3" aria-hidden="true" /> Reset</button>
+            )}
+          </div>
+        </aside>
+      </header>
 
-      <section className="dc-card dc-card-flat">
-        <div className="dc-row" style={{ alignItems: 'flex-end' }}>
-          <div className="dc-search">
-            <Search className="h-4 w-4" aria-hidden="true" />
-            <label htmlFor="dockercosmos-problem-search" className="dc-visually-hidden">
-              Search incident scenarios
-            </label>
-            <input
-              id="dockercosmos-problem-search"
-              type="search"
-              className="dc-input"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search OOM, DNS, volumes, Compose, signal…"
-            />
-          </div>
-          <div className="dc-filter-row" aria-label="Filter scenarios by phase">
-            <button
-              type="button"
-              className="dc-pill"
-              aria-pressed={phaseFilter === 'all'}
-              onClick={() => setPhaseFilter('all')}
-            >
-              All phases
-            </button>
-            {DOCKER_PHASES.map((phase) => (
-              <button
-                key={phase.id}
-                type="button"
-                className="dc-pill"
-                aria-pressed={phaseFilter === phase.id}
-                onClick={() => setPhaseFilter(phase.id)}
-              >
-                {phase.name}
-              </button>
-            ))}
-          </div>
+      <section className="dd-register-filter" aria-label="Ticket filters">
+        <div className="dd-search">
+          <Search className="h-4 w-4" aria-hidden="true" />
+          <label htmlFor="dd-ticket-search" className="dd-visually-hidden">Search breakdown tickets</label>
+          <input id="dd-ticket-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="OOM, DNS, network, volume, signal…" />
+          {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear ticket search"><X className="h-3.5 w-3.5" aria-hidden="true" /></button>}
         </div>
-        <p className="dc-small dc-muted" style={{ margin: '0.6rem 0 0' }} role="status" aria-live="polite">
-          Showing {filtered.length} of {DOCKER_PROBLEMS.length} scenarios
-          {query.trim() ? ` matching “${query.trim()}”` : ''}.
-        </p>
+        <div className="dd-filter-chips" role="group" aria-label="Filter tickets by chapter">
+          <button type="button" className={phase === 'all' ? 'is-active' : ''} aria-pressed={phase === 'all'} onClick={() => setPhase('all')}>All chapters</button>
+          {DOCKER_PHASES.map((item) => (
+            <button key={item.id} type="button" className={phase === item.id ? 'is-active' : ''} aria-pressed={phase === item.id} onClick={() => setPhase(item.id)}>{item.number} · {item.name}</button>
+          ))}
+        </div>
+        <div className="dd-register-count" role="status" aria-live="polite">
+          <span>{filtered.length} of {DOCKER_PROBLEMS.length} tickets open</span>
+        </div>
       </section>
 
       {!active ? (
-        <div className="dc-empty">
-          No scenario matches those filters.
-          <div style={{ marginTop: '0.7rem' }}>
-            <button
-              type="button"
-              className="dc-btn dc-btn-sm"
-              onClick={() => {
-                setQuery('');
-                setPhaseFilter('all');
-              }}
-            >
-              Reset filters
-            </button>
-          </div>
+        <div className="dd-empty">
+          <h2>No breakdown ticket matches.</h2>
+          <button type="button" className="dd-btn dd-btn-outline" onClick={() => { setQuery(''); setPhase('all'); }}>Reset filters</button>
         </div>
       ) : (
-        <div className="dc-problem-layout">
-          <aside className="dc-card dc-card-flat" aria-label="Incident scenario list">
-            <div className="dc-between" style={{ marginBottom: '0.6rem' }}>
-              <p className="dc-mono-label">Docket entries</p>
-              <span className="dc-badge">{filtered.length} shown</span>
+        <div className="dd-ticket-layout">
+          <aside className="dd-ticket-queue" aria-label="Breakdown ticket queue">
+            <div className="dd-ticket-queue-head">
+              <span className="dd-micro">Open queue</span>
+              <span className="dd-micro">{filtered.length} shown</span>
             </div>
-            <div className="dc-problem-list">
+            <div className="dd-ticket-queue-list">
               {filtered.map((problem) => {
                 const isActive = problem.id === active.id;
                 const done = Boolean(solved[problem.id]);
@@ -204,151 +140,102 @@ export default function Problems() {
                   <button
                     key={problem.id}
                     type="button"
-                    className={`dc-problem-item${done ? ' is-solved' : ''}`}
+                    className={`dd-ticket-queue-row${isActive ? ' is-active' : ''}${done ? ' is-done' : ''}`}
                     aria-pressed={isActive}
-                    onClick={() => chooseProblem(problem.id)}
+                    onClick={() => pick(problem.id)}
                   >
-                    <span className="dc-problem-item-top">
-                      <span>{String(problem.number).padStart(2, '0')} · {problem.difficulty}</span>
-                      {done ? (
-                        <span className="dc-badge dc-badge-teal">
-                          <CircleCheck className="h-3 w-3" aria-hidden="true" />
-                          Solved
-                        </span>
-                      ) : (
-                        <span className="dc-badge">{problem.category}</span>
-                      )}
+                    <span className="dd-ticket-queue-id">#{String(problem.number).padStart(2, '0')}</span>
+                    <span className="dd-ticket-queue-copy">
+                      <strong>{problem.title}</strong>
+                      <small>{problem.category} · {problem.difficulty}</small>
                     </span>
-                    <strong>{problem.title}</strong>
+                    {done ? <CircleCheck className="h-4 w-4" aria-hidden="true" /> : <ClipboardList className="h-4 w-4" aria-hidden="true" />}
                   </button>
                 );
               })}
             </div>
           </aside>
 
-          <article className="dc-problem-stage" aria-label={`Scenario ${active.number}: ${active.title}`}>
-            <div className="dc-between">
-              <div className="dc-problem-meta">
-                <span className="dc-badge dc-badge-primary">Case {String(active.number).padStart(2, '0')}</span>
-                <span className="dc-badge">{active.difficulty}</span>
-                <span className="dc-badge">{active.category}</span>
-                <span className="dc-badge">{active.minutes} min</span>
-                {activeSolved && (
-                  <span className="dc-badge dc-badge-teal">
-                    <CircleCheck className="h-3 w-3" aria-hidden="true" />
-                    Solved locally
-                  </span>
-                )}
+          <article className="dd-ticket-sheet" aria-label={`Ticket ${active.number}: ${active.title}`}>
+            <header className="dd-ticket-head">
+              <div>
+                <div className="dd-plate-tags">
+                  <span>Ticket #{String(active.number).padStart(2, '0')}</span>
+                  <span>{active.category}</span>
+                  <span>{active.difficulty}</span>
+                  <span>{active.minutes} min</span>
+                  {activeSolved && <span className="dd-status-ok"><CircleCheck className="h-3 w-3" aria-hidden="true" /> Fixed locally</span>}
+                </div>
+                <h2>{active.title}</h2>
+                <p>{active.situation}</p>
               </div>
-              <Link href={`/dockercosmos/problems/${active.id}`} className="dc-btn dc-btn-ghost dc-btn-sm">
-                Standalone
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              <div className="dd-ticket-head-actions">
+                <Link href={`${BASE}/problems/${active.id}`} className="dd-btn dd-btn-outline dd-btn-sm">Standalone <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
+                <button type="button" className="dd-btn dd-btn-ghost dd-btn-sm" onClick={() => toggleSolved(active.id)} aria-pressed={activeSolved}>
+                  {activeSolved ? 'Mark open' : 'Mark fixed'}
+                </button>
+              </div>
+            </header>
+
+            <div className="dd-evidence">
+              <span className="dd-micro"><Terminal className="h-3 w-3" /> Evidence · {active.evidenceLabel}</span>
+              <pre tabIndex={0} aria-label={`Evidence for ticket ${active.number}`}>{active.evidence}</pre>
             </div>
 
-            <h2>{active.title}</h2>
-            <p className="dc-problem-situation">{active.situation}</p>
-
-            <div>
-              <p className="dc-mono-label" style={{ marginBottom: '0.3rem' }}>
-                Evidence · {active.evidenceLabel}
-              </p>
-              <pre className="dc-evidence">{active.evidence}</pre>
-            </div>
-
-            <p className="dc-small" style={{ margin: 0, color: 'var(--dc-ink)', fontWeight: 700 }}>
-              {active.question}
-            </p>
-
-            <fieldset className="dc-option-list">
-              <legend className="dc-visually-hidden">Choose the best response</legend>
+            <p className="dd-ticket-question">{active.question}</p>
+            <fieldset className="dd-options">
+              <legend className="dd-visually-hidden">Choose the best repair</legend>
               {active.options.map((option, index) => {
-                const isSelected = selectedOption === index;
-                const showCorrect = verdict === 'correct' && isSelected;
-                const showWrong = verdict === 'wrong' && isSelected;
+                const isSelected = selected === index;
+                const correct = (verdict === 'correct' && isSelected) || (verdict === 'wrong' && index === active.answer);
+                const wrong = verdict === 'wrong' && isSelected;
                 return (
-                  <label
-                    key={option}
-                    className={`dc-option${showCorrect ? ' is-correct' : ''}${showWrong ? ' is-wrong' : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name={`problem-${active.id}`}
-                      checked={isSelected}
-                      onChange={() => {
-                        setSelectedOption(index);
-                        setVerdict('idle');
-                      }}
-                    />
+                  <label key={option} className={`dd-option${correct ? ' is-correct' : ''}${wrong ? ' is-wrong' : ''}`}>
+                    <input type="radio" name={`dd-ticket-${active.id}`} checked={isSelected} onChange={() => { setSelected(index); setVerdict('idle'); }} />
+                    <span className="dd-option-key">{String.fromCharCode(65 + index)}</span>
                     <span>{option}</span>
                   </label>
                 );
               })}
             </fieldset>
 
-            <div className="dc-row">
-              <button
-                type="button"
-                className="dc-btn dc-btn-primary"
-                onClick={submitDiagnosis}
-                disabled={selectedOption === null}
-              >
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                Check diagnosis
+            <div className="dd-qa-actions">
+              <button type="button" className="dd-btn dd-btn-orange" onClick={submit} disabled={selected === null}>
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Check diagnosis
               </button>
-              {verdict === 'wrong' && (
-                <span className="dc-small" style={{ color: 'var(--dc-alert)' }}>
-                  Not yet — push back to the layer the evidence actually proves.
-                </span>
+              {verdict !== 'idle' && (
+                <button type="button" className="dd-btn dd-btn-ghost" onClick={() => { setSelected(null); setVerdict('idle'); }}>Try again</button>
               )}
             </div>
 
             {verdict === 'correct' && (
-              <div className="dc-feedback is-correct" role="status" aria-live="polite">
-                <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <div className="dd-feedback is-correct" role="status" aria-live="polite">
+                <CircleCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <div>
-                  <strong>Root cause confirmed</strong>
+                  <strong>Repair confirmed</strong>
                   <p>{active.explanation}</p>
-                  <p>
-                    <strong style={{ display: 'inline', fontFamily: 'inherit' }}>Fix:</strong> {active.fix}
-                  </p>
-                  <div className="dc-row" style={{ marginTop: '0.6rem' }}>
-                    <button type="button" className="dc-btn dc-btn-lime dc-btn-sm" onClick={nextUnsolved}>
-                      Next unsolved case
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                    {activeTopic && (
-                      <Link href={`/dockercosmos/concepts/${activeTopic.id}`} className="dc-btn dc-btn-sm">
-                        Review dossier
-                      </Link>
-                    )}
+                  <p className="dd-fix-line"><strong>Fix:</strong> {active.fix}</p>
+                  <div className="dd-actions">
+                    <button type="button" className="dd-btn dd-btn-orange dd-btn-sm" onClick={nextUnsolved}>Next open ticket <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></button>
+                    {activeTopic && <Link href={`${BASE}/concepts/${activeTopic.id}`} className="dd-btn dd-btn-outline dd-btn-sm">Plate {String(activeTopic.number).padStart(2, '0')}: {activeTopic.title}</Link>}
                   </div>
                 </div>
               </div>
             )}
-
             {verdict === 'wrong' && (
-              <div className="dc-feedback is-wrong" role="status" aria-live="polite">
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <div className="dd-feedback is-wrong" role="status" aria-live="polite">
+                <XCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <div>
-                  <strong>Not the strongest repair</strong>
-                  <p>
-                    Check the evidence one more time: which layer produced the symptom (namespaces,
-                    cgroups, runtime, storage, networking, or signals)? Choose the fix that matches it.
-                  </p>
+                  <strong>Not the right repair</strong>
+                  <p>Re-read the evidence: namespaces, cgroups, runtime, filesystem, networking, or signals — fix the layer that produced the symptom.</p>
                 </div>
               </div>
             )}
 
             {activeTopic && (
-              <div className="dc-row" style={{ marginTop: 'auto', paddingTop: '0.3rem' }}>
-                <Circle className="h-3.5 w-3.5 dc-muted" aria-hidden="true" />
-                <span className="dc-small dc-muted">
-                  Related dossier:{' '}
-                  <Link href={`/dockercosmos/concepts/${activeTopic.id}`} className="dc-link">
-                    {activeTopic.title}
-                  </Link>
-                </span>
+              <div className="dd-ticket-related">
+                <span className="dd-micro">Related plate</span>
+                <Link href={`${BASE}/concepts/${activeTopic.id}`}>{String(activeTopic.number).padStart(2, '0')} · {activeTopic.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
               </div>
             )}
           </article>

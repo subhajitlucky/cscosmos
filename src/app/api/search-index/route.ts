@@ -31,6 +31,12 @@ import { cProblems } from '@/components/visualizers/cviz/data/problems';
 import { dbmsChapters } from '@/components/visualizers/dbmsviz/data/curriculum';
 import { dbmsProblems } from '@/components/visualizers/dbmsviz/data/problems';
 import { steps as programSteps } from '@/components/visualizers/programviz/data/learningPath';
+import { K8S_TOPICS } from '@/components/visualizers/k8scosmos/data/topics';
+import { K8S_PROBLEMS } from '@/components/visualizers/k8scosmos/data/problems';
+import { DOCKER_TOPICS } from '@/components/visualizers/dockercosmos/data/topics';
+import { DOCKER_PROBLEMS } from '@/components/visualizers/dockercosmos/data/problems';
+import { SUPPLY_CONCEPTS } from '@/components/visualizers/supplychainviz/data/concepts';
+import { SUPPLY_PROBLEMS } from '@/components/visualizers/supplychainviz/data/problems';
 
 export const dynamic = 'force-static';
 
@@ -284,6 +290,208 @@ function buildCoreEngineItems(): SearchItem[] {
   return items;
 }
 
+function buildK8sCosmosItems(): SearchItem[] {
+  const base = '/devops/k8scosmos';
+  const items: SearchItem[] = [
+    {
+      id: 'k8scosmos:learn',
+      title: 'K8sCosmos Guided Path — Kubernetes Control Tower',
+      description:
+        'Four Kubernetes sectors, 28 dossiers, a local review log, and sector clearance gates.',
+      url: `${base}/learn`,
+      category: 'K8sCosmos',
+      kind: 'lesson',
+      keywords: ['k8scosmos', 'kubernetes', 'guided path', 'learn', 'scheduling'],
+    },
+    {
+      id: 'k8scosmos:lab',
+      title: 'K8sCosmos Scheduler Flight Deck',
+      description:
+        'Run kube-scheduler filter and score plugins against live nodes, trigger preemption, and inspect every rejection reason.',
+      url: `${base}/lab`,
+      category: 'K8sCosmos',
+      kind: 'lesson',
+      keywords: ['k8scosmos', 'kubernetes', 'scheduler', 'lab', 'preemption', 'taints', 'affinity'],
+    },
+    {
+      id: 'k8scosmos:playground',
+      title: 'K8sCosmos kubectl Field Terminal',
+      description:
+        'Practice guided kubectl commands against a simulated cluster with realistic output and explanations.',
+      url: `${base}/playground`,
+      category: 'K8sCosmos',
+      kind: 'lesson',
+      keywords: ['k8scosmos', 'kubernetes', 'kubectl', 'terminal', 'sandbox'],
+    },
+    {
+      id: 'k8scosmos:cheatsheet',
+      title: 'K8sCosmos kubectl Runbook',
+      description:
+        'Copy-ready kubectl recipes for inspection, placement, triage, drains, rollouts, and autoscaling.',
+      url: `${base}/cheatsheet`,
+      category: 'K8sCosmos',
+      kind: 'lesson',
+      keywords: ['k8scosmos', 'kubernetes', 'kubectl', 'cheatsheet', 'runbook'],
+    },
+    {
+      id: 'k8scosmos:flashcards',
+      title: 'K8sCosmos Flight Cards',
+      description: '16 keyboard-driven Kubernetes recall cards for scheduling and operations.',
+      url: `${base}/flashcards`,
+      category: 'K8sCosmos',
+      kind: 'lesson',
+      keywords: ['k8scosmos', 'kubernetes', 'flashcards', 'recall', 'interview'],
+    },
+  ];
+
+  for (const topic of K8S_TOPICS) {
+    items.push({
+      id: `k8scosmos:concept:${topic.id}`,
+      title: `${topic.title} — K8sCosmos`,
+      description: topic.summary,
+      url: `${base}/concepts/${topic.id}`,
+      category: 'K8sCosmos',
+      kind: 'concept',
+      keywords: ['k8scosmos', 'kubernetes', topic.phase, topic.difficulty, ...topic.tags],
+    });
+  }
+
+  for (const problem of K8S_PROBLEMS) {
+    items.push({
+      id: `k8scosmos:problem:${problem.id}`,
+      title: problem.title,
+      description: problem.situation,
+      url: `${base}/problems/${problem.id}`,
+      category: 'K8sCosmos',
+      kind: 'problem',
+      keywords: ['k8scosmos', 'kubernetes', problem.category, problem.difficulty, 'incident'],
+    });
+  }
+
+  return items;
+}
+
+function buildDockerCosmosItems(): SearchItem[] {
+  const base = '/devops/dockercosmos';
+  const items: SearchItem[] = [
+    {
+      id: 'dockercosmos:learn',
+      title: 'DockerCosmos Manual — Container Engineering Work Order',
+      description: 'Four chapters, twelve teardown plates, a local review log, and QA sign-off gates.',
+      url: `${base}/learn`,
+      category: 'DockerCosmos',
+      kind: 'lesson',
+      keywords: ['dockercosmos', 'docker', 'containers', 'manual', 'learn', 'namespaces', 'cgroups'],
+    },
+    {
+      id: 'dockercosmos:labs',
+      title: 'DockerCosmos Test Bays',
+      description: 'Five interactive labs: namespaces, OverlayFS copy-up, cgroups/OOM, BuildKit cache, and Docker CLI.',
+      url: `${base}/labs`,
+      category: 'DockerCosmos',
+      kind: 'lesson',
+      keywords: ['dockercosmos', 'docker', 'labs', 'overlayfs', 'oom', 'buildkit', 'cli'],
+    },
+    {
+      id: 'dockercosmos:cheatsheet',
+      title: 'DockerCosmos Ops Recipe Wall',
+      description: '13 copy-ready Docker commands for limits, inspection, volumes, networks, hardening, and cleanup.',
+      url: `${base}/cheatsheet`,
+      category: 'DockerCosmos',
+      kind: 'lesson',
+      keywords: ['dockercosmos', 'docker', 'recipes', 'cheatsheet', 'dockerfile', 'cli'],
+    },
+    {
+      id: 'dockercosmos:flashcards',
+      title: 'DockerCosmos Cargo Tag Cards',
+      description: '12 keyboard-flip container recall cards covering isolation, layers, networking, and operations.',
+      url: `${base}/flashcards`,
+      category: 'DockerCosmos',
+      kind: 'lesson',
+      keywords: ['dockercosmos', 'docker', 'flashcards', 'recall', 'interview'],
+    },
+  ];
+  for (const topic of DOCKER_TOPICS) {
+    items.push({
+      id: `dockercosmos:concept:${topic.id}`,
+      title: `${topic.title} — DockerCosmos`,
+      description: topic.summary,
+      url: `${base}/concepts/${topic.id}`,
+      category: 'DockerCosmos',
+      kind: 'concept',
+      keywords: ['dockercosmos', 'docker', topic.category, topic.difficulty, topic.kicker, topic.phase],
+    });
+  }
+  for (const problem of DOCKER_PROBLEMS) {
+    items.push({
+      id: `dockercosmos:problem:${problem.id}`,
+      title: problem.title,
+      description: problem.situation,
+      url: `${base}/problems/${problem.id}`,
+      category: 'DockerCosmos',
+      kind: 'problem',
+      keywords: ['dockercosmos', 'docker', problem.category, problem.difficulty, 'incident'],
+    });
+  }
+  return items;
+}
+
+function buildSupplyChainItems(): SearchItem[] {
+  const base = '/security/supplychain';
+  const items: SearchItem[] = [
+    {
+      id: 'supplychain:learn',
+      title: 'Supply Chain Security Custody Path',
+      description: 'Four evidence chapters, twelve dossiers, a local review ledger, and cross-examination gates.',
+      url: `${base}/learn`,
+      category: 'Supply Chain Security',
+      kind: 'lesson',
+      keywords: ['supplychain', 'sbom', 'slsa', 'sigstore', 'custody', 'learn'],
+    },
+    {
+      id: 'supplychain:lab',
+      title: 'Supply Chain Security Provenance Forge',
+      description: 'Build, sign, tamper with, and verify a fictional artifact against SLSA and admission policy.',
+      url: `${base}/lab`,
+      category: 'Supply Chain Security',
+      kind: 'lesson',
+      keywords: ['supplychain', 'slsa', 'sigstore', 'rekor', 'provenance', 'lab'],
+    },
+    {
+      id: 'supplychain:cheatsheet',
+      title: 'Supply Chain Security Verification Recipes',
+      description: '14 copy-ready commands for SBOMs, signing, verification, and hardened builds.',
+      url: `${base}/cheatsheet`,
+      category: 'Supply Chain Security',
+      kind: 'lesson',
+      keywords: ['supplychain', 'sbom', 'cosign', 'slsa', 'recipes'],
+    },
+  ];
+  for (const concept of SUPPLY_CONCEPTS) {
+    items.push({
+      id: `supplychain:concept:${concept.id}`,
+      title: `${concept.title} — Supply Chain Security`,
+      description: concept.summary,
+      url: `${base}/concepts/${concept.id}`,
+      category: 'Supply Chain Security',
+      kind: 'concept',
+      keywords: ['supplychain', concept.phase, concept.difficulty, 'evidence'],
+    });
+  }
+  for (const problem of SUPPLY_PROBLEMS) {
+    items.push({
+      id: `supplychain:problem:${problem.id}`,
+      title: problem.title,
+      description: problem.situation,
+      url: `${base}/problems/${problem.id}`,
+      category: 'Supply Chain Security',
+      kind: 'problem',
+      keywords: ['supplychain', problem.category, problem.difficulty, 'incident'],
+    });
+  }
+  return items;
+}
+
 function buildInterviewItems(): SearchItem[] {
   const categoryByKey = new Map(
     interviewCategories.map((category) => [category.key, category]),
@@ -336,6 +544,9 @@ const SEARCH_INDEX: SearchItem[] = buildSearchIndex([
   ...topics.filter((topic) => topic.status === 'active').map(topicToSearchItem),
   ...buildModuleSubtopicItems(),
   ...buildCoreEngineItems(),
+  ...buildK8sCosmosItems(),
+  ...buildDockerCosmosItems(),
+  ...buildSupplyChainItems(),
   ...buildInterviewItems(),
   ...topics
     .filter((topic) => topic.status !== 'active')

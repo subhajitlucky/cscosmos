@@ -1,166 +1,122 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  BookMarked,
-  Check,
-  Copy,
-  FlaskConical,
-  Search,
-  ShieldCheck,
-} from 'lucide-react';
-import {
-  SUPPLY_RECIPE_GROUPS,
-  SUPPLY_RECIPES,
-  type SupplyRecipe,
-} from '../data/cheatsheet';
+import { ArrowLeft, ArrowRight, Check, Copy, FlaskConical, Search, X } from 'lucide-react';
+import { SUPPLY_RECIPES, SUPPLY_RECIPE_GROUPS } from '../data/cheatsheet';
+
+const BASE = '/security/supplychain';
 
 export default function CheatSheet() {
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState<(typeof SUPPLY_RECIPE_GROUPS)[number]>('All');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
 
-  const filtered = SUPPLY_RECIPES.filter((recipe) => {
-    const matchesGroup = group === 'All' || recipe.group === group;
+  const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    const matchesQuery =
-      needle.length === 0 ||
-      [recipe.title, recipe.description, recipe.command, recipe.note]
-        .join(' ')
-        .toLowerCase()
-        .includes(needle);
-    return matchesGroup && matchesQuery;
-  });
+    return SUPPLY_RECIPES.filter((recipe) => {
+      const inGroup = group === 'All' || recipe.group === group;
+      const inQuery =
+        needle.length === 0 ||
+        [recipe.title, recipe.description, recipe.command, recipe.note, recipe.group].join(' ').toLowerCase().includes(needle);
+      return inGroup && inQuery;
+    });
+  }, [group, query]);
 
-  async function copyRecipe(recipe: SupplyRecipe) {
+  const grouped = useMemo(() => {
+    const groups = new Map<string, typeof filtered>();
+    for (const recipe of filtered) {
+      const list = groups.get(recipe.group) ?? [];
+      list.push(recipe);
+      groups.set(recipe.group, list);
+    }
+    return Array.from(groups.entries());
+  }, [filtered]);
+
+  async function copy(command: string, id: string) {
     try {
-      await navigator.clipboard.writeText(recipe.command);
-      setCopiedId(recipe.id);
-      window.setTimeout(() => {
-        setCopiedId((current) => (current === recipe.id ? null : current));
-      }, 1800);
+      await navigator.clipboard.writeText(command);
+      setCopied(id);
+      window.setTimeout(() => setCopied((current) => (current === id ? null : current)), 1600);
     } catch {
-      // Command remains selectable when clipboard access is unavailable.
+      // Clipboard unavailable; command stays selectable.
     }
   }
 
   return (
-    <div className="sc-container sc-stack" style={{ gap: '1.25rem' }}>
-      <section className="sc-stack" style={{ gap: '0.65rem' }}>
-        <div className="sc-row">
-          <span className="sc-badge sc-badge-ochre">
-            <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
-            Command deck
-          </span>
-          <span className="sc-badge">{SUPPLY_RECIPES.length} copy-ready recipes</span>
-        </div>
-        <h1 className="sc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)' }}>
-          Verification recipes
-        </h1>
-        <p className="sc-lede">
-          Practical commands for generating SBOMs, scanning them, signing and verifying with
-          Sigstore, checking SLSA provenance, hardening installs, and building fail-closed admission
-          rules. Examples use the fictional <span className="sc-mono">acme/payments</span> release —
-          replace identities and digests with your own.
-        </p>
-        <div className="sc-actions">
-          <Link href="/supplychain/lab" className="sc-btn sc-btn-primary">
-            <FlaskConical className="h-4 w-4" aria-hidden="true" />
-            See them in the forge
-          </Link>
-          <Link href="/supplychain/concepts" className="sc-btn">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            Concept dossiers
-          </Link>
-        </div>
-      </section>
+    <div className="ev-container ev-page">
+      <div className="ev-file-topline">
+        <Link href={`${BASE}/learn`} className="ev-text-link"><ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Custody path</Link>
+        <span className="ev-mono-label">VERIFICATION RECIPES · {SUPPLY_RECIPES.length} COMMANDS</span>
+        <span className="ev-mono-label">SBOM · SIGSTORE · SLSA</span>
+      </div>
 
-      <section className="sc-card sc-card-flat">
-        <div className="sc-row" style={{ alignItems: 'flex-end' }}>
-          <div className="sc-search">
-            <Search className="h-4 w-4" aria-hidden="true" />
-            <label htmlFor="supplychain-recipe-search" className="sc-visually-hidden">
-              Search verification recipes
-            </label>
-            <input
-              id="supplychain-recipe-search"
-              type="search"
-              className="sc-input"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search cosign, slsa-verifier, SBOM, Rekor, npm…"
-            />
-          </div>
-          <div className="sc-row" style={{ gap: '0.4rem' }} aria-label="Filter recipes by group">
-            {SUPPLY_RECIPE_GROUPS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className="sc-pill"
-                aria-pressed={group === item}
-                onClick={() => setGroup(item)}
-              >
-                {item}
-              </button>
-            ))}
+      <header className="ev-page-head">
+        <div>
+          <span className="ev-mono-label">THE REFERENCE DESK</span>
+          <h1 className="ev-h1 ev-h1-sm">Commands that produce evidence.</h1>
+          <p className="ev-deck">
+            Copy-ready recipes for generating inventories, signing artifacts, verifying identity and
+            provenance, and hardening the build path. Each entry says what evidence it produces and
+            what failure it catches.
+          </p>
+          <div className="ev-actions">
+            <Link href={`${BASE}/lab`} className="ev-btn ev-btn-red"><FlaskConical className="h-4 w-4" aria-hidden="true" /> Try in Provenance Forge</Link>
+            <Link href={`${BASE}/problems`} className="ev-btn ev-btn-outline">Incident files <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </div>
-        <p className="sc-small sc-muted" style={{ margin: '0.65rem 0 0' }} role="status" aria-live="polite">
-          Showing {filtered.length} of {SUPPLY_RECIPES.length} recipes
-          {query.trim() ? ` matching “${query.trim()}”` : ''}.
-        </p>
+      </header>
+
+      <section className="ev-archive-filter">
+        <div className="ev-search">
+          <Search className="h-4 w-4" aria-hidden="true" />
+          <label htmlFor="ev-recipe-search" className="ev-visually-hidden">Search verification recipes</label>
+          <input id="ev-recipe-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="syft, cosign, rekor, verify, policy…" />
+          {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear recipe search"><X className="h-3.5 w-3.5" aria-hidden="true" /></button>}
+        </div>
+        <div className="ev-filter-tabs" role="group" aria-label="Filter recipes by stage">
+          {SUPPLY_RECIPE_GROUPS.map((item) => (
+            <button key={item} type="button" className={group === item ? 'is-active' : ''} aria-pressed={group === item} onClick={() => setGroup(item)}>{item}</button>
+          ))}
+        </div>
+        <p className="ev-archive-count" role="status" aria-live="polite">{filtered.length} of {SUPPLY_RECIPES.length} recipes shown</p>
       </section>
 
       {filtered.length === 0 ? (
-        <div className="sc-empty">
-          No recipe matches that search.
-          <div style={{ marginTop: '0.75rem' }}>
-            <button
-              type="button"
-              className="sc-btn sc-btn-sm"
-              onClick={() => {
-                setQuery('');
-                setGroup('All');
-              }}
-            >
-              Reset filters
-            </button>
-          </div>
+        <div className="ev-empty">
+          <h2>No recipe matches that search.</h2>
+          <button type="button" className="ev-btn ev-btn-outline" onClick={() => { setQuery(''); setGroup('All'); }}>Reset search</button>
         </div>
       ) : (
-        <div className="sc-cheat-grid">
-          {filtered.map((recipe) => (
-            <article key={recipe.id} className="sc-cheat-card">
-              <div className="sc-between">
-                <span className="sc-badge sc-badge-ochre">{recipe.group}</span>
-                <span className="sc-mono-label">{recipe.id}</span>
+        <div className="ev-recipes">
+          {grouped.map(([groupName, recipes]) => (
+            <section key={groupName} className="ev-recipe-group">
+              <div className="ev-recipe-group-head">
+                <span className="ev-big-num">{String(SUPPLY_RECIPE_GROUPS.indexOf(groupName as (typeof SUPPLY_RECIPE_GROUPS)[number])).padStart(2, '0')}</span>
+                <h2>{groupName}</h2>
+                <span className="ev-mono-label">{recipes.length} RECIPES</span>
               </div>
-              <h2>{recipe.title}</h2>
-              <p>{recipe.description}</p>
-              <div className="sc-code">
-                <div className="sc-code-head">
-                  <span>command</span>
-                  <button
-                    type="button"
-                    className="sc-code-copy"
-                    onClick={() => copyRecipe(recipe)}
-                    aria-label={`Copy recipe: ${recipe.title}`}
-                  >
-                    {copiedId === recipe.id ? (
-                      <Check className="h-3 w-3" aria-hidden="true" />
-                    ) : (
-                      <Copy className="h-3 w-3" aria-hidden="true" />
-                    )}
-                    {copiedId === recipe.id ? 'Copied' : 'Copy'}
-                  </button>
-                </div>
-                <pre tabIndex={0}>
-                  <code>{recipe.command}</code>
-                </pre>
+              <div className="ev-recipe-list">
+                {recipes.map((recipe) => (
+                  <article key={recipe.id} className="ev-recipe">
+                    <div className="ev-recipe-head">
+                      <div>
+                        <h3>{recipe.title}</h3>
+                        <p>{recipe.description}</p>
+                      </div>
+                      <button type="button" className="ev-btn ev-btn-outline ev-btn-sm" onClick={() => copy(recipe.command, recipe.id)} aria-label={`Copy recipe: ${recipe.title}`}>
+                        {copied === recipe.id ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                        {copied === recipe.id ? 'Copied' : 'Copy'}
+                      </button>
+                    </div>
+                    <div className="ev-code ev-recipe-code">
+                      <pre tabIndex={0}><code>{recipe.command}</code></pre>
+                    </div>
+                    <p className="ev-recipe-note"><strong>Note:</strong> {recipe.note}</p>
+                  </article>
+                ))}
               </div>
-              <p style={{ fontSize: '0.72rem' }}>{recipe.note}</p>
-            </article>
+            </section>
           ))}
         </div>
       )}

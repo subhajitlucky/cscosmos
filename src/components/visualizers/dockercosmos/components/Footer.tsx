@@ -1,53 +1,48 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Container } from 'lucide-react';
+import { Container } from 'lucide-react';
 
-const FOOTER_LINKS = [
-  { href: '/dockercosmos/learn', label: 'Engine path' },
-  { href: '/dockercosmos/concepts', label: 'Concepts' },
-  { href: '/dockercosmos/labs', label: 'Labs' },
-  { href: '/dockercosmos/problems', label: 'Incident docket' },
-  { href: '/dockercosmos/cheatsheet', label: 'Recipes' },
-  { href: '/dockercosmos/flashcards', label: 'Flashcards' },
-];
+const BASE = '/devops/dockercosmos';
 
 export function Footer() {
   return (
-    <footer className="dc-footer">
-      <div className="dc-footer-inner">
-        <div className="dc-footer-brand">
-          <span className="dc-brand-mark" aria-hidden="true">
-            <Container className="h-5 w-5" />
-          </span>
+    <footer className="dd-footer">
+      <div className="dd-footer-grid">
+        <div className="dd-footer-brand">
+          <span className="dd-brand-mark" aria-hidden="true"><Container className="h-5 w-5" /></span>
           <div>
-            <div className="dc-footer-title">DockerCosmos</div>
-            <p className="dc-footer-copy">
-              A container yard for Linux namespaces, cgroups v2, OverlayFS, OCI runtime layers,
-              Docker networking, hardening, signals, Compose, and debugging.
+            <strong>DockerCosmos</strong>
+            <p>
+              A dry-dock manual for Linux containers: namespaces, cgroups v2, OverlayFS, OCI runtime
+              layers, networking, hardening, signals, Compose, and evidence-first debugging.
             </p>
           </div>
         </div>
-
-        <div className="dc-footer-links">
-          {FOOTER_LINKS.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/dockercosmos/k8s-lab">Kubernetes bridge</Link>
+        <div className="dd-footer-col">
+          <span className="dd-micro">Manual</span>
+          <Link href={`${BASE}/learn`}>Guided manual</Link>
+          <Link href={`${BASE}/concepts`}>Parts index</Link>
+          <Link href={`${BASE}/labs`}>Test bays</Link>
+          <Link href={`${BASE}/playground`}>CLI bench</Link>
+        </div>
+        <div className="dd-footer-col">
+          <span className="dd-micro">Field work</span>
+          <Link href={`${BASE}/problems`}>Breakdown tickets</Link>
+          <Link href={`${BASE}/flashcards`}>Cargo tag cards</Link>
+          <Link href={`${BASE}/cheatsheet`}>Ops recipes</Link>
+          <Link href={`${BASE}/k8s-lab`}>K8s bridge lab</Link>
+        </div>
+        <div className="dd-footer-col">
+          <span className="dd-micro">Yard</span>
           <Link href="/devops/k8scosmos">K8sCosmos</Link>
-          <Link href="/topics" className="inline-flex items-center gap-1">
-            <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-            CSCosmos catalog
-          </Link>
+          <Link href="/security/supplychain">Supply Chain</Link>
+          <Link href="/topics">CSCosmos catalog</Link>
+          <Link href="/">CSCosmos home</Link>
         </div>
-
-        <div className="dc-footer-bottom">
-          <span>Docker &amp; Containers · Container Yard</span>
-          <span>Free forever · local-first</span>
-        </div>
+      </div>
+      <div className="dd-footer-bottom">
+        <span>Dry Dock · Container engineering manual</span>
+        <span>Free forever · local-first · no daemon required</span>
       </div>
     </footer>
   );

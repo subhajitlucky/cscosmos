@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import { engineRoutes } from './src/data/engine-routes';
 import { topics } from './src/data/topics';
+import { K8S_TOPICS } from './src/components/visualizers/k8scosmos/data/topics';
 
 // Canonical URL: /[domain]/[topicSlug]
 // Engine URL:    /[enginePath]  (currently the same value as topicSlug)
@@ -138,6 +139,21 @@ const dockerLegacyK8sConceptRedirects = [
 ]);
 
 canonicalRedirects.push(...dockerLegacyK8sConceptRedirects);
+
+// K8sCosmos rebuild (2026-12-21): collapse the four legacy duplicate URLs per
+// concept, plus old direct engine paths, onto one canonical dossier URL.
+const k8sLegacyConceptRedirects = K8S_TOPICS.flatMap((topic) => {
+  const destination = `/devops/k8scosmos/concepts/${topic.id}`;
+  return [
+    `/k8scosmos/${topic.id}`,
+    `/devops/k8scosmos/${topic.id}`,
+    `/k8scosmos/learn/${topic.id}`,
+    `/devops/k8scosmos/learn/${topic.id}`,
+    `/k8scosmos/topic/${topic.id}`,
+    `/devops/k8scosmos/topic/${topic.id}`,
+  ].map((source) => ({ source, destination, permanent: true }));
+});
+canonicalRedirects.push(...k8sLegacyConceptRedirects);
 
 // Supply Chain Security (2026-12-21): shortened the long catalog name and
 // slug to "Supply Chain Security" / "supplychain". Keep every old link working.

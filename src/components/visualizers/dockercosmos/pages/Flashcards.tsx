@@ -10,186 +10,166 @@ import {
   HelpCircle,
   Lightbulb,
   RotateCcw,
+  Shuffle,
 } from 'lucide-react';
 import {
   DOCKER_FLASHCARDS,
   DOCKER_FLASHCARD_CATEGORIES,
   type DockerFlashcardCategory,
 } from '../data/flashcards';
+import { usePracticeProgress } from '../../shared/usePracticeProgress';
+
+const BASE = '/devops/dockercosmos';
+const STORAGE_KEY = 'dockercosmos_flashcard_progress';
 
 export default function Flashcards() {
-  const [selectedCat, setSelectedCat] = useState<'All' | DockerFlashcardCategory>('All');
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [category, setCategory] = useState<'All' | DockerFlashcardCategory>('All');
+  const [index, setIndex] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const { solved, markSolved, toggleSolved, resetProgress, solvedCount } = usePracticeProgress(STORAGE_KEY);
 
-  const filteredCards = useMemo(
-    () =>
-      selectedCat === 'All'
-        ? DOCKER_FLASHCARDS
-        : DOCKER_FLASHCARDS.filter((card) => card.category === selectedCat),
-    [selectedCat],
+  const cards = useMemo(
+    () => (category === 'All' ? DOCKER_FLASHCARDS : DOCKER_FLASHCARDS.filter((card) => card.category === category)),
+    [category],
   );
-  const currentCard = filteredCards[currentIndex] ?? filteredCards[0];
+  const card = cards[index] ?? cards[0];
+  const known = Boolean(solved[card.id]);
 
-  function chooseCategory(category: 'All' | DockerFlashcardCategory) {
-    setSelectedCat(category);
-    setCurrentIndex(0);
-    setIsFlipped(false);
+  function chooseCategory(next: 'All' | DockerFlashcardCategory) {
+    setCategory(next);
+    setIndex(0);
+    setFlipped(false);
   }
 
-  function nextCard() {
-    setIsFlipped(false);
-    setCurrentIndex((previous) => (previous < filteredCards.length - 1 ? previous + 1 : 0));
+  function goNext() {
+    setFlipped(false);
+    setIndex((previous) => (previous + 1) % cards.length);
   }
 
-  function prevCard() {
-    setIsFlipped(false);
-    setCurrentIndex((previous) => (previous > 0 ? previous - 1 : filteredCards.length - 1));
+  function goPrev() {
+    setFlipped(false);
+    setIndex((previous) => (previous - 1 + cards.length) % cards.length);
+  }
+
+  function shuffle() {
+    setFlipped(false);
+    setIndex((previous) => (cards.length > 1 ? (previous + 1 + Math.floor(Math.random() * (cards.length - 1))) % cards.length : previous));
   }
 
   return (
-    <div className="dc-container dc-container-narrow dc-stack" style={{ gap: '1.1rem' }}>
-      <div className="dc-between">
-        <Link href="/dockercosmos/labs" className="dc-back-link">
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Labs &amp; tools
-        </Link>
-        <span className="dc-badge">Keyboard accessible · Enter / Space flips</span>
+    <div className="dd-container dd-page">
+      <div className="dd-topline">
+        <Link href={`${BASE}/labs`} className="dd-back-link"><ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Test bay floor</Link>
+        <span className="dd-topline-label">Cargo tag cards · {DOCKER_FLASHCARDS.length} tags</span>
+        <span className="dd-topline-label">{solvedCount} marked known</span>
       </div>
 
-      <header className="dc-stack" style={{ gap: '0.55rem' }}>
-        <div className="dc-row">
-          <span className="dc-badge dc-badge-primary">
-            <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
-            Spaced recall trainer
-          </span>
-          <span className="dc-badge">{DOCKER_FLASHCARDS.length} container interview cards</span>
+      <header className="dd-page-head">
+        <div>
+          <p className="dd-kicker">Spaced recall · Enter or Space flips the tag</p>
+          <h1 className="dd-h1 dd-h1-sm">Pull the mechanism from memory.</h1>
+          <p className="dd-lede">
+            Read the question, answer it aloud, then flip the card. Mark what you know and leave the
+            rest in rotation. Every known mark is saved in this browser only.
+          </p>
         </div>
-        <h1 className="dc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 2.85rem)' }}>
-          Container interview flashcards
-        </h1>
-        <p className="dc-lede">
-          Recall the exact mechanism behind namespaces, cgroups, runtime layers, OverlayFS, DNS,
-          hardening, exit codes, Compose readiness, and distroless debugging.
-        </p>
+        <aside className="dd-workorder dd-workorder-compact">
+          <div className="dd-workorder-top">
+            <span className="dd-micro">Known locally</span>
+            <strong>{solvedCount}<small> / {DOCKER_FLASHCARDS.length}</small></strong>
+          </div>
+          <div className="dd-segment-bar" aria-hidden="true">
+            {DOCKER_FLASHCARDS.map((item) => <span key={item.id} className={solved[item.id] ? 'is-on' : ''} />)}
+          </div>
+          {solvedCount > 0 && (
+            <button type="button" className="dd-text-btn" onClick={resetProgress}><RotateCcw className="h-3 w-3" aria-hidden="true" /> Reset card log</button>
+          )}
+        </aside>
       </header>
 
-      <div className="dc-filter-row" role="group" aria-label="Filter flashcards by category">
-        <button
-          type="button"
-          className="dc-pill"
-          aria-pressed={selectedCat === 'All'}
-          onClick={() => chooseCategory('All')}
-        >
-          All ({DOCKER_FLASHCARDS.length})
-        </button>
-        {DOCKER_FLASHCARD_CATEGORIES.map((category) => (
-          <button
-            key={category}
-            type="button"
-            className="dc-pill"
-            aria-pressed={selectedCat === category}
-            onClick={() => chooseCategory(category)}
-          >
-            {category} ({DOCKER_FLASHCARDS.filter((card) => card.category === category).length})
+      <div className="dd-filter-chips" role="group" aria-label="Filter cards by category">
+        <button type="button" className={category === 'All' ? 'is-active' : ''} aria-pressed={category === 'All'} onClick={() => chooseCategory('All')}>All ({DOCKER_FLASHCARDS.length})</button>
+        {DOCKER_FLASHCARD_CATEGORIES.map((item) => (
+          <button key={item} type="button" className={category === item ? 'is-active' : ''} aria-pressed={category === item} onClick={() => chooseCategory(item)}>
+            {item} ({DOCKER_FLASHCARDS.filter((entry) => entry.category === item).length})
           </button>
         ))}
       </div>
 
-      <div
-        className="dc-flashcard"
-        role="button"
-        tabIndex={0}
-        onClick={() => setIsFlipped((previous) => !previous)}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            setIsFlipped((previous) => !previous);
-          }
-        }}
-        aria-pressed={isFlipped}
-      >
-        <span className="dc-visually-hidden">
-          {isFlipped ? 'Hide answer for:' : 'Reveal answer for:'}
-        </span>
-        <span className="dc-flashcard-top" style={{ width: '100%' }}>
-          <span className="dc-row">
-            <span className="dc-badge dc-badge-primary">{currentCard.category}</span>
-            <span className="dc-badge">{currentCard.difficulty}</span>
-          </span>
-          <span className="dc-mono-label">
-            Card {currentIndex + 1} of {filteredCards.length}
-          </span>
-        </span>
-
-        <span className="dc-flashcard-body" style={{ width: '100%' }}>
-          {!isFlipped ? (
-            <>
-              <span className="dc-mono-label">
-                <HelpCircle className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
-                Question
+      {card && (
+        <div className="dd-cargo-stage">
+          <button
+            type="button"
+            className={`dd-cargo-card${flipped ? ' is-flipped' : ''}`}
+            onClick={() => setFlipped((value) => !value)}
+            aria-pressed={flipped}
+          >
+            <span className="dd-cargo-stub">
+              <span className="dd-visually-hidden">{flipped ? 'Hide answer for:' : 'Reveal answer for:'}</span>
+              <span className="dd-cargo-hole" aria-hidden="true" />
+              <span className="dd-cargo-meta">
+                <span>{card.category}</span>
+                <span>{card.difficulty}</span>
+                <span>Tag {index + 1} / {cards.length}</span>
               </span>
-              <span className="dc-flashcard-question">{currentCard.question}</span>
-            </>
-          ) : (
-            <>
-              <span className="dc-mono-label" style={{ color: 'var(--dc-teal)' }}>
-                <CircleCheck className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
-                Answer
-              </span>
-              <span className="dc-flashcard-answer">{currentCard.answer}</span>
-              {currentCard.code && (
-                <span className="dc-code" style={{ display: 'block' }}>
-                  <pre style={{ margin: 0 }}>{currentCard.code}</pre>
-                </span>
-              )}
-              <span className="dc-callout dc-callout-primary" style={{ display: 'block' }}>
-                <span className="dc-row" style={{ alignItems: 'flex-start' }}>
-                  <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span className="dc-small">
-                    <strong>Pro tip:</strong> {currentCard.tip}
+              {known && <span className="dd-status-ok"><CircleCheck className="h-3 w-3" aria-hidden="true" /> Known</span>}
+            </span>
+            <span className="dd-cargo-body">
+              {!flipped ? (
+                <>
+                  <span className="dd-cargo-label"><HelpCircle className="h-4 w-4" aria-hidden="true" /> Question</span>
+                  <span className="dd-cargo-question">{card.question}</span>
+                  <span className="dd-cargo-hint">Formulate the mechanism first. Enter / Space flips the tag.</span>
+                </>
+              ) : (
+                <>
+                  <span className="dd-cargo-label is-answer"><CircleCheck className="h-4 w-4" aria-hidden="true" /> Answer</span>
+                  <span className="dd-cargo-answer">{card.answer}</span>
+                  {card.code && (
+                    <span className="dd-cargo-code">
+                      <span className="dd-micro">Command</span>
+                      <pre>{card.code}</pre>
+                    </span>
+                  )}
+                  <span className="dd-cargo-tip">
+                    <Lightbulb className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span><strong>Field note:</strong> {card.tip}</span>
                   </span>
-                </span>
-              </span>
-            </>
-          )}
-        </span>
+                </>
+              )}
+            </span>
+            <span className="dd-cargo-foot">
+              <span>{flipped ? 'Click or press Enter to hide the answer' : 'Click or press Enter to reveal the answer'}</span>
+              <span>{flipped ? 'Show question' : 'Flip tag'}</span>
+            </span>
+          </button>
 
-        <span className="dc-flashcard-foot" style={{ width: '100%' }}>
-          <span>{isFlipped ? 'Click or press Enter to flip back' : 'Click or press Enter to reveal answer'}</span>
-          <span style={{ color: 'var(--dc-primary)', fontWeight: 700 }}>
-            {isFlipped ? 'Show question' : 'Flip card'}
-          </span>
-        </span>
-      </div>
+          <div className="dd-cargo-controls">
+            <button type="button" className="dd-btn dd-btn-outline" onClick={goPrev}><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Previous</button>
+            <button
+              type="button"
+              className={`dd-btn ${known ? 'dd-btn-teal' : 'dd-btn-blue'}`}
+              onClick={() => (known ? toggleSolved(card.id) : markSolved(card.id))}
+              aria-pressed={known}
+            >
+              {known ? <CircleCheck className="h-4 w-4" aria-hidden="true" /> : <BookMarked className="h-4 w-4" aria-hidden="true" />}
+              {known ? 'Known — click to unmark' : 'Mark as known'}
+            </button>
+            <button type="button" className="dd-btn dd-btn-outline" onClick={shuffle}><Shuffle className="h-4 w-4" aria-hidden="true" /> Shuffle</button>
+            <button type="button" className="dd-btn dd-btn-orange" onClick={goNext}>Next tag <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+          </div>
+        </div>
+      )}
 
-      <div className="dc-flashcard-controls">
-        <button type="button" onClick={prevCard} className="dc-btn dc-btn-sm">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Previous card
-        </button>
-        <button
-          type="button"
-          onClick={() => setIsFlipped(false)}
-          className="dc-btn dc-btn-ghost dc-btn-sm"
-        >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          Show question
-        </button>
-        <button type="button" onClick={nextCard} className="dc-btn dc-btn-primary dc-btn-sm">
-          Next card
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
-
-      <section className="dc-card dc-card-flat dc-between">
-        <p className="dc-small dc-muted" style={{ margin: 0 }}>
-          Want command references alongside the cards?
-        </p>
-        <Link href="/dockercosmos/cheatsheet" className="dc-btn dc-btn-sm">
-          Open Docker ops recipes
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
+      <section className="dd-next-panel">
+        <div>
+          <p className="dd-kicker">Reference desk</p>
+          <h2 className="dd-h2">Need the exact command while drilling?</h2>
+        </div>
+        <div className="dd-actions">
+          <Link href={`${BASE}/cheatsheet`} className="dd-btn dd-btn-outline">Ops recipes <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link href={`${BASE}/concepts`} className="dd-btn dd-btn-ghost">Drawing register</Link>
+        </div>
       </section>
     </div>
   );

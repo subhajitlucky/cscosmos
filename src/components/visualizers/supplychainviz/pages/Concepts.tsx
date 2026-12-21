@@ -2,14 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Search,
-  SlidersHorizontal,
-  X,
-} from 'lucide-react';
+import { ArrowRight, Check, Circle, CircleCheck, Search, X } from 'lucide-react';
 import {
   SUPPLY_CONCEPTS,
   SUPPLY_PHASES,
@@ -17,168 +10,112 @@ import {
 } from '../data/concepts';
 import { usePracticeProgress } from '../../shared/usePracticeProgress';
 
+const BASE = '/security/supplychain';
 const STORAGE_KEY = 'supplychain_learn_progress';
 
 export default function Concepts() {
-  const { solved } = usePracticeProgress(STORAGE_KEY);
+  const { solved, toggleSolved } = usePracticeProgress(STORAGE_KEY);
   const [query, setQuery] = useState('');
-  const [phaseFilter, setPhaseFilter] = useState<'all' | SupplyPhaseId>('all');
+  const [phase, setPhase] = useState<'all' | SupplyPhaseId>('all');
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return SUPPLY_CONCEPTS.filter((concept) => {
-      const matchesPhase = phaseFilter === 'all' || concept.phase === phaseFilter;
-      const matchesQuery =
+      const inPhase = phase === 'all' || concept.phase === phase;
+      const inQuery =
         needle.length === 0 ||
-        [
-          concept.title,
-          concept.summary,
-          concept.definition,
-          concept.kicker,
-          concept.mentalModel,
-        ]
+        [concept.title, concept.summary, concept.kicker, concept.definition]
           .join(' ')
           .toLowerCase()
           .includes(needle);
-      return matchesPhase && matchesQuery;
+      return inPhase && inQuery;
     });
-  }, [phaseFilter, query]);
+  }, [phase, query]);
 
-  const doneCount = SUPPLY_CONCEPTS.filter((concept) => Boolean(solved[concept.id])).length;
+  const reviewed = SUPPLY_CONCEPTS.filter((concept) => Boolean(solved[concept.id])).length;
+  const phaseById = new Map(SUPPLY_PHASES.map((item) => [item.id, item]));
 
   return (
-    <div className="sc-container sc-stack" style={{ gap: '1.25rem' }}>
-      <section className="sc-stack" style={{ gap: '0.65rem' }}>
-        <div className="sc-row">
-          <span className="sc-badge sc-badge-ochre">
-            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            Evidence catalog
-          </span>
-          <span className="sc-badge">
-            {doneCount}/{SUPPLY_CONCEPTS.length} reviewed locally
-          </span>
+    <div className="ev-container ev-page">
+      <header className="ev-page-head">
+        <div>
+          <span className="ev-mono-label">THE DOSSIER ARCHIVE · {SUPPLY_CONCEPTS.length} EXHIBITS</span>
+          <h1 className="ev-h1 ev-h1-sm">Everything we can prove about the chain.</h1>
+          <p className="ev-deck">
+            Twelve evidence briefings across four chapters — definitions, working models, live
+            exhibits, artifacts, failure signatures, and a cross-check for each. Search the archive
+            or filter by chapter.
+          </p>
         </div>
-        <h1 className="sc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)' }}>
-          Concept dossiers
-        </h1>
-        <p className="sc-lede">
-          Twelve working dossiers arranged from attack surface to recovery. Search by term, filter by
-          custody phase, then open a dossier for its mental model, artifact example, and interactive
-          evidence widget.
-        </p>
-      </section>
+        <aside className="ev-ledger-card ev-ledger-card-compact">
+          <div className="ev-ledger-card-head">
+            <span className="ev-mono-label">ARCHIVE STATUS</span>
+            <span className="ev-ledger-stamp">{reviewed}/{SUPPLY_CONCEPTS.length}</span>
+          </div>
+          <div className="ev-ledger-ticks" aria-hidden="true">
+            {SUPPLY_CONCEPTS.map((concept) => <span key={concept.id} className={solved[concept.id] ? 'is-on' : ''} />)}
+          </div>
+          <p className="ev-small-note">Review stamps are shared with the custody path and saved locally.</p>
+        </aside>
+      </header>
 
-      <section className="sc-card sc-card-flat">
-        <div className="sc-row" style={{ alignItems: 'flex-end' }}>
-          <div className="sc-search">
-            <Search className="h-4 w-4" aria-hidden="true" />
-            <label htmlFor="supplychain-concept-search" className="sc-visually-hidden">
-              Search concept dossiers
-            </label>
-            <input
-              id="supplychain-concept-search"
-              type="search"
-              className="sc-input"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search SBOM, Sigstore, Rekor, SLSA, fork, VEX…"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="sc-btn sc-btn-ghost sc-btn-sm"
-                style={{ position: 'absolute', right: '0.25rem', top: '50%', transform: 'translateY(-50%)' }}
-                aria-label="Clear concept search"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-          <div className="sc-row" style={{ gap: '0.4rem' }} aria-label="Filter by phase">
-            <SlidersHorizontal className="h-4 w-4 sc-muted" aria-hidden="true" />
-            <button
-              type="button"
-              className="sc-pill"
-              aria-pressed={phaseFilter === 'all'}
-              onClick={() => setPhaseFilter('all')}
-            >
-              All ({SUPPLY_CONCEPTS.length})
-            </button>
-            {SUPPLY_PHASES.map((phase) => {
-              const count = SUPPLY_CONCEPTS.filter((concept) => concept.phase === phase.id).length;
-              return (
-                <button
-                  key={phase.id}
-                  type="button"
-                  className="sc-pill"
-                  aria-pressed={phaseFilter === phase.id}
-                  onClick={() => setPhaseFilter(phase.id)}
-                >
-                  {phase.name} ({count})
-                </button>
-              );
-            })}
-          </div>
+      <section className="ev-archive-filter" aria-label="Archive filters">
+        <div className="ev-search">
+          <Search className="h-4 w-4" aria-hidden="true" />
+          <label htmlFor="ev-archive-search" className="ev-visually-hidden">Search the dossier archive</label>
+          <input id="ev-archive-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="search SBOM, VEX, Sigstore, SLSA, policy, runner…" />
+          {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear archive search"><X className="h-3.5 w-3.5" aria-hidden="true" /></button>}
         </div>
-        <p className="sc-small sc-muted" style={{ margin: '0.65rem 0 0' }} role="status" aria-live="polite">
-          Showing {filtered.length} of {SUPPLY_CONCEPTS.length} dossiers
-          {phaseFilter !== 'all'
-            ? ` in ${SUPPLY_PHASES.find((phase) => phase.id === phaseFilter)?.name}`
-            : ''}
-          {query.trim() ? ` matching “${query.trim()}”` : ''}.
+        <div className="ev-filter-tabs" role="group" aria-label="Filter by chapter">
+          <button type="button" className={phase === 'all' ? 'is-active' : ''} aria-pressed={phase === 'all'} onClick={() => setPhase('all')}>All chapters</button>
+          {SUPPLY_PHASES.map((item) => (
+            <button key={item.id} type="button" className={phase === item.id ? 'is-active' : ''} aria-pressed={phase === item.id} onClick={() => setPhase(item.id)}>
+              {item.number} · {item.name}
+            </button>
+          ))}
+        </div>
+        <p className="ev-archive-count" role="status" aria-live="polite">
+          {filtered.length} of {SUPPLY_CONCEPTS.length} exhibits shown{query.trim() ? ` for “${query.trim()}”` : ''}
         </p>
       </section>
 
       {filtered.length === 0 ? (
-        <div className="sc-empty">
-          No dossier matches those filters. Try “SBOM”, “rekor”, “policy”, or clear the search.
-          <div style={{ marginTop: '0.75rem' }}>
-            <button
-              type="button"
-              className="sc-btn sc-btn-sm"
-              onClick={() => {
-                setQuery('');
-                setPhaseFilter('all');
-              }}
-            >
-              Reset filters
-            </button>
-          </div>
+        <div className="ev-empty">
+          <h2>No exhibit answers that search.</h2>
+          <p>Try “SBOM”, “attestation”, “keyless”, or clear the filters.</p>
+          <button type="button" className="ev-btn ev-btn-outline" onClick={() => { setQuery(''); setPhase('all'); }}>Reset archive</button>
         </div>
       ) : (
-        <div className="sc-card-grid">
+        <div className="ev-archive-list">
           {filtered.map((concept) => {
             const done = Boolean(solved[concept.id]);
-            const phase = SUPPLY_PHASES.find((item) => item.id === concept.phase);
+            const chapter = phaseById.get(concept.phase);
             return (
-              <Link
-                key={concept.id}
-                href={`/supplychain/concepts/${concept.id}`}
-                className={`sc-concept-card${done ? ' is-done' : ''}`}
-              >
-                <div className="sc-concept-card-top">
-                  <span className="sc-concept-number">
-                    {String(concept.number).padStart(2, '0')} / {phase?.name ?? concept.phase}
-                  </span>
-                  {done ? (
-                    <span className="sc-badge sc-badge-mint">
-                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                      Reviewed
-                    </span>
-                  ) : (
-                    <span className="sc-badge">{concept.difficulty}</span>
-                  )}
+              <article key={concept.id} className={`ev-archive-row${done ? ' is-stamped' : ''}`}>
+                <div className="ev-archive-number">
+                  <span>{String(concept.number).padStart(2, '0')}</span>
+                  <small>{chapter?.number}</small>
                 </div>
-                <h2>{concept.title}</h2>
-                <p>{concept.summary}</p>
-                <div className="sc-concept-foot">
-                  <span>{concept.minutes} min · {concept.kicker}</span>
-                  <span className="sc-row" style={{ gap: '0.25rem', color: 'var(--sc-ochre)' }}>
-                    Open dossier <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
+                <div className="ev-archive-copy">
+                  <span className="ev-archive-meta">{concept.kicker} · {concept.difficulty} · {concept.minutes} min</span>
+                  <h2><Link href={`${BASE}/concepts/${concept.id}`}>{concept.title}</Link></h2>
+                  <p>{concept.summary}</p>
                 </div>
-              </Link>
+                <div className="ev-archive-actions">
+                  <button
+                    type="button"
+                    className="ev-stamp-check"
+                    onClick={() => toggleSolved(concept.id)}
+                    aria-pressed={done}
+                    aria-label={`${done ? 'Mark dossier unreviewed' : 'Log dossier reviewed'}: ${concept.title}`}
+                  >
+                    {done ? <Check className="h-4 w-4" aria-hidden="true" /> : <Circle className="h-4 w-4" aria-hidden="true" />}
+                  </button>
+                  <Link href={`${BASE}/concepts/${concept.id}`} className="ev-archive-open" aria-label={`Open dossier: ${concept.title}`}>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
             );
           })}
         </div>

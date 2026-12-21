@@ -9,11 +9,13 @@ import {
   Check,
   Circle,
   ClipboardCheck,
-  Target,
+  Crosshair,
+  FlaskConical,
 } from 'lucide-react';
 import { getDockerTopic } from '../data/topics';
 import { usePracticeProgress } from '../../shared/usePracticeProgress';
 
+const BASE = '/devops/dockercosmos';
 const STORAGE_KEY = 'dockercosmos_lab_progress';
 
 export interface LabFrameProps {
@@ -32,78 +34,63 @@ export function LabFrame({ labId, title, summary, objective, steps, conceptId, c
   const concept = conceptId ? getDockerTopic(conceptId) : undefined;
 
   return (
-    <div className="dc-container dc-stack" style={{ gap: '1.15rem' }}>
-      <div className="dc-between">
-        <Link href="/dockercosmos/labs" className="dc-back-link">
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          All labs
+    <div className="dd-container dd-page dd-bay-page">
+      <div className="dd-topline">
+        <Link href={`${BASE}/labs`} className="dd-back-link">
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Test bay floor
         </Link>
-        <span className="dc-badge">Lab {labId}</span>
+        <span className="dd-topline-label">Test bay · {labId}</span>
+        <span className={`dd-topline-label${done ? ' is-signed' : ''}`}>{done ? 'BAY COMPLETE' : 'BAY OPEN'}</span>
       </div>
 
-      <header className="dc-lab-frame-head">
-        <div className="dc-row">
-          <span className="dc-badge dc-badge-primary">
-            <Target className="h-3.5 w-3.5" aria-hidden="true" />
-            Hands-on lab
-          </span>
-          {done && (
-            <span className="dc-badge dc-badge-teal">
-              <Check className="h-3 w-3" aria-hidden="true" />
-              Completed locally
-            </span>
-          )}
+      <header className="dd-plate-head dd-bay-head">
+        <div className="dd-plate-head-copy">
+          <div className="dd-plate-head-meta">
+            <span className="dd-fig-tag"><FlaskConical className="h-3 w-3" aria-hidden="true" /> TEST BAY</span>
+            <span>Interactive model</span>
+            <span>{steps.length} steps</span>
+          </div>
+          <h1 className="dd-h1 dd-h1-plate">{title}</h1>
+          <p className="dd-lede">{summary}</p>
         </div>
-        <h1 className="dc-h1" style={{ fontSize: 'clamp(1.9rem, 4vw, 2.9rem)' }}>
-          {title}
-        </h1>
-        <p className="dc-lede">{summary}</p>
+        <button
+          type="button"
+          className={`dd-btn ${done ? 'dd-btn-teal' : 'dd-btn-blue'}`}
+          onClick={() => toggleSolved(labId)}
+          aria-pressed={done}
+        >
+          {done ? <Check className="h-4 w-4" aria-hidden="true" /> : <Circle className="h-4 w-4" aria-hidden="true" />}
+          {done ? 'Signed off — undo' : 'Sign off this bay'}
+          <span className="dd-visually-hidden">: {title}</span>
+        </button>
       </header>
 
-      <div className="dc-grid-2">
-        <section className="dc-layer-card">
-          <div className="dc-mono-label">Lab objective</div>
-          <p className="dc-small" style={{ margin: '0.35rem 0 0', color: 'var(--dc-ink-soft)' }}>
-            {objective}
-          </p>
-        </section>
-        <section className="dc-layer-card layer-teal">
-          <div className="dc-mono-label">Try this sequence</div>
-          <ol className="dc-small" style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', color: 'var(--dc-ink-soft)' }}>
-            {steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </section>
-      </div>
-
-      <div>{children}</div>
-
-      <section className="dc-card dc-card-flat dc-between">
-        <div className="dc-row">
-          <button
-            type="button"
-            className={done ? 'dc-btn dc-btn-lime dc-btn-sm' : 'dc-btn dc-btn-primary dc-btn-sm'}
-            onClick={() => toggleSolved(labId)}
-            aria-pressed={done}
-            aria-label={`${done ? 'Mark lab incomplete' : 'Mark lab complete'}: ${title}`}
-          >
-            {done ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Circle className="h-3.5 w-3.5" aria-hidden="true" />}
-            {done ? 'Lab completed — click to undo' : 'Mark lab complete'}
-          </button>
-          {concept && (
-            <Link href={`/dockercosmos/concepts/${concept.id}`} className="dc-btn dc-btn-sm">
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              Concept: {concept.title}
+      <div className="dd-bay-layout">
+        <aside className="dd-bay-brief">
+          <div className="dd-bay-brief-card">
+            <span className="dd-micro"><Crosshair className="h-3 w-3" /> Objective</span>
+            <p>{objective}</p>
+          </div>
+          <div className="dd-bay-brief-card dd-bay-steps">
+            <span className="dd-micro">Run sequence</span>
+            <ol>
+              {steps.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </div>
+          <div className="dd-bay-brief-links">
+            {concept && (
+              <Link href={`${BASE}/concepts/${concept.id}`} className="dd-btn dd-btn-outline dd-btn-sm">
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> Plate {String(concept.number).padStart(2, '0')}: {concept.title}
+              </Link>
+            )}
+            <Link href={`${BASE}/problems`} className="dd-btn dd-btn-orange dd-btn-sm">
+              <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" /> Breakdown tickets
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-          )}
-        </div>
-        <Link href="/dockercosmos/problems" className="dc-btn dc-btn-primary dc-btn-sm">
-          <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          Practice incidents
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
-      </section>
+          </div>
+        </aside>
+        <div className="dd-bay-stage">{children}</div>
+      </div>
     </div>
   );
 }

@@ -3,153 +3,108 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  ArrowLeft,
-  BookMarked,
-  BookOpen,
-  CircleCheck,
-  Compass,
-  Container,
-  FlaskConical,
-  Menu,
-  Moon,
-  Sun,
-  X,
-} from 'lucide-react';
+import { Container, Menu, Moon, Sun, Terminal, X } from 'lucide-react';
 import { useTheme } from '@/context/useTheme';
 
-const NAV_ITEMS = [
-  { href: '/dockercosmos/learn', label: 'Learn', icon: Compass },
-  { href: '/dockercosmos/concepts', label: 'Concepts', icon: BookOpen },
-  { href: '/dockercosmos/labs', label: 'Labs', icon: FlaskConical },
-  { href: '/dockercosmos/problems', label: 'Problems', icon: CircleCheck },
-  { href: '/dockercosmos/cheatsheet', label: 'Recipes', icon: BookMarked },
+const BASE = '/devops/dockercosmos';
+
+const NAV = [
+  { href: `${BASE}/learn`, label: 'Manual', code: '01' },
+  { href: `${BASE}/concepts`, label: 'Parts index', code: '02' },
+  { href: `${BASE}/labs`, label: 'Test bays', code: '03' },
+  { href: `${BASE}/problems`, label: 'Breakdowns', code: '04' },
+  { href: `${BASE}/cheatsheet`, label: 'Recipes', code: '05' },
 ] as const;
 
-function isActive(pathname: string | null, href: string) {
-  if (!pathname) return false;
-  if (href === '/dockercosmos') return pathname === href;
-  return pathname === href || pathname.startsWith(`${href}/`);
+function active(pathname: string | null, href: string) {
+  return Boolean(pathname && (pathname === href || pathname.startsWith(`${href}/`)));
 }
 
 export function Navbar() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
+  const [open, setOpen] = useState(false);
   const isDark = resolvedTheme === 'dark';
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
-    <header className="dc-nav">
-      <div className="dc-nav-inner">
-        <div className="dc-nav-left">
-          <Link href="/topics" className="dc-back-link" aria-label="Back to CSCosmos topics">
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="dc-back-label">CSCosmos</span>
-          </Link>
+    <header className="dd-nav">
+      <div className="dd-nav-stripe" aria-hidden="true" />
+      <div className="dd-nav-inner">
+        <Link href={BASE} className="dd-brand">
+          <span className="dd-brand-mark" aria-hidden="true"><Container className="h-5 w-5" /></span>
+          <span className="dd-brand-copy">
+            <strong>DockerCosmos</strong>
+            <small>Container engineering manual</small>
+          </span>
+        </Link>
 
-          <Link href="/dockercosmos" className="dc-brand">
-            <span className="dc-brand-mark" aria-hidden="true">
-              <Container className="h-5 w-5" />
-            </span>
-            <span className="dc-brand-text">
-              <span className="dc-brand-title">DockerCosmos</span>
-              <span className="dc-brand-sub">Containers · images · OCI</span>
-            </span>
-            <span className="dc-visually-hidden"> home</span>
-          </Link>
-        </div>
-
-        <nav className="dc-nav-links" aria-label="Primary">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="dc-nav-link"
-                aria-current={active ? 'page' : undefined}
-              >
-                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
+        <nav className="dd-nav-tabs" aria-label="DockerCosmos manual sections">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`dd-nav-tab${active(pathname, item.href) ? ' is-active' : ''}`}
+              aria-current={active(pathname, item.href) ? 'page' : undefined}
+            >
+              <span>{item.code}</span>
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="dc-nav-right">
+        <div className="dd-nav-right">
+          <Link href={`${BASE}/playground`} className="dd-nav-cli">
+            <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>CLI</span>
+          </Link>
           <button
             type="button"
+            className="dd-icon-btn"
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            className="dc-icon-btn"
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-pressed={isDark}
-            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
           >
             {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </button>
-
           <button
             type="button"
-            className="dc-mobile-toggle"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
+            className="dd-mobile-toggle"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={open}
             aria-controls="dockercosmos-mobile-nav"
           >
-            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {menuOpen && (
-        <div id="dockercosmos-mobile-nav" className="dc-mobile-panel">
-          <nav aria-label="Mobile primary">
-            <Link
-              href="/dockercosmos"
-              className="dc-mobile-link"
-              aria-current={pathname === '/dockercosmos' ? 'page' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              <Container className="h-4 w-4" aria-hidden="true" />
-              <span>Overview</span>
+      {open && (
+        <div id="dockercosmos-mobile-nav" className="dd-mobile-panel">
+          <nav aria-label="DockerCosmos mobile">
+            <Link href={BASE} className="dd-mobile-link" onClick={() => setOpen(false)}>
+              <span>00</span> Cover
             </Link>
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="dc-mobile-link"
-                  aria-current={active ? 'page' : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-            <Link
-              href="/dockercosmos/flashcards"
-              className="dc-mobile-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              <BookMarked className="h-4 w-4" aria-hidden="true" />
-              <span>Flashcards</span>
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="dd-mobile-link"
+                aria-current={active(pathname, item.href) ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <span>{item.code}</span> {item.label}
+              </Link>
+            ))}
+            <Link href={`${BASE}/playground`} className="dd-mobile-link" onClick={() => setOpen(false)}>
+              <span>06</span> Docker CLI bench
             </Link>
-            <Link
-              href="/dockercosmos/k8s-lab"
-              className="dc-mobile-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              <Container className="h-4 w-4" aria-hidden="true" />
-              <span>K8s bridge</span>
+            <Link href={`${BASE}/flashcards`} className="dd-mobile-link" onClick={() => setOpen(false)}>
+              <span>07</span> Cargo tag cards
             </Link>
           </nav>
         </div>

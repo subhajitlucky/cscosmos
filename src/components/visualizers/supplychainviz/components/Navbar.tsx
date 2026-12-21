@@ -3,133 +3,108 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  ArrowLeft,
-  BookOpen,
-  BookMarked,
-  CheckCircle2,
-  Compass,
-  FlaskConical,
-  Menu,
-  Moon,
-  PackageCheck,
-  Sun,
-  X,
-} from 'lucide-react';
+import { FlaskConical, Menu, Moon, BadgeCheck, Sun, X } from 'lucide-react';
 import { useTheme } from '@/context/useTheme';
 
-const NAV_ITEMS = [
-  { href: '/supplychain/learn', label: 'Learn', icon: Compass },
-  { href: '/supplychain/concepts', label: 'Concepts', icon: BookOpen },
-  { href: '/supplychain/lab', label: 'Lab', icon: FlaskConical },
-  { href: '/supplychain/problems', label: 'Problems', icon: CheckCircle2 },
-  { href: '/supplychain/cheatsheet', label: 'Recipes', icon: BookMarked },
+const BASE = '/security/supplychain';
+
+const NAV = [
+  { href: `${BASE}/learn`, label: 'Custody path' },
+  { href: `${BASE}/concepts`, label: 'Dossiers' },
+  { href: `${BASE}/lab`, label: 'Provenance Forge' },
+  { href: `${BASE}/problems`, label: 'Incident files' },
+  { href: `${BASE}/cheatsheet`, label: 'Recipes' },
 ] as const;
 
-function isActive(pathname: string | null, href: string) {
-  if (!pathname) return false;
-  if (href === '/supplychain') return pathname === href;
-  return pathname === href || pathname.startsWith(`${href}/`);
+function active(pathname: string | null, href: string) {
+  return Boolean(pathname && (pathname === href || pathname.startsWith(`${href}/`)));
 }
 
 export function Navbar() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
+  const [open, setOpen] = useState(false);
   const isDark = resolvedTheme === 'dark';
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
-    <header className="sc-nav">
-      <div className="sc-nav-inner">
-        <div className="sc-nav-left">
-          <Link href="/topics" className="sc-back-link" aria-label="Back to CSCosmos topics">
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="sc-back-label">CSCosmos</span>
-          </Link>
-
-          <Link href="/supplychain" className="sc-brand">
-            <span className="sc-brand-mark" aria-hidden="true">
-              <PackageCheck className="h-5 w-5" />
-            </span>
-            <span className="sc-brand-text">
-              <span className="sc-brand-title">Supply Chain</span>
-              <span className="sc-brand-sub">Security · provenance seal</span>
-            </span>
-            <span className="sc-visually-hidden"> home</span>
-          </Link>
+    <header className="ev-masthead">
+      <div className="ev-masthead-inner">
+        <div className="ev-masthead-top">
+          <span>THE EVIDENCE LEDGER</span>
+          <span>VOL. 04 · SBOM · SIGSTORE · SLSA</span>
+          <span>FREE FOREVER · LOCAL-FIRST</span>
         </div>
+        <div className="ev-masthead-main">
+          <Link href={BASE} className="ev-brand">
+            <span className="ev-brand-mark" aria-hidden="true"><BadgeCheck className="h-5 w-5" /></span>
+            <span className="ev-brand-copy">
+              <strong>Supply Chain Security</strong>
+              <small>Provenance, attestations &amp; deploy-time proof</small>
+            </span>
+          </Link>
 
-        <nav className="sc-nav-links" aria-label="Primary">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(pathname, item.href);
-            return (
+          <nav className="ev-nav-links" aria-label="Supply Chain Security primary">
+            {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="sc-nav-link"
-                aria-current={active ? 'page' : undefined}
+                className={active(pathname, item.href) ? 'is-active' : ''}
+                aria-current={active(pathname, item.href) ? 'page' : undefined}
               >
-                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{item.label}</span>
+                {item.label}
               </Link>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        <div className="sc-nav-right">
-          <button
-            type="button"
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            className="sc-icon-button"
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            aria-pressed={isDark}
-            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-          >
-            {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
-          </button>
-
-          <button
-            type="button"
-            className="sc-mobile-toggle"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="supplychain-mobile-nav"
-          >
-            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-          </button>
+          <div className="ev-nav-right">
+            <Link href={`${BASE}/lab`} className="ev-nav-forge">
+              <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Forge</span>
+            </Link>
+            <button
+              type="button"
+              className="ev-icon-btn"
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              aria-pressed={isDark}
+            >
+              {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className="ev-mobile-toggle"
+              onClick={() => setOpen((value) => !value)}
+              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={open}
+              aria-controls="supplychain-mobile-nav"
+            >
+              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {menuOpen && (
-        <div id="supplychain-mobile-nav" className="sc-mobile-panel">
-          <nav aria-label="Mobile primary">
-            <Link href="/supplychain" className="sc-mobile-link" aria-current={pathname === '/supplychain' ? 'page' : undefined}>
-              <PackageCheck className="h-4 w-4" aria-hidden="true" />
-              <span>Overview</span>
+      {open && (
+        <div id="supplychain-mobile-nav" className="ev-mobile-panel">
+          <nav aria-label="Supply Chain Security mobile">
+            <Link href={BASE} className="ev-mobile-link" onClick={() => setOpen(false)}>
+              <span>00</span> Front page
             </Link>
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="sc-mobile-link"
-                  aria-current={active ? 'page' : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
+            {NAV.map((item, index) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="ev-mobile-link"
+                aria-current={active(pathname, item.href) ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <span>0{index + 1}</span> {item.label}
+              </Link>
+            ))}
           </nav>
         </div>
       )}

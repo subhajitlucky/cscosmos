@@ -11681,17 +11681,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/bin-packing</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/cluster-architecture</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/cluster-autoscaling</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/cheatsheet</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11841,32 +11831,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/container-vs-pod</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/control-plane</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/daemonsets</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/debugging</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/deployments</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/eviction</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/flashcards</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11876,7 +11841,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/labels-selectors</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/labs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11886,379 +11851,74 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/bin-packing</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/cluster-architecture</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/cluster-autoscaling</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/container-vs-pod</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/control-plane</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/daemonsets</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/debugging</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/deployments</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/eviction</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/labels-selectors</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/node</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/node-affinity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/node-resources</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/node-selection</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/pending-pods</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/pod</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/pod-affinity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/pod-anti-affinity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/preemption</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/priority-classes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/replicasets</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/requests-vs-limits</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/scheduler-overview</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/scheduling-lifecycle</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/taints-tolerations</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/unschedulable-pods</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/what-is-kubernetes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/learn/why-pods-pending</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/node</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/node-affinity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/node-resources</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/node-selection</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/pending-pods</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://cscosmos.vercel.app/devops/k8scosmos/playground</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/pod</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/pod-affinity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/pod-anti-affinity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/preemption</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/priority-classes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/replicasets</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/requests-vs-limits</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/scheduler-overview</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/scheduling-lifecycle</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/taints-tolerations</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/bin-packing</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-01-taint-mismatch</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/cluster-architecture</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-02-selector-label</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/cluster-autoscaling</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-03-cpu-math</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/container-vs-pod</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-04-anti-affinity-cap</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/control-plane</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-05-oom-limit</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/daemonsets</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-06-rollout-stall</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/debugging</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-07-preemption-priority</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/deployments</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-08-image-pull</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/eviction</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-09-pvc-topology</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/labels-selectors</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-10-daemonset-toleration</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/node</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-11-readiness-restart</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/node-affinity</loc>
+    <loc>https://cscosmos.vercel.app/devops/k8scosmos/problems/kp-12-autoscaler-profile</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/node-resources</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/node-selection</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/pending-pods</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/pod</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/pod-affinity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/pod-anti-affinity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/preemption</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/priority-classes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/replicasets</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/requests-vs-limits</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/scheduler-overview</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/scheduling-lifecycle</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/taints-tolerations</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/unschedulable-pods</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/what-is-kubernetes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/topic/why-pods-pending</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/unschedulable-pods</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/what-is-kubernetes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/devops/k8scosmos/why-pods-pending</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/devops/loadbalancing</loc>
