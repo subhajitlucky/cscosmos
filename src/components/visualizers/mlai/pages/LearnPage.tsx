@@ -155,6 +155,20 @@ export default function LearnPage() {
               </div>
 
               <div className="ml-chapter-body">
+                <div className="ml-chapter-primer">
+                  <p className="ml-kicker">Chapter primer</p>
+                  {chapter.primer.map((paragraph) => (
+                    <p key={paragraph} className="ml-body ml-chapter-primer-text">
+                      {paragraph}
+                    </p>
+                  ))}
+                  <ul className="ml-chapter-ideas">
+                    {chapter.keyIdeas.map((idea) => (
+                      <li key={idea}>{idea}</li>
+                    ))}
+                  </ul>
+                </div>
+
                 <div className="ml-feedback" style={{ marginBottom: '0.85rem', background: 'var(--ml-accent-soft)', borderColor: 'var(--ml-accent-line)' }}>
                   <strong>Goal:</strong> {chapter.objective}
                 </div>

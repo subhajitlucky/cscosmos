@@ -1,3 +1,5 @@
+import { MLAI_DEPTH } from './depth';
+
 export type MlChapterId =
   | 'framing'
   | 'classical'
@@ -68,6 +70,27 @@ export interface MlCode {
   code: string;
 }
 
+export interface MlFormula {
+  label: string;
+  expression: string;
+  note: string;
+}
+
+export interface MlDeepSection {
+  title: string;
+  paragraphs: string[];
+  formula?: MlFormula;
+  checklist?: string[];
+}
+
+export interface MlWorkedExample {
+  title: string;
+  problem: string;
+  steps: string[];
+  result: string;
+  takeaway: string;
+}
+
 export interface MlConcept {
   id: string;
   title: string;
@@ -79,7 +102,10 @@ export interface MlConcept {
   mentalModel: string;
   whyItMatters: string;
   mechanism: MlStep[];
+  technical: MlDeepSection[];
+  workedExample: MlWorkedExample;
   code: MlCode;
+  extraCode: MlCode;
   pitfalls: string[];
   failureModes: MlFailureMode[];
   keyTerms: MlKeyTerm[];
@@ -90,6 +116,15 @@ export interface MlConcept {
   widget: MlWidgetKind;
 }
 
+export interface MlDepthContent {
+  technical: MlDeepSection[];
+  workedExample: MlWorkedExample;
+  extraCode: MlCode;
+  extraTerms: MlKeyTerm[];
+  extraPitfalls: string[];
+  extraFailureModes: MlFailureMode[];
+}
+
 export interface MlChapter {
   id: MlChapterId;
   number: number;
@@ -97,6 +132,8 @@ export interface MlChapter {
   title: string;
   tagline: string;
   summary: string;
+  primer: string[];
+  keyIdeas: string[];
   objective: string;
   gate: MlQuiz;
 }
@@ -110,6 +147,16 @@ export const MLAI_CHAPTERS: MlChapter[] = [
     tagline: 'Define the target before touching a model.',
     summary:
       'Turn a fuzzy business goal into a measurable ML task, design leakage-free splits, engineer features, handle noisy labels and imbalance, and version data like code.',
+    primer: [
+      'Applied ML begins with a decision, not an algorithm. Before training, specify the prediction unit, label window, timestamp availability, operating threshold, and cost matrix. Those choices determine whether a split is valid and whether the metric represents the product.',
+      'Data work is causal work. Temporal and group structure define what information the model may see at inference; every transform is fit inside training folds; label quality and class prevalence bound achievable performance and shape calibration.',
+    ],
+    keyIdeas: [
+      'Point-in-time correctness: features and labels must be reproducible from data available at prediction time.',
+      'Split by the deployment unit — time, user, session, or group — never by rows when correlation exists.',
+      'Metrics are defined at an operating point with explicit false-positive and false-negative costs.',
+      'Data versioning, label rubrics, and class prevalence are part of the model contract, not preparation.',
+    ],
     objective:
       'Write an ML problem statement with a metric, baseline, split strategy, and data contract before training anything.',
     gate: {
@@ -134,6 +181,16 @@ export const MLAI_CHAPTERS: MlChapter[] = [
     tagline: 'Predict, measure, and resist overfitting.',
     summary:
       'Build strong baselines with linear models, trees, and boosting; understand bias–variance and regularization; and select models with metrics and validation that match the real decision.',
+    primer: [
+      'Classical models are transparent function approximators: linear and logistic models expose margins and coefficients; trees partition feature space by axis-aligned splits; ensembles average or boost bias and variance. Evaluation compares them under the same split and loss.',
+      'Metrics are decision summaries. Confusion matrices count thresholded outcomes; ROC measures ranking across all thresholds; PR curves focus on positive-class precision and recall; calibration checks whether predicted probabilities match observed frequencies; cross-validation estimates variability across resamples.',
+    ],
+    keyIdeas: [
+      'Separate empirical risk (training loss) from generalization risk (held-out loss and decision metrics).',
+      'Regularization trades variance for bias and must be tuned on validation folds, not the test set.',
+      'Ranking metrics (ROC-AUC, PR-AUC) and operating-point metrics (precision/recall/F1 at a threshold) answer different questions.',
+      'Calibration is a property of probabilities, not ranking; it matters whenever thresholds or expected costs drive decisions.',
+    ],
     objective:
       'Choose a loss, validation scheme, and threshold that reflect the business cost instead of a default accuracy score.',
     gate: {
@@ -158,6 +215,16 @@ export const MLAI_CHAPTERS: MlChapter[] = [
     tagline: 'Build networks that train stably and generalize.',
     summary:
       'Move from backpropagation to optimizers, initialization, normalization, CNNs, attention, and transfer learning — with debugging instincts for loss curves and gradients.',
+    primer: [
+      'Deep networks compose affine maps with nonlinearities and train by reverse-mode automatic differentiation. The forward pass saves activations; the backward pass applies the chain rule to compute gradients; the optimizer updates parameters. Stability depends on initialization, activation scale, gradient magnitude, and step size.',
+      'Architecture encodes inductive bias. Convolutions share weights locally, attention mixes tokens by content, normalization layers control activation statistics, and residual connections preserve gradient flow. Optimizers and schedules shape convergence, while transfer learning and parameter-efficient tuning reuse pretrained representations.',
+    ],
+    keyIdeas: [
+      'Backpropagation is the chain rule applied efficiently over a computation graph, not a separate learning rule.',
+      'Training stability is a joint property of initialization, normalization, learning rate, and loss scale.',
+      'Architecture choices encode assumptions about locality, translation equivariance, or pairwise token interaction.',
+      'Vanishing/exploding gradients and overfitting are diagnosed from curves, per-layer statistics, and ablations — not guesses.',
+    ],
     objective:
       'Train and diagnose a neural network using the right architecture, optimizer, schedule, and regularization for the data type.',
     gate: {
@@ -182,6 +249,16 @@ export const MLAI_CHAPTERS: MlChapter[] = [
     tagline: 'Design context, retrieval, tools, and trust.',
     summary:
       'Engineer tokenization and embeddings, prompts and context budgets, RAG pipelines, LoRA fine-tuning, tool-using agents, and evaluation plus guardrails for non-deterministic systems.',
+    primer: [
+      'LLM systems operate on tokens and probability distributions. Tokenization maps text into subword IDs; embeddings map IDs into vectors; self-attention mixes contextual information using query-key dot products; decoding chooses tokens. Context is a finite budget shared by instructions, history, retrieved evidence, tools, and output.',
+      'Reliability comes from system design, not prompt phrasing alone. Retrieval grounds answers in cited chunks, LoRA adapts weights with low-rank updates, agents run inside schemas and step budgets, and evaluations separately score retrieval, faithfulness, safety, latency, and cost.',
+    ],
+    keyIdeas: [
+      'Tokens are the unit of context, latency, and cost; budget them explicitly.',
+      'Separate retrieval quality from generation faithfulness so failures are localized.',
+      'LoRA freezes base weights and learns low-rank updates, cutting trainable parameters by orders of magnitude.',
+      'Agents need constrained tools, typed schemas, retry caps, and confirmation gates; guardrails are system invariants.',
+    ],
     objective:
       'Build a grounded, evaluated, and defended LLM system instead of a brittle prompt wrapper.',
     gate: {
@@ -206,6 +283,16 @@ export const MLAI_CHAPTERS: MlChapter[] = [
     tagline: 'Ship models that stay useful after launch.',
     summary:
       'Track experiments, serve models within latency budgets, monitor drift and online behavior, run honest A/B tests, control GPU cost, and design end-to-end ML systems.',
+    primer: [
+      'Production ML is a feedback system. Experiments must be reproducible, serving must meet latency and memory budgets, and monitoring must connect inputs, predictions, and delayed outcomes across schema, drift, and performance layers.',
+      'Deployment is gradual: shadow, canary, and A/B tests require proper interference control and guardrail metrics. Cost is governed by GPU memory, quantization, batching, KV-cache, and caching; retraining triggers and rollback paths keep the system safe as distributions change.',
+    ],
+    keyIdeas: [
+      'Reproducibility requires versioned code, data, hyperparameters, and environment — an experiment run is an artifact.',
+      'Serving tradeoffs live on the latency/throughput/cost/memory frontier; measure rather than guess.',
+      'Monitor input drift, prediction drift, and delayed outcomes separately; drift is a signal, not automatically a failure.',
+      'Online evaluation needs randomization, sufficient power, and pre-registered guardrails; rollback is a first-class feature.',
+    ],
     objective:
       'Operate a model as a monitored product with rollback, retraining triggers, and cost/latency budgets.',
     gate: {
@@ -224,7 +311,9 @@ export const MLAI_CHAPTERS: MlChapter[] = [
   },
 ];
 
-export const CONCEPTS: MlConcept[] = [
+type MlConceptSeed = Omit<MlConcept, 'technical' | 'workedExample' | 'extraCode'>;
+
+const BASE_CONCEPTS: MlConceptSeed[] = [
   // -------------------------------------------------------------------------
   // Chapter 1 — Framing, Data & Labels
   // -------------------------------------------------------------------------
@@ -3156,6 +3245,25 @@ monitoring:
     widget: 'system-design',
   },
 ];
+
+export const CONCEPTS: MlConcept[] = BASE_CONCEPTS.map((concept) => {
+  const depth = MLAI_DEPTH[concept.id];
+
+  if (!depth) {
+    throw new Error(`Missing technical depth for ML/AI dossier: ${concept.id}`);
+  }
+
+  return {
+    ...concept,
+    minutes: concept.minutes + 14,
+    pitfalls: [...concept.pitfalls, ...depth.extraPitfalls],
+    failureModes: [...concept.failureModes, ...depth.extraFailureModes],
+    keyTerms: [...concept.keyTerms, ...depth.extraTerms],
+    technical: depth.technical,
+    workedExample: depth.workedExample,
+    extraCode: depth.extraCode,
+  };
+});
 
 export const CONCEPT_IDS = new Set(CONCEPTS.map((concept) => concept.id));
 export const CONCEPT_COUNT = CONCEPTS.length;

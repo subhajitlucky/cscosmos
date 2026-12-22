@@ -8,11 +8,13 @@ import {
   ArrowRight,
   Beaker,
   BookOpen,
+  Calculator,
   Check,
   CheckCircle2,
   ChevronDown,
   Circle,
   Clock,
+  Code2,
   Copy,
   FileText,
   Gauge,
@@ -20,6 +22,7 @@ import {
   MessageSquareQuote,
   Play,
   ShieldAlert,
+  Sigma,
   Sparkles,
   Wrench,
 } from 'lucide-react';
@@ -38,6 +41,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
   const concept = getConcept(conceptId);
   const { progress, toggleReviewed, markQuizPassed } = useMlaiProgress();
   const [copied, setCopied] = useState(false);
+  const [copiedExtra, setCopiedExtra] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
@@ -47,6 +51,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
 
   useEffect(() => {
     setCopied(false);
+    setCopiedExtra(false);
     setSelected(null);
     setSubmitted(false);
   }, [conceptId]);
@@ -71,6 +76,16 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const copyExtraCode = async () => {
+    try {
+      await navigator.clipboard.writeText(concept.extraCode.code);
+      setCopiedExtra(true);
+      window.setTimeout(() => setCopiedExtra(false), 1800);
+    } catch {
+      setCopiedExtra(false);
     }
   };
 
@@ -154,10 +169,31 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
         </div>
       </header>
 
+      <nav className="ml-dossier-toc" aria-label="Dossier sections">
+        <span className="ml-dossier-toc-label">In this dossier</span>
+        <div className="ml-dossier-toc-links">
+          {[
+            ['mlai-mental-model', 'Mental model'],
+            ['mlai-how-heading', 'How it works'],
+            ['mlai-deep-dive', 'Technical deep dive'],
+            ['mlai-worked-example', 'Worked example'],
+            ['mlai-code', 'Code'],
+            ['mlai-pitfalls', 'Failure modes'],
+            ['mlai-terms', 'Key terms'],
+            ['mlai-quick-check', 'Quick check'],
+            ['mlai-interview', 'Interview'],
+          ].map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="ml-dossier-toc-link">
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
       <div className="ml-detail-grid">
         <article className="ml-stack ml-gap-md">
-          <section className="ml-prose-section">
-            <h2 className="ml-section-title">
+          <section className="ml-prose-section" aria-labelledby="mlai-mental-model">
+            <h2 id="mlai-mental-model" className="ml-section-title">
               <span className="ml-section-icon">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -207,9 +243,80 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
             </ol>
           </section>
 
-          <section className="ml-prose-section">
+          <section className="ml-prose-section" aria-labelledby="mlai-deep-dive">
+            <h2 id="mlai-deep-dive" className="ml-section-title">
+              <span className="ml-section-icon">
+                <Sigma className="h-4 w-4" aria-hidden="true" />
+              </span>
+              Technical deep dive
+            </h2>
+            <p className="ml-deep-intro">
+              The mechanics, math, and production trade-offs behind {concept.title.toLowerCase()}.
+            </p>
+            <div className="ml-deep-sections">
+              {concept.technical.map((section, sectionIndex) => (
+                <section key={section.title} className="ml-deep-block">
+                  <h3 className="ml-deep-title">
+                    <span className="ml-deep-index" aria-hidden="true">
+                      {String(sectionIndex + 1).padStart(2, '0')}
+                    </span>
+                    {section.title}
+                  </h3>
+                  {section.paragraphs.map((paragraph, paragraphIndex) => (
+                    <p key={paragraphIndex} className="ml-body ml-deep-paragraph">
+                      {paragraph}
+                    </p>
+                  ))}
+                  {section.formula && (
+                    <figure className="ml-formula">
+                      <figcaption>{section.formula.label}</figcaption>
+                      <pre>
+                        <code>{section.formula.expression}</code>
+                      </pre>
+                      <p>{section.formula.note}</p>
+                    </figure>
+                  )}
+                  {section.checklist && (
+                    <ul className="ml-deep-checklist">
+                      {section.checklist.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+            </div>
+          </section>
+
+          <section className="ml-prose-section" aria-labelledby="mlai-worked-example">
+            <h2 id="mlai-worked-example" className="ml-section-title">
+              <span className="ml-section-icon">
+                <Calculator className="h-4 w-4" aria-hidden="true" />
+              </span>
+              Worked example
+            </h2>
+            <div className="ml-worked-example">
+              <h3>{concept.workedExample.title}</h3>
+              <p className="ml-worked-problem">
+                <strong>Problem.</strong> {concept.workedExample.problem}
+              </p>
+              <ol className="ml-worked-steps">
+                {concept.workedExample.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <p className="ml-worked-result">
+                <strong>Result.</strong> {concept.workedExample.result}
+              </p>
+              <p className="ml-worked-takeaway">
+                <strong>Takeaway.</strong> {concept.workedExample.takeaway}
+              </p>
+            </div>
+          </section>
+
+          <section className="ml-prose-section" aria-labelledby="mlai-code">
             <div className="ml-between ml-row ml-wrap ml-gap-sm">
-              <h2 className="ml-section-title">
+              <h2 id="mlai-code" className="ml-section-title">
                 <span className="ml-section-icon">
                   <FileText className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -234,15 +341,52 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
                 <span>{concept.code.label}</span>
                 <span>{concept.code.language}</span>
               </div>
-              <pre>
+              <pre tabIndex={0}>
                 <code>{concept.code.code}</code>
               </pre>
             </div>
           </section>
 
+          <section className="ml-prose-section" aria-labelledby="mlai-extra-code">
+            <div className="ml-between ml-row ml-wrap ml-gap-sm">
+              <h2 id="mlai-extra-code" className="ml-section-title">
+                <span className="ml-section-icon">
+                  <Code2 className="h-4 w-4" aria-hidden="true" />
+                </span>
+                Second implementation pattern
+              </h2>
+              <button
+                type="button"
+                onClick={copyExtraCode}
+                className="ml-code-copy"
+                style={{ background: 'var(--ml-surface-2)', color: 'var(--ml-ink)', borderColor: 'var(--ml-line-strong)' }}
+              >
+                {copiedExtra ? (
+                  <Check className="h-3.5 w-3.5 ml-ok" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {copiedExtra ? 'Copied' : 'Copy example 2'}
+              </button>
+            </div>
+            <p className="ml-body" style={{ marginTop: '0.75rem', fontSize: '0.9rem' }}>
+              A second implementation route for the same mechanism, focused on operational
+              guardrails and reuse.
+            </p>
+            <div className="ml-code" style={{ marginTop: '0.75rem' }}>
+              <div className="ml-code-header">
+                <span>{concept.extraCode.label}</span>
+                <span>{concept.extraCode.language}</span>
+              </div>
+              <pre tabIndex={0}>
+                <code>{concept.extraCode.code}</code>
+              </pre>
+            </div>
+          </section>
+
           <div className="ml-grid-2">
-            <section className="ml-prose-section">
-              <h2 className="ml-section-title" style={{ fontSize: '0.95rem' }}>
+            <section className="ml-prose-section" aria-labelledby="mlai-pitfalls">
+              <h2 id="mlai-pitfalls" className="ml-section-title" style={{ fontSize: '0.95rem' }}>
                 <span className="ml-section-icon">
                   <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -270,8 +414,8 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
               </ul>
             </section>
 
-            <section className="ml-prose-section">
-              <h2 className="ml-section-title" style={{ fontSize: '0.95rem' }}>
+            <section className="ml-prose-section" aria-labelledby="mlai-failure-modes">
+              <h2 id="mlai-failure-modes" className="ml-section-title" style={{ fontSize: '0.95rem' }}>
                 <span className="ml-section-icon">
                   <Wrench className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -296,8 +440,8 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
             </section>
           </div>
 
-          <section className="ml-prose-section">
-            <h2 className="ml-section-title" style={{ fontSize: '0.95rem' }}>
+          <section className="ml-prose-section" aria-labelledby="mlai-terms">
+            <h2 id="mlai-terms" className="ml-section-title" style={{ fontSize: '0.95rem' }}>
               <span className="ml-section-icon">
                 <Gauge className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -397,7 +541,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
             )}
           </section>
 
-          <details className="ml-prose-section">
+          <details id="mlai-interview" className="ml-prose-section">
             <summary
               className="ml-between ml-row"
               style={{ cursor: 'pointer', listStyle: 'none', gap: '0.65rem' }}

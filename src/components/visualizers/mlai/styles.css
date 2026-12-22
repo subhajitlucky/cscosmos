@@ -2352,17 +2352,288 @@ html[data-embed='true'] .ml-nav {
   }
 }
 
+.ml-detail-grid > article.ml-stack {
+  gap: 0;
+}
+
 .ml-prose-section {
   min-width: 0;
   max-width: 100%;
-  padding: 1.5rem 0 0;
+  padding: 1.9rem 0 0;
   border: 0;
   border-top: 1px solid var(--ml-line);
   border-radius: 0;
   background: transparent;
 }
 
-.ml-prose-section:first-child {
+.mlai-root [id] {
+  scroll-margin-top: calc(var(--engine-wayfinder-height, 2.8125rem) + 5.5rem);
+}
+
+.ml-dossier-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 1.6rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--ml-line);
+  border-bottom: 1px solid var(--ml-line);
+}
+
+.ml-dossier-toc-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ml-ink);
+}
+
+.ml-dossier-toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.3rem;
+}
+
+.ml-dossier-toc-link {
+  padding: 0.2rem 0.42rem;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  color: var(--ml-muted);
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.ml-deep-intro {
+  margin-top: 0.65rem;
+  font-size: 0.92rem;
+  color: var(--ml-muted);
+}
+
+.ml-deep-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin-top: 1.25rem;
+}
+
+.ml-deep-block {
+  min-width: 0;
+}
+
+.ml-deep-block + .ml-deep-block {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ml-line);
+}
+
+.ml-deep-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-family: var(--ml-display);
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--ml-ink);
+}
+
+.ml-deep-index {
+  flex: 0 0 auto;
+  font-family: var(--ml-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ml-accent-text);
+}
+
+.ml-deep-paragraph {
+  margin-top: 0.7rem;
+  font-size: 0.97rem;
+  line-height: 1.78;
+  color: var(--ml-ink-2);
+}
+
+.ml-deep-checklist {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.ml-deep-checklist li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--ml-muted);
+}
+
+.ml-deep-checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--ml-teal-solid);
+}
+
+.ml-formula {
+  margin: 0.95rem 0 0;
+  overflow: hidden;
+  border: 1px solid var(--ml-line);
+  border-left: 2px solid var(--ml-accent-fill);
+  border-radius: var(--ml-radius-sm);
+  background: var(--ml-surface);
+}
+
+.ml-formula figcaption {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--ml-line);
+  background: var(--ml-bg);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ml-muted);
+}
+
+.ml-formula pre {
+  margin: 0;
+  padding: 0.85rem;
+  overflow-x: auto;
+  background: var(--ml-surface);
+  color: var(--ml-ink);
+  font-family: var(--ml-mono);
+  font-size: 0.83rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ml-formula > p {
+  margin: 0;
+  padding: 0.65rem 0.85rem 0.75rem;
+  border-top: 1px solid var(--ml-line);
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--ml-muted);
+}
+
+.ml-worked-example {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--ml-line);
+  border-left: 2px solid var(--ml-teal-solid);
+  border-radius: var(--ml-radius-sm);
+  background: var(--ml-surface);
+}
+
+.ml-worked-example h3 {
+  font-family: var(--ml-display);
+  font-size: 1.18rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ml-ink);
+}
+
+.ml-worked-problem,
+.ml-worked-result,
+.ml-worked-takeaway {
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--ml-ink-2);
+}
+
+.ml-worked-problem strong,
+.ml-worked-result strong,
+.ml-worked-takeaway strong {
+  color: var(--ml-ink);
+  font-weight: 600;
+}
+
+.ml-worked-steps {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ml-ink-2);
+}
+
+.ml-worked-steps li::marker {
+  color: var(--ml-accent-text);
+  font-family: var(--ml-mono);
+  font-size: 0.82rem;
+}
+
+.ml-worked-result {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ml-line);
+  color: var(--ml-ink);
+}
+
+.ml-worked-takeaway {
+  color: var(--ml-muted);
+}
+
+.ml-chapter-primer {
+  margin-bottom: 1.1rem;
+  padding: 1rem 1.1rem 1.05rem;
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius-sm);
+  background: var(--ml-bg);
+}
+
+.ml-chapter-primer-text {
+  margin-top: 0.55rem;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--ml-ink-2);
+}
+
+.ml-chapter-ideas {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem 1rem;
+}
+
+@media (min-width: 760px) {
+  .ml-chapter-ideas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ml-chapter-ideas li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ml-muted);
+}
+
+.ml-chapter-ideas li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--ml-accent-fill);
+}
+
+.ml-detail-grid > article > .ml-prose-section:first-child {
   padding-top: 0;
   border-top: 0;
 }
@@ -3270,6 +3541,10 @@ html[data-embed='true'] .ml-nav {
     background: var(--ml-surface-2);
     color: var(--ml-ink);
   }
+  .ml-dossier-toc-link:hover {
+    background: var(--ml-surface-2);
+    color: var(--ml-accent-text);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -3315,7 +3590,10 @@ html[data-embed='true'] .ml-nav {
     padding: 1.25rem;
   }
   .ml-prose-section {
-    padding-top: 1.25rem;
+    padding-top: 1.5rem;
+  }
+  .ml-dossier-toc {
+    margin-bottom: 1.25rem;
   }
   .ml-chapter-head,
   .ml-chapter-body {

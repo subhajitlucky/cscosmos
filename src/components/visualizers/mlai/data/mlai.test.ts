@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MLAI_DEPTH } from './depth';
 import {
   CONCEPTS,
   CONCEPT_IDS,
@@ -94,7 +95,52 @@ describe('mlai curriculum', () => {
         expect(CONCEPT_IDS.has(relatedId), `${concept.id} -> ${relatedId}`).toBe(true);
       }
       expect(concept.labRef.href.startsWith('/'), concept.id).toBe(true);
-      expect(concept.minutes, concept.id).toBeGreaterThan(0);
+      expect(concept.minutes, concept.id).toBeGreaterThan(15);
+    }
+  });
+
+  it('includes deep technical explanations, math, worked examples, and extra practice for every dossier', () => {
+    expect(Object.keys(MLAI_DEPTH).sort()).toEqual(
+      CONCEPTS.map((concept) => concept.id).sort(),
+    );
+
+    for (const chapter of MLAI_CHAPTERS) {
+      expect(chapter.primer.length, chapter.id).toBeGreaterThanOrEqual(2);
+      for (const paragraph of chapter.primer) {
+        expect(paragraph.length, chapter.id).toBeGreaterThan(120);
+      }
+      expect(chapter.keyIdeas.length, chapter.id).toBeGreaterThanOrEqual(4);
+    }
+
+    for (const concept of CONCEPTS) {
+      expect(concept.technical.length, concept.id).toBeGreaterThanOrEqual(3);
+      expect(
+        concept.technical.some((section) => section.formula),
+        `${concept.id} formula`,
+      ).toBe(true);
+      for (const section of concept.technical) {
+        expect(section.title.length, concept.id).toBeGreaterThan(15);
+        expect(section.paragraphs.length, `${concept.id}: ${section.title}`).toBeGreaterThanOrEqual(2);
+        for (const paragraph of section.paragraphs) {
+          expect(paragraph.length, `${concept.id}: ${section.title}`).toBeGreaterThan(140);
+        }
+        if (section.formula) {
+          expect(section.formula.label.length, concept.id).toBeGreaterThan(8);
+          expect(section.formula.expression.length, concept.id).toBeGreaterThan(8);
+          expect(section.formula.note.length, concept.id).toBeGreaterThan(30);
+        }
+      }
+
+      expect(concept.workedExample.title.length, concept.id).toBeGreaterThan(10);
+      expect(concept.workedExample.problem.length, concept.id).toBeGreaterThan(80);
+      expect(concept.workedExample.steps.length, concept.id).toBeGreaterThanOrEqual(3);
+      expect(concept.workedExample.result.length, concept.id).toBeGreaterThan(60);
+      expect(concept.workedExample.takeaway.length, concept.id).toBeGreaterThan(40);
+      expect(concept.extraCode.code.length, concept.id).toBeGreaterThan(80);
+      expect(concept.extraCode.label.length, concept.id).toBeGreaterThan(10);
+      expect(concept.pitfalls.length, concept.id).toBeGreaterThanOrEqual(4);
+      expect(concept.failureModes.length, concept.id).toBeGreaterThanOrEqual(3);
+      expect(concept.keyTerms.length, concept.id).toBeGreaterThanOrEqual(6);
     }
   });
 

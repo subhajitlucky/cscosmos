@@ -166,7 +166,7 @@ export default function CheatSheetPage() {
                               {copied ? 'Copied' : 'Copy'}
                             </button>
                           </div>
-                          <pre>
+                          <pre tabIndex={0}>
                             <code>{cheat.code}</code>
                           </pre>
                         </div>

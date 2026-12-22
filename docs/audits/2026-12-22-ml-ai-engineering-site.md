@@ -13,6 +13,8 @@ Build the first complete ML/AI engineering site in CSCosmos — not a landing pa
 Registered in `docs/TOPIC_THEME_REGISTRY.md` as its own AI identity.
 
 > **Frontend rework (2026-12-22):** the visual system was rebuilt around the carbon/mineral-paper palette, Bricolage Grotesque + JetBrains Mono, editorial ledgers, and crisp instrument previews. See `docs/audits/2026-12-22-mlai-frontend-rework.md` for the current implementation; the original build record below is preserved as history.
+>
+> **Curriculum depth expansion (2026-12-22):** every dossier now includes a three-section technical deep dive with formulas, a quantitative worked example, a second implementation pattern, 6 key terms, 4 pitfalls and 3–4 failure modes; each chapter has a primer and key ideas. See `docs/audits/2026-12-22-mlai-curriculum-depth.md`.
 
 - Palette (original build): aubergine ink `#0c0813` / cool chalk-lilac `#f4f0f8`; replaced in the rework by carbon ink `#0b0e11` / cool mineral paper `#eef1ed`, persimmon signal `#b43c0d` light · `#ff6a3d` dark, arctic teal `#0b7479` light · `#5ad8d2` dark, with green/amber/crimson status roles. Solid accents only — no color gradients.
 - Typography (current): **Bricolage Grotesque** display + **IBM Plex Sans** body + **JetBrains Mono** data/code.
