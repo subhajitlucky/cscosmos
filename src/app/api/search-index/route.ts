@@ -37,6 +37,9 @@ import { DOCKER_TOPICS } from '@/components/visualizers/dockercosmos/data/topics
 import { DOCKER_PROBLEMS } from '@/components/visualizers/dockercosmos/data/problems';
 import { SUPPLY_CONCEPTS } from '@/components/visualizers/supplychainviz/data/concepts';
 import { SUPPLY_PROBLEMS } from '@/components/visualizers/supplychainviz/data/problems';
+import { concepts as CLOUD_CONCEPTS } from '@/components/visualizers/cloudcosmos/data/concepts';
+import { CONCEPTS as MLAI_CONCEPTS } from '@/components/visualizers/mlai/data/concepts';
+import { MLAI_PROBLEMS } from '@/components/visualizers/mlai/data/problems';
 
 export const dynamic = 'force-static';
 
@@ -492,6 +495,159 @@ function buildSupplyChainItems(): SearchItem[] {
   return items;
 }
 
+function buildCloudCosmosItems(): SearchItem[] {
+  const base = '/devops/cloudcosmos';
+  const items: SearchItem[] = [
+    {
+      id: 'cloudcosmos:home',
+      title: 'CloudCosmos — Interactive Cloud Control Plane',
+      description:
+        'Visual-first cloud architecture learning with 29 concepts, a guided path, and a live Cloud Lab.',
+      url: base,
+      category: 'CloudCosmos',
+      kind: 'topic',
+      keywords: ['cloudcosmos', 'cloud', 'aws', 'architecture', 'autoscaling', 'vpc'],
+    },
+    {
+      id: 'cloudcosmos:learn',
+      title: 'CloudCosmos Guided Learning Path',
+      description:
+        'Six chapters from cloud foundations through resilience and cost, with local progress and chapter checkpoints.',
+      url: `${base}/learn`,
+      category: 'CloudCosmos',
+      kind: 'lesson',
+      keywords: ['cloudcosmos', 'cloud', 'learning path', 'learn', 'aws', 'checkpoints'],
+    },
+    {
+      id: 'cloudcosmos:concepts',
+      title: 'CloudCosmos Architecture Library',
+      description:
+        'Searchable library of 29 cloud architecture primitives with mental models, failure modes, and AWS snippets.',
+      url: `${base}/concepts`,
+      category: 'CloudCosmos',
+      kind: 'lesson',
+      keywords: ['cloudcosmos', 'cloud', 'concepts', 'library', 'aws', 'architecture'],
+    },
+    {
+      id: 'cloudcosmos:lab',
+      title: 'CloudCosmos Cloud Lab',
+      description:
+        'Drive traffic, fail AZs, enable Auto Scaling, cache, and read replicas to watch latency, errors, and cost react live.',
+      url: `${base}/lab`,
+      category: 'CloudCosmos',
+      kind: 'lesson',
+      keywords: ['cloudcosmos', 'cloud', 'lab', 'simulation', 'autoscaling', 'resilience'],
+    },
+  ];
+  for (const concept of CLOUD_CONCEPTS) {
+    items.push({
+      id: `cloudcosmos:concept:${concept.id}`,
+      title: `${concept.title} — CloudCosmos`,
+      description: concept.shortDefinition,
+      url: `${base}/concepts/${concept.id}`,
+      category: 'CloudCosmos',
+      kind: 'concept',
+      keywords: [
+        'cloudcosmos',
+        'cloud',
+        concept.category,
+        concept.difficulty,
+        concept.awsService,
+        ...concept.tags,
+      ],
+    });
+  }
+  return items;
+}
+
+function buildMlAiEngineeringItems(): SearchItem[] {
+  const base = '/ai/ml-ai-engineering';
+  const items: SearchItem[] = [
+    {
+      id: 'mlai:learn',
+      title: 'ML/AI Engineering Guided Path',
+      description:
+        'Five chapters, 30 dossiers, local review progress, and chapter checkpoints from problem framing to ML system design.',
+      url: `${base}/learn`,
+      category: 'ML/AI Engineering',
+      kind: 'lesson',
+      keywords: ['ml', 'ai', 'machine learning', 'engineering', 'learn', 'mlops'],
+    },
+    {
+      id: 'mlai:concepts',
+      title: 'ML/AI Engineering Curriculum Library',
+      description:
+        'Search 30 dossiers across data, classical ML, deep learning, LLMs/RAG/agents, and production MLOps.',
+      url: `${base}/concepts`,
+      category: 'ML/AI Engineering',
+      kind: 'lesson',
+      keywords: ['ml', 'ai', 'curriculum', 'concepts', 'deep learning', 'llm'],
+    },
+    {
+      id: 'mlai:labs',
+      title: 'ML/AI Engineering Interactive Labs',
+      description:
+        'Train a real neural network, explore thresholds and ROC/PR curves, run local RAG retrieval, and plan GPU serving cost.',
+      url: `${base}/labs`,
+      category: 'ML/AI Engineering',
+      kind: 'lesson',
+      keywords: ['ml', 'ai', 'labs', 'neural network', 'rag', 'serving', 'gpu'],
+    },
+    {
+      id: 'mlai:problems',
+      title: 'ML/AI Engineering Incident Desk',
+      description:
+        'Diagnose 12 realistic ML/AI failures: leakage, skew, imbalance, NaNs, broken RAG, runaway agents, drift, and cost spikes.',
+      url: `${base}/problems`,
+      category: 'ML/AI Engineering',
+      kind: 'problem',
+      keywords: ['ml', 'ai', 'debugging', 'incident', 'mlops', 'evaluation'],
+    },
+    {
+      id: 'mlai:flashcards',
+      title: 'ML/AI Engineering Recall Cards',
+      description: '18 recall cards covering data, evaluation, deep learning, LLMs, and production ML.',
+      url: `${base}/flashcards`,
+      category: 'ML/AI Engineering',
+      kind: 'lesson',
+      keywords: ['ml', 'ai', 'flashcards', 'interview', 'recall'],
+    },
+    {
+      id: 'mlai:cheatsheet',
+      title: 'ML/AI Engineering Recipe Book',
+      description:
+        '18 copy-ready snippets for training, evaluation, RAG/LLM engineering, serving, drift, and rollouts.',
+      url: `${base}/cheatsheet`,
+      category: 'ML/AI Engineering',
+      kind: 'lesson',
+      keywords: ['ml', 'ai', 'cheatsheet', 'recipes', 'pytorch', 'vllm', 'lora'],
+    },
+  ];
+  for (const concept of MLAI_CONCEPTS) {
+    items.push({
+      id: `mlai:concept:${concept.id}`,
+      title: `${concept.title} — ML/AI Engineering`,
+      description: concept.summary,
+      url: `${base}/concepts/${concept.id}`,
+      category: 'ML/AI Engineering',
+      kind: 'concept',
+      keywords: ['ml', 'ai', concept.chapter, concept.difficulty, ...concept.tags],
+    });
+  }
+  for (const problem of MLAI_PROBLEMS) {
+    items.push({
+      id: `mlai:problem:${problem.id}`,
+      title: `${problem.title} — ML/AI Engineering`,
+      description: problem.situation,
+      url: `${base}/problems/${problem.id}`,
+      category: 'ML/AI Engineering',
+      kind: 'problem',
+      keywords: ['ml', 'ai', problem.category, problem.difficulty, 'incident'],
+    });
+  }
+  return items;
+}
+
 function buildInterviewItems(): SearchItem[] {
   const categoryByKey = new Map(
     interviewCategories.map((category) => [category.key, category]),
@@ -547,6 +703,8 @@ const SEARCH_INDEX: SearchItem[] = buildSearchIndex([
   ...buildK8sCosmosItems(),
   ...buildDockerCosmosItems(),
   ...buildSupplyChainItems(),
+  ...buildCloudCosmosItems(),
+  ...buildMlAiEngineeringItems(),
   ...buildInterviewItems(),
   ...topics
     .filter((topic) => topic.status !== 'active')

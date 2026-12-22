@@ -78,7 +78,7 @@ export function LoadBalancerVisualizer() {
           ))}
         </AnimatePresence>
 
-        <div className="absolute bottom-4 text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest flex items-center gap-1">
+        <div className="absolute bottom-4 flex items-center gap-1 text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
           <ChevronDown className="h-2 w-2" /> Round Robin Distribution <ChevronDown className="h-2 w-2" />
         </div>
       </div>

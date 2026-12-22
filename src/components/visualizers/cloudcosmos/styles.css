@@ -1,0 +1,185 @@
+/* ==========================================================================
+   CloudCosmos — Lumen Control Plane (glass / indigo / blueprint dot grid)
+   Scoped additive helpers. The base palette comes from the shared Lumen
+   tokens in src/index.css so the Cloud Lab keeps its original smooth look.
+   ========================================================================== */
+
+.cloudcosmos-root {
+  position: relative;
+  --cc-ok: #166534;
+  --cc-warn: #92400e;
+  --cc-danger: #b91c1c;
+  --cc-info: hsl(var(--primary));
+}
+
+html.dark .cloudcosmos-root,
+html[data-theme='dark'] .cloudcosmos-root {
+  --cc-ok: #86efac;
+  --cc-warn: #fcd34d;
+  --cc-danger: #fca5a5;
+  --cc-info: hsl(var(--primary));
+}
+
+.cloudcosmos-root .cc-header {
+  position: sticky;
+  top: var(--engine-wayfinder-height, 2.8125rem);
+  z-index: 35;
+}
+
+html[data-embed='true'] .cloudcosmos-root .cc-header {
+  top: 0;
+}
+
+.cloudcosmos-root .blueprint-grid {
+  background-image: radial-gradient(
+    hsl(var(--foreground) / 0.11) 1px,
+    transparent 1.3px
+  );
+  background-size: 30px 30px;
+}
+
+.cloudcosmos-root .cc-status-ok {
+  color: var(--cc-ok);
+}
+
+.cloudcosmos-root .cc-status-warn {
+  color: var(--cc-warn);
+}
+
+.cloudcosmos-root .cc-status-danger {
+  color: var(--cc-danger);
+}
+
+.cloudcosmos-root .cc-status-info {
+  color: var(--cc-info);
+}
+
+.cloudcosmos-root .cc-dot-ok {
+  background-color: var(--cc-ok);
+}
+
+.cloudcosmos-root .cc-dot-warn {
+  background-color: var(--cc-warn);
+}
+
+.cloudcosmos-root .cc-dot-danger {
+  background-color: var(--cc-danger);
+}
+
+.cloudcosmos-root .cc-border-ok {
+  border-color: color-mix(in srgb, var(--cc-ok) 55%, transparent);
+}
+
+.cloudcosmos-root .cc-border-warn {
+  border-color: color-mix(in srgb, var(--cc-warn) 55%, transparent);
+}
+
+.cloudcosmos-root .cc-border-danger {
+  border-color: color-mix(in srgb, var(--cc-danger) 55%, transparent);
+}
+
+.cloudcosmos-root .cc-bg-ok {
+  background-color: color-mix(in srgb, var(--cc-ok) 10%, transparent);
+}
+
+.cloudcosmos-root .cc-bg-warn {
+  background-color: color-mix(in srgb, var(--cc-warn) 10%, transparent);
+}
+
+.cloudcosmos-root .cc-bg-danger {
+  background-color: color-mix(in srgb, var(--cc-danger) 10%, transparent);
+}
+
+.cloudcosmos-root .cc-log-row {
+  border: 1px solid hsl(var(--border) / 0.7);
+  background-color: hsl(var(--muted) / 0.35);
+  color: hsl(var(--foreground));
+}
+
+.cloudcosmos-root .cc-log-row.cc-log-error {
+  border-color: color-mix(in srgb, var(--cc-danger) 35%, transparent);
+  background-color: color-mix(in srgb, var(--cc-danger) 8%, transparent);
+}
+
+.cloudcosmos-root .cc-log-row.cc-log-warning {
+  border-color: color-mix(in srgb, var(--cc-warn) 35%, transparent);
+  background-color: color-mix(in srgb, var(--cc-warn) 8%, transparent);
+}
+
+.cloudcosmos-root .cc-log-row.cc-log-success {
+  border-color: color-mix(in srgb, var(--cc-ok) 35%, transparent);
+  background-color: color-mix(in srgb, var(--cc-ok) 8%, transparent);
+}
+
+.cloudcosmos-root .cc-code-block {
+  background-color: #0a1020;
+  color: #e2ecff;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+html[data-theme='light'] .cloudcosmos-root .cc-code-block,
+html.light .cloudcosmos-root .cc-code-block {
+  background-color: #0b1224;
+  color: #e6efff;
+}
+
+.cloudcosmos-root .cc-code-block ::selection {
+  background-color: #264f78;
+  color: #ffffff;
+}
+
+.cloudcosmos-root .cc-code-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+.cloudcosmos-root .cc-code-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cloudcosmos-root .cc-code-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+}
+
+@media (min-width: 1024px) {
+  .cloudcosmos-root .cc-detail-sticky {
+    position: sticky;
+    top: calc(var(--engine-wayfinder-height, 2.8125rem) + 4.75rem);
+  }
+  html[data-embed='true'] .cloudcosmos-root .cc-detail-sticky {
+    top: 4.75rem;
+  }
+}
+
+.cloudcosmos-root .cc-card-lift {
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.cloudcosmos-root .cc-card-lift:hover {
+  border-color: hsl(var(--primary) / 0.45);
+  box-shadow: 0 18px 50px -30px hsl(var(--primary) / 0.55);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 768px) {
+  .cloudcosmos-root .cc-sticky {
+    position: sticky;
+    top: calc(var(--engine-wayfinder-height, 2.8125rem) + 4.75rem);
+  }
+  html[data-embed='true'] .cloudcosmos-root .cc-sticky {
+    top: 4.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudcosmos-root .cc-card-lift {
+    transition: none;
+  }
+  .cloudcosmos-root .cc-card-lift:hover {
+    transform: none;
+  }
+}

@@ -66,8 +66,8 @@ test.describe('advanced learning flows', () => {
       'href',
       '/dsa/red-black-tree-balancing-rules',
     );
-    await page.getByRole('button', { name: /All 252/i }).click();
-    await expect(page.getByText(/252 nodes · 8 disciplines/i)).toBeVisible();
+    await page.getByRole('button', { name: /All 253/i }).click();
+    await expect(page.getByText(/253 nodes · 8 disciplines/i)).toBeVisible();
   });
 
   test('planned topic blueprint exposes a live fast-track', async ({ page }) => {

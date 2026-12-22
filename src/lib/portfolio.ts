@@ -140,6 +140,7 @@ export const RESERVED_HANDLES: ReadonlySet<string> = new Set([
   "memory-allocators",
   "merkletreeviz",
   "microservicesviz",
+  "ml-ai-engineering",
   "mongocosmos",
   "mqviz",
   "nextjscosmos",

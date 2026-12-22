@@ -194,11 +194,18 @@ const TOPIC_OVERRIDES: Record<string, Partial<TopicMeta>> = {
     tags: ['go', 'scheduler', 'channels'],
     related: ['rustviz', 'nodecosmos', 'microservicesviz'],
   },
+  'ml-ai-engineering': {
+    difficulty: 'advanced',
+    estimatedMinutes: 80,
+    tags: ['machine-learning', 'mlops', 'deep-learning', 'llm', 'rag', 'evaluation'],
+    prerequisites: ['python-for-ai-engineering'],
+    related: ['aicosmos', 'ai-engineering-foundations', 'aimathviz', 'python-for-ai-engineering'],
+  },
   aicosmos: {
     difficulty: 'advanced',
     estimatedMinutes: 60,
     tags: ['ai', 'transformers', 'backprop'],
-    related: ['aimathviz', 'ai-engineering-foundations'],
+    related: ['aimathviz', 'ai-engineering-foundations', 'ml-ai-engineering'],
   },
   aimathviz: {
     difficulty: 'intermediate',

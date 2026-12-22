@@ -1,85 +1,145 @@
-import { motion } from "framer-motion";
-import { Network, Lock, Globe, ArrowRight, ShieldCheck, Box } from "lucide-react";
+'use client';
+
+import { useState } from 'react';
+import { ArrowRight, Box, Globe, Lock, Network, ShieldCheck } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 interface Props {
   mode: 'vpc' | 'subnet' | 'gateway';
 }
 
 export function NetworkingVisualizer({ mode }: Props) {
+  const [outbound, setOutbound] = useState(true);
+
   return (
-    <div className="flex flex-col items-center gap-8 w-full py-4">
-      <div className="relative w-full max-w-[320px] aspect-square flex items-center justify-center">
-        {/* VPC Outer Bound */}
-        <div className="absolute inset-0 border-4 border-dashed border-primary/20 rounded-[3rem] bg-primary/5 flex items-start justify-center pt-4">
-           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/40">VPC Scope (10.0.0.0/16)</span>
-        </div>
+    <div className="flex w-full flex-col items-center gap-4">
+      <div className="relative flex w-full max-w-[320px] flex-col items-center justify-center rounded-[2rem] border-4 border-dashed border-primary/25 bg-primary/5 p-5">
+        <span className="mb-4 rounded-full border border-primary/25 bg-background/70 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-primary">
+          VPC 10.0.0.0/16
+        </span>
 
         {mode === 'vpc' && (
-          <motion.div 
-            initial={{ scale: 0.8, opacity: 0 }}
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="z-10 flex flex-col items-center gap-4"
+            className="flex flex-col items-center gap-3 text-center"
           >
-             <div className="p-6 glass border-4 border-primary rounded-full shadow-2xl">
-                <Network className="h-12 w-12 text-primary" />
-             </div>
-             <p className="text-[10px] font-bold text-center leading-relaxed max-w-[180px]">
-               Isolated Virtual Network. No traffic enters or leaves without configuration.
-             </p>
+            <div className="rounded-full border-4 border-primary bg-background/70 p-5 shadow-lg">
+              <Network className="h-10 w-10 text-primary" aria-hidden="true" />
+            </div>
+            <p className="max-w-[220px] text-[11px] leading-relaxed text-muted-foreground">
+              A logically isolated virtual network. Nothing enters or leaves
+              without an explicit gateway, route, security group, or endpoint.
+            </p>
           </motion.div>
         )}
 
         {mode === 'subnet' && (
-          <div className="grid grid-cols-1 gap-4 w-full px-10 z-10">
-            <motion.div 
-              initial={{ x: -20, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              className="p-4 glass border-2 border-green-500/30 rounded-2xl flex items-center justify-between"
-            >
-               <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-lg bg-green-500/10 flex items-center justify-center">
-                    <Globe className="h-4 w-4 text-green-500" />
+          <div className="w-full space-y-3">
+            <div className="glass flex items-center justify-between gap-2 rounded-2xl border-2 border-primary/25 p-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
+                  <Globe className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="text-[11px] font-bold text-foreground">
+                    Public subnet
                   </div>
-                  <span className="text-[10px] font-bold">Public Subnet</span>
-               </div>
-               <div className="text-[8px] font-mono text-green-500">0.0.0.0/0 → IGW</div>
-            </motion.div>
-
-            <motion.div 
-              initial={{ x: 20, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="p-4 glass border-2 border-primary/30 rounded-2xl flex items-center justify-between"
-            >
-               <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Lock className="h-4 w-4 text-primary" />
+                  <div className="text-[9px] text-muted-foreground">
+                    route 0.0.0.0/0 → Internet Gateway
                   </div>
-                  <span className="text-[10px] font-bold">Private Subnet</span>
-               </div>
-               <div className="text-[8px] font-mono text-primary">No External Route</div>
-            </motion.div>
+                </div>
+              </div>
+              <span className="rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[9px] font-bold text-primary">
+                DMZ
+              </span>
+            </div>
+            <div className="glass flex items-center justify-between gap-2 rounded-2xl border-2 border-border p-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-muted/50 text-foreground">
+                  <Lock className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="text-[11px] font-bold text-foreground">
+                    Private subnet
+                  </div>
+                  <div className="text-[9px] text-muted-foreground">
+                    no inbound internet route
+                  </div>
+                </div>
+              </div>
+              <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[9px] font-bold text-muted-foreground">
+                APP / DB
+              </span>
+            </div>
+            <p className="text-center text-[10px] leading-relaxed text-muted-foreground">
+              Each subnet lives in exactly one Availability Zone. Create one per
+              tier in every AZ you want to survive.
+            </p>
           </div>
         )}
 
         {mode === 'gateway' && (
-          <div className="flex flex-col items-center gap-6 w-full z-10 px-8">
-             <div className="flex items-center justify-between w-full">
-                <div className="p-3 glass border rounded-xl flex flex-col items-center gap-1">
-                   <Box className="h-4 w-4 text-primary" />
-                   <span className="text-[7px] font-bold">Instance</span>
-                </div>
-                <ArrowRight className="h-4 w-4 text-muted-foreground animate-pulse" />
-                <div className="p-4 glass border-2 border-primary rounded-2xl flex flex-col items-center gap-1">
-                   <ShieldCheck className="h-6 w-6 text-primary" />
-                   <span className="text-[8px] font-bold uppercase tracking-widest">NAT Gateway</span>
-                </div>
-                <ArrowRight className="h-4 w-4 text-muted-foreground animate-pulse" />
-                <Globe className="h-6 w-6 text-muted-foreground" />
-             </div>
-             <p className="text-[9px] text-center text-muted-foreground leading-relaxed">
-               NAT Gateway: One-way outbound traffic. Private instances can download updates but remain hidden from the public internet.
-             </p>
+          <div className="w-full space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col items-center gap-1 rounded-xl border border-border bg-background/70 px-2.5 py-2">
+                <Box className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                <span className="text-[9px] font-bold text-foreground">
+                  Private app
+                </span>
+              </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <div className="flex flex-col items-center gap-1 rounded-xl border-2 border-primary/40 bg-primary/5 px-2.5 py-2">
+                <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
+                <span className="text-[9px] font-bold text-primary">
+                  NAT Gateway
+                </span>
+              </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <div className="flex flex-col items-center gap-1 rounded-xl border border-border bg-background/70 px-2.5 py-2">
+                <Globe className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                <span className="text-[9px] font-bold text-foreground">
+                  Internet
+                </span>
+              </div>
+            </div>
+            <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Gateway direction">
+              <button
+                type="button"
+                aria-pressed={outbound}
+                onClick={() => setOutbound(true)}
+                className={cn(
+                  'rounded-lg border px-2.5 py-1.5 text-[10px] font-bold transition-colors',
+                  outbound
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border text-muted-foreground',
+                )}
+              >
+                Outbound updates allowed
+              </button>
+              <button
+                type="button"
+                aria-pressed={!outbound}
+                onClick={() => setOutbound(false)}
+                className={cn(
+                  'rounded-lg border px-2.5 py-1.5 text-[10px] font-bold transition-colors',
+                  !outbound
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border text-muted-foreground',
+                )}
+              >
+                Inbound connection from internet
+              </button>
+            </div>
+            <p
+              className="rounded-xl border border-border bg-background/60 p-3 text-center text-[10px] leading-relaxed text-muted-foreground"
+              aria-live="polite"
+            >
+              {outbound
+                ? 'NAT Gateway translates outbound connections from private instances so they can fetch updates while staying unreachable from the internet.'
+                : 'The internet cannot initiate a connection through NAT. Public inbound traffic needs an Internet Gateway plus a public-facing load balancer or public IP.'}
+            </p>
           </div>
         )}
       </div>

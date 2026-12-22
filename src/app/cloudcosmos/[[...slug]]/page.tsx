@@ -4,6 +4,7 @@ import { getEngineMetadata } from '@/lib/topic-metadata';
 import React from 'react';
 import EngineMount from './EngineMount';
 import { concepts } from '@/components/visualizers/cloudcosmos/data/concepts';
+import '@/components/visualizers/cloudcosmos/styles.css';
 
 function generateAllStaticParams() {
   const params: { slug: string[] }[] = [

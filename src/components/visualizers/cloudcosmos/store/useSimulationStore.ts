@@ -1,187 +1,312 @@
 import { create } from 'zustand';
+import {
+  AZS,
+  MAX_CAPACITY,
+  MIN_CAPACITY,
+  SCENARIOS,
+  computeMetrics,
+  createInitialState,
+  getScenario,
+  stepSimulation,
+  type Az,
+  type ScenarioId,
+  type SimInstance,
+  type SimLogType,
+  type SimulationData,
+} from '../lib/cloudSimulation';
 
-export interface Instance {
-  id: string;
-  status: 'initializing' | 'healthy' | 'unhealthy' | 'terminating';
-  az: string;
-  load: number; // 0 to 100
-  createdAt: number;
-}
+export type Instance = SimInstance;
 
-export interface SimulationLog {
-  id: string;
-  message: string;
-  type: 'info' | 'warning' | 'error' | 'success';
-  timestamp: number;
-}
-
-export interface SimulationState {
-  instances: Instance[];
-  trafficRate: number; // requests per second
-  autoScalingEnabled: boolean;
-  activeAZs: string[];
-  logs: SimulationLog[];
-  metrics: {
-    latency: number;
-    errorRate: number;
-    cpuUtilization: number;
-  };
-  
-  // Actions
-  addInstance: (az?: string) => void;
+export interface SimulationState extends SimulationData {
+  addLog: (message: string, type?: SimLogType) => void;
+  clearLogs: () => void;
+  addInstance: (az?: Az) => void;
   removeInstance: (id: string) => void;
   setTrafficRate: (rate: number) => void;
   toggleAutoScaling: () => void;
-  toggleAZ: (az: string) => void;
+  toggleCache: () => void;
+  toggleReadReplica: () => void;
+  setTargetCpu: (value: number) => void;
+  toggleAZ: (az: Az) => void;
   simulateFailure: (id: string) => void;
-  addLog: (message: string, type?: SimulationLog['type']) => void;
+  applyScenario: (id: ScenarioId) => void;
   reset: () => void;
   tick: () => void;
 }
 
-export const useSimulationStore = create<SimulationState>((set, get) => ({
-  instances: [
-    { id: 'i-1', status: 'healthy', az: 'us-east-1a', load: 0, createdAt: Date.now() },
-    { id: 'i-2', status: 'healthy', az: 'us-east-1b', load: 0, createdAt: Date.now() },
-  ],
-  trafficRate: 10,
-  autoScalingEnabled: false,
-  activeAZs: ['us-east-1a', 'us-east-1b', 'us-east-1c'],
-  logs: [{ id: '1', message: 'Simulation initialized', type: 'info', timestamp: Date.now() }],
-  metrics: {
-    latency: 20,
-    errorRate: 0,
-    cpuUtilization: 0,
-  },
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
 
-  addLog: (message, type = 'info') => set((state) => ({
-    logs: [{ id: Math.random().toString(36), message, type, timestamp: Date.now() }, ...state.logs].slice(0, 50)
-  })),
+function logEntry(message: string, type: SimLogType = 'info') {
+  return {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    message,
+    type,
+    timestamp: Date.now(),
+  };
+}
 
-  addInstance: (az) => set((state) => {
-    const availableAZs = state.activeAZs;
-    if (availableAZs.length === 0) return state;
-    const targetAZ = az || availableAZs[Math.floor(Math.random() * availableAZs.length)];
-    const newId = `i-${Math.random().toString(36).substr(2, 5)}`;
-    const newInstance: Instance = {
-      id: newId,
-      status: 'initializing',
-      az: targetAZ,
-      load: 0,
-      createdAt: Date.now(),
-    };
-    get().addLog(`Scaling out: Adding instance ${newId} in ${targetAZ}`, 'info');
-    return { instances: [...state.instances, newInstance] };
-  }),
+function withMetrics(state: SimulationData): SimulationData {
+  const metrics = computeMetrics(state);
+  return {
+    ...state,
+    metrics,
+    instances: state.instances.map((instance) => ({
+      ...instance,
+      load: instance.status === 'healthy' ? metrics.cpuUtilization : 0,
+    })),
+  };
+}
 
-  removeInstance: (id) => set((state) => {
-    get().addLog(`Terminating instance ${id}`, 'warning');
-    return { instances: state.instances.filter(i => i.id !== id) };
-  }),
-
-  setTrafficRate: (rate) => set({ trafficRate: rate }),
-
-  toggleAutoScaling: () => set((state) => {
-    const next = !state.autoScalingEnabled;
-    get().addLog(`Auto Scaling Group (ASG) ${next ? 'enabled' : 'disabled'}`, 'success');
-    return { autoScalingEnabled: next };
-  }),
-
-  toggleAZ: (az) => set((state) => {
-    const isActive = state.activeAZs.includes(az);
-    const newActiveAZs = isActive 
-      ? state.activeAZs.filter(a => a !== az)
-      : [...state.activeAZs, az];
-    
-    get().addLog(`AZ ${az} is now ${isActive ? 'OFFLINE' : 'ONLINE'}`, isActive ? 'error' : 'success');
-
-    const newInstances = state.instances.map(inst => {
-      if (inst.az === az && isActive) {
-        return { ...inst, status: 'unhealthy' as const };
-      }
-      return inst;
-    });
-
-    return { activeAZs: newActiveAZs, instances: newInstances };
-  }),
-
-  simulateFailure: (id) => set((state) => {
-    get().addLog(`Instance ${id} failure detected!`, 'error');
-    return {
-      instances: state.instances.map(inst => 
-        inst.id === id ? { ...inst, status: 'unhealthy' } : inst
-      )
-    };
-  }),
-
-  reset: () => set({
-    instances: [
-      { id: 'i-1', status: 'healthy', az: 'us-east-1a', load: 0, createdAt: Date.now() },
-      { id: 'i-2', status: 'healthy', az: 'us-east-1b', load: 0, createdAt: Date.now() },
+function seedState(scenarioId: ScenarioId): SimulationData {
+  const scenario = getScenario(scenarioId);
+  const base = createInitialState(scenarioId, Date.now());
+  return {
+    ...base,
+    logs: [
+      {
+        id: `${scenarioId}-init`,
+        message: `Scenario loaded: ${scenario.name} — ${scenario.description}`,
+        type: 'success',
+        timestamp: Date.now(),
+      },
     ],
-    trafficRate: 10,
-    autoScalingEnabled: false,
-    activeAZs: ['us-east-1a', 'us-east-1b', 'us-east-1c'],
-    logs: [{ id: '1', message: 'Simulation reset', type: 'info', timestamp: Date.now() }],
-    metrics: {
-      latency: 20,
-      errorRate: 0,
-      cpuUtilization: 0,
-    },
-  }),
+  };
+}
 
-  tick: () => set((state) => {
-    const healthyInstances = state.instances.filter(i => i.status === 'healthy' && state.activeAZs.includes(i.az));
-    const numHealthy = healthyInstances.length;
-    
-    // Calculate new metrics
-    let newCpuUtilization = 0;
-    let newErrorRate = 0;
-    let newLatency = 20;
+const initial = seedState('steady');
 
-    if (numHealthy > 0) {
-      const loadPerInstance = state.trafficRate / numHealthy;
-      newCpuUtilization = Math.min(100, (loadPerInstance / 20) * 100);
-      
-      if (newCpuUtilization > 80) {
-        newLatency = 20 + (newCpuUtilization - 80) * 5;
-        newErrorRate = (newCpuUtilization - 80) / 2;
+export const useSimulationStore = create<SimulationState>((set, get) => ({
+  ...initial,
+
+  addLog: (message, type = 'info') =>
+    set((state) => ({
+      logs: [logEntry(message, type), ...state.logs].slice(0, 60),
+    })),
+
+  clearLogs: () => set({ logs: [] }),
+
+  setTrafficRate: (rate) =>
+    set((state) => {
+      const trafficRate = clamp(Math.round(rate), 0, 100);
+      return withMetrics({ ...state, trafficRate, scenario: null });
+    }),
+
+  toggleAutoScaling: () =>
+    set((state) => {
+      const autoScalingEnabled = !state.autoScalingEnabled;
+      return {
+        ...withMetrics({
+          ...state,
+          autoScalingEnabled,
+          scenario: null,
+        }),
+        logs: [
+          logEntry(
+            `Auto Scaling Group ${autoScalingEnabled ? 'enabled' : 'disabled'} — target ${state.targetCpu}% CPU`,
+            autoScalingEnabled ? 'success' : 'warning',
+          ),
+          ...state.logs,
+        ].slice(0, 60),
+      };
+    }),
+
+  toggleCache: () =>
+    set((state) => {
+      const cacheEnabled = !state.cacheEnabled;
+      return {
+        ...withMetrics({ ...state, cacheEnabled, scenario: null }),
+        logs: [
+          logEntry(
+            cacheEnabled
+              ? 'Cache layer enabled (Redis) — DB load and latency reduced'
+              : 'Cache layer disabled',
+            cacheEnabled ? 'success' : 'warning',
+          ),
+          ...state.logs,
+        ].slice(0, 60),
+      };
+    }),
+
+  toggleReadReplica: () =>
+    set((state) => {
+      const readReplicaEnabled = !state.readReplicaEnabled;
+      return {
+        ...withMetrics({ ...state, readReplicaEnabled, scenario: null }),
+        logs: [
+          logEntry(
+            readReplicaEnabled
+              ? 'Read replica enabled — read traffic offloaded from primary'
+              : 'Read replica disabled',
+            readReplicaEnabled ? 'success' : 'warning',
+          ),
+          ...state.logs,
+        ].slice(0, 60),
+      };
+    }),
+
+  setTargetCpu: (value) =>
+    set((state) => ({
+      ...state,
+      targetCpu: clamp(Math.round(value), 40, 85),
+      scenario: null,
+    })),
+
+  addInstance: (az) =>
+    set((state) => {
+      if (state.instances.length >= state.maxInstances) {
+        return {
+          logs: [
+            logEntry(
+              `Fleet already at max capacity (${state.maxInstances} instances)`,
+              'warning',
+            ),
+            ...state.logs,
+          ].slice(0, 60),
+        };
       }
-    } else {
-      newErrorRate = 100;
-      newLatency = 0;
-    }
-
-    // Auto-scaling logic
-    const updatedInstances = state.instances.map(inst => {
-      if (inst.status === 'initializing' && Date.now() - inst.createdAt > 3000) {
-        return { ...inst, status: 'healthy' as const };
+      if (state.activeAZs.length === 0) {
+        return {
+          logs: [
+            logEntry(
+              'Cannot deploy: every Availability Zone is offline',
+              'error',
+            ),
+            ...state.logs,
+          ].slice(0, 60),
+        };
       }
-      if (inst.status === 'healthy' && !state.activeAZs.includes(inst.az)) {
-        return { ...inst, status: 'unhealthy' as const };
-      }
-      
-      // Update load for healthy instances
-      if (inst.status === 'healthy') {
-        return { ...inst, load: newCpuUtilization };
-      }
+      const nextSeq = state.nextInstanceSeq + 1;
+      const targetAz =
+        az && state.activeAZs.includes(az)
+          ? az
+          : state.activeAZs[(nextSeq - 1) % state.activeAZs.length];
+      const id = `i-${nextSeq}`;
+      const nextState = withMetrics({
+        ...state,
+        instances: [
+          ...state.instances,
+          {
+            id,
+            az: targetAz,
+            status: 'initializing',
+            load: 0,
+            createdAt: Date.now(),
+          },
+        ],
+        nextInstanceSeq: nextSeq,
+        scenario: null,
+      });
+      return {
+        ...nextState,
+        logs: [
+          logEntry(`Deploying instance ${id} in ${targetAz}`, 'info'),
+          ...state.logs,
+        ].slice(0, 60),
+      };
+    }),
 
-      return inst;
-    });
+  removeInstance: (id) =>
+    set((state) => ({
+      ...withMetrics({
+        ...state,
+        instances: state.instances.filter((instance) => instance.id !== id),
+        scenario: null,
+      }),
+      logs: [
+        logEntry(`Terminating instance ${id}`, 'warning'),
+        ...state.logs,
+      ].slice(0, 60),
+    })),
 
-    // Auto-scale out
-    if (state.autoScalingEnabled && newCpuUtilization > 70 && updatedInstances.length < 10) {
-       // logic to add instance is handled by calling addInstance in an effect or here? 
-       // For simplicity, let's just do it here if we want but it's better to keep tick pure-ish
-    }
+  simulateFailure: (id) =>
+    set((state) => {
+      const target = state.instances.find((instance) => instance.id === id);
+      if (!target || target.status === 'unhealthy') return state;
+      return {
+        ...withMetrics({
+          ...state,
+          instances: state.instances.map((instance) =>
+            instance.id === id
+              ? { ...instance, status: 'unhealthy' as const, load: 0 }
+              : instance,
+          ),
+          scenario: null,
+        }),
+        logs: [
+          logEntry(`Instance ${id} failed its health check`, 'error'),
+          ...state.logs,
+        ].slice(0, 60),
+      };
+    }),
 
-    return {
-      instances: updatedInstances,
-      metrics: {
-        latency: newLatency,
-        errorRate: newErrorRate,
-        cpuUtilization: newCpuUtilization
-      }
-    };
-  }),
+  toggleAZ: (az) =>
+    set((state) => {
+      const wasActive = state.activeAZs.includes(az);
+      const activeAZs = wasActive
+        ? state.activeAZs.filter((zone) => zone !== az)
+        : AZS.filter((zone) => zone === az || state.activeAZs.includes(zone));
+      const affected = state.instances.filter(
+        (instance) => instance.az === az,
+      ).length;
+      const instances = state.instances.map((instance) => {
+        if (instance.az !== az) return instance;
+        if (wasActive) {
+          return {
+            ...instance,
+            status: 'unhealthy' as const,
+            load: 0,
+          };
+        }
+        return instance.status === 'unhealthy'
+          ? { ...instance, status: 'healthy' as const }
+          : instance;
+      });
+      const message = wasActive
+        ? `AZ ${az} marked OFFLINE — ${affected} instance(s) unhealthy`
+        : `AZ ${az} back ONLINE — instances in the zone recovering`;
+      return {
+        ...withMetrics({
+          ...state,
+          activeAZs,
+          instances,
+          scenario: null,
+        }),
+        logs: [
+          logEntry(message, wasActive ? 'error' : 'success'),
+          ...state.logs,
+        ].slice(0, 60),
+      };
+    }),
+
+  applyScenario: (id) => set(seedState(id)),
+
+  reset: () =>
+    set(() => {
+      const next = seedState('steady');
+      return {
+        ...next,
+        logs: [
+          {
+            id: `reset-${Date.now()}`,
+            message: 'Factory reset — Steady State restored',
+            type: 'info',
+            timestamp: Date.now(),
+          },
+        ],
+      };
+    }),
+
+  tick: () =>
+    set((state) => {
+      const result = stepSimulation(state, Date.now());
+      const events = result.events.map((event) => logEntry(event.message, event.type));
+      return {
+        ...result.state,
+        logs: [...events.reverse(), ...state.logs].slice(0, 60),
+      };
+    }),
 }));
+
+export { SCENARIOS, MAX_CAPACITY, MIN_CAPACITY };

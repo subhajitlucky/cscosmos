@@ -174,6 +174,8 @@ export const topics: Topic[] = [
     createTopic("Security Engineering (Threat Models)", "security", { slug: 'security-engineering-threat-models', crossListedDomains: ['advanced'] }),
 
     // Artificial Intelligence
+    // 0. Flagship ML/AI Engineering
+    createTopic("ML/AI Engineering", "ai", { status: 'active', slug: 'ml-ai-engineering' }),
     // 1. AI Engineering Foundations
     createTopic("AI Engineering Foundations", "ai", { status: 'active', slug: 'ai-engineering-foundations' }),
     createTopic("Python for AI Engineering", "ai", { status: 'active', slug: 'python-for-ai-engineering' }),

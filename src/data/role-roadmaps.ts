@@ -204,7 +204,7 @@ export const ROLE_ROADMAPS: RoleRoadmap[] = [
         level: 'Basic',
         name: 'Mathematical Foundations & Python for AI',
         summary: 'Build intuitive mastery of linear algebra, calculus, tensors, and numerical Python libraries.',
-        slugs: ['aimathviz', 'python-for-ai-engineering', 'ai-engineering-foundations'],
+        slugs: ['ml-ai-engineering', 'aimathviz', 'python-for-ai-engineering', 'ai-engineering-foundations'],
       },
       {
         stageIndex: 2,

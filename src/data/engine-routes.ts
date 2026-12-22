@@ -56,6 +56,7 @@ export const engineRoutes: EngineRoute[] = [
   { domain: 'advanced', topicSlug: 'microservicesviz', engineDir: 'microservicesviz' },
   { domain: 'advanced', topicSlug: 'lldcosmos', engineDir: 'lldcosmos' },
   { domain: 'advanced', topicSlug: 'systemdesignviz', engineDir: 'systemdesignviz' },
+  { domain: 'ai', topicSlug: 'ml-ai-engineering', engineDir: 'mlai' },
   { domain: 'ai', topicSlug: 'aicosmos', engineDir: 'aicosmos' },
   { domain: 'dsa', topicSlug: 'arrayviz', engineDir: 'arrayviz' },
   { domain: 'dsa', topicSlug: 'stringalgoviz', engineDir: 'stringalgoviz' },

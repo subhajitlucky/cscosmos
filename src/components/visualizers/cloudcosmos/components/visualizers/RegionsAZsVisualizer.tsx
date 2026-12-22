@@ -1,64 +1,113 @@
-import { motion } from "framer-motion";
-import { Database, Shield, Zap, Globe } from "lucide-react";
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+'use client';
+
+import { useState } from 'react';
+import { AlertTriangle, Database, Globe, Shield, Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
+
+const AZS = [
+  { id: 'az-1', name: 'US-EAST-1A' },
+  { id: 'az-2', name: 'US-EAST-1B' },
+  { id: 'az-3', name: 'US-EAST-1C' },
+];
 
 export function RegionsAZsVisualizer() {
   const [activeAZ, setActiveAZ] = useState<string | null>(null);
+  const [failedAZ, setFailedAZ] = useState<string | null>(null);
 
-  const azs = [
-    { id: 'az-1', name: 'US-EAST-1A', color: 'text-blue-500' },
-    { id: 'az-2', name: 'US-EAST-1B', color: 'text-indigo-500' },
-    { id: 'az-3', name: 'US-EAST-1C', color: 'text-violet-500' },
-  ];
+  const selectAZ = (id: string) => {
+    setActiveAZ((current) => (current === id ? null : id));
+    setFailedAZ((current) => (current === id ? null : current));
+  };
 
   return (
-    <div className="flex flex-col items-center gap-8 w-full h-full justify-center py-4">
-      <div className="relative w-full max-w-[340px] p-8 glass border-2 border-primary/20 rounded-[2.5rem] shadow-2xl">
-        <div className="absolute -top-3 left-8 px-3 py-1 glass border border-primary/30 rounded-full text-[9px] font-bold text-primary uppercase tracking-[0.2em] shadow-sm flex items-center gap-2">
-          <Globe className="h-3 w-3" /> Region: us-east-1
+    <div className="flex w-full flex-col items-center gap-4">
+      <div className="relative w-full max-w-[350px] rounded-[2.5rem] border-2 border-primary/20 p-6 glass shadow-xl">
+        <div className="mb-4 flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-secondary px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+          <Globe className="h-3.5 w-3.5" aria-hidden="true" /> Region: us-east-1
         </div>
 
-        <div className="grid grid-cols-3 gap-3 relative z-10">
-          {azs.map((az) => (
-            <motion.div
-              key={az.id}
-              whileHover={{ scale: 1.05 }}
-              onClick={() => setActiveAZ(az.id === activeAZ ? null : az.id)}
-              className={cn(
-                "cursor-pointer p-3 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 group",
-                activeAZ === az.id ? "border-primary bg-primary/5 shadow-inner" : "border-transparent glass hover:border-primary/20"
-              )}
-            >
-              <div className={cn("p-2 rounded-xl bg-background border transition-colors group-hover:border-primary/30", az.color)}>
-                 <Database className="h-4 w-4" />
-              </div>
-              <span className="text-[8px] font-extrabold text-center tracking-tighter">{az.name}</span>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-8 relative h-24 overflow-hidden rounded-2xl">
-          <div className="absolute inset-0 bg-primary/5 animate-pulse" />
-          <div className="relative z-10 p-4 h-full flex items-center justify-center">
-            {activeAZ ? (
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="space-y-2 text-center"
+        <div className="grid grid-cols-3 gap-2.5">
+          {AZS.map((az) => {
+            const selected = activeAZ === az.id;
+            const failed = failedAZ === az.id;
+            return (
+              <button
+                key={az.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => selectAZ(az.id)}
+                className={cn(
+                  'flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 p-3 transition-all',
+                  failed
+                    ? 'cc-border-danger cc-bg-danger'
+                    : selected
+                      ? 'border-primary bg-primary/10 shadow-inner'
+                      : 'border-border bg-card hover:border-primary/30',
+                )}
               >
-                 <div className="inline-flex items-center gap-2 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[8px] font-bold uppercase">
-                   <Shield className="h-3 w-3" /> Isolated Fault Domain
-                 </div>
-                 <p className="text-[10px] text-muted-foreground leading-snug">Independent power, networking, and cooling systems protect this zone.</p>
-              </motion.div>
-            ) : (
-              <div className="flex flex-col items-center gap-2 text-muted-foreground/40">
-                <Zap className="h-5 w-5" />
-                <p className="text-[9px] font-bold uppercase tracking-widest">Select Zone</p>
+                <div
+                  className={cn(
+                    'flex h-9 w-9 items-center justify-center rounded-xl border bg-background',
+                    failed
+                      ? 'cc-border-danger cc-status-danger'
+                      : 'border-border text-primary',
+                  )}
+                >
+                  {failed ? (
+                    <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Database className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </div>
+                <span className="text-center font-mono text-[9px] font-extrabold tracking-tight text-foreground">
+                  {az.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative mt-5 min-h-[108px] overflow-hidden rounded-2xl border border-border bg-muted/25 p-3">
+          {activeAZ ? (
+            <motion.div
+              key={activeAZ + String(failedAZ === activeAZ)}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-2 text-center"
+            >
+              <div
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider',
+                  failedAZ === activeAZ
+                    ? 'cc-bg-danger cc-status-danger'
+                    : 'bg-primary/10 text-primary',
+                )}
+              >
+                <Shield className="h-3 w-3" aria-hidden="true" />
+                {failedAZ === activeAZ ? 'Zone isolated' : 'Isolated fault domain'}
               </div>
-            )}
-          </div>
+              <p className="text-[11px] leading-snug text-muted-foreground">
+                {failedAZ === activeAZ
+                  ? 'This AZ failed, but the other two keep serving. Spread compute and data across AZs so one facility outage never stops the app.'
+                  : 'Independent power, networking, and cooling. Multiple AZs in one Region stay close enough for synchronous replication.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setFailedAZ(activeAZ)}
+                className="rounded-lg border border-border px-2.5 py-1 text-[10px] font-bold text-foreground transition-colors hover:border-primary/40"
+              >
+                {failedAZ === activeAZ ? 'Zone failed · back online' : 'Simulate AZ failure'}
+              </button>
+            </motion.div>
+          ) : (
+            <div className="flex h-[82px] flex-col items-center justify-center gap-2 text-muted-foreground">
+              <Zap className="h-5 w-5 text-primary" aria-hidden="true" />
+              <p className="text-[10px] font-bold uppercase tracking-widest">
+                Select an Availability Zone
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>

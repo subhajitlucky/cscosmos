@@ -13,6 +13,7 @@ import { cn } from '../lib/utils';
 // (with built-in CSCosmos back button, breadcrumbs, and sub-routes)
 const SELF_CONTAINED_SUBSITE_ROUTES = new Set([
   '/aicosmos',
+  '/ml-ai-engineering',
   '/aimathviz',
   '/apiviz',
   '/arrayviz',
