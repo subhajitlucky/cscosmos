@@ -31,11 +31,23 @@ html[data-embed='true'] .cloudcosmos-root .cc-header {
 }
 
 .cloudcosmos-root .blueprint-grid {
-  background-image: radial-gradient(
-    hsl(var(--foreground) / 0.11) 1px,
-    transparent 1.3px
-  );
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='1' fill='%230b1024' fill-opacity='0.11'/%3E%3C/svg%3E");
   background-size: 30px 30px;
+}
+
+html.dark .cloudcosmos-root .blueprint-grid,
+html[data-theme='dark'] .cloudcosmos-root .blueprint-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='1' fill='%23f2f5ff' fill-opacity='0.11'/%3E%3C/svg%3E");
+}
+
+.cloudcosmos-root .cc-lab-dots {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1' fill='%230b1024' fill-opacity='0.16'/%3E%3C/svg%3E");
+  background-size: 32px 32px;
+}
+
+html.dark .cloudcosmos-root .cc-lab-dots,
+html[data-theme='dark'] .cloudcosmos-root .cc-lab-dots {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1' fill='%23f2f5ff' fill-opacity='0.16'/%3E%3C/svg%3E");
 }
 
 .cloudcosmos-root .cc-status-ok {

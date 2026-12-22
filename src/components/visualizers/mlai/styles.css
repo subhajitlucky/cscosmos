@@ -16,6 +16,7 @@
   --ml-line: rgba(21, 14, 32, 0.14);
   --ml-line-strong: rgba(21, 14, 32, 0.28);
   --ml-grid-line: rgba(21, 14, 32, 0.055);
+  --ml-grid-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M 34 0 L 0 0 L 0 34' fill='none' stroke='%23150e20' stroke-opacity='0.055' stroke-width='1'/%3E%3C/svg%3E");
   --ml-accent-fill: #b8430c;
   --ml-accent-fill-hover: #96350a;
   --ml-on-accent: #ffffff;
@@ -67,6 +68,7 @@ html[data-theme='dark'] .mlai-root {
   --ml-line: rgba(219, 203, 240, 0.14);
   --ml-line-strong: rgba(219, 203, 240, 0.3);
   --ml-grid-line: rgba(219, 203, 240, 0.055);
+  --ml-grid-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M 34 0 L 0 0 L 0 34' fill='none' stroke='%23dbcbf0' stroke-opacity='0.055' stroke-width='1'/%3E%3C/svg%3E");
   --ml-accent-fill: #ff8f5a;
   --ml-accent-fill-hover: #ffa473;
   --ml-on-accent: #1d0b03;
@@ -145,9 +147,7 @@ html[data-theme='dark'] .mlai-root {
    -------------------------------------------------------------------------- */
 
 .ml-graph-surface {
-  background-image:
-    linear-gradient(var(--ml-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ml-grid-line) 1px, transparent 1px);
+  background-image: var(--ml-grid-image);
   background-size: 34px 34px;
 }
 
@@ -844,9 +844,7 @@ html[data-embed='true'] .ml-nav {
   overflow: hidden;
   border-bottom: 1px solid var(--ml-line);
   background-color: var(--ml-bg);
-  background-image:
-    linear-gradient(var(--ml-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ml-grid-line) 1px, transparent 1px);
+  background-image: var(--ml-grid-image);
   background-size: 34px 34px;
 }
 
@@ -1896,11 +1894,6 @@ html[data-embed='true'] .ml-nav {
 .ml-ok { color: var(--ml-ok); }
 .ml-danger { color: var(--ml-danger); }
 .ml-margin-top { margin-top: 0.7rem; }
-
-.ml-dot-grid-bg {
-  background-image: radial-gradient(var(--ml-line-strong) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
 
 .ml-token {
   display: inline-flex;

@@ -391,7 +391,7 @@ export function CloudLabPage() {
         >
           {/* Blueprint Grid Decor */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(hsl(var(--foreground)_/_0.16)_1px,transparent_1px)] [background-size:32px_32px]"
+            className="cc-lab-dots pointer-events-none absolute inset-0 opacity-25"
             aria-hidden="true"
           />
 
