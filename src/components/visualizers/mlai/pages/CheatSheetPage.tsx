@@ -57,29 +57,9 @@ export default function CheatSheetPage() {
           the trap it prevents.
         </p>
 
-        <div
-          className="ml-card-flat"
-          style={{
-            marginTop: '1.2rem',
-            padding: '0.85rem',
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.65rem',
-            alignItems: 'center',
-          }}
-        >
-          <div style={{ position: 'relative', flex: '1 1 240px' }}>
-            <Search
-              className="h-4 w-4"
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                left: '0.7rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                color: 'var(--ml-muted)',
-              }}
-            />
+        <div className="ml-index-controls">
+          <div className="ml-index-search">
+            <Search className="ml-index-search-icon h-4 w-4" aria-hidden="true" />
             <input
               type="search"
               value={query}
@@ -87,40 +67,41 @@ export default function CheatSheetPage() {
               placeholder="Search recipes — split, calibration, LoRA, vLLM, PSI..."
               aria-label="Search recipes"
               className="ml-input"
-              style={{ paddingLeft: '2.15rem' }}
             />
           </div>
-          <div className="ml-row ml-wrap ml-gap-xs" role="group" aria-label="Recipe group">
-            <button
-              type="button"
-              className={cn('ml-tab', group === 'all' && 'is-active')}
-              aria-pressed={group === 'all'}
-              onClick={() => setGroup('all')}
-            >
-              All
-            </button>
-            {MLAI_CHEAT_GROUPS.map((item) => (
+          <div className="ml-filter-row">
+            <span className="ml-filter-label">Group</span>
+            <div className="ml-filter-group" role="group" aria-label="Recipe group">
               <button
-                key={item.id}
                 type="button"
-                className={cn('ml-tab', group === item.id && 'is-active')}
-                aria-pressed={group === item.id}
-                onClick={() => setGroup(item.id)}
+                className={cn('ml-tab', group === 'all' && 'is-active')}
+                aria-pressed={group === 'all'}
+                onClick={() => setGroup('all')}
               >
-                {item.title}
+                All
               </button>
-            ))}
+              {MLAI_CHEAT_GROUPS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={cn('ml-tab', group === item.id && 'is-active')}
+                  aria-pressed={group === item.id}
+                  onClick={() => setGroup(item.id)}
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </header>
 
       {filtered.length === 0 ? (
-        <div className="ml-card" style={{ padding: '2rem', textAlign: 'center' }}>
+        <div className="ml-empty-state">
           <h2 className="ml-h3">No recipes match that search</h2>
           <button
             type="button"
             className="ml-btn ml-btn-primary ml-btn-sm"
-            style={{ marginTop: '0.75rem' }}
             onClick={() => {
               setQuery('');
               setGroup('all');
@@ -141,7 +122,7 @@ export default function CheatSheetPage() {
                     <h2 id={`cheat-${meta.id}`} className="ml-h2" style={{ fontSize: '1.65rem' }}>
                       {meta.title}
                     </h2>
-                    <p className="ml-body" style={{ fontSize: '0.84rem', marginTop: '0.25rem' }}>
+                    <p className="ml-body" style={{ fontSize: '0.9rem', marginTop: '0.3rem' }}>
                       {meta.subtitle}
                     </p>
                   </div>
@@ -160,7 +141,7 @@ export default function CheatSheetPage() {
                             </h3>
                             <span className="ml-chip ml-chip-teal">{cheat.language}</span>
                           </div>
-                          <p className="ml-body" style={{ fontSize: '0.8rem', marginTop: '0.3rem' }}>
+                          <p className="ml-body" style={{ fontSize: '0.9rem', marginTop: '0.35rem' }}>
                             <strong style={{ color: 'var(--ml-ink)' }}>When:</strong> {cheat.when}
                           </p>
                         </div>
@@ -189,7 +170,7 @@ export default function CheatSheetPage() {
                             <code>{cheat.code}</code>
                           </pre>
                         </div>
-                        <p className="ml-body" style={{ fontSize: '0.78rem', padding: '0.7rem 0.95rem', borderTop: '1px solid var(--ml-line)' }}>
+                        <p className="ml-body" style={{ fontSize: '0.86rem', padding: '0.75rem 1rem', borderTop: '1px solid var(--ml-line)' }}>
                           {cheat.note}
                         </p>
                       </article>

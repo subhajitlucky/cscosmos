@@ -16,12 +16,23 @@ const LEARNING_RATES = [
   { value: 1.4, label: '1.4', hint: 'Too high · diverges' },
 ] as const;
 
+const PLOT = {
+  left: 44,
+  right: 420,
+  top: 20,
+  bottom: 220,
+  xMin: -2,
+  xMax: 2,
+  yMin: -1.8,
+  yMax: 2.2,
+} as const;
+
 function mapX(x: number): number {
-  return 180 + x * 84;
+  return PLOT.left + ((x - PLOT.xMin) / (PLOT.xMax - PLOT.xMin)) * (PLOT.right - PLOT.left);
 }
 
 function mapY(y: number): number {
-  return 122 - y * 48;
+  return PLOT.bottom - ((y - PLOT.yMin) / (PLOT.yMax - PLOT.yMin)) * (PLOT.bottom - PLOT.top);
 }
 
 export function HeroDescent() {
@@ -114,144 +125,176 @@ export function HeroDescent() {
     const maxLoss = Math.max(2, ...history);
     return history
       .map((value, index) => {
-        const x = (index / Math.max(1, history.length - 1)) * 100;
-        const y = 30 - Math.min(1, value / maxLoss) * 26;
+        const x = (index / Math.max(1, history.length - 1)) * 96 + 2;
+        const y = 24 - Math.min(1, value / maxLoss) * 20;
         return `${index === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
       })
       .join(' ');
   }, [history]);
 
+  const converged = !diverged && !playing && (epochs >= 80 || loss < 0.05);
+
   const status = diverged
     ? 'Diverged — the learning rate is too high.'
-    : epochs >= 80 || loss < 0.2
+    : converged
       ? 'Converged: the fitted line now sits close to the true relationship.'
       : playing
         ? 'Descending along the negative gradient.'
         : 'Press Train to run gradient descent.';
 
+  const stateLabel = diverged
+    ? 'Diverged'
+    : converged
+      ? 'Converged'
+      : playing
+        ? 'Training'
+        : 'Ready';
+
   return (
     <div className="ml-instrument">
       <div className="ml-instrument-head">
-        <span>
-          <strong>run / linreg-gd</strong> · MSE · full batch
+        <div className="ml-instrument-title">
+          <span className="ml-status-dot" aria-hidden="true" />
+          <strong>Linear regression</strong>
+          <span>MSE · full batch</span>
+        </div>
+        <span
+          className={cn(
+            'ml-instrument-state',
+            diverged && 'is-bad',
+            converged && 'is-ok',
+          )}
+        >
+          {stateLabel}
         </span>
-        <span className="ml-chip ml-chip-accent">online · local</span>
       </div>
 
       <div className="ml-instrument-body">
-        <svg
-          className="ml-plot"
-          viewBox="0 0 360 244"
-          role="img"
-          aria-label={`Linear regression gradient descent plot. Epoch ${epochs}, loss ${loss.toFixed(3)}, weights w=${w.toFixed(2)} b=${b.toFixed(2)}.`}
-        >
-          <g stroke="rgba(180, 160, 210, 0.16)" strokeWidth="1">
-            {[0, 1, 2, 3, 4].map((row) => (
-              <line key={`h-${row}`} x1="0" y1={26 + row * 48} x2="360" y2={26 + row * 48} />
-            ))}
-            {[0, 1, 2, 3, 4, 5].map((col) => (
-              <line key={`v-${col}`} x1={26 + col * 62} y1="0" x2={26 + col * 62} y2="244" />
-            ))}
-          </g>
+        <div className="ml-plot-frame">
+          <svg
+            className="ml-plot"
+            viewBox="0 0 440 252"
+            role="img"
+            aria-label={`Linear regression gradient descent plot. Epoch ${epochs}, loss ${loss.toFixed(3)}, weights w=${w.toFixed(2)} b=${b.toFixed(2)}.`}
+          >
+            <defs>
+              <clipPath id="ml-hero-plot-clip">
+                <rect
+                  x={PLOT.left}
+                  y={PLOT.top}
+                  width={PLOT.right - PLOT.left}
+                  height={PLOT.bottom - PLOT.top}
+                />
+              </clipPath>
+            </defs>
 
-          <line
-            x1="0"
-            y1={mapY(0)}
-            x2="360"
-            y2={mapY(0)}
-            stroke="rgba(206, 188, 232, 0.28)"
-            strokeWidth="1"
-          />
-          <line
-            x1={mapX(0)}
-            y1="0"
-            x2={mapX(0)}
-            y2="244"
-            stroke="rgba(206, 188, 232, 0.28)"
-            strokeWidth="1"
-          />
-
-          {/* true relationship */}
-          <line
-            x1={mapX(-2)}
-            y1={mapY(0.9 * -2 + 0.2)}
-            x2={mapX(2)}
-            y2={mapY(0.9 * 2 + 0.2)}
-            stroke="rgba(134, 232, 239, 0.5)"
-            strokeWidth="1.4"
-            strokeDasharray="4 5"
-          />
-
-          {/* fitted line */}
-          <line
-            x1={lineEnds.x1}
-            y1={lineEnds.y1}
-            x2={lineEnds.x2}
-            y2={lineEnds.y2}
-            stroke="#ff8f5a"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-
-          {DATA.map((point, index) => (
-            <g key={index}>
-              <line
-                x1={mapX(point.x)}
-                y1={mapY(point.y)}
-                x2={mapX(point.x)}
-                y2={mapY(w * point.x + b)}
-                stroke="rgba(255, 143, 90, 0.28)"
-                strokeWidth="1"
-              />
-              <circle
-                cx={mapX(point.x)}
-                cy={mapY(point.y)}
-                r="4"
-                fill="#86e8ef"
-                stroke="#0c0813"
-                strokeWidth="1.2"
-              />
-            </g>
-          ))}
-
-          {/* mini loss curve */}
-          <g transform="translate(250 10)">
             <rect
-              x="0"
-              y="0"
-              width="100"
-              height="38"
-              rx="5"
-              fill="rgba(12, 8, 19, 0.72)"
-              stroke="rgba(206, 188, 232, 0.22)"
+              x={PLOT.left}
+              y={PLOT.top}
+              width={PLOT.right - PLOT.left}
+              height={PLOT.bottom - PLOT.top}
+              fill="var(--ml-plot-bg)"
             />
-            <text x="6" y="11" fill="#cbb9e3" fontSize="6.5" fontFamily="monospace">
-              LOSS TRACE
-            </text>
-            {lossPath ? (
-              <path
-                d={lossPath}
-                transform="translate(0 4)"
-                fill="none"
-                stroke="#ff8f5a"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            ) : (
-              <line
-                x1="6"
-                y1="22"
-                x2="94"
-                y2="22"
-                stroke="rgba(206, 188, 232, 0.3)"
-                strokeDasharray="2 3"
-              />
-            )}
-          </g>
-        </svg>
 
-        <div className="ml-readouts">
+            <g className="ml-plot-grid">
+              {[-2, -1, 0, 1, 2].map((value) => (
+                <line
+                  key={`v-${value}`}
+                  x1={mapX(value)}
+                  y1={PLOT.top}
+                  x2={mapX(value)}
+                  y2={PLOT.bottom}
+                />
+              ))}
+              {[-1, 0, 1, 2].map((value) => (
+                <line
+                  key={`h-${value}`}
+                  x1={PLOT.left}
+                  y1={mapY(value)}
+                  x2={PLOT.right}
+                  y2={mapY(value)}
+                />
+              ))}
+            </g>
+
+            <g className="ml-plot-axis">
+              <line x1={PLOT.left} y1={mapY(0)} x2={PLOT.right} y2={mapY(0)} />
+              <line x1={mapX(0)} y1={PLOT.top} x2={mapX(0)} y2={PLOT.bottom} />
+              <line x1={PLOT.left} y1={PLOT.top} x2={PLOT.left} y2={PLOT.bottom} />
+              <line x1={PLOT.left} y1={PLOT.bottom} x2={PLOT.right} y2={PLOT.bottom} />
+            </g>
+
+            <g className="ml-plot-ticks">
+              {[-2, -1, 0, 1, 2].map((value) => (
+                <text key={`tx-${value}`} x={mapX(value)} y={PLOT.bottom + 16} textAnchor="middle">
+                  {value}
+                </text>
+              ))}
+              {[-1, 0, 1, 2].map((value) => (
+                <text key={`ty-${value}`} x={PLOT.left - 10} y={mapY(value) + 3.2} textAnchor="end">
+                  {value}
+                </text>
+              ))}
+              <text x={PLOT.right} y={PLOT.bottom + 16} textAnchor="end">
+                x
+              </text>
+            </g>
+
+            <g className="ml-plot-legend">
+              <line x1="56" y1="34" x2="78" y2="34" className="ml-plot-true" />
+              <text x="84" y="37.5">true y = 0.9x + 0.2</text>
+              <line x1="56" y1="49" x2="78" y2="49" className="ml-plot-fit" />
+              <text x="84" y="52.5">fitted line</text>
+            </g>
+
+            <g clipPath="url(#ml-hero-plot-clip)">
+              {/* true relationship */}
+              <line
+                x1={mapX(-2)}
+                y1={mapY(0.9 * -2 + 0.2)}
+                x2={mapX(2)}
+                y2={mapY(0.9 * 2 + 0.2)}
+                className="ml-plot-true"
+              />
+
+              {DATA.map((point, index) => {
+                const fittedY = mapY(w * point.x + b);
+                const pointY = mapY(point.y);
+                return (
+                  <line
+                    key={`r-${index}`}
+                    x1={mapX(point.x)}
+                    y1={pointY}
+                    x2={mapX(point.x)}
+                    y2={fittedY}
+                    className="ml-plot-residual"
+                  />
+                );
+              })}
+
+              {/* fitted line */}
+              <line
+                x1={lineEnds.x1}
+                y1={lineEnds.y1}
+                x2={lineEnds.x2}
+                y2={lineEnds.y2}
+                className="ml-plot-fit"
+              />
+
+              {DATA.map((point, index) => (
+                <circle
+                  key={`p-${index}`}
+                  cx={mapX(point.x)}
+                  cy={mapY(point.y)}
+                  r="4.2"
+                  className="ml-plot-point"
+                />
+              ))}
+            </g>
+          </svg>
+        </div>
+
+        <div className="ml-instrument-readouts">
           <div className="ml-readout">
             <span>Epoch</span>
             <strong>{String(epochs).padStart(2, '0')} / 80</strong>
@@ -266,13 +309,24 @@ export function HeroDescent() {
               {w.toFixed(2)} · {b.toFixed(2)}
             </strong>
           </div>
+          <div className="ml-readout ml-readout-trace">
+            <span>Loss trace</span>
+            <svg viewBox="0 0 100 28" aria-hidden="true">
+              {lossPath ? (
+                <path d={lossPath} className="ml-trace-line" />
+              ) : (
+                <line x1="2" y1="24" x2="98" y2="24" className="ml-trace-empty" />
+              )}
+            </svg>
+          </div>
         </div>
+
         <p
           className={cn(
-            'ml-feedback',
-            diverged ? 'is-bad' : epochs >= 80 || loss < 0.2 ? 'is-ok' : '',
+            'ml-instrument-status',
+            diverged && 'is-bad',
+            converged && 'is-ok',
           )}
-          style={{ marginTop: '0.55rem', padding: '0.5rem 0.65rem' }}
           aria-live="polite"
         >
           {status}
@@ -280,21 +334,24 @@ export function HeroDescent() {
       </div>
 
       <div className="ml-instrument-foot">
-        <div className="ml-row ml-wrap ml-gap-xs" role="group" aria-label="Learning rate">
-          {LEARNING_RATES.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              className={`ml-btn ml-btn-sm ${lr === option.value ? 'ml-btn-primary' : 'ml-btn-outline'}`}
-              onClick={() => reset(option.value)}
-              aria-pressed={lr === option.value}
-              title={option.hint}
-            >
-              lr {option.label}
-            </button>
-          ))}
+        <div className="ml-lr-group" role="group" aria-label="Learning rate">
+          <span className="ml-control-label">Learning rate</span>
+          <div className="ml-segment">
+            {LEARNING_RATES.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={cn('ml-segment-btn', lr === option.value && 'is-active')}
+                onClick={() => reset(option.value)}
+                aria-pressed={lr === option.value}
+                title={option.hint}
+              >
+                lr {option.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="ml-row ml-gap-xs">
+        <div className="ml-instrument-actions">
           <button
             type="button"
             className="ml-btn ml-btn-sm ml-btn-primary"

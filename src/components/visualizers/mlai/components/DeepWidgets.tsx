@@ -67,14 +67,14 @@ export function NeuralForwardWidget() {
             y1={edge.y1}
             x2={edge.x2}
             y2={edge.y2}
-            stroke={edge.weight >= 0 ? '#ff8f5a' : '#3ac6d1'}
+            stroke={edge.weight >= 0 ? '#ff6a3d' : '#5ad8d2'}
             strokeWidth={Math.min(2.4, 0.4 + Math.abs(edge.weight) * 1.4)}
             opacity={Math.min(0.85, 0.2 + Math.abs(edge.weight) * 0.5)}
           />
         ))}
         {FORWARD_NODES.inputs.map((node, index) => (
           <g key={`in-${index}`}>
-            <circle cx={node.x} cy={node.y} r="16" fill="var(--ml-surface)" stroke="#ff8f5a" strokeWidth="2" />
+            <circle cx={node.x} cy={node.y} r="16" fill="var(--ml-surface)" stroke="#ff6a3d" strokeWidth="2" />
             <text x={node.x} y={node.y + 3} textAnchor="middle" fontSize="9" fill="var(--ml-ink)" fontFamily="monospace">
               {index === 0 ? x.toFixed(1) : y.toFixed(1)}
             </text>
@@ -88,8 +88,8 @@ export function NeuralForwardWidget() {
                 cx={node.x}
                 cy={node.y}
                 r="14"
-                fill={activation >= 0 ? 'rgba(255,143,90,0.22)' : 'rgba(58,198,209,0.2)'}
-                stroke={activation >= 0 ? '#ff8f5a' : '#3ac6d1'}
+                fill={activation >= 0 ? 'rgba(255,106,61,0.22)' : 'rgba(90,216,210,0.2)'}
+                stroke={activation >= 0 ? '#ff6a3d' : '#5ad8d2'}
                 strokeWidth="1.8"
               />
               <text x={node.x} y={node.y + 3} textAnchor="middle" fontSize="8" fill="var(--ml-ink)" fontFamily="monospace">
@@ -103,14 +103,14 @@ export function NeuralForwardWidget() {
           <text x={FORWARD_NODES.output.x} y={FORWARD_NODES.output.y + 3} textAnchor="middle" fontSize="9.5" fill="var(--ml-ink)" fontFamily="monospace">
             {result.prob.toFixed(2)}
           </text>
-          <text x={FORWARD_NODES.output.x} y="140" textAnchor="middle" fontSize="7.5" fill="#8f7aa8" fontFamily="monospace">
+          <text x={FORWARD_NODES.output.x} y="140" textAnchor="middle" fontSize="7.5" fill="#92a0aa" fontFamily="monospace">
             p(y=1)
           </text>
         </g>
-        <text x="38" y="176" textAnchor="middle" fontSize="7.5" fill="#8f7aa8" fontFamily="monospace">
+        <text x="38" y="176" textAnchor="middle" fontSize="7.5" fill="#92a0aa" fontFamily="monospace">
           inputs
         </text>
-        <text x="158" y="186" textAnchor="middle" fontSize="7.5" fill="#8f7aa8" fontFamily="monospace">
+        <text x="158" y="186" textAnchor="middle" fontSize="7.5" fill="#92a0aa" fontFamily="monospace">
           hidden · tanh
         </text>
       </svg>
@@ -310,7 +310,7 @@ export function OptimizerWidget() {
             <path key={id} d={d} fill="none" stroke="var(--ml-line-strong)" strokeWidth="1.2" opacity="0.55" />
           );
         })}
-        <path d={pathString} fill="none" stroke="#ff8f5a" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d={pathString} fill="none" stroke="#ff6a3d" strokeWidth="2.2" strokeLinejoin="round" />
         {selected.path.map((point, index) => {
           const p = mapPoint(point);
           return (
@@ -319,7 +319,7 @@ export function OptimizerWidget() {
               cx={p.x}
               cy={p.y}
               r={index === selected.path.length - 1 ? 4.5 : 2.2}
-              fill={index === selected.path.length - 1 ? '#ff8f5a' : '#3ac6d1'}
+              fill={index === selected.path.length - 1 ? '#ff6a3d' : '#5ad8d2'}
             />
           );
         })}
@@ -523,8 +523,8 @@ export function ConvWidget() {
     const ratio = Math.min(1, Math.abs(value) / max);
     if (Math.abs(value) < 1e-6) return 'transparent';
     return value > 0
-      ? `rgba(255, 143, 90, ${0.16 + ratio * 0.76})`
-      : `rgba(58, 198, 209, ${0.16 + ratio * 0.76})`;
+      ? `rgba(255, 106, 61, ${0.16 + ratio * 0.76})`
+      : `rgba(90, 216, 210, ${0.16 + ratio * 0.76})`;
   };
 
   const gridStyle = (size: number) =>
@@ -567,15 +567,7 @@ export function ConvWidget() {
         ))}
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'auto auto auto',
-          gap: '0.6rem',
-          alignItems: 'start',
-          marginTop: '0.75rem',
-        }}
-      >
+      <div className="ml-conv-row">
         <div>
           <div className="ml-mono-label" style={{ marginBottom: '0.25rem' }}>
             input 6×6
@@ -589,7 +581,7 @@ export function ConvWidget() {
                   height: '16px',
                   borderRadius: '3px',
                   border: '1px solid var(--ml-line)',
-                  background: value ? 'rgba(255,143,90,0.65)' : 'transparent',
+                  background: value ? 'rgba(255,106,61,0.65)' : 'transparent',
                 }}
               />
             ))}
@@ -613,7 +605,7 @@ export function ConvWidget() {
                   fontSize: '7.5px',
                   border: '1px solid var(--ml-line)',
                   background: cellColor(value, 1),
-                  color: Math.abs(value) > 0.42 ? '#0b0713' : 'var(--ml-ink)',
+                  color: Math.abs(value) > 0.42 ? '#0c1116' : 'var(--ml-ink)',
                 }}
               >
                 {Number(value.toFixed(2))}
@@ -644,7 +636,7 @@ export function ConvWidget() {
                   fontSize: '7px',
                   border: '1px solid var(--ml-line)',
                   background: cellColor(value, maxAbs),
-                  color: Math.abs(value) / maxAbs > 0.42 ? '#0b0713' : 'var(--ml-ink)',
+                  color: Math.abs(value) / maxAbs > 0.42 ? '#0c1116' : 'var(--ml-ink)',
                 }}
               >
                 {Number(value.toFixed(1))}

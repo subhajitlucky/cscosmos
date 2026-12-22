@@ -547,8 +547,8 @@ export function AgentWidget() {
         ))}
       </div>
 
-      <div className="ml-row ml-between ml-gap-sm" style={{ marginTop: '0.7rem' }}>
-        <div className="ml-row ml-gap-xs">
+      <div className="ml-row ml-wrap ml-between ml-gap-sm" style={{ marginTop: '0.7rem' }}>
+        <div className="ml-row ml-wrap ml-gap-xs">
           <button
             type="button"
             className="ml-btn ml-btn-sm ml-btn-outline"

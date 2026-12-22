@@ -304,9 +304,9 @@ const EMBED_ITEMS = [
 ] as const;
 
 const FAMILY_COLOR: Record<string, string> = {
-  product: '#ff8f5a',
-  infra: '#3ac6d1',
-  policy: '#c8abff',
+  product: '#ff6a3d',
+  infra: '#5ad8d2',
+  policy: '#86b3ff',
 };
 
 export function EmbeddingWidget() {
@@ -377,7 +377,7 @@ export function EmbeddingWidget() {
             y1={query.y}
             x2={neighbor.x}
             y2={neighbor.y}
-            stroke="#ff8f5a"
+            stroke="#ff6a3d"
             strokeWidth="1.5"
             strokeDasharray="4 4"
             opacity="0.8"
@@ -392,14 +392,14 @@ export function EmbeddingWidget() {
                 cy={item.y}
                 r={isQuery ? 7 : 5}
                 fill={FAMILY_COLOR[item.family]}
-                stroke={isQuery ? '#f5eefc' : '#0c0813'}
+                stroke={isQuery ? '#f2f0e8' : '#0c1116'}
                 strokeWidth={isQuery ? 2 : 1.2}
               />
               <text
                 x={item.x + 9}
                 y={item.y + 3}
                 fontSize="8"
-                fill={isQuery ? '#f5eefc' : '#cbb9e3'}
+                fill={isQuery ? '#f2f0e8' : '#92a0aa'}
                 fontFamily="monospace"
               >
                 {item.id}

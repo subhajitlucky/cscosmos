@@ -84,7 +84,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
 
   return (
     <div className="ml-container" style={{ paddingBlock: 'clamp(1.6rem, 3.5vw, 2.8rem)' }}>
-      <div className="ml-row ml-wrap ml-gap-sm" style={{ marginBottom: '1.25rem', fontSize: '0.78rem' }}>
+      <div className="ml-row ml-wrap ml-gap-sm" style={{ marginBottom: '1.25rem', fontSize: '0.86rem' }}>
         <Link href={`${MLAI_BASE}/concepts`} className="ml-row ml-gap-xs ml-muted">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Curriculum
         </Link>
@@ -163,7 +163,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
               </span>
               The mental model
             </h2>
-            <p className="ml-body" style={{ marginTop: '0.85rem', fontSize: '0.95rem', lineHeight: 1.75 }}>
+            <p className="ml-body" style={{ marginTop: '0.85rem', fontSize: '1.02rem', lineHeight: 1.72 }}>
               {concept.mentalModel}
             </p>
             <div
@@ -195,10 +195,10 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
                     {index + 1}
                   </span>
                   <div>
-                    <h3 style={{ fontSize: '0.92rem', letterSpacing: '-0.02em' }}>
+                    <h3 style={{ fontSize: '1rem', letterSpacing: '-0.02em' }}>
                       {step.title}
                     </h3>
-                    <p className="ml-body" style={{ marginTop: '0.25rem', fontSize: '0.83rem' }}>
+                    <p className="ml-body" style={{ marginTop: '0.25rem', fontSize: '0.92rem' }}>
                       {step.detail}
                     </p>
                   </div>
@@ -262,7 +262,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
                         flex: '0 0 auto',
                       }}
                     />
-                    <span className="ml-body" style={{ fontSize: '0.83rem' }}>
+                    <span className="ml-body" style={{ fontSize: '0.92rem' }}>
                       {pitfall}
                     </span>
                   </li>
@@ -282,12 +282,12 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
                   <div key={mode.symptom} className="ml-card-flat" style={{ padding: '0.7rem' }}>
                     <div className="ml-row ml-gap-sm" style={{ alignItems: 'flex-start' }}>
                       <ShieldAlert className="ml-danger h-3.5 w-3.5" style={{ marginTop: '2px', flex: '0 0 auto' }} aria-hidden="true" />
-                      <strong style={{ fontSize: '0.82rem' }}>{mode.symptom}</strong>
+                      <strong style={{ fontSize: '0.9rem' }}>{mode.symptom}</strong>
                     </div>
-                    <p className="ml-body" style={{ fontSize: '0.77rem', marginTop: '0.4rem' }}>
+                    <p className="ml-body" style={{ fontSize: '0.86rem', marginTop: '0.4rem' }}>
                       <strong style={{ color: 'var(--ml-ink)' }}>Cause:</strong> {mode.cause}
                     </p>
-                    <p className="ml-body" style={{ fontSize: '0.77rem', marginTop: '0.25rem' }}>
+                    <p className="ml-body" style={{ fontSize: '0.86rem', marginTop: '0.25rem' }}>
                       <strong style={{ color: 'var(--ml-ok)' }}>Fix:</strong> {mode.fix}
                     </p>
                   </div>
@@ -309,7 +309,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
                   <dt className="ml-mono-label" style={{ color: 'var(--ml-accent-text)' }}>
                     {term.term}
                   </dt>
-                  <dd className="ml-body" style={{ margin: '0.25rem 0 0', fontSize: '0.78rem' }}>
+                  <dd className="ml-body" style={{ margin: '0.25rem 0 0', fontSize: '0.86rem' }}>
                     {term.definition}
                   </dd>
                 </div>
@@ -454,16 +454,16 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
               </span>
               <div>
                 <div className="ml-mono-label">Try it in practice</div>
-                <strong style={{ display: 'block', marginTop: '0.2rem', fontSize: '0.9rem' }}>
+                <strong style={{ display: 'block', marginTop: '0.2rem', fontSize: '0.95rem' }}>
                   {concept.labRef.label}
                 </strong>
-                <p className="ml-body" style={{ fontSize: '0.78rem', marginTop: '0.3rem' }}>
+                <p className="ml-body" style={{ fontSize: '0.86rem', marginTop: '0.3rem' }}>
                   {concept.labRef.note}
                 </p>
                 <Link
                   href={`${MLAI_BASE}${concept.labRef.href}`}
                   className="ml-link"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.5rem', fontSize: '0.78rem' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.5rem', fontSize: '0.86rem' }}
                 >
                   Open practice <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
@@ -474,7 +474,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
           <section className="ml-card" style={{ padding: '1rem' }}>
             <div className="ml-mono-label">Your progress</div>
             <div className="ml-stack ml-gap-xs" style={{ marginTop: '0.55rem' }}>
-              <div className="ml-row ml-between" style={{ fontSize: '0.8rem' }}>
+              <div className="ml-row ml-between" style={{ fontSize: '0.86rem' }}>
                 <span className="ml-row ml-gap-xs ml-muted">
                   {reviewed ? (
                     <CheckCircle2 className="ml-ok h-4 w-4" aria-hidden="true" />
@@ -487,7 +487,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
                   {reviewed ? 'Done' : 'Not yet'}
                 </strong>
               </div>
-              <div className="ml-row ml-between" style={{ fontSize: '0.8rem' }}>
+              <div className="ml-row ml-between" style={{ fontSize: '0.86rem' }}>
                 <span className="ml-row ml-gap-xs ml-muted">
                   {quizPassed ? (
                     <CheckCircle2 className="ml-ok h-4 w-4" aria-hidden="true" />
@@ -525,7 +525,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
                       borderRadius: '8px',
                       border: '1px solid var(--ml-line)',
                       background: 'var(--ml-bg)',
-                      fontSize: '0.8rem',
+                      fontSize: '0.86rem',
                       fontWeight: 600,
                     }}
                   >

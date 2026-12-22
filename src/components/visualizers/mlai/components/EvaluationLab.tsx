@@ -67,7 +67,7 @@ function MetricCurve({
           </g>
         ))}
         <path d={curvePath(points, width, height)} fill="none" stroke={color} strokeWidth="2.2" />
-        <circle cx={mx} cy={my} r="5" fill="var(--ml-accent-fill)" stroke="#0f0a19" strokeWidth="1.5" />
+        <circle cx={mx} cy={my} r="5" fill="var(--ml-accent-fill)" stroke="#0c1116" strokeWidth="1.5" />
       </svg>
     </div>
   );
@@ -252,14 +252,14 @@ export function EvaluationLab() {
               points={roc}
               markerX={1 - metrics.specificity}
               markerY={metrics.recall}
-              color="#3ac6d1"
+              color="#5ad8d2"
             />
             <MetricCurve
               title={`Precision–Recall curve · AUC ${prAuc.toFixed(3)}`}
               points={pr}
               markerX={metrics.recall}
               markerY={metrics.precision}
-              color="#ff8f5a"
+              color="#ff6a3d"
             />
           </div>
 

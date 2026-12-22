@@ -33,53 +33,45 @@ export function Footer() {
     <footer className="ml-footer">
       <div className="ml-container">
         <div className="ml-footer-grid">
-          <div style={{ maxWidth: '24rem' }}>
+          <div className="ml-footer-brand">
             <div className="ml-brand">
               <span className="ml-brand-mark" aria-hidden="true">
-                ∇
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                  <path
+                    d="M4 5v15h16"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    opacity="0.45"
+                  />
+                  <path
+                    d="M6.5 8.2c3.8-.4 6.8 1 8.8 3.8 1.5 2 2.5 4.2 3 5.6"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="19" cy="18.4" r="1.8" fill="currentColor" />
+                </svg>
               </span>
               <span className="ml-brand-copy">
                 <strong>MLAI Works</strong>
                 <span>ML / AI Engineering</span>
               </span>
             </div>
-            <p className="ml-body" style={{ marginTop: '0.75rem' }}>
-              From problem framing and gradient descent to RAG, agents, and
-              production monitoring. Every lab runs locally in your browser.
+            <p className="ml-body">
+              From problem framing and gradient descent to RAG, agents, and production
+              monitoring. Every lab runs locally in your browser.
             </p>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-              gap: '1.5rem',
-            }}
-          >
+          <div className="ml-footer-groups">
             {GROUPS.map((group) => (
               <div key={group.title}>
-                <div className="ml-mono-label" style={{ marginBottom: '0.55rem' }}>
-                  {group.title}
-                </div>
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    margin: 0,
-                    padding: 0,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.4rem',
-                  }}
-                >
+                <div className="ml-footer-heading">{group.title}</div>
+                <ul className="ml-footer-links">
                   {group.links.map((link) => (
                     <li key={link.href}>
-                      <NextLink
-                        href={link.href}
-                        className="ml-body"
-                        style={{ fontSize: '0.82rem' }}
-                      >
-                        {link.label}
-                      </NextLink>
+                      <NextLink href={link.href}>{link.label}</NextLink>
                     </li>
                   ))}
                 </ul>
@@ -90,7 +82,7 @@ export function Footer() {
 
         <div className="ml-footer-meta">
           <span>© 2026 MLAI Works · Built on CSCosmos</span>
-          <span>run_id mlai-2026 · 30 dossiers · 4 labs · local progress</span>
+          <span>30 dossiers · 4 labs · progress stays on this device</span>
         </div>
       </div>
     </footer>

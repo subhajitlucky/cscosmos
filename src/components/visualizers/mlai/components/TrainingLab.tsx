@@ -111,7 +111,7 @@ function drawPlot(
   const width = canvas.width;
   const height = canvas.height;
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = '#0f0a19';
+  ctx.fillStyle = '#0c1116';
   ctx.fillRect(0, 0, width, height);
 
   const extent = 1.35;
@@ -123,14 +123,14 @@ function drawPlot(
       const confidence = Math.abs(prob - 0.5) * 2;
       ctx.fillStyle =
         prob >= 0.5
-          ? `rgba(255, 143, 90, ${0.12 + confidence * 0.5})`
-          : `rgba(58, 198, 209, ${0.1 + confidence * 0.45})`;
+          ? `rgba(255, 106, 61, ${0.12 + confidence * 0.5})`
+          : `rgba(90, 216, 210, ${0.1 + confidence * 0.45})`;
       ctx.fillRect(col * cell, row * cell, cell + 0.5, cell + 0.5);
     }
   }
 
   // grid lines
-  ctx.strokeStyle = 'rgba(219, 203, 240, 0.12)';
+  ctx.strokeStyle = 'rgba(242, 240, 232, 0.12)';
   ctx.lineWidth = 1;
   for (let i = 1; i < 4; i += 1) {
     ctx.beginPath();
@@ -147,9 +147,9 @@ function drawPlot(
   const drawPoint = (point: DatasetPoint, isVal: boolean) => {
     const px = mapX(point.x);
     const py = mapY(point.y);
-    const color = point.label === 1 ? '#ff8f5a' : '#3ac6d1';
+    const color = point.label === 1 ? '#ff6a3d' : '#5ad8d2';
     if (isVal) {
-      ctx.fillStyle = '#0f0a19';
+      ctx.fillStyle = '#0c1116';
       ctx.fillRect(px - 4, py - 4, 8, 8);
       ctx.strokeStyle = color;
       ctx.lineWidth = 1.8;
@@ -159,7 +159,7 @@ function drawPlot(
       ctx.arc(px, py, 4, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = '#0f0a19';
+      ctx.strokeStyle = '#0c1116';
       ctx.lineWidth = 1.2;
       ctx.stroke();
     }
@@ -187,8 +187,8 @@ function LossCurve({ history }: { history: RunState['history'] }) {
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className="ml-plot" aria-hidden="true">
       <line x1="8" y1={height - 10} x2={width - 8} y2={height - 10} stroke="var(--ml-line-strong)" />
-      <path d={toPath('train')} fill="none" stroke="#ff8f5a" strokeWidth="1.8" />
-      <path d={toPath('val')} fill="none" stroke="#3ac6d1" strokeWidth="1.8" />
+      <path d={toPath('train')} fill="none" stroke="#ff6a3d" strokeWidth="1.8" />
+      <path d={toPath('val')} fill="none" stroke="#5ad8d2" strokeWidth="1.8" />
     </svg>
   );
 }
@@ -415,11 +415,11 @@ export function TrainingLab() {
             />
             <div className="ml-canvas-legend">
               <span>
-                <span className="ml-legend-dot" style={{ background: '#ff8f5a' }} aria-hidden="true" />
+                <span className="ml-legend-dot" style={{ background: '#ff6a3d' }} aria-hidden="true" />
                 class 1 · circle train / square val
               </span>
               <span>
-                <span className="ml-legend-dot" style={{ background: '#3ac6d1' }} aria-hidden="true" />
+                <span className="ml-legend-dot" style={{ background: '#5ad8d2' }} aria-hidden="true" />
                 class 0 · shaded = model confidence
               </span>
             </div>

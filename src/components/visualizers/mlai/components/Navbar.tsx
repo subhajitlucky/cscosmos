@@ -65,16 +65,25 @@ export function Navbar() {
 
   return (
     <header className="ml-nav">
-      <div className="ml-nav-signal" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
       <nav className="ml-container ml-nav-inner" aria-label="MLAI Works primary">
         <NextLink href={BASE_PATH} className="ml-brand">
           <span className="ml-brand-mark" aria-hidden="true">
-            ∇
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path
+                d="M4 5v15h16"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                opacity="0.45"
+              />
+              <path
+                d="M6.5 8.2c3.8-.4 6.8 1 8.8 3.8 1.5 2 2.5 4.2 3 5.6"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+              />
+              <circle cx="19" cy="18.4" r="1.8" fill="currentColor" />
+            </svg>
           </span>
           <span className="ml-brand-copy">
             <strong>MLAI Works</strong>
@@ -83,7 +92,7 @@ export function Navbar() {
         </NextLink>
 
         <div className="ml-nav-links">
-          {NAV_ITEMS.map((item, index) => {
+          {NAV_ITEMS.map((item) => {
             const active = isActive(pathname, item.href);
             return (
               <NextLink
@@ -92,7 +101,6 @@ export function Navbar() {
                 className={cn('ml-nav-link', active && 'is-active')}
                 aria-current={active ? 'page' : undefined}
               >
-                <small aria-hidden="true">{String(index + 1).padStart(2, '0')}</small>
                 {item.label}
               </NextLink>
             );
@@ -131,7 +139,7 @@ export function Navbar() {
 
       {open && (
         <div id="mlai-mobile-nav" className="ml-mobile-menu">
-          {NAV_ITEMS.map((item, index) => {
+          {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isActive(pathname, item.href);
             return (
@@ -142,13 +150,11 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 aria-current={active ? 'page' : undefined}
               >
-                <span className="flex items-center gap-2.5">
+                <span className="ml-mobile-link-main">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   {item.label}
                 </span>
-                <span aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+                {active && <span className="ml-mobile-link-mark" aria-hidden="true" />}
               </NextLink>
             );
           })}

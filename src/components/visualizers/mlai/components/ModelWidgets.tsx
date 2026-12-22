@@ -187,7 +187,7 @@ function ErrorPlot({
           cx={mapX(point.x)}
           cy={mapY(point.y)}
           r="3.1"
-          fill="#ff8f5a"
+          fill="#ff6a3d"
           opacity="0.9"
         />
       ))}
@@ -197,7 +197,7 @@ function ErrorPlot({
           cx={mapX(point.x)}
           cy={mapY(point.y)}
           r="3.1"
-          fill="#3ac6d1"
+          fill="#5ad8d2"
           opacity="0.95"
         />
       ))}
@@ -238,13 +238,13 @@ function ErrorChart({
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className="ml-plot" aria-hidden="true">
       <line x1="6" y1={height - 8} x2={width - 6} y2={height - 8} stroke="var(--ml-line-strong)" />
-      <path d={points(trainErrors)} fill="none" stroke="#ff8f5a" strokeWidth="1.6" />
-      <path d={points(valErrors)} fill="none" stroke="#3ac6d1" strokeWidth="1.8" />
+      <path d={points(trainErrors)} fill="none" stroke="#ff6a3d" strokeWidth="1.6" />
+      <path d={points(valErrors)} fill="none" stroke="#5ad8d2" strokeWidth="1.8" />
       {cvErrors && (
         <path
           d={points(cvErrors)}
           fill="none"
-          stroke="#c8abff"
+          stroke="#86b3ff"
           strokeWidth="1.5"
           strokeDasharray="4 3"
         />
@@ -511,7 +511,7 @@ export function BoundaryWidget() {
           y1={p1.y}
           x2={p2.x}
           y2={p2.y}
-          stroke="#f5eefc"
+          stroke="#f2f0e8"
           strokeWidth="2"
           strokeDasharray="6 4"
         />
@@ -524,8 +524,8 @@ export function BoundaryWidget() {
               cx={mapX(point.x)}
               cy={mapY(point.y)}
               r={wrong ? 5.6 : 4.2}
-              fill={point.label === 1 ? '#ff8f5a' : '#3ac6d1'}
-              stroke={wrong ? '#ff958c' : '#0c0813'}
+              fill={point.label === 1 ? '#ff6a3d' : '#5ad8d2'}
+              stroke={wrong ? '#ff8b80' : '#0c1116'}
               strokeWidth={wrong ? 2 : 1}
             />
           );
@@ -624,12 +624,12 @@ export function TreeDepthWidget() {
         <TreePine className="h-3.5 w-3.5" aria-hidden="true" />
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} className="ml-plot" aria-hidden="true">
-        <path d={pathFor(TREE_TRAIN)} fill="none" stroke="#ff8f5a" strokeWidth="1.8" />
-        <path d={pathFor(TREE_VAL)} fill="none" stroke="#3ac6d1" strokeWidth="1.8" />
+        <path d={pathFor(TREE_TRAIN)} fill="none" stroke="#ff6a3d" strokeWidth="1.8" />
+        <path d={pathFor(TREE_VAL)} fill="none" stroke="#5ad8d2" strokeWidth="1.8" />
         <path
           d={pathFor(TREE_VAL.map((value, i) => 0.255 + (value - 0.25) * 0.42 + i * 0.003))}
           fill="none"
-          stroke="#c8abff"
+          stroke="#86b3ff"
           strokeWidth="1.5"
           strokeDasharray="4 3"
         />
@@ -785,8 +785,8 @@ export function ThresholdWidget({ mode = 'metrics' }: { mode?: 'metrics' | 'imba
             ROC · AUC {rocAuc.toFixed(2)}
           </div>
           <svg viewBox={`0 0 ${width} ${height}`} className="ml-plot" aria-hidden="true">
-            <path d={curvePoints(roc, width, height)} fill="none" stroke="#3ac6d1" strokeWidth="1.7" />
-            <circle cx={Math.max(4, plotX)} cy={plotY} r="3.6" fill="#ff8f5a" stroke="#0c0813" />
+            <path d={curvePoints(roc, width, height)} fill="none" stroke="#5ad8d2" strokeWidth="1.7" />
+            <circle cx={Math.max(4, plotX)} cy={plotY} r="3.6" fill="#ff6a3d" stroke="#0c1116" />
           </svg>
         </div>
         <div className="ml-card-flat" style={{ padding: '0.45rem' }}>
@@ -794,8 +794,8 @@ export function ThresholdWidget({ mode = 'metrics' }: { mode?: 'metrics' | 'imba
             PR · AUC {prAuc.toFixed(2)}
           </div>
           <svg viewBox={`0 0 ${width} ${height}`} className="ml-plot" aria-hidden="true">
-            <path d={curvePoints(pr, width, height)} fill="none" stroke="#ff8f5a" strokeWidth="1.7" />
-            <circle cx={Math.max(4, prX)} cy={prY} r="3.6" fill="#3ac6d1" stroke="#0c0813" />
+            <path d={curvePoints(pr, width, height)} fill="none" stroke="#ff6a3d" strokeWidth="1.7" />
+            <circle cx={Math.max(4, prX)} cy={prY} r="3.6" fill="#5ad8d2" stroke="#0c1116" />
           </svg>
         </div>
       </div>

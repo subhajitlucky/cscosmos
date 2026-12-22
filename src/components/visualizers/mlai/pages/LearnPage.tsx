@@ -99,7 +99,7 @@ export default function LearnPage() {
               className="ml-btn ml-btn-primary"
               style={{ flex: 1, minWidth: '200px' }}
             >
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span style={{ minWidth: 0, whiteSpace: 'normal', lineHeight: 1.25 }}>
                 {reviewedCount === CONCEPTS.length ? 'Review' : 'Continue'}: {nextConcept.title}
               </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -182,10 +182,10 @@ export default function LearnPage() {
                             {index + 1}
                           </span>
                           <span style={{ minWidth: 0 }}>
-                            <strong style={{ display: 'block', fontSize: '0.92rem' }}>
+                            <strong style={{ display: 'block', fontSize: '0.98rem' }}>
                               {concept.title}
                             </strong>
-                            <span className="ml-body" style={{ display: 'block', fontSize: '0.8rem', marginTop: '0.15rem' }}>
+                            <span className="ml-body" style={{ display: 'block', fontSize: '0.9rem', marginTop: '0.2rem' }}>
                               {concept.summary}
                             </span>
                             <span className="ml-row ml-wrap ml-gap-xs" style={{ marginTop: '0.4rem' }}>
@@ -313,7 +313,7 @@ function ChapterGate({
       </div>
 
       <fieldset disabled={cleared} style={{ border: 0, padding: 0, margin: '0.65rem 0 0' }}>
-        <legend style={{ fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.45 }}>
+        <legend style={{ fontSize: '0.98rem', fontWeight: 600, lineHeight: 1.5 }}>
           {chapter.gate.question}
         </legend>
         <div className="ml-stack ml-gap-xs" style={{ marginTop: '0.65rem' }}>

@@ -226,7 +226,7 @@ export default async function MlAiEngineeringPage({
     <div className="mlai-root">
       <div className="ml-shell">
         <Navbar />
-        <main className="ml-main ml-graph-surface">{content}</main>
+        <main className="ml-main">{content}</main>
         <Footer />
       </div>
     </div>

@@ -12,8 +12,10 @@ Build the first complete ML/AI engineering site in CSCosmos — not a landing pa
 
 Registered in `docs/TOPIC_THEME_REGISTRY.md` as its own AI identity.
 
-- Palette: aubergine ink `#0c0813` / cool chalk-lilac `#f4f0f8`, persimmon signal `#b8430c` light · `#ff8f5a` dark, arctic teal `#08616b` light · `#86e8ef` dark, violet accent, accessible green/amber/crimson status roles; graph-paper grid, flat instrument panels, run strips, tabular readouts. Solid accents only — no color gradients.
-- Typography: **Syne** display + **IBM Plex Sans** body + **Fira Code** mono (all existing self-hosted faces).
+> **Frontend rework (2026-12-22):** the visual system was rebuilt around the carbon/mineral-paper palette, Bricolage Grotesque + JetBrains Mono, editorial ledgers, and crisp instrument previews. See `docs/audits/2026-12-22-mlai-frontend-rework.md` for the current implementation; the original build record below is preserved as history.
+
+- Palette (original build): aubergine ink `#0c0813` / cool chalk-lilac `#f4f0f8`; replaced in the rework by carbon ink `#0b0e11` / cool mineral paper `#eef1ed`, persimmon signal `#b43c0d` light · `#ff6a3d` dark, arctic teal `#0b7479` light · `#5ad8d2` dark, with green/amber/crimson status roles. Solid accents only — no color gradients.
+- Typography (current): **Bricolage Grotesque** display + **IBM Plex Sans** body + **JetBrains Mono** data/code.
 - Signature UI: run-strip header with 4-color signal bar beneath the CSCosmos EngineWayfinder, split hero with a **live linear-regression gradient-descent instrument** (real MSE gradients, 18 deterministic points, LR presets including divergence at lr 1.4, loss trace), graph-paper panels, square-ish instrument cards, monospace metrics.
 - Scoped CSS only: `src/components/visualizers/mlai/styles.css` under `.mlai-root`.
 
