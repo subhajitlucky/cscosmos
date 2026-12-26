@@ -1,18 +1,7 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
-
 /**
- * Path-aware Content-Security-Policy.
- *
- * Next.js 16 renamed `middleware.ts` to `proxy.ts` (same functionality, new
- * file convention); this is the route-aware header generator for CSP.
- *
- * Why CSP lives here instead of next.config.ts `headers()`:
- *  - Every route needs framing protection, but /embed and /embed/* are meant
- *    to be framed by other origins. `frame-ancestors` cannot be overridden by
- *    a later `headers()` entry, so the value has to be chosen per request.
- *  - Response-only header modification (no request header rewriting/rewrites)
- *    keeps static/SSG pages static.
+ * Static CSP shared by Next.js routing rules. Policy selection depends only on
+ * the incoming path; there is no request-time proxy or nonce generation.
+ * Separate, non-overlapping rules preserve cross-origin framing on /embed only.
  *
  * Residual directives:
  *  - script-src 'unsafe-inline' is required by the static/SSG App Router
@@ -66,17 +55,15 @@ export function buildContentSecurityPolicy(pathname: string): string {
   ].join('; ');
 }
 
-export function proxy(request: NextRequest): NextResponse {
-  const response = NextResponse.next();
-  response.headers.set(
-    'Content-Security-Policy',
-    buildContentSecurityPolicy(request.nextUrl.pathname),
-  );
-  return response;
-}
-
-export const config = {
-  // Cover all pages and API routes (including /api and /embed), while skipping
-  // immutable build assets and the favicon so static delivery is untouched.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
-};
+// Keep the previous proxy's asset exclusions. The embed branch is disjoint from
+// the general rule so a response never receives two CSP headers on the CDN.
+export const staticContentSecurityPolicyHeaders = () => [
+  {
+    source: '/((?!embed(?:/|$)|_next/static|_next/image|favicon.ico).*)',
+    headers: [{ key: 'Content-Security-Policy', value: buildContentSecurityPolicy('/') }],
+  },
+  {
+    source: '/embed/:path*',
+    headers: [{ key: 'Content-Security-Policy', value: buildContentSecurityPolicy('/embed') }],
+  },
+];
