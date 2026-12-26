@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { staticContentSecurityPolicyHeaders } from './src/lib/content-security-policy';
 import { engineRoutes } from './src/data/engine-routes';
 import { topics } from './src/data/topics';
 import { K8S_TOPICS } from './src/components/visualizers/k8scosmos/data/topics';
@@ -226,10 +227,10 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-          // Content-Security-Policy is set per-request in src/proxy.ts so
-          // frame-ancestors can allow cross-origin framing only on /embed.
         ],
       },
+      // Routing headers don't invoke Fluid middleware, even on cache hits.
+      ...staticContentSecurityPolicyHeaders(),
       {
         source: '/login',
         headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
