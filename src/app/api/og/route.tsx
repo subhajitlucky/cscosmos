@@ -249,12 +249,29 @@ function readOgParams(searchParams: URLSearchParams): NormalizedOgParams {
   });
 }
 
+// Cards depend only on normalized public metadata. Share simultaneous renders
+// across requests on the same warm instance, including tracking URL variants.
+const pendingCards = new Map<string, Promise<ArrayBuffer>>();
+
+async function sharedCard(params: NormalizedOgParams) {
+  const key = JSON.stringify(params);
+  const pending = pendingCards.get(key);
+  if (pending) return pending;
+  const render = renderOgPng(params);
+  pendingCards.set(key, render);
+  try {
+    return await render;
+  } finally {
+    pendingCards.delete(key);
+  }
+}
+
 export async function GET(request: Request): Promise<Response> {
   const { searchParams } = new URL(request.url);
   const params = readOgParams(searchParams);
 
   try {
-    const png = await renderOgPng(params);
+    const png = await sharedCard(params);
     return new Response(png, {
       status: 200,
       headers: {

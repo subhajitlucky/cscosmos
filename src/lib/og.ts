@@ -13,7 +13,7 @@ export const OG_SUBTITLE_MAX_LENGTH = 160;
 export const OG_KIND_MAX_LENGTH = 24;
 
 export const OG_CACHE_CONTROL =
-  'public, s-maxage=86400, stale-while-revalidate=604800';
+  'public, s-maxage=604800, stale-while-revalidate=86400';
 
 export const DEFAULT_OG_TITLE = 'CSCosmos — Computer Science Learning Hub';
 export const DEFAULT_OG_SUBTITLE =
