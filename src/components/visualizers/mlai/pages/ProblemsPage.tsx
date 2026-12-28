@@ -73,7 +73,15 @@ export default function ProblemsPage() {
                 </button>
               )}
             </div>
-            <div className="ml-progress" style={{ marginTop: '0.5rem' }}>
+            <div
+              className="ml-progress"
+              role="progressbar"
+              aria-label="Incident files solved"
+              aria-valuemin={0}
+              aria-valuemax={MLAI_PROBLEMS.length}
+              aria-valuenow={solvedCount}
+              style={{ marginTop: '0.5rem' }}
+            >
               <span style={{ width: `${(solvedCount / MLAI_PROBLEMS.length) * 100}%` }} />
             </div>
           </div>
@@ -86,7 +94,7 @@ export default function ProblemsPage() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search incidents — leakage, RAG, drift, cost..."
+              placeholder="Search incidents — leakage, RAG, drift, cost…"
               aria-label="Search incident files"
               className="ml-input"
             />

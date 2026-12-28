@@ -17,7 +17,11 @@ export async function generateMetadata({
   const { category: key } = await params;
   const category = getCategoryByKey(key);
   if (!category) return {};
-  return { title: `${category.title} - CSCosmos`, description: category.description };
+  return {
+    alternates: { canonical: `/interview/${category.key}` },
+    title: `${category.title} - CSCosmos`,
+    description: category.description,
+  };
 }
 
 export default async function InterviewCategoryPage({

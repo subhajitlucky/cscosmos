@@ -173,6 +173,9 @@ optimizer = torch.optim.AdamW(
     eps=1e-8, weight_decay=0.01,
 )
 
+epochs = 3
+total_steps = len(loader) * epochs
+
 def lr_lambda(step):
     warmup = 500
     if step < warmup:
@@ -337,7 +340,7 @@ optimizer.zero_grad(set_to_none=True)`,
         formula: {
           label: 'Depthwise separable vs standard convolution parameters',
           expression: 'standard: K² · C_in · C_out;   depthwise separable: K² · C_in + C_in · C_out',
-          note: 'For K=3, C_in=C_out=64, standard uses 36,864 weights vs 4,160 for separable — about 8.9× fewer.',
+          note: 'Excluding biases: 36,864 vs 4,672 weights (≈7.9× fewer). Including one bias per output channel: 36,928 vs 4,736 (≈7.8× fewer).',
         },
         checklist: [
           'Keep preprocessing (normalization mean/std, interpolation, crop ratio) identical between pretraining and fine-tuning.',
@@ -589,8 +592,10 @@ for p in model.parameters():
 
 # Replace the classifier head
 model.fc = nn.Linear(model.fc.in_features, num_classes=12)
-# Keep only the head trainable; optionally unfreeze layer4
+# Keep the new head trainable and optionally unfreeze the last residual stage
 for p in model.fc.parameters():
+    p.requires_grad = True
+for p in model.layer4.parameters():
     p.requires_grad = True
 
 optimizer = torch.optim.AdamW([
@@ -598,9 +603,8 @@ optimizer = torch.optim.AdamW([
     {"params": model.layer4.parameters(), "lr": 1e-5},
 ], weight_decay=0.01)
 
-# Verify preprocessing matches the pretrained weights
-normalize = models.ResNet18_Weights.IMAGENET1K_V1.transforms()
-# Use normalize(...) on evaluation images; augment only training images`,
+# Match pretrained preprocessing: apply ResNet18_Weights.IMAGENET1K_V1.transforms()
+# to both train and eval images; augment only the training split.`,
     },
     extraTerms: [
       { term: 'Linear probe', definition: 'Training only a linear classifier on frozen pretrained features to measure their transferability cheaply.' },

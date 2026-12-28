@@ -52,7 +52,7 @@ export const framingDepth: Record<string, MlDepthContent> = {
       steps: [
         'Prediction unit is one ticket at arrival; features must be available within 150 ms; label is "agent changed queue to billing within 24 hours".',
         'Capacity is 250 / 2,000 = 12.5% of tickets. With 300 true billing tickets per day, the maximum achievable recall is 250 / 300 = 83.3% even if every billing ticket is ranked above every non-billing ticket.',
-        'Expected rework if all 250 reviewed tickets were true billing cases is 0 for routing errors; actual cost combines missed billing tickets (18 min each) with wasted reviews. Compare threshold choices by total minutes, not accuracy.',
+        'If all 250 reviewed tickets were true billing cases, 50 of the 300 daily billing tickets would still be missed, costing 50 × 18 = 900 rework minutes; every non-billing alert adds 6 wasted review minutes. Compare thresholds by total minutes, not accuracy.',
         'Set primary metric: precision at alert volume 250 or recall at precision >= 0.80; guardrail: p95 scoring latency < 150 ms and per-language recall not below the baseline.',
         'Define baseline: 61% F1 keyword router. A model must beat it at the same volume before a shadow test is proposed.',
       ],
@@ -238,7 +238,7 @@ for tr, va in time_cv.split(X_sorted):
         formula: {
           label: 'Hashing collision approximation',
           expression: 'P(collision) ≈ 1 - exp(-n² / (2m))',
-          note: 'n distinct feature keys hashed into m buckets. With n=100k and m=1M buckets, collisions are around 99% globally; for per-row hashing with small key sets, collisions are much lower but still worth monitoring.',
+          note: 'n distinct feature keys hashed into m buckets. With n=100k and m=1M buckets, the birthday approximation gives λ=5,000, so a collision is essentially certain (1 − e⁻⁵⁰⁰⁰); for per-row hashing with small key sets, collisions are much lower but still worth monitoring.',
         },
       },
     ],

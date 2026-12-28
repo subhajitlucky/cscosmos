@@ -372,13 +372,13 @@ print("KS:", ks_stat(ref_scores, new_scores))`,
         'A checkout page has baseline conversion p = 10%. The team wants to detect a 5% relative lift (absolute δ = 0.005) with 95% confidence and 80% power. Traffic is 20,000 eligible sessions/day. Later, an experiment supposed to be 50/50 records 10,400 control and 9,600 treatment sessions. Should the team trust the experiment?',
       steps: [
         'Variance of a proportion σ² ≈ p(1-p) = 0.10 × 0.90 = 0.09. δ = 0.005, δ² = 0.000025.',
-        'n per arm ≈ 2(1.96 + 0.84)² × 0.09 / 0.000025 ≈ 15.68 × 0.09 / 0.000025 = 56,448 sessions per arm.',
-        'Total sessions needed = 112,896. At 20,000/day, duration = 112,896 / 20,000 ≈ 5.6 → 6 days minimum (often run full weeks to cover weekday/weekend variation).',
+        'n per arm ≈ 2(z_{0.975} + z_{0.80})² × 0.09 / 0.000025 ≈ 2(1.95996 + 0.84162)² × 0.09 / 0.000025 ≈ 15.6978 × 0.09 / 0.000025 ≈ 56,512 sessions per arm.',
+        'Total sessions needed = 113,024. At 20,000/day, duration = 113,024 / 20,000 ≈ 5.65 → 6 days minimum (often run full weeks to cover weekday/weekend variation).',
         'SRM check on observed 10,400 vs 9,600 (total 20,000, expected 10,000 each): χ² = (400²/10,000) + (-400²/10,000) = 16 + 16 = 32.',
         'A chi-square statistic of 32 with 1 df has p < 0.000001, far beyond chance. Do not interpret the treatment effect; investigate assignment hashing, exposure logging, bot filtering, or a bug that drops users in one arm.',
       ],
       result:
-        'Need ~56,448 sessions per arm (~6 days at 20k/day, preferably 7). Observed split yields χ²=32 (highly significant SRM), so the experiment is invalid until the pipeline bug is fixed.',
+        'Need ~56,512 sessions per arm (~6 days at 20k/day, preferably 7). Observed split yields χ²=32 (highly significant SRM), so the experiment is invalid until the pipeline bug is fixed.',
       takeaway:
         'Compute required sample size before launch and always run an SRM check; a broken split invalidates even a large, statistically significant result.',
     },
@@ -386,11 +386,13 @@ print("KS:", ks_stat(ref_scores, new_scores))`,
       label: 'Power calculator and SRM chi-square check',
       language: 'python',
       code: `import math
+from statistics import NormalDist
 from scipy.stats import chi2
 
 def sample_size_per_arm(p, rel_lift, alpha=0.05, power=0.80):
-    z_alpha = 1.959963984540054  # normal approx for alpha=0.05 two-sided
-    z_beta = 0.8416212335729143  # power=0.80
+    nd = NormalDist()
+    z_alpha = nd.inv_cdf(1 - alpha / 2)
+    z_beta = nd.inv_cdf(power)
     sigma2 = p * (1 - p)
     delta = p * rel_lift
     return math.ceil(2 * (z_alpha + z_beta) ** 2 * sigma2 / delta ** 2)
@@ -565,7 +567,7 @@ print("cost/1M:", round(cost_per_million(1.10, 1500), 3))`,
         'Design a fraud model for 5,000 transactions/second at peak, p95 decision latency 150 ms, availability 99.99%, with chargebacks as labels arriving up to 90 days later. The product must work if the ML service degrades. How do the pieces fit, and what does 150 ms mean for architecture?',
       steps: [
         'Functional flow: transaction event → online feature lookup (velocity counts, device history) + model score → policy/threshold → approve/decline/review → async logging → delayed labels → monitoring → retraining.',
-        'Latency budget: 150 ms p95 leaves e.g. 35 ms network/serialization + 30 ms feature lookup + 50 ms model + 15 ms logging (async off critical path) + 20 ms margin. Compute heavy aggregates batch/streaming; keep online lookups to a single-digit-ms key-value store.',
+        'Latency budget: 150 ms p95 = 35 ms network/serialization + 30 ms feature lookups + 50 ms model = 115 ms of core synchronous work, leaving 35 ms for queueing and headroom; logging stays asynchronous off the critical path. Compute heavy aggregates batch/streaming; keep each online key lookup to single-digit milliseconds.',
         'Capacity: Little’s law L = λW = 5,000 × 0.150 = 750 concurrent in-flight transactions; size replicas for throughput at p95 with ≤70% utilization plus N+1 redundancy across two regions.',
         'Reliability: primary model service 99.95% plus a rules-based fallback (conservative block/allow thresholds) with 99.99% availability → combined failure probability ~5e-8. Circuit-breaker timeouts prevent slow features from hanging checkout.',
         'Labels arrive up to 90 days later: monitor leading indicators (feature/schema health, score/alert-rate drift, manual review outcomes) and mature chargeback metrics on cohorts; trigger retraining only after out-of-time validation and shadow/canary rollout.',

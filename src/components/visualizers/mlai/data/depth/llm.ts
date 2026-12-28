@@ -471,6 +471,7 @@ def run_agent(plan, tools, user_goal, max_steps=8, budget_tokens=12000):
     state = {"goal": user_goal, "observations": [], "steps": 0, "tokens": 0}
     trace = []
     while state["steps"] < max_steps and state["tokens"] < budget_tokens:
+        state["steps"] += 1  # count every attempt, including invalid tool calls
         action = plan(state)  # returns {"tool": name, "args": {...}} or {"answer": ...}
         if "answer" in action:
             return action["answer"], trace
@@ -487,7 +488,6 @@ def run_agent(plan, tools, user_goal, max_steps=8, budget_tokens=12000):
         result = tool["fn"](**args)  # timeout/scopes enforced inside tool
         trace.append({"step": state["steps"], "tool": name, "args": args, "result": result})
         state["observations"].append(result)
-        state["steps"] += 1
     return "budget_exhausted", trace`,
     },
     extraTerms: [
@@ -580,6 +580,8 @@ def validate_answer(raw, valid_chunk_ids, schema):
         data = json.loads(raw)
     except json.JSONDecodeError as exc:
         return None, [f"invalid_json: {exc}"]
+    if not isinstance(data, dict):
+        return None, ["not_object"]
 
     for field in schema.get("required", []):
         if field not in data:

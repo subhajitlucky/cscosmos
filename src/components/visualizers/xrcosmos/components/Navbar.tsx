@@ -19,14 +19,14 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--xr-border-subtle)] bg-[var(--xr-bg-80)] backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between">
         {/* Left branding */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2 sm:gap-6">
           <Link
             href="/topics"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-[var(--xr-muted)] hover:text-[var(--xr-primary-text)] border border-transparent hover:border-[var(--xr-border)] transition-colors"
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded text-xs font-mono text-[var(--xr-muted)] hover:text-[var(--xr-primary-text)] border border-transparent hover:border-[var(--xr-border)] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> CSCosmos
+            <ArrowLeft className="w-3.5 h-3.5" /> <span className="max-[400px]:sr-only">CSCosmos</span>
           </Link>
           
           <Link href="/xrcosmos" className="flex items-center gap-2.5 group">
@@ -67,7 +67,7 @@ export function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

@@ -102,7 +102,15 @@ export default function FlashcardsPage() {
                 </button>
               )}
             </div>
-            <div className="ml-progress" style={{ marginTop: '0.4rem' }}>
+            <div
+              className="ml-progress"
+              role="progressbar"
+              aria-label="Cards known"
+              aria-valuemin={0}
+              aria-valuemax={MLAI_FLASHCARDS.length}
+              aria-valuenow={knownCount}
+              style={{ marginTop: '0.4rem' }}
+            >
               <span style={{ width: `${(knownCount / MLAI_FLASHCARDS.length) * 100}%` }} />
             </div>
           </div>

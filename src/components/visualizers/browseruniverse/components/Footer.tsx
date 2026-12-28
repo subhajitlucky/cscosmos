@@ -13,10 +13,10 @@ export default function Footer() {
           <p className="text-xs text-slate-400">Learn the browser from bytes to pixels.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
-          <Link className="inline-flex items-center gap-1 hover:text-white" href="/browseruniverse/about">
+          <Link className="inline-flex items-center gap-1 hover:text-white" href="/fullstack/browseruniverse/about">
             About
           </Link>
-          <Link className="inline-flex items-center gap-1 hover:text-white" href="/browseruniverse/topics">
+          <Link className="inline-flex items-center gap-1 hover:text-white" href="/fullstack/browseruniverse/topics">
             Topics
           </Link>
           <a

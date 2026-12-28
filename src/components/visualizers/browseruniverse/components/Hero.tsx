@@ -30,13 +30,13 @@ export default function Hero({ title, subtitle, primaryCta, secondaryCta }: Prop
           <p className="max-w-2xl text-base text-slate-300">{subtitle}</p>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
-              href="/browseruniverse/tour"
+              href="/fullstack/browseruniverse/tour"
               className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-[var(--bu-accent-soft)]"
             >
               <Play size={16} /> {primaryCta}
             </Link>
             <Link
-              href="/browseruniverse/sandbox"
+              href="/fullstack/browseruniverse/sandbox"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-3 text-sm font-semibold text-white transition hover:border-accent/50 hover:text-[var(--bu-accent-soft)]"
             >
               <ArrowRight size={16} /> {secondaryCta}

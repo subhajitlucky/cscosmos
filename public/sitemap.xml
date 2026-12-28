@@ -1976,11 +1976,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/ai/ml-ai-engineering/lab</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://cscosmos.vercel.app/ai/ml-ai-engineering/labs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2007,11 +2002,6 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/ai/ml-ai-engineering/learn</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/ai/ml-ai-engineering/playground</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2172,11 +2162,6 @@
   </url>
   <url>
     <loc>https://cscosmos.vercel.app/ai/python-for-ai-engineering/lab</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/ai/python-for-ai-engineering/learn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -16271,11 +16256,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/fullstack/jsviz/topic/data-types</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://cscosmos.vercel.app/fullstack/jsviz/topic/dataview-binary-data-endianness</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -22891,17 +22871,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://cscosmos.vercel.app/mock-interview/studio/report</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://cscosmos.vercel.app/notes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://cscosmos.vercel.app/offline</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

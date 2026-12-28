@@ -3,6 +3,7 @@ import { Route } from "lucide-react";
 import { RoadmapGenerator } from "@/components/learning/RoadmapGenerator";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/roadmap" },
   title: "Engineering Roadmaps - CSCosmos",
   description:
     "Curated career roadmaps from Basic to Expert across Frontend, Backend, Fullstack, Real-Time Kernel, AI Systems, DevOps, Cybersecurity, and Core CS.",

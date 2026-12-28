@@ -55,7 +55,12 @@ const EXCLUDED_EXACT = new Set([
   '/exercises',
   '/leaderboard',
   '/mock-interview',
+  '/mock-interview/studio/report',
+  '/offline',
   '/tutor',
+  // Legacy ML/AI aliases whose <link rel="canonical"> points to /labs and /labs/training.
+  '/ai/ml-ai-engineering/lab',
+  '/ai/ml-ai-engineering/playground',
 ]);
 
 const EXCLUDED_PREFIXES = ['/api', '/certificate', '/embed', '/learn'];

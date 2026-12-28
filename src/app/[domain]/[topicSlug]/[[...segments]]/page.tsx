@@ -22,7 +22,9 @@ function generateAllStaticParams() {
   // 1. Pre-render all views and subtopics for registered curriculum modules.
   for (const registeredModule of modules) {
     params.push({ domain: registeredModule.domain, topicSlug: registeredModule.topicSlug, segments: [] });
-    params.push({ domain: registeredModule.domain, topicSlug: registeredModule.topicSlug, segments: ['learn'] });
+    if (registeredModule.LearnPage) {
+      params.push({ domain: registeredModule.domain, topicSlug: registeredModule.topicSlug, segments: ['learn'] });
+    }
     params.push({ domain: registeredModule.domain, topicSlug: registeredModule.topicSlug, segments: ['lab'] });
     params.push({ domain: registeredModule.domain, topicSlug: registeredModule.topicSlug, segments: ['problems'] });
 
@@ -51,6 +53,7 @@ function generateAllStaticParams() {
 }
 
 function topicPageMetadata(
+  canonical: string,
   title: string,
   description: string,
   kind: string,
@@ -62,7 +65,9 @@ function topicPageMetadata(
   return {
     title,
     description,
+    alternates: { canonical },
     openGraph: {
+      url: canonical,
       title,
       description,
       siteName: 'CSCosmos',
@@ -87,6 +92,7 @@ export async function generateMetadata({
   const topicModule = getModule(topicSlug);
 
   if (topicModule && topicModule.domain === domain) {
+    const canonical = ['', domain, topicSlug, ...(segments ?? []).map(encodeURIComponent)].join('/');
     const view = segments && segments.length > 0 ? segments[0] : '';
     const subtopicSlug = segments && segments.length > 1 ? segments[1] : '';
 
@@ -94,13 +100,15 @@ export async function generateMetadata({
       if (subtopicSlug) {
         const subtopic = topicModule.subtopics.find((item) => item.slug === subtopicSlug);
         return topicPageMetadata(
+          canonical,
           `${subtopic ? subtopic.title : subtopicSlug} | ${topicModule.title} - CSCosmos`,
-          `In-depth interactive deep dive for ${subtopic?.title || subtopicSlug} in ${topicModule.title}.`,
+          `Study ${subtopic?.title || subtopicSlug} in ${topicModule.title} with examples and practice.`,
           'lesson',
         );
       }
       if (topicModule.LearnPage) {
         return topicPageMetadata(
+          canonical,
           `Curriculum & Topics Index | ${topicModule.title} - CSCosmos`,
           `Complete syllabus, topic directory, and interactive visualizers for ${topicModule.title}.`,
           'module',
@@ -110,6 +118,7 @@ export async function generateMetadata({
 
     if (view === 'lab') {
       return topicPageMetadata(
+        canonical,
         `Interactive Lab Studio | ${topicModule.title} - CSCosmos`,
         `Hands-on simulation workbench and interactive execution studio for ${topicModule.title}.`,
         'lab',
@@ -118,6 +127,7 @@ export async function generateMetadata({
 
     if (view === 'problems') {
       return topicPageMetadata(
+        canonical,
         `Certification Arena | ${topicModule.title} - CSCosmos`,
         `Knowledge checks and certification scenario challenges for ${topicModule.title}.`,
         'problems',
@@ -125,8 +135,9 @@ export async function generateMetadata({
     }
 
     return topicPageMetadata(
+      `/${domain}/${topicSlug}`,
       `${topicModule.title} - CSCosmos`,
-      `Complete curriculum and interactive visualizers for ${topicModule.title}.`,
+      topics.find(topic => topic.slug === topicSlug)?.shortDescription ?? topicModule.title,
       'module',
     );
   }
@@ -139,6 +150,7 @@ export async function generateMetadata({
 
   if (catalogTopic) {
     return topicPageMetadata(
+      catalogTopic.canonicalPath,
       `${catalogTopic.name} - CSCosmos`,
       `${catalogTopic.shortDescription} Interactive visualizer workbench and comprehensive curriculum coming soon on CSCosmos.`,
       'topic',
@@ -171,6 +183,9 @@ export default async function UniversalTopicPage({
   if (topicModule && topicModule.domain === domain) {
     const view = segments && segments.length > 0 ? segments[0] : '';
     const subtopicSlug = segments && segments.length > 1 ? segments[1] : '';
+
+    if ((segments?.length ?? 0) > (view === 'learn' ? 2 : 1)) notFound();
+    if (subtopicSlug && !topicModule.subtopics.some(item => item.slug === subtopicSlug)) notFound();
 
     let pageContent = <topicModule.HomePage basePath={basePath} />;
 

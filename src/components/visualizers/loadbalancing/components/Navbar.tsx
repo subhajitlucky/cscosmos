@@ -28,7 +28,7 @@ export const Navbar = () => {
       "sticky top-0 z-50 w-full transition-all duration-300",
       scrolled ? "border-b glass py-3" : "bg-transparent py-5"
     )}>
-      <div className="container mx-auto px-6 md:px-10 lg:px-12 flex items-center justify-between">
+      <div className="container mx-auto px-3 sm:px-6 md:px-10 lg:px-12 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group">
           <div className="p-2 bg-zinc-950 dark:bg-zinc-800 border border-zinc-200/10 rounded-xl group-hover:scale-105 transition-transform duration-300">
             <Network className="h-5 w-5 text-white dark:text-zinc-100" />
@@ -45,7 +45,7 @@ export const Navbar = () => {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <Button 
             variant="ghost" 
             size="icon" 
@@ -57,8 +57,8 @@ export const Navbar = () => {
             {resolvedTheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
           <div className="h-4 w-[1px] bg-zinc-200 dark:bg-zinc-800 mx-1 hidden sm:block" />
-          <Button size="sm" asChild className="rounded-full px-5 h-9 font-medium shadow-xl shadow-zinc-200 dark:shadow-none transition-all hover:scale-[1.02] active:scale-[0.98]">
-             <Link to="/lab">Launch Simulation</Link>
+          <Button size="sm" asChild className="rounded-full px-3 sm:px-5 h-9 font-medium shadow-xl shadow-zinc-200 dark:shadow-none transition-all hover:scale-[1.02] active:scale-[0.98]">
+             <Link to="/lab"><span className="hidden min-[400px]:inline">Launch Simulation</span><span className="min-[400px]:hidden">Lab</span></Link>
           </Button>
         </div>
       </div>

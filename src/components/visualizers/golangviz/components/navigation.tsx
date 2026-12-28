@@ -76,7 +76,7 @@ export function Navigation() {
             className="text-xs font-semibold text-[var(--muted)] hover:text-[var(--foreground)] flex items-center gap-1.5 bg-[var(--panel)] border border-[var(--panel-border)] px-3 py-1.5 rounded-full transition-all hover:border-[var(--accent)]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>CSCosmos</span>
+            <span className="max-[380px]:sr-only">CSCosmos</span>
           </Link>
 
           <Link

@@ -18,6 +18,7 @@ import {
 import { siteConfig } from "@/config/site";
 
 export const metadata = {
+  alternates: { canonical: "/about" },
   title: "About - CSCosmos",
   description:
     "The survival guide for the AI age. We teach architecture, deep internals, and foundational computing principles.",

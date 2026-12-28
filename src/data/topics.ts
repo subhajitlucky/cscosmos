@@ -1,3 +1,4 @@
+import { topicDescriptions } from './topic-descriptions';
 import type { DomainKey } from './domains';
 import { getTopicMeta, type TopicDifficulty } from './topic-meta';
 
@@ -51,7 +52,7 @@ const createTopic = (name: string, domain: DomainKey, options?: TopicOptions): T
         crossListedDomains: options?.crossListedDomains,
         curriculumTags: options?.curriculumTags,
         slug,
-        shortDescription: `Interactive visualization and learning module for ${name}.`,
+        shortDescription: topicDescriptions[slug] ?? `Interactive visualization and learning module for ${name}.`,
         status,
         canonicalPath: `/${domain}/${slug}`,
         ...meta,

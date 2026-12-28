@@ -110,10 +110,13 @@ describe('topic copy helpers', () => {
     const summaries = new Set<string>();
     for (const topic of topics) {
       const copy = getTopicCardCopy(topic);
-      expect(copy.isFallback).toBe(true);
+      if (topic.status === 'active') {
+        expect(copy.isFallback, topic.slug).toBe(false);
+        expect(copy.summary).toBe(topic.shortDescription);
+        expect(summaries.has(copy.summary)).toBe(false);
+      }
       expect(copy.summary.length).toBeGreaterThan(10);
       expect(copy.summary).not.toMatch(/interactive visualization and learning module/i);
-      expect(copy.summary).not.toContain(topic.shortDescription);
       summaries.add(copy.summary);
     }
     // Fallbacks should not collapse into one repeated sentence.

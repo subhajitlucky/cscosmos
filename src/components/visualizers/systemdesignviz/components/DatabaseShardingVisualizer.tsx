@@ -50,13 +50,13 @@ export function DatabaseShardingVisualizer() {
       {/* Shard Key Input */}
       <div className="p-4 rounded-2xl bg-card border border-border space-y-2 font-mono text-xs">
         <span className="text-muted-foreground block font-bold">Test User Shard Key Routing (e.g. Email):</span>
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <input
             type="text"
             aria-label="Test user shard key"
             value={inputUser}
             onChange={(e) => handleRoute(e.target.value)}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 text-indigo-300 font-mono text-xs border border-border outline-none shadow-inner"
+            className="min-w-0 flex-1 px-4 py-2.5 rounded-xl bg-slate-950 text-indigo-300 font-mono text-xs border border-border outline-none shadow-inner"
           />
           <button
             onClick={() => handleRoute(inputUser)}

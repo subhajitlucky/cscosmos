@@ -182,9 +182,10 @@ hits = {c.doc_id for c in retrieved}
 recall_at_k = len(hits & expected_docs) / len(expected_docs)
 
 answer = generate(question, retrieved)
-faithful = all(citation in hits for citation in answer.citations)
-print({"recall@5": recall_at_k, "faithful": faithful,
-       "abstained": answer.is_abstain})`,
+citation_valid = all(citation in hits for citation in answer.citations)
+faithful = judge_faithfulness(question, answer, retrieved)  # rubric-scored support check
+print({"recall@5": recall_at_k, "citation_valid": citation_valid,
+       "faithful": faithful, "abstained": answer.is_abstain})`,
     note: 'Track recall@k, citation validity, faithfulness, and abstention on unanswerables.',
   },
   {
@@ -263,6 +264,7 @@ model.print_trainable_parameters()
 
 def psi(ref, live, bins=10):
     qs = np.quantile(ref, np.linspace(0, 1, bins + 1))
+    qs[0], qs[-1] = -np.inf, np.inf  # keep out-of-range live values in edge bins
     a = np.histogram(ref, bins=qs)[0] / len(ref)
     b = np.histogram(live, bins=qs)[0] / len(live)
     a = np.clip(a, 1e-4, None); b = np.clip(b, 1e-4, None)

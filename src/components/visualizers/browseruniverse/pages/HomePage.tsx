@@ -28,7 +28,7 @@ export default function HomePage() {
             <p className="text-sm text-slate-300">Covering parsing, layout, paint, GPU, JS engine, GC, and DevTools.</p>
           </div>
           <Link
-            href="/browseruniverse/topics"
+            href="/fullstack/browseruniverse/topics"
             className="hidden rounded-full border border-border px-4 py-2 text-sm text-white transition hover:border-accent/50 hover:text-[var(--bu-accent-soft)] sm:inline-flex"
           >
             Browse all topics
@@ -67,7 +67,7 @@ export default function HomePage() {
                   <p className="text-xs text-slate-300">{meta?.description ?? topic.description}</p>
                 </div>
                 <Link
-                  href={`/browseruniverse/topics/${topic.slug}`}
+                  href={`/fullstack/browseruniverse/topics/${topic.slug}`}
                   className="text-xs font-semibold text-[var(--bu-accent-soft)] underline decoration-dotted"
                 >
                   Open
@@ -94,13 +94,13 @@ export default function HomePage() {
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
-              href="/browseruniverse/sandbox"
+              href="/fullstack/browseruniverse/sandbox"
               className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-glow"
             >
               Open sandbox
             </Link>
             <Link
-              href="/browseruniverse/tour"
+              href="/fullstack/browseruniverse/tour"
               className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-white hover:border-accent/40"
             >
               Guided tour
@@ -134,7 +134,7 @@ export default function HomePage() {
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <Link
-              href="/browseruniverse/learn"
+              href="/fullstack/browseruniverse/learn"
               className="group rounded-2xl border border-border bg-[var(--bu-base-70)] p-4 transition-colors hover:border-[var(--bu-accent-blue)]"
             >
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--bu-accent-blue)]">
@@ -146,7 +146,7 @@ export default function HomePage() {
               </p>
             </Link>
             <Link
-              href="/browseruniverse/problems"
+              href="/fullstack/browseruniverse/problems"
               className="group rounded-2xl border border-border bg-[var(--bu-base-70)] p-4 transition-colors hover:border-[var(--bu-accent)]"
             >
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--bu-accent-soft)]">

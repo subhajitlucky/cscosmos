@@ -29,6 +29,7 @@ export async function generateMetadata({
   const question = category ? getQuestion(category.key, questionSlug) : undefined;
   if (!category || !question) return {};
   return {
+    alternates: { canonical: `/interview/${category.key}/${question.slug}` },
     title: `${question.title} - ${category.shortTitle} Interview Questions - CSCosmos`,
     description: question.oneLiner,
   };

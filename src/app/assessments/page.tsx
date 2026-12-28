@@ -8,6 +8,7 @@ import {
 } from "@/components/learning/assessments/track-copy";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/assessments" },
   title: "Verified Assessments - CSCosmos",
   description:
     "Free timed computer science assessments with instant scoring, detailed answer explanations, and shareable verified credentials.",

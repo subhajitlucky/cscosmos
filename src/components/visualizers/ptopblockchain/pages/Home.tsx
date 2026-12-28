@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from '@/components/visualizers/shared/RouterShim';
-import { motion } from 'framer-motion';
 import { Zap, Shield, Share2, ArrowRight, Network, Activity, Database, Cpu, Globe } from 'lucide-react';
 
 const Home = () => {
@@ -11,29 +10,24 @@ const Home = () => {
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-6">
-              <Activity className="w-3.5 h-3.5 text-primary animate-pulse" />
-              <span className="text-[9px] font-mono font-black uppercase tracking-[0.2em] text-primary">System_V2.4_Active</span>
+              <Activity className="w-3.5 h-3.5 text-primary motion-safe:animate-pulse" />
+              <span className="text-[9px] font-mono font-black uppercase tracking-[0.2em] text-primary">Peer-to-peer networking</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-black leading-[0.95] tracking-tighter mb-6 text-main text-balance">
-              MASTER THE <span className="text-amber-800 dark:text-amber-300">DECENTRALIZED</span> WEB.
+              How a block <span className="text-amber-800 dark:text-amber-300">travels</span> between peers
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-text-muted max-w-md mb-8 sm:mb-10 font-medium leading-relaxed border-l border-primary/30 pl-6">
-              The high-fidelity engine for blockchain P2P visualization.
-              Analyze gossip vectors, test resilience, and explore the mechanics of decentralization.
+              Follow a block as each peer checks it and passes it to its neighbors. See why some nodes hear the news before others.
             </p>
 
             <div className="flex flex-wrap gap-4">
               <Link to="/playground" className="premium-btn py-3 px-8 group">
                 <span className="flex items-center gap-2 text-xs">
-                  LAUNCH_SANDBOX <Zap className="w-3.5 h-3.5 group-hover:fill-primary transition-colors" />
+                  Open sandbox <Zap className="w-3.5 h-3.5 group-hover:fill-primary transition-colors" />
                 </span>
               </Link>
 
@@ -41,29 +35,26 @@ const Home = () => {
                 CURRICULUM <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
-          </motion.div>
+          </div>
 
           {/* Optimized Graphic - Now visible on mobile */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="relative flex justify-center lg:justify-end"
           >
             <div className="relative aspect-square w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[420px]">
-              <div className="absolute inset-0 rounded-full border border-primary/20 animate-[spin_40s_linear_infinite]" />
-              <div className="absolute inset-4 sm:inset-8 lg:inset-12 rounded-full border border-dashed border-primary/20 animate-[spin_25s_linear_infinite_reverse]" />
+              <div className="absolute inset-0 rounded-full border border-primary/20 motion-safe:animate-[spin_40s_linear_infinite]" />
+              <div className="absolute inset-4 sm:inset-8 lg:inset-12 rounded-full border border-dashed border-primary/20 motion-safe:animate-[spin_25s_linear_infinite_reverse]" />
 
               <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6 lg:p-8">
                 <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4 w-full">
                   <StatHUD icon={<Globe />} label="REACH" value="GLOBAL" color="text-primary" />
                   <StatHUD icon={<Cpu />} label="LOGIC" value="STABLE" color="text-emerald-700 dark:text-emerald-400" />
-                  <StatHUD icon={<Network />} label="UPLINK" value="SECURE" color="text-amber-700 dark:text-amber-300" />
+                  <StatHUD icon={<Network />} label="UPLINK" value="SECURE" color="text-amber-800 dark:text-amber-300" />
                   <StatHUD icon={<Shield />} label="SEC" value="MAX" color="text-purple-700 dark:text-purple-400" />
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 

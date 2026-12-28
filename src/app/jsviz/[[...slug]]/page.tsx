@@ -56,7 +56,6 @@ function generateAllStaticParams() {
         { slug: ['learn'] },
         { slug: ['practice'] },
         { slug: ['playground'] },
-        { slug: ['topic', 'data-types'] },
         ...topicParams,
         ...problemParams,
     ];
@@ -106,7 +105,7 @@ export async function generateMetadata({
         return pageMetadata(
             `${topic.title} | ${TOPIC_NAME} - CSCosmos`,
             `${topic.description} Part of the ${TOPIC_NAME} curriculum on CSCosmos.`,
-            `/topic/${second}`,
+            `/topic/${topic.id}`,
         );
     }
 

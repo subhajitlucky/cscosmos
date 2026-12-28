@@ -73,7 +73,7 @@ export function Home() {
           {/* Right Live 3D Spatial Canvas Simulator */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-[var(--xr-border)] bg-[var(--xr-surface)] shadow-2xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-[var(--xr-border-subtle)] bg-[var(--xr-surface-2)] flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-[var(--xr-border-subtle)] bg-[var(--xr-surface-2)] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/80" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/80" />

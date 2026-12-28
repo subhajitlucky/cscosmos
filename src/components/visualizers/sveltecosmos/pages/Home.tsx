@@ -71,7 +71,7 @@ export function Home() {
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-[var(--svelte-border)] bg-[var(--svelte-surface)] shadow-2xl overflow-hidden">
               {/* Window Header */}
-              <div className="px-4 py-3 border-b border-[var(--svelte-border-subtle)] bg-[var(--svelte-surface-2)] flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-[var(--svelte-border-subtle)] bg-[var(--svelte-surface-2)] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/80" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/80" />

@@ -26,6 +26,7 @@ export async function generateMetadata({
   }
   const minutes = Math.round(track.timeLimitSeconds / 60);
   return {
+    alternates: { canonical: `/assessments/${track.slug}` },
     title: `${track.title} Assessment - CSCosmos`,
     description: `Free timed ${track.title} assessment: ${track.questionCount} questions, ${minutes} minutes, ${track.passPercent}% pass mark, instant answer review and optional verified certificate.`,
   };

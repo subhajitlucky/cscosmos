@@ -20,7 +20,7 @@ export default function TopicDetailPage({ slug: propSlug }: { slug?: string }) {
     return (
       <div className="space-y-3">
         <h1 className="section-title">Topic not found</h1>
-        <Link href="/browseruniverse/topics" className="text-[var(--bu-accent-soft)] underline">
+        <Link href="/fullstack/browseruniverse/topics" className="text-[var(--bu-accent-soft)] underline">
           Back to topics
         </Link>
       </div>
@@ -81,10 +81,10 @@ export default function TopicDetailPage({ slug: propSlug }: { slug?: string }) {
           Use the sandbox to reproduce each step with your own snippets.
         </p>
         <div className="mt-3 flex flex-wrap gap-3">
-          <Link href="/browseruniverse/learn" className="font-semibold text-[var(--bu-accent-soft)] underline-offset-4 hover:underline">
+          <Link href="/fullstack/browseruniverse/learn" className="font-semibold text-[var(--bu-accent-soft)] underline-offset-4 hover:underline">
             Back to flight plan
           </Link>
-          <Link href="/browseruniverse/problems" className="font-semibold text-[var(--bu-accent-blue)] underline-offset-4 hover:underline">
+          <Link href="/fullstack/browseruniverse/problems" className="font-semibold text-[var(--bu-accent-blue)] underline-offset-4 hover:underline">
             Diagnose a pipeline incident
           </Link>
         </div>

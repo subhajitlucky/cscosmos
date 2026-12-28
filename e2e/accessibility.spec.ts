@@ -1,3 +1,4 @@
+import { withLiveTopics } from './live-routes';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
@@ -117,7 +118,7 @@ const ROUTES = [
 ] as const;
 
 test.describe('accessibility (axe-core)', () => {
-  for (const route of ROUTES) {
+  for (const route of withLiveTopics(ROUTES)) {
     for (const theme of THEMES) {
       test(`${route.name} (${route.path}) has no serious or critical violations in ${theme} theme`, async ({
         page,
@@ -131,7 +132,8 @@ test.describe('accessibility (axe-core)', () => {
           }
         }, theme);
 
-        await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+        const response = await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+        expect(response?.status()).toBe(200);
         await page.waitForLoadState('load');
         await expect(page.locator('html')).toHaveClass(new RegExp(`\\b${theme}\\b`));
 

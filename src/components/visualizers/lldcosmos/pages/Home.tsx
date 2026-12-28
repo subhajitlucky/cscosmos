@@ -83,7 +83,7 @@ export function Home() {
               SOLID Principles &bull; Design Patterns &bull; Clean Architecture
             </div>
 
-            <h1 className="font-display text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-[var(--lld-text)]">
+            <h1 className="font-display text-4xl min-[380px]:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-[var(--lld-text)]">
               Clean Architecture.<br />
               <span className="text-[var(--lld-primary-text)] lld-glow">SOLID Principles.</span> Design Patterns.
             </h1>

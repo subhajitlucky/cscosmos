@@ -59,7 +59,7 @@ export function Home() {
               Conflict-Free Replicated Data Types &bull; OT &bull; Vector Clocks
             </div>
 
-            <h1 className="font-display text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-[var(--sync-text)]">
+            <h1 className="font-display text-4xl min-[380px]:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-[var(--sync-text)]">
               Strong Eventual<br />
               <span className="text-[var(--sync-primary)] sync-glow">Consistency.</span> Zero Merge Conflicts.
             </h1>
@@ -97,7 +97,7 @@ export function Home() {
           {/* Right Live 2-Peer Collaboration Simulator */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-[var(--sync-border)] bg-[var(--sync-surface)] shadow-2xl overflow-hidden font-mono text-xs">
-              <div className="px-4 py-3 border-b border-[var(--sync-border-subtle)] bg-[var(--sync-surface-2)] flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-[var(--sync-border-subtle)] bg-[var(--sync-surface-2)] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/80" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/80" />

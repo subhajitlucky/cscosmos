@@ -4,6 +4,7 @@ import { Braces, ExternalLink, Globe2 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/developers" },
   title: "Developers - CSCosmos",
   description:
     "Free read-only JSON APIs for CSCosmos topics, domains, and interview questions.",

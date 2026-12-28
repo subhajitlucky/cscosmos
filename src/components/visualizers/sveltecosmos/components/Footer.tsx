@@ -22,7 +22,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-6 text-xs text-[var(--svelte-muted)] font-mono">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-[var(--svelte-muted)] font-mono">
           <Link href="/sveltecosmos/learn" className="hover:text-[var(--svelte-primary)] transition-colors">
             Concept Map
           </Link>

@@ -3,6 +3,7 @@ import { Github, Heart, Server, Database, Globe2, Sparkles } from "lucide-react"
 import { siteConfig } from "@/config/site"
 
 export const metadata = {
+  alternates: { canonical: "/support" },
   title: "Support - CSCosmos",
   description:
     "CSCosmos is free forever. Donations only cover hosting and infrastructure; they never unlock features.",

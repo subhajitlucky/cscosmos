@@ -357,4 +357,20 @@ test.describe('ML/AI Engineering flagship site', () => {
     await page.getByRole('button', { name: /Switch to dark theme/i }).click();
     await expect(page.locator('html')).toHaveClass(/\bdark\b/);
   });
+
+  test('mobile menu Escape closes the menu and restores focus to its toggle', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE, { waitUntil: 'load' });
+    const toggle = page.getByRole('button', { name: 'Open navigation menu' });
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#mlai-mobile-nav')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#mlai-mobile-nav').getByRole('link').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#mlai-mobile-nav')).toHaveCount(0);
+    await expect(toggle).toBeFocused();
+  });
 });

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { MasteryDashboard } from "@/components/learning/mastery/MasteryDashboard";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/mastery" },
   title: "Mastery & Daily Plan - CSCosmos",
   description:
     "Adaptive mastery scoring, a three-topic daily plan, and spaced-repetition reviews stored locally in your browser.",

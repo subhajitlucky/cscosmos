@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NotesClient } from "@/components/notes/NotesClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/notes" },
   title: "Notes - CSCosmos",
   description:
     "Your personal CSCosmos knowledge base: search, filter, and export topic notes stored locally on this device.",

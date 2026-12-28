@@ -38,9 +38,9 @@ const DIFFICULTY_OPTIONS: { value: DifficultyFilter; label: string }[] = [
 
 const TIME_OPTIONS: { value: TimeFilter; label: string }[] = [
     { value: "all", label: "Any length" },
-    { value: "30", label: "Under 30 min" },
-    { value: "60", label: "Under 60 min" },
-    { value: "90", label: "Under 90 min" },
+    { value: "30", label: "Up to 30 min" },
+    { value: "60", label: "Up to 60 min" },
+    { value: "90", label: "Up to 90 min" },
 ];
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
@@ -53,6 +53,7 @@ const SELECT_CLASS =
     "focus-ring h-11 w-full appearance-none rounded-xl border border-[var(--csc-line-strong)] bg-[var(--csc-bg)] pl-3.5 pr-9 text-sm font-medium text-foreground transition-colors hover:border-[color-mix(in_srgb,var(--csc-ink)_40%,transparent)]";
 
 export function TopicsCatalog() {
+    const [liveOnly, setLiveOnly] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedDomain, setSelectedDomain] = useState<DomainKey | typeof allOption>(allOption);
     const [difficulty, setDifficulty] = useState<DifficultyFilter>(allOption);
@@ -62,12 +63,14 @@ export function TopicsCatalog() {
     const filteredTopics = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
         const filtered = topics.filter((topic) => {
+            if (liveOnly && topic.status !== "active") return false;
             const matchesDomain =
                 selectedDomain === allOption ||
                 topic.domain === selectedDomain ||
                 topic.crossListedDomains?.includes(selectedDomain);
             const matchesQuery =
                 query.length === 0 ||
+                (topic.status === "active" && topic.shortDescription.toLowerCase().includes(query)) ||
                 topic.name.toLowerCase().includes(query) ||
                 topic.tags.some((tag) => tag.toLowerCase().includes(query));
             const matchesDifficulty = difficulty === allOption || topic.difficulty === difficulty;
@@ -84,9 +87,10 @@ export function TopicsCatalog() {
             );
         }
         return filtered;
-    }, [searchQuery, selectedDomain, difficulty, maxMinutes, sort]);
+    }, [liveOnly, searchQuery, selectedDomain, difficulty, maxMinutes, sort]);
 
     const hasActiveFilters =
+        liveOnly ||
         searchQuery.length > 0 ||
         selectedDomain !== allOption ||
         difficulty !== allOption ||
@@ -94,6 +98,7 @@ export function TopicsCatalog() {
         sort !== "catalog";
 
     const clearFilters = () => {
+        setLiveOnly(false);
         setSearchQuery("");
         setSelectedDomain(allOption);
         setDifficulty(allOption);
@@ -146,7 +151,7 @@ export function TopicsCatalog() {
                     <input
                         type="search"
                         aria-label="Search all topics"
-                        placeholder="Search topics by name or tag..."
+                        placeholder="Search topics"
                         value={searchQuery}
                         onChange={(event) => setSearchQuery(event.target.value)}
                         className="focus-ring h-14 w-full rounded-full border border-[var(--csc-line-strong)] bg-[var(--csc-bg)] pl-11 pr-12 text-base text-foreground placeholder:text-[var(--csc-muted)] transition-colors hover:border-[color-mix(in_srgb,var(--csc-ink)_40%,transparent)] focus:border-[var(--csc-ink)] [&::-webkit-search-cancel-button]:appearance-none"
@@ -276,6 +281,15 @@ export function TopicsCatalog() {
                         </span>{" "}
                         of {topics.length} topics
                     </p>
+                    <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+                        <input
+                            type="checkbox"
+                            checked={liveOnly}
+                            onChange={event => setLiveOnly(event.target.checked)}
+                            className="focus-ring size-4 accent-[var(--csc-accent)]"
+                        />
+                        Live topics only
+                    </label>
                     {hasActiveFilters && (
                         <button
                             type="button"
@@ -329,6 +343,11 @@ export function TopicsCatalog() {
                                         <h2 className="mt-1.5 break-words text-[1.12rem] font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-[1.32rem]">
                                             {topic.name}
                                         </h2>
+                                        {isLive && (
+                                            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[var(--csc-muted)]">
+                                                {topic.shortDescription}
+                                            </p>
+                                        )}
                                         <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--csc-muted)]">
                                             <span className="capitalize">{topic.difficulty}</span>
                                             <span aria-hidden="true">·</span>

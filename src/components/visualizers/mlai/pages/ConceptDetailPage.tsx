@@ -178,7 +178,7 @@ export default function ConceptDetailPage({ conceptId }: { conceptId: string }) 
             ['mlai-deep-dive', 'Technical deep dive'],
             ['mlai-worked-example', 'Worked example'],
             ['mlai-code', 'Code'],
-            ['mlai-pitfalls', 'Failure modes'],
+            ['mlai-failure-modes', 'Failure modes'],
             ['mlai-terms', 'Key terms'],
             ['mlai-quick-check', 'Quick check'],
             ['mlai-interview', 'Interview'],

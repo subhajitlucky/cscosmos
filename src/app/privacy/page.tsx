@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy - CSCosmos",
   description:
     "How CSCosmos handles local learning progress, optional account data, and Google sign-in.",

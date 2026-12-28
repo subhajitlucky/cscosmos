@@ -6,7 +6,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useEffect, useId, useState } from 'react';
+import { Suspense, useEffect, useId, useState } from 'react';
 import type { FaultKind } from '../data/concepts';
 import { getConcept } from '../data/concepts';
 import { SCENARIOS, type Scenario } from '../data/scenarios';
@@ -26,7 +26,20 @@ export interface NetworkLabProps {
 
 const STEP_INTERVAL_MS = 700;
 
-export function NetworkLab({
+export function NetworkLab(props: NetworkLabProps) {
+  return (
+    <Suspense fallback={
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Packet journey lab</h1>
+        <p role="status">Loading the packet trace…</p>
+      </div>
+    }>
+      <PacketJourney {...props} />
+    </Suspense>
+  );
+}
+
+function PacketJourney({
   basePath = '/corecs/computer-networks-internals-tcpip',
 }: NetworkLabProps) {
   const searchParams = useSearchParams();

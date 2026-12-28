@@ -1,5 +1,5 @@
 import { Link } from '@/components/visualizers/shared/RouterShim';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { 
   ArrowRight, Play, Sparkles, Brain, 
   Layers, TrendingUp, Grid3X3, Dice5,
@@ -46,30 +46,17 @@ const mlConnections = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
-
 export default function HomePage() {
   useSEO({
     title: null, // Use default for home
     description: 'Learn math for machine learning through interactive visualizations. Master linear algebra, probability, and statistics with intuitive animations.',
   });
 
+  const reduceMotion = useReducedMotion();
   const [animatedVectors, setAnimatedVectors] = useState(heroVectors);
 
   useEffect(() => {
+    if (reduceMotion) return;
     const interval = setInterval(() => {
       setAnimatedVectors(prev => prev.map(v => ({
         ...v,
@@ -79,7 +66,7 @@ export default function HomePage() {
     }, 2000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white dark:bg-slate-900">
@@ -92,31 +79,28 @@ export default function HomePage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left column - Text */}
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
+            <div
               className="text-center lg:text-left"
             >
-              <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/30 rounded-full mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/30 rounded-full mb-6">
                 <Sparkles className="w-4 h-4 text-primary-600 dark:text-primary-400" />
                 <span className="text-sm font-medium text-primary-700 dark:text-primary-300">
                   Visual Learning for ML
                 </span>
-              </motion.div>
+              </div>
 
-              <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                <span className="gradient-text">See</span> the Math Behind{' '}
-                <span className="gradient-text">Machine Learning</span>
-              </motion.h1>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                <span className="text-blue-700 dark:text-blue-300">See</span> the Math Behind{' '}
+                <span className="text-blue-700 dark:text-blue-300">Machine Learning</span>
+              </h1>
 
-              <motion.p variants={itemVariants} className="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto lg:mx-0">
+              <p className="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto lg:mx-0">
                 Transform abstract mathematical concepts into intuitive visualizations. 
                 Build deep geometric intuition for linear algebra and probability — 
                 the foundations that power every ML model.
-              </motion.p>
+              </p>
 
-              <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <Link to="/learn" className="btn-primary inline-flex items-center justify-center gap-2">
                   Start Learning
                   <ArrowRight className="w-4 h-4" />
@@ -125,14 +109,11 @@ export default function HomePage() {
                   <Play className="w-4 h-4" />
                   Open Playground
                 </Link>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* Right column - Visualization */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
+            <div
               className="relative"
             >
               <div className="glass-card p-4 sm:p-6 shadow-2xl">
@@ -144,27 +125,23 @@ export default function HomePage() {
                     scale={40}
                   />
                 </div>
-                <p className="text-center text-sm text-slate-500 dark:text-slate-400 mt-4">
+                <p className="text-center text-sm text-slate-700 dark:text-slate-400 mt-4">
                   Vectors representing data, weights, and gradients in ML
                 </p>
               </div>
 
               {/* Floating badges */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              <div
                 className="absolute -top-4 -right-4 px-3 py-1.5 bg-blue-700 text-white text-sm font-medium rounded-full shadow-lg"
               >
                 Linear Algebra
-              </motion.div>
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+              </div>
+              <div
                 className="absolute -bottom-4 -left-4 px-3 py-1.5 bg-amber-700 text-white text-sm font-medium rounded-full shadow-lg"
               >
                 Probability
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -179,7 +156,7 @@ export default function HomePage() {
             className="text-center mb-16"
           >
             <h2 className="section-title">
-              Why <span className="gradient-text">Math</span> Powers ML
+              Why <span className="text-blue-700 dark:text-blue-300">Math</span> Powers ML
             </h2>
             <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               Every machine learning algorithm is built on mathematical foundations. 
@@ -221,7 +198,7 @@ export default function HomePage() {
             className="text-center mb-16"
           >
             <h2 className="section-title">
-              Learn by <span className="gradient-text">Seeing</span>
+              Learn by <span className="text-blue-700 dark:text-blue-300">Seeing</span>
             </h2>
             <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               Our interactive visualizations make abstract concepts tangible. 
@@ -248,7 +225,7 @@ export default function HomePage() {
                 <div className="w-full max-w-[380px] mx-auto">
                   <MatrixTransformCanvas 
                     matrix={[[1.5, 0.5], [0, 1.2]]} 
-                    animate={true}
+                    animate={!reduceMotion}
                     width={380}
                     height={280}
                   />
@@ -312,7 +289,7 @@ export default function HomePage() {
             className="text-center mb-12"
           >
             <h2 className="section-title">
-              Choose Your <span className="gradient-text">Path</span>
+              Choose Your <span className="text-blue-700 dark:text-blue-300">Path</span>
             </h2>
             <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               Start with foundations or jump to specific topics. 
@@ -394,7 +371,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="glass-card p-12 gradient-bg relative overflow-hidden"
+            className="glass-card p-12 relative overflow-hidden"
           >
             <div className="absolute inset-0 bg-primary-700" />
             <div className="relative z-10">

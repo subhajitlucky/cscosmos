@@ -26,9 +26,9 @@ export function Navbar() {
         <div className="flex items-center gap-4 sm:gap-6">
           <Link
             href="/topics"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-[var(--ai-muted)] hover:text-[var(--ai-primary-text)] border border-transparent hover:border-[var(--ai-border)] transition-colors"
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded text-xs font-mono text-[var(--ai-muted)] hover:text-[var(--ai-primary-text)] border border-transparent hover:border-[var(--ai-border)] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> CSCosmos
+            <ArrowLeft className="w-3.5 h-3.5" /> <span className="max-[400px]:sr-only">CSCosmos</span>
           </Link>
           
           <Link href="/aicosmos" className="flex items-center gap-2.5 group">
@@ -69,7 +69,7 @@ export function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

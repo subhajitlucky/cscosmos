@@ -8,13 +8,13 @@ import ThemeToggle from './ThemeToggle';
 import { cn } from '../utils/cn';
 
 const links = [
-  { href: '/browseruniverse', label: 'Home' },
-  { href: '/browseruniverse/learn', label: 'Learn' },
-  { href: '/browseruniverse/topics', label: 'Topics' },
-  { href: '/browseruniverse/tour', label: 'Tour' },
-  { href: '/browseruniverse/sandbox', label: 'Sandbox' },
-  { href: '/browseruniverse/problems', label: 'Practice' },
-  { href: '/browseruniverse/about', label: 'About' },
+  { href: '/fullstack/browseruniverse', label: 'Home' },
+  { href: '/fullstack/browseruniverse/learn', label: 'Learn' },
+  { href: '/fullstack/browseruniverse/topics', label: 'Topics' },
+  { href: '/fullstack/browseruniverse/tour', label: 'Tour' },
+  { href: '/fullstack/browseruniverse/sandbox', label: 'Sandbox' },
+  { href: '/fullstack/browseruniverse/problems', label: 'Practice' },
+  { href: '/fullstack/browseruniverse/about', label: 'About' },
 ];
 
 function NavItem({
@@ -28,10 +28,7 @@ function NavItem({
   pathname: string;
   onNavigate?: () => void;
 }) {
-  const isActive =
-    href === '/browseruniverse'
-      ? pathname === '/browseruniverse' || pathname === '/fullstack/browseruniverse'
-      : pathname.startsWith(href) || pathname.includes(href.replace('/browseruniverse', '/fullstack/browseruniverse'));
+  const isActive = pathname === href || (href !== '/fullstack/browseruniverse' && pathname.startsWith(href + '/'));
   return (
     <Link
       href={href}
@@ -67,7 +64,7 @@ export default function Navbar() {
           </Link>
 
           <Link
-            href="/browseruniverse"
+            href="/fullstack/browseruniverse"
             className="flex items-center gap-2 rounded-full border border-[var(--bu-border-subtle)] bg-[var(--bu-surface)] px-3 py-1"
           >
             <Rocket className="text-[var(--bu-accent-blue)]" size={18} />
@@ -107,8 +104,8 @@ export default function Navbar() {
           <nav aria-label="Mobile" className="page-container grid grid-cols-2 gap-2 py-3">
             {links.map((link) => {
               const isActive =
-                link.href === '/browseruniverse'
-                  ? pathname === '/browseruniverse'
+                link.href === '/fullstack/browseruniverse'
+                  ? pathname === '/fullstack/browseruniverse'
                   : pathname.startsWith(link.href);
               return (
                 <Link

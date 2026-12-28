@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, BrainCircuit, Binary, Layers, Network, Shield
 import { categories, getCategoryFacets } from '@/data/interview';
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/interview" },
   title: 'Interview Preparation - CSCosmos',
   description:
     'Crack your next technical interview: questions explained from zero to 100% with step-by-step animations, filtered by topic, difficulty, frequency and interview round.',

@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import NextLink from 'next/link';
+import { engineRoutes } from '@/data/engine-routes';
 import { useRouter as useNextRouter, usePathname } from 'next/navigation';
 
 export interface RouteContextType {
@@ -27,22 +28,22 @@ export function RouteProvider({
   );
 }
 
+// Client-side Next navigation can bypass redirects for short engine URLs.
+const canonicalBases = new Map<string, string>(
+  engineRoutes.map(({ domain, topicSlug }) => [`/${topicSlug}`, `/${domain}/${topicSlug}`]),
+);
+
 export function normalizeHref(to: string | number | undefined, basePath: string): string {
   if (typeof to === 'number') return '';
-  if (!to) return basePath || '/';
-  if (to.startsWith('http://') || to.startsWith('https://') || to.startsWith('mailto:') || to.startsWith('#')) {
-    return to;
+  const base = canonicalBases.get(basePath) ?? basePath;
+  if (!to || to === '/') return base || '/';
+  if (/^(?:https?:|mailto:|#|\/\/)/i.test(to)) return to;
+  for (const prefix of [base, basePath]) {
+    if (prefix && to.startsWith(prefix) && (!to[prefix.length] || /[/?#]/.test(to[prefix.length]))) {
+      return base + to.slice(prefix.length);
+    }
   }
-  if (basePath && to.startsWith(basePath)) {
-    return to;
-  }
-  if (to === '/') {
-    return basePath || '/';
-  }
-  if (to.startsWith('/')) {
-    return `${basePath}${to}`;
-  }
-  return `${basePath}/${to}`;
+  return to.startsWith('/') ? base + to : `${base}/${to}`;
 }
 
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -90,7 +91,8 @@ export function NavLink({
   const pathname = usePathname();
   const target = href || to || '';
   const finalHref = normalizeHref(target, basePath);
-  const isActive = pathname === finalHref || (finalHref !== basePath && (pathname?.startsWith(finalHref) ?? false));
+  const isActive = pathname === finalHref ||
+    (finalHref !== normalizeHref('/', basePath) && pathname?.startsWith(finalHref + '/'));
 
   const resolvedClass =
     typeof className === 'function'

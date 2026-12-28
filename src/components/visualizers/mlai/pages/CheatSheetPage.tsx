@@ -64,7 +64,7 @@ export default function CheatSheetPage() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search recipes — split, calibration, LoRA, vLLM, PSI..."
+              placeholder="Search recipes — split, calibration, LoRA, vLLM, PSI…"
               aria-label="Search recipes"
               className="ml-input"
             />

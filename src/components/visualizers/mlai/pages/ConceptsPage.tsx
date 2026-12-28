@@ -92,7 +92,15 @@ export default function ConceptsPage() {
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
-            <div className="ml-progress" style={{ marginTop: '0.5rem' }}>
+            <div
+              className="ml-progress"
+              role="progressbar"
+              aria-label="Dossiers reviewed"
+              aria-valuemin={0}
+              aria-valuemax={CONCEPTS.length}
+              aria-valuenow={reviewedCount}
+              style={{ marginTop: '0.5rem' }}
+            >
               <span style={{ width: `${(reviewedCount / CONCEPTS.length) * 100}%` }} />
             </div>
           </div>
@@ -105,7 +113,7 @@ export default function ConceptsPage() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search 30 dossiers — try leakage, LoRA, drift, calibration..."
+              placeholder="Search 30 dossiers — try leakage, LoRA, drift, calibration…"
               aria-label="Search dossiers"
               className="ml-input"
             />

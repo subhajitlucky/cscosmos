@@ -11,25 +11,19 @@ function Home() {
           <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-teal-500/10 blur-[120px] rounded-full animate-float" style={{ animationDelay: '1s' }} />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+        <div
           className="max-w-4xl space-y-8"
         >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2 }}
+          <div
             className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 rounded-full border border-emerald-500/20 text-xs font-bold uppercase tracking-widest"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Visual Git Learning
-          </motion.div>
+          </div>
 
           <h1 className="text-5xl md:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1]">
             Understand Git <br />
-            <span className="text-[#F05033]">
+            <span className="text-[#c43b22] dark:text-[#ff8066]">
               Beyond Commands
             </span>
           </h1>
@@ -54,16 +48,13 @@ function Home() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 1 }}
+        <div
           className="mt-16 w-full max-w-5xl mx-auto p-4 rounded-3xl bg-slate-900/5 dark:bg-white/5 border border-slate-200/50 dark:border-white/5 backdrop-blur-sm"
         >
           <GitGraphAnimation />
-        </motion.div>
+        </div>
       </section>
 
       <section className="max-w-7xl mx-auto px-6">
@@ -145,31 +136,25 @@ function Home() {
 function GitGraphAnimation() {
   return (
     <svg viewBox="0 0 700 350" className="w-full h-auto">
-      <defs>
-        <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#10b981" stopOpacity="1" />
-          <stop offset="100%" stopColor="#059669" stopOpacity="1" />
-        </linearGradient>
-      </defs>
 
       <g transform="translate(60, 60)">
         <line x1="0" y1="0" x2="0" y2="180" stroke="currentColor" strokeWidth="3" className="text-slate-300 dark:text-slate-700" />
-        <circle cx="0" cy="180" r="25" fill="url(#mainGradient)">
+        <circle cx="0" cy="180" r="25" fill="#059669">
           <animate attributeName="r" values="25;27;25" dur="3s" repeatCount="indefinite" />
         </circle>
         <text x="0" y="185" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">C1</text>
         <text x="35" y="185" fill="#10b981" fontSize="13" fontWeight="bold">main</text>
 
         <line x1="0" y1="180" x2="140" y2="140" stroke="currentColor" strokeWidth="3" className="text-slate-300 dark:text-slate-700" />
-        <circle cx="140" cy="140" r="25" fill="url(#mainGradient)" />
+        <circle cx="140" cy="140" r="25" fill="#059669" />
         <text x="140" y="145" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">C2</text>
 
         <line x1="140" y1="140" x2="280" y2="180" stroke="currentColor" strokeWidth="3" className="text-slate-300 dark:text-slate-700" />
-        <circle cx="280" cy="180" r="25" fill="url(#mainGradient)" />
+        <circle cx="280" cy="180" r="25" fill="#059669" />
         <text x="280" y="185" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">C3</text>
 
         <line x1="140" y1="140" x2="420" y2="60" stroke="currentColor" strokeWidth="3" className="text-slate-300 dark:text-slate-700" />
-        <circle cx="420" cy="60" r="25" fill="url(#mainGradient)" />
+        <circle cx="420" cy="60" r="25" fill="#059669" />
         <text x="420" y="65" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">F1</text>
         <text x="420" y="35" fill="#10b981" fontSize="13" fontWeight="bold">feature</text>
 
@@ -183,11 +168,6 @@ function GitGraphAnimation() {
         </polygon>
       </g>
 
-      <defs>
-        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-          <polygon points="0 0, 10 3, 0 6" className="fill-slate-300 dark:fill-slate-700" />
-        </marker>
-      </defs>
     </svg>
   )
 }

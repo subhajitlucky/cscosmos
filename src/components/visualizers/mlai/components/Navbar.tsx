@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -48,6 +48,7 @@ export function Navbar() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const isDark = resolvedTheme === 'dark';
 
   useEffect(() => {
@@ -57,7 +58,10 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -121,6 +125,7 @@ export function Navbar() {
             )}
           </button>
           <button
+            ref={toggleRef}
             type="button"
             className="ml-icon-btn ml-mobile-toggle"
             onClick={() => setOpen((value) => !value)}

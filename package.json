@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit --incremental false",
     "test": "vitest run",
     "bundle:check": "node scripts/check-bundle-size.mjs",
+    "sitemap:check": "node scripts/check-sitemap.mjs",
     "test:watch": "vitest",
     "test:e2e": "npm run build && playwright test",
     "test:e2e:ci": "playwright test",

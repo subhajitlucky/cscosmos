@@ -34,7 +34,12 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug?: string[] }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug = [] } = await params;
+  const canonical = ['/advanced/crossplatformviz', ...slug.map(encodeURIComponent)].join('/');
+  return { ...mobileMetadata(slug), alternates: { canonical } };
+}
+
+function mobileMetadata(slug: string[]): Metadata {
   const first = slug && slug.length > 0 ? slug[0] : '';
   const second = slug && slug.length > 1 ? slug[1] : '';
 

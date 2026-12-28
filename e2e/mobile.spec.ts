@@ -1,3 +1,4 @@
+import { livePaths, withLiveTopics } from './live-routes';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 test.use({
@@ -82,9 +83,15 @@ async function expectUsableControl(
 }
 
 test.describe('mobile layout at 390x844', () => {
-  for (const route of MOBILE_ROUTES) {
+  for (const route of withLiveTopics(MOBILE_ROUTES)) {
     test(`${route.name} (${route.path}) has no horizontal document overflow`, async ({ page }) => {
-      await page.goto(route.path, { waitUntil: 'load' });
+      const response = await page.goto(route.path, { waitUntil: 'load' });
+      expect(response?.status()).toBe(200);
+      if (livePaths.has(route.path)) {
+        await expect(page.locator('main')).toHaveCount(1);
+        await expect(page.locator('h1')).toHaveCount(1);
+        expect(new URL(page.url()).pathname).toBe(route.path);
+      }
       await expect(page.locator('h1').first()).toBeVisible();
       await page.waitForTimeout(250);
       await expectNoHorizontalOverflow(page, route.path);

@@ -5,44 +5,14 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import clsx from 'clsx';
 
 const BackgroundAtmosphere = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-    {/* Soft glowing orbs */}
-    <motion.div 
-      animate={{ 
-        x: [0, 50, 0],
-        y: [0, 30, 0],
-        scale: [1, 1.1, 1]
-      }}
-      transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-      className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-brand-500/10 dark:bg-brand-400/20 blur-[100px] rounded-full" 
-    />
-    <motion.div 
-      animate={{ 
-        x: [0, -40, 0],
-        y: [0, 50, 0],
-        scale: [1, 1.2, 1]
-      }}
-      transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-      className="absolute bottom-[10%] right-[-5%] w-[50%] h-[50%] bg-indigo-500/10 dark:bg-indigo-400/20 blur-[120px] rounded-full" 
-    />
-    <motion.div 
-      animate={{ 
-        opacity: [0.1, 0.2, 0.1],
-      }}
-      transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      className="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-emerald-500/5 dark:bg-emerald-400/10 blur-[80px] rounded-full" 
-    />
-    
-    {/* Precision Grid Overlay */}
-    <div 
-      className="absolute inset-0 opacity-[0.05] dark:opacity-[0.15]" 
-      style={{
-        backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-        backgroundSize: '32px 32px',
-        maskImage: 'radial-gradient(ellipse at center, black, transparent 80%)'
-      }}
-    />
-  </div>
+  <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-10">
+    <defs>
+      <pattern id="crypt-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="1" fill="currentColor" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#crypt-dots)" />
+  </svg>
 );
 
 interface BentoCardProps {
@@ -76,7 +46,7 @@ const BentoCard = ({ icon: Icon, title, desc, delay, className, color, to }: Ben
         <Icon className="w-6 h-6 text-slate-600 dark:text-slate-300 group-hover:text-brand-500 transition-colors" />
       </div>
       <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white tracking-tight">{title}</h3>
-      <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm flex-grow">{desc}</p>
+      <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm flex-grow">{desc}</p>
       
       <div className="mt-6 flex items-center text-[10px] font-black uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400 opacity-0 group-hover:opacity-100 transition-all transform translate-x-[-10px] group-hover:translate-x-0">
           Learn More <ArrowRight className="ml-2 w-3 h-3" />
@@ -97,44 +67,33 @@ export const Home: React.FC = () => {
       {/* Hero Section */}
       <section className="relative pt-24 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex flex-col items-center text-center">
         
-        <motion.div 
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center space-x-3 px-4 py-1.5 rounded-full bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 backdrop-blur-md text-slate-500 dark:text-slate-400 text-[10px] font-black uppercase tracking-[0.3em] mb-10"
+        <div
+          className="inline-flex items-center space-x-3 px-4 py-1.5 rounded-full bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 backdrop-blur-md text-slate-700 dark:text-slate-300 text-[10px] font-black uppercase tracking-[0.3em] mb-10"
         >
           <span className="flex h-1.5 w-1.5 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+            <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-500"></span>
           </span>
           <span>Simulation Engine Live</span>
-        </motion.div>
+        </div>
 
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-6xl md:text-8xl font-black tracking-tighter mb-8 text-slate-900 dark:text-white leading-[0.9]"
+        <h1
+          className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-8 text-slate-900 dark:text-white leading-[0.9]"
         >
           The Architecture of
           <br />
-          <span className="text-amber-600 dark:text-amber-300">
+          <span className="text-amber-700 dark:text-amber-300">
              Digital Trust.
           </span>
-        </motion.h1>
+        </h1>
 
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-lg md:text-xl text-slate-500 dark:text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed font-medium"
+        <p
+          className="text-lg md:text-xl text-slate-700 dark:text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed font-medium"
         >
           Master the mathematical primitives that define the modern web. Explore the mechanics of <span className="text-slate-900 dark:text-slate-200 font-bold">Privacy</span>, <span className="text-slate-900 dark:text-slate-200 font-bold">Integrity</span>, and <span className="text-slate-900 dark:text-slate-200 font-bold">Decentralized Consensus</span>.
-        </motion.p>
+        </p>
         
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+        <div
           className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto z-10"
         >
           <Link to="/learn" className="group w-full sm:w-auto px-10 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-black text-xs uppercase tracking-widest transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(14,165,233,0.2)] active:scale-95 flex items-center justify-center gap-2">
@@ -145,13 +104,13 @@ export const Home: React.FC = () => {
             <Terminal className="w-4 h-4 text-slate-400" />
             <span>Enter the Sandbox</span>
           </Link>
-        </motion.div>
+        </div>
 
         {/* Dynamic Floating Symbols */}
-        <motion.div style={{ y: y1 }} className="absolute top-40 left-[5%] opacity-10 hidden lg:block pointer-events-none">
+        <motion.div style={{ y: y1 }} className="absolute top-40 left-[5%] opacity-10 hidden motion-safe:lg:block pointer-events-none">
           <Hash className="w-32 h-32 text-brand-500 rotate-12" />
         </motion.div>
-        <motion.div style={{ y: y2 }} className="absolute bottom-20 right-[5%] opacity-10 hidden lg:block pointer-events-none">
+        <motion.div style={{ y: y2 }} className="absolute bottom-20 right-[5%] opacity-10 hidden motion-safe:lg:block pointer-events-none">
           <Shield className="w-40 h-40 text-indigo-500 -rotate-12" />
         </motion.div>
       </section>

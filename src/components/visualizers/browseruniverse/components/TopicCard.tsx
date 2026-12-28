@@ -35,7 +35,7 @@ export default function TopicCard({ topic, className }: Props) {
         ))}
       </div>
       <Link
-        href={`/browseruniverse/topics/${topic.slug}`}
+        href={`/fullstack/browseruniverse/topics/${topic.slug}`}
         className="mt-auto inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/20 px-4 py-2 text-sm font-semibold text-white transition hover:shadow-glow"
       >
         Start lesson <ArrowRight size={16} />

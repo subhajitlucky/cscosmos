@@ -562,12 +562,12 @@ for b in range(10):
       steps: [
         'Model A mean = (0.81+0.85+0.84+0.79+0.86)/5 = 4.15/5 = 0.830. Deviations from 0.83: -0.02, 0.02, 0.01, -0.04, 0.03. Squares: 0.0004, 0.0004, 0.0001, 0.0016, 0.0009; sum 0.0034; sample variance = 0.0034/4 = 0.00085; s = 0.0292.',
         'SE of model A mean = 0.0292/√5 ≈ 0.0130. A rough 95% interval using t(4) ≈ 2.776 is 0.830 ± 0.036 → [0.794, 0.866].',
-        'Model B mean = (0.82+0.84+0.82+0.83+0.82)/5 = 4.13/5 = 0.826. Deviations: -0.006, 0.014, -0.006, 0.004, -0.006; squares sum ≈ 0.000292; s ≈ 0.00854; SE ≈ 0.0038. Model B is much more stable across folds.',
+        'Model B mean = (0.82+0.84+0.82+0.83+0.82)/5 = 4.13/5 = 0.826. Deviations: -0.006, 0.014, -0.006, 0.004, -0.006; squares sum ≈ 0.00032; sample variance = 0.00032/4 = 0.00008; s ≈ 0.0089; SE = 0.0089/√5 ≈ 0.0040. Model B is much more stable across folds.',
         'Difference in means is 0.004 — far smaller than the fold-to-fold uncertainty of either model. The apparent edge of model A is likely noise; the large variance of model A is itself a risk for future retrains.',
         'If both pass business requirements and model B is simpler/faster, prefer model B for stability. Confirm on a held-out time window before deployment.',
       ],
       result:
-        'Model A mean 0.830 with SE 0.013 and fold std 0.029; model B mean 0.826 with SE 0.0038 and fold std 0.0085. The difference is within noise; stability favors model B.',
+        'Model A mean 0.830 with SE 0.013 and fold std 0.029; model B mean 0.826 with SE 0.0040 and fold std 0.0089. The difference is within noise; stability favors model B.',
       takeaway:
         'Cross-validation produces an estimate with variance; report spread and uncertainty, not just the highest mean.',
     },
@@ -576,7 +576,8 @@ for b in range(10):
       language: 'python',
       code: `import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.model_selection import GroupKFold, GridSearchCV, cross_val_score
+from sklearn.metrics import average_precision_score
+from sklearn.model_selection import GridSearchCV, GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.impute import SimpleImputer
 
@@ -592,9 +593,12 @@ inner = GroupKFold(n_splits=3)
 outer = GroupKFold(n_splits=5)
 search = GridSearchCV(pipe, param_grid, cv=inner, scoring="average_precision")
 
-outer_scores = cross_val_score(
-    search, X, y, groups=user_id, cv=outer, scoring="average_precision"
-)
+outer_scores = []
+for tr, va in outer.split(X, y, groups=user_id):
+    search.fit(X.iloc[tr], y.iloc[tr], groups=user_id.iloc[tr])
+    proba = search.predict_proba(X.iloc[va])[:, 1]
+    outer_scores.append(average_precision_score(y.iloc[va], proba))
+outer_scores = np.asarray(outer_scores)
 print("outer folds:", np.round(outer_scores, 3))
 print("mean ± se:", round(outer_scores.mean(), 3), "±", round(outer_scores.std(ddof=1) / np.sqrt(len(outer_scores)), 3))`,
     },

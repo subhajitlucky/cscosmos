@@ -45,7 +45,7 @@ export function Navbar() {
             className="brand"
             style={{ opacity: 0.9, fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em' }}
           >
-            <ArrowLeft size={14} /> CSCosmos
+            <ArrowLeft size={14} /> <span className="max-[380px]:sr-only">CSCosmos</span>
           </Link>
           <Link href="/vuecosmos" className="brand" aria-label="Vue Visualizer home">
             <span className="brand-mark">

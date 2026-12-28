@@ -50,7 +50,7 @@ export async function generateMetadata({
   } else if (first === 'problems' && second) {
     const problem = getDBMSProblem(second);
     if (problem) {
-      title = `${problem.title} | DBMS Practice - CSCosmos`;
+      title = `${problem.title} | DBMS Practice #${problem.number} - CSCosmos`;
       description = problem.prompt;
       suffix = `/problems/${problem.id}`;
     }

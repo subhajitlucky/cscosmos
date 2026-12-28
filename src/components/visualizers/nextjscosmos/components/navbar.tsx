@@ -51,7 +51,7 @@ export function Navbar() {
             title="Return to CSCosmos Catalog"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>CSCosmos</span>
+            <span className="max-[380px]:sr-only">CSCosmos</span>
           </Link>
 
           <Link href="/nextjscosmos" className="flex items-center space-x-2.5 group shrink-0">

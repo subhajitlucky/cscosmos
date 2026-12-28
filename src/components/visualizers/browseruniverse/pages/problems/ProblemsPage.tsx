@@ -327,7 +327,7 @@ export default function ProblemsPage() {
               </button>
             )}
             <Link
-              href="/browseruniverse/learn"
+              href="/fullstack/browseruniverse/learn"
               className="ml-auto text-xs font-semibold text-[var(--bu-accent-soft)] underline-offset-4 hover:underline"
             >
               Back to flight plan

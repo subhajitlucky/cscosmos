@@ -13,16 +13,16 @@ CSCosmos is an interactive computer science learning platform that combines a cu
 
 ## Proof
 
-- **252 catalog topics** across 8 core domains: **57 live** (54 natively absorbed interactive engines + 3 registered curriculum modules) and **195 coming-soon**.
+- **253 catalog topics** across 8 core domains: **59 live** (56 natively absorbed interactive engines + 3 registered curriculum modules) and **194 coming-soon**.
 - **Web Protocols** flagship: 23 guided modules, 135-question practice bank, interactive playground, mastery-review sync.
 - **HTML & Accessibility** guided engine: 55 concept lessons, 50 practice challenges, 6 starter accessibility checks, interactive box-model visualizer.
 - **CSS Visualizer** guided engine: 41 concept lessons across 9 tracks, editable HTML/CSS sandbox on every lesson, 100 practice challenges, and 9 interactive Tinker Lab presets.
 - **JavaScript Visualizer** guided engine: 100 concepts across 10 modules, unified guided reader with live JS sandbox, deterministic 10-question knowledge checks, legacy progress migration, 50 coding challenges, and event-loop/V8 simulators.
-- **4,851 URLs** in the generated sitemap and 244 statically pre-rendered pages at last production build.
+- **5,108 URLs** in the generated sitemap and 251 pages generated at last production build.
 - **Interview Prep:** 25 deep-dive questions across 5 categories with step-by-step animated walkthroughs.
 - **Learning OS:** adaptive calibration (`/calibrate`), Skill Atlas (`/atlas`), zero-key Guided Tutor (`/tutor`), path composer/roadmap (`/roadmap`), revision sheets (`/revision`), mastery review, notes, bookmarks, and progress tracking.
 - **Lumen design system:** dark-first theme with full light support, flat surfaces, solid accents, no gradients, WCAG AA contrast targets, and responsive layouts down to 390px. Each guided engine keeps its own identity within that system: Web Protocols (protocol field guide), HTMLCosmos (editorial element specimen), CSS Visualizer (colour-coded bento playground), and JSViz (terminal/runtime inspector) — see `docs/audits/2026-12-18-guided-engine-identities.md`.
-- **All 57 live topics pass axe serious/critical checks in dark and light, render a single `<main>` and `<h1>`, and have no horizontal overflow at 390px** — see `docs/audits/2026-12-18-live-topic-scorecard.md` and `docs/audits/2026-12-18-legacy-shell-remediation.md`.
+- Playwright reads the live catalog for dark and light axe checks, single `<main>` and `<h1>` checks, and horizontal overflow checks at 390px.
 - **Free:** no paywalls or required account. Progress, notes, and bookmarks are local-first; optional Google or passwordless email accounts can sync progress across devices.
 
 ## Why This Exists
@@ -38,8 +38,8 @@ The goal is not to publish a static list. Each live topic is an interactive lear
 | **Full Stack Development** | 24 | 19 | 5 | `/fullstack/webprotocols`, `/fullstack/html-cosmos`, `/fullstack/reactcosmos` |
 | **Data Structures & Algorithms** | 40 | 2 | 38 | `/dsa/arrayviz`, `/dsa/stringalgoviz` |
 | **Web3 & Blockchain** | 22 | 8 | 14 | `/web3/blockchainviz`, `/web3/cryptviz`, `/web3/solidityviz` |
-| **Cybersecurity & Ethical Hacking** | 13 | 2 | 11 | `/security/websecurity`, `/security/authviz` |
-| **Artificial Intelligence** | 101 | 4 | 97 | `/ai/aimathviz`, `/ai/ai-engineering-foundations`, `/ai/python-for-ai-engineering` |
+| **Cybersecurity & Ethical Hacking** | 13 | 3 | 10 | `/security/websecurity`, `/security/authviz` |
+| **Artificial Intelligence** | 102 | 5 | 97 | `/ai/aimathviz`, `/ai/ai-engineering-foundations`, `/ai/python-for-ai-engineering` |
 | **Core Computer Science** | 18 | 9 | 9 | `/corecs/program-cosmos`, `/corecs/operating-systems`, `/corecs/dbms`, `/corecs/computer-networks-internals-tcpip` |
 | **DevOps, Cloud & Engineering** | 16 | 5 | 11 | `/devops/gitcosmos`, `/devops/k8scosmos`, `/devops/cloudcosmos`, `/devops/loadbalancing` |
 | **Advanced Engineering & Systems** | 18 | 8 | 10 | `/advanced/wasmcosmos`, `/advanced/xrcosmos`, `/advanced/systemdesignviz` |
@@ -74,7 +74,7 @@ Rebuilt flagship engines:
 
 ## Product Features
 
-- Browse and search the full 252-topic catalog by domain, status, and keyword.
+- Browse and search the full 253-topic catalog by domain, status, and keyword.
 - Open canonical topic pages at `/[domain]/[topicSlug]`.
 - Distinguish live engines from `coming-soon` topics with blueprint pages.
 - Choose light or dark theme; preference persists locally and defaults to dark.
@@ -91,8 +91,8 @@ src/app/
 
 src/data/
   domains.ts        Domain metadata
-  topics.ts         252-topic catalog (status, slug, canonicalPath, metadata)
-  engine-routes.ts  54 topicSlug -> engineDir mappings used by next.config.ts
+  topics.ts         253-topic catalog (status, slug, canonicalPath, metadata)
+  engine-routes.ts  56 topicSlug -> engineDir mappings used by next.config.ts
   topic-meta.ts     difficulty, minutes, tags, prerequisites, related topics
 
 src/lib/
@@ -156,7 +156,7 @@ To absorb an engine natively:
 
 ## Routing And Deployment
 
-CSCosmos uses the Next.js App Router. The public URL is always the canonical topic URL `/[domain]/[topicSlug]`. Each engine-backed canonical URL is rewritten to its engine implementation at `/<enginePath>/[[...slug]]` (54 engine paths today); module-backed topics are served directly by the universal route.
+CSCosmos uses the Next.js App Router. The public URL is always the canonical topic URL `/[domain]/[topicSlug]`. Each engine-backed canonical URL is rewritten to its engine implementation at `/<enginePath>/[[...slug]]` (56 engine paths today); module-backed topics are served directly by the universal route.
 
 - `/` — Home page
 - `/topics` — Full topic catalog
@@ -181,7 +181,7 @@ Most routes are statically pre-rendered at build time via `generateStaticParams(
 - Server-rendered HTML for all pages via Next.js App Router/SSG.
 - Per-page title, description, canonical URL, robots metadata, OpenGraph, and Twitter metadata.
 - `public/robots.txt` and `public/llms.txt`.
-- A generated sitemap at `src/app/sitemap.ts` (served as `/sitemap.xml`; there is no static file). Last build generated 4,851 URLs via `scripts/generate-sitemap.mjs`.
+- The production build generates `public/sitemap.xml` via `scripts/generate-sitemap.mjs`. With `npm run start` running locally, use `npm run sitemap:check` to check titles, canonical URLs, indexing, headings and internal links. Both commands use `PORT` (default 3000).
 
 ## Accounts And Sync
 

@@ -50,7 +50,7 @@ export async function generateMetadata({
   } else if (first === 'problems' && second) {
     const problem = getOSProblem(second);
     if (problem) {
-      title = `${problem.title} | OS Practice - CSCosmos`;
+      title = `${problem.title} | OS Practice #${problem.number} - CSCosmos`;
       description = problem.prompt;
       suffix = `/problems/${problem.id}`;
     }

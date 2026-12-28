@@ -927,7 +927,7 @@ html[data-embed='true'] .ml-nav {
 
 .ml-input::placeholder {
   color: var(--ml-muted);
-  opacity: 0.82;
+  opacity: 1;
 }
 
 .ml-range {

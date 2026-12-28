@@ -22,7 +22,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-6 text-xs text-[var(--twc-muted)] font-mono">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-[var(--twc-muted)] font-mono">
           <Link href="/tailwindcosmos/learn" className="hover:text-[var(--twc-primary)] transition-colors">
             Concept Map
           </Link>
